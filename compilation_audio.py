@@ -472,6 +472,38 @@ def musique_longue(duree, dossier):
     return sortie
 
 
+# Musique des videos « pour dormir » : « Another August », The Cynic Project
+# (cynicmusic.com), CC0 sur OpenGameArt, choisie par BC le 28 nov. 2026 parmi
+# trois echantillons. Domaine public : hors Bibliotheque audio du YouTube.
+MUSIQUE_DORMIR = "https://opengameart.org/sites/default/files/013_Another_August.mp3"
+
+
+def musique_dormir(dossier, fondu=6.0):
+    """Boucle sans raccord de la piste choisie (sa fin se fond dans son debut) :
+    elle tourne sous toute la lecture avec -stream_loop. None si indisponible :
+    la video sort alors avec la voix et la pluie seules."""
+    import requests
+    try:
+        src = os.path.join(dossier, "musique_dormir.mp3")
+        r = requests.get(MUSIQUE_DORMIR, timeout=120, headers={"User-Agent": "Mozilla/5.0"})
+        r.raise_for_status()
+        open(src, "wb").write(r.content)
+        long = bot.duree_media(src)
+        if not long or long < 3 * fondu:
+            raise ValueError(f"duree illisible ({long})")
+        sortie = os.path.join(dossier, "musique_dormir_boucle.wav")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin", "-i", src, "-i", src,
+                        "-filter_complex",
+                        f"[0:a]atrim={fondu}:{long:.3f},asetpts=PTS-STARTPTS[a];"
+                        f"[1:a]atrim=0:{fondu},asetpts=PTS-STARTPTS[b];"
+                        f"[a][b]acrossfade=d={fondu}:c1=tri:c2=tri,aformat=sample_rates=48000:channel_layouts=stereo[o]",
+                        "-map", "[o]", sortie], check=True)
+        print(f"🎵 Musique : Another August (CC0), boucle de {long - fondu:.0f} s")
+        return sortie
+    except Exception as e:
+        print(f"⚠️  Musique « pour dormir » indisponible ({e}) : voix et pluie seules")
+        return None
+
 def lecture_posee(texte, base):
     """Lecture lente et posee (series « pour dormir », BC 27 nov. 2026 : « a leitura
     deve ser mais lenta e cuidada ») : chaque phrase est lue a part, avec un silence
@@ -604,7 +636,8 @@ def fabriquer(comp):
         for img, d in plans:
             f.write(f"file '{os.path.abspath(img)}'\nduration {d:.3f}\n")
         f.write(f"file '{os.path.abspath(plans[-1][0])}'\n")
-    musique = musique_longue(total, dossier)
+    musique = musique_dormir(dossier) if comp.get("pluie") else musique_longue(total, dossier)
+    musique_boucle = bool(comp.get("pluie") and musique)
     sortie = f"compilation_{comp['id']}.mp4"
     tmp = sortie + ".tmp.mp4"
     # Avec un fond de nature, la boucle video passe en entree 0 et les images
@@ -615,7 +648,7 @@ def fabriquer(comp):
         cmd += ["-stream_loop", "-1", "-i", NATURE]
     cmd += ["-f", "concat", "-safe", "0", "-i", liste, "-i", wav]
     if musique:
-        cmd += ["-i", musique]
+        cmd += (["-stream_loop", "-1"] if musique_boucle else []) + ["-i", musique]
         fc = (f"[{1 + o}:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[v][sc];"
               f"[{2 + o}:a]volume=0.14,afade=t=in:d=3,afade=t=out:st={max(0, total - 6):.2f}:d=6[m0];"
               f"[m0][sc]sidechaincompress={pm.DUCKING}[m];"
