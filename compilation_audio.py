@@ -278,27 +278,28 @@ def cadre(titre_comp):
     else:
         im = FOND.copy()
     d = ImageDraw.Draw(im)
-    _centre(d, 54, "LaBible.app  ·  Bible Louis Segond 1910", _f(GAR, 34), GRIS)
+    _centre(d, 50, "LaBible.app  ·  Bible Louis Segond 1910", _f(GAR, 40 if NATURE else 34), GRIS)
     d.line([(W / 2 - 60, 124), (W / 2 + 60, 124)], fill=OR, width=2)
-    _centre(d, H - 92, titre_comp, _f(GAR_IT, 36), GRIS)
+    _centre(d, H - 96, titre_comp, _f(GAR_IT, 42 if NATURE else 36), GRIS)
     return im, d
 
 
 def image_verset(titre_comp, ref, texte, chemin):
     im, d = cadre(titre_comp)
     txt = f"« {texte} »"
-    for taille in range(70 if NATURE else 62, 33, -2):
+    # BC, 29 nov. 2026 : « o tamanho das letras poderia ser um pouco maior »
+    for taille in range(88 if NATURE else 62, 33, -2):
         f = _f(GAR, taille)
-        lg = _lignes(d, txt, f, W - 360)
-        hl = int(taille * 1.42)
-        if len(lg) * hl <= 640:
+        lg = _lignes(d, txt, f, W - (260 if NATURE else 360))
+        hl = int(taille * 1.36)
+        if len(lg) * hl <= (720 if NATURE else 640):
             break
     bloc = len(lg) * hl + 40 + 50
     y = (H - bloc) // 2 + 10
     for l in lg:
         _centre(d, y, l, f, CREME)
         y += hl
-    _centre(d, y + 34, ref, _f(GAR, 46), OR_CLAIR)
+    _centre(d, y + 34, ref, _f(GAR, 56 if NATURE else 46), OR_CLAIR)
     im.save(chemin, quality=92)
 
 
