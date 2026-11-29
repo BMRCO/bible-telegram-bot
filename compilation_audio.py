@@ -288,18 +288,20 @@ def image_verset(titre_comp, ref, texte, chemin):
     im, d = cadre(titre_comp)
     txt = f"« {texte} »"
     # BC, 29 nov. 2026 : « o tamanho das letras poderia ser um pouco maior »
-    for taille in range(88 if NATURE else 62, 33, -2):
+    # BC, 29 nov. 2026 (soir) : « as letras poderias preencher mais » : le verset
+    # occupe presque tout l'ecran, dans les deux formats
+    for taille in range(100, 33, -2):
         f = _f(GAR, taille)
-        lg = _lignes(d, txt, f, W - (260 if NATURE else 360))
-        hl = int(taille * 1.36)
-        if len(lg) * hl <= (720 if NATURE else 640):
+        lg = _lignes(d, txt, f, W - 200)
+        hl = int(taille * 1.32)
+        if len(lg) * hl <= 760:
             break
     bloc = len(lg) * hl + 40 + 50
     y = (H - bloc) // 2 + 10
     for l in lg:
         _centre(d, y, l, f, CREME)
         y += hl
-    _centre(d, y + 34, ref, _f(GAR, 56 if NATURE else 46), OR_CLAIR)
+    _centre(d, y + 30, ref, _f(GAR, 58), OR_CLAIR)
     im.save(chemin, quality=92)
 
 
