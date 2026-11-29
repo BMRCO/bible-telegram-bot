@@ -1229,13 +1229,17 @@
 "romains|8|6"
 ],
 "thematique_pardon": [
+"1 corinthiens|15|57",
 "1 jean|1|9",
+"1 thessaloniciens|5|18",
 "actes|20|24",
 "actes|2|38",
 "actes|3|19",
 "colossiens|3|13",
+"colossiens|3|17",
 "daniel|9|9",
 "ephesiens|1|7",
+"ephesiens|2|8",
 "ephesiens|4|32",
 "esaie|1|18",
 "esaie|43|25",
@@ -1251,7 +1255,8 @@
 "psaumes|130|4",
 "psaumes|32|1",
 "psaumes|32|5",
-"psaumes|86|5"
+"psaumes|86|5",
+"romains|6|14"
 ],
 "thematique_peur": [
 "1 jean|4|18",
