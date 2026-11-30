@@ -545,6 +545,8 @@ def musique_dormir(dossier, fondu=12.0):
 # HEYGEN_API_KEY est posee par BC dans les secrets du depot.
 HEYGEN_VOIX = "730fedfb2c2344c5a29c303fc87eb70a"
 HEYGEN_URL = "https://api.heygen.com/v3/models/audio/tts"
+HEYGEN_ACTIF = False
+PARALLELE = 6
 
 
 def synthese_heygen(texte, base):
@@ -556,7 +558,8 @@ def synthese_heygen(texte, base):
         corps = {"voice_id": HEYGEN_VOIX, "text": texte, "language": "fr", "speed": 0.85,
                  "expressiveness_boost": 0.4, "output_format": {"encoding": "mp3"}}
         derniere = None
-        for essai in range(4):
+        for essai in range(10):
+            attente = 5 * (essai + 1)
             try:
                 r = requests.post(HEYGEN_URL, json=corps, timeout=120,
                                   headers={"X-Api-Key": os.environ["HEYGEN_API_KEY"]})
@@ -568,9 +571,14 @@ def synthese_heygen(texte, base):
                 derniere = f"HTTP {r.status_code} : {r.text[:200]}"
                 if r.status_code in (400, 401, 402, 403):
                     break
+                if r.status_code == 429:          # trop d'appels : on ralentit
+                    try:
+                        attente = max(float(r.headers.get("Retry-After", 0)), 15 * (essai + 1))
+                    except ValueError:
+                        attente = 15 * (essai + 1)
             except Exception as e:
                 derniere = f"{type(e).__name__} : {e}"
-            time.sleep(5 * (essai + 1))
+            time.sleep(min(attente, 120))
         if not os.path.exists(mp3):
             raise RuntimeError(f"HeyGen : {derniere}")
     brut = subprocess.run(["ffmpeg", "-loglevel", "error", "-nostdin", "-i", mp3, "-f", "s16le",
@@ -592,7 +600,10 @@ def activer_voix(comp, dossier):
     except Exception as e:
         signaler_echec("Voix HeyGen", f"{e} : voix habituelle pour cette lecture")
         return
+    global HEYGEN_ACTIF, PARALLELE
     pm.synthese = synthese_heygen
+    HEYGEN_ACTIF = True
+    PARALLELE = 2          # 30 nov. 2026 : 6 appels en parallele -> HTTP 429
     print("🎙️  Voix : LaBible.app Lecteur grave (HeyGen)")
 
 def lecture_posee(texte, base):
@@ -600,7 +611,7 @@ def lecture_posee(texte, base):
     deve ser mais lenta e cuidada ») : chaque phrase est lue a part, avec un silence
     apres ; ; : . ! ? (les virgules restent dans le souffle de la phrase)."""
     morceaux = [m.strip() for m in re.findall(r"[^.;:!?]+[.;:!?»]*", texte) if m.strip()]
-    if len(morceaux) <= 1:
+    if len(morceaux) <= 1 or HEYGEN_ACTIF:     # la voix HeyGen pose elle-meme ses pauses
         return pm.synthese(texte, base)
     sons = []
     for i, m in enumerate(morceaux):
@@ -687,7 +698,7 @@ def fabriquer(comp):
         if fait[0] % 50 == 0:
             print(f"  🎙️  {fait[0]}/{len(travaux)}")
         return r
-    with ThreadPoolExecutor(max_workers=6) as ex:
+    with ThreadPoolExecutor(max_workers=PARALLELE) as ex:
         voix_lues = list(ex.map(un, travaux))
     voix_lues.reverse()
 
