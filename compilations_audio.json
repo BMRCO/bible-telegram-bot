@@ -52,7 +52,25 @@
    "plage:Les vignerons homicides|Matthieu 21:33-41",
    "plage:La semence qui pousse|Marc 4:26-29",
    "plage:Le juge inique|Luc 18:1-8"
-  ]
+  ],
+  "titre_youtube": "Les paraboles de Jésus 📖 | Le fils prodigue, le bon Samaritain, le semeur… | Bible LSG 1910",
+  "miniature_lignes": [
+   "Les paraboles",
+   "de Jésus",
+   "Le fils prodigue · Le bon Samaritain · Le semeur"
+  ],
+  "description_intro": "Les paraboles de Jésus, lues en entier dans les Évangiles de Matthieu, Marc et Luc : le fils prodigue, le bon Samaritain, la brebis perdue, le semeur, les talents, les dix vierges et bien d'autres.",
+  "description_verset": "Matthieu 13:3",
+  "tags": [
+   "paraboles de Jésus",
+   "les paraboles",
+   "fils prodigue",
+   "bon Samaritain",
+   "parabole du semeur",
+   "Évangile",
+   "Jésus"
+  ],
+  "hashtags": "#Paraboles #Jésus #Bible #Évangile #LouisSegond #LaBibleApp"
  },
  {
   "id": "psaumes-dormir",
@@ -119,7 +137,8 @@
    "Psaumes pour dormir",
    "91 · 23 · 121 · 4 · 27 · 46",
    "Pluie douce · {duree}"
-  ]
+  ],
+  "description_intro": "Psaumes 91, 23, 121, 4, 27, 46 et d'autres psaumes de confiance"
  },
  {
   "id": "psaumes-dormir-1",
@@ -136,11 +155,11 @@
   "apres": 2.8,
   "lecture_posee": true,
   "pluie": true,
-  "titre_youtube": "PSAUMES POUR DORMIR 🌧️ | Psaumes 1 à 75 au son de la pluie | {duree} | Bible Louis Segond 1910",
+  "titre_youtube": "Psaumes pour dormir 🌧️ | Psaumes 1 à 75 (23, 27, 46…) au son de la pluie | {duree} | Bible LSG 1910",
   "miniature_lignes": [
-   "Psaumes 1 à 75",
-   "pour dormir",
-   "au son de la pluie · {duree}"
+   "Psaumes pour dormir",
+   "23 · 27 · 34 · 46 · 62",
+   "Psaumes 1 à 75 · {duree}"
   ],
   "passages": [
    "Psaumes 1",
@@ -218,7 +237,8 @@
    "Psaumes 73",
    "Psaumes 74",
    "Psaumes 75"
-  ]
+  ],
+  "description_intro": "Les Psaumes 1 à 75"
  },
  {
   "id": "psaumes-dormir-2",
@@ -235,11 +255,11 @@
   "apres": 2.8,
   "lecture_posee": true,
   "pluie": true,
-  "titre_youtube": "PSAUMES POUR DORMIR 🌧️ | Psaumes 76 à 150 au son de la pluie | {duree} | Bible Louis Segond 1910",
+  "titre_youtube": "Psaumes pour dormir 🌧️ | Psaumes 76 à 150 (91, 121…) au son de la pluie | {duree} | Bible LSG 1910",
   "miniature_lignes": [
-   "Psaumes 76 à 150",
-   "pour dormir",
-   "au son de la pluie · {duree}"
+   "Psaumes pour dormir",
+   "91 · 103 · 121 · 139 · 145",
+   "Psaumes 76 à 150 · {duree}"
   ],
   "passages": [
    "Psaumes 76",
@@ -317,7 +337,8 @@
    "Psaumes 148",
    "Psaumes 149",
    "Psaumes 150"
-  ]
+  ],
+  "description_intro": "Les Psaumes 76 à 150"
  },
  {
   "id": "proverbes-dormir",
@@ -334,11 +355,11 @@
   "apres": 2.8,
   "lecture_posee": true,
   "pluie": true,
-  "titre_youtube": "PROVERBES POUR DORMIR 🌧️ | Les Proverbes au son de la pluie | {duree} | Bible Louis Segond 1910",
+  "titre_youtube": "Proverbes pour dormir 🌧️ | Le livre des Proverbes au son de la pluie | {duree} | Bible LSG 1910",
   "miniature_lignes": [
-   "Les Proverbes",
-   "pour dormir",
-   "au son de la pluie · {duree}"
+   "Proverbes pour dormir",
+   "La sagesse pour la nuit",
+   "Pluie douce · {duree}"
   ],
   "passages": [
    "Proverbes 1",
@@ -372,7 +393,8 @@
    "Proverbes 29",
    "Proverbes 30",
    "Proverbes 31"
-  ]
+  ],
+  "description_intro": "Le livre des Proverbes"
  },
  {
   "id": "paix",

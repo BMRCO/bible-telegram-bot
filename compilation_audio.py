@@ -340,6 +340,8 @@ def miniature(comp, minutes, chemin):
             return miniature_forte(comp, minutes, im, chemin)
         im = Image.blend(im, Image.new("RGB", (w, h), (0, 0, 0)), 0.5)
         return miniature_nature(comp, minutes, im, chemin)
+    if comp.get("miniature_lignes"):
+        return miniature_forte(comp, minutes, FOND.resize((w, h)).convert("RGB"), chemin)
     im = FOND.resize((w, h))
     d = ImageDraw.Draw(im)
     for taille in range(112, 50, -4):
@@ -763,6 +765,46 @@ def remettre_miniatures():
             print(f"🖼️  {cle}")
 
 
+def remettre_metadonnees(cle):
+    """compilation = « --metadonnees <id> » : titre, description, mots-cles et
+    miniature actuels pour une lecture deja publiee. Les chapitres de l'ancienne
+    description sont gardes. Ne republie pas la video."""
+    global FOND, NATURE
+    FOND = fond()
+    comp = next(c for c in load_json(COMPILATIONS) if c["id"] == cle)
+    vid = load_json(VIDEOS_FILE)[cle]
+    yt = youtube()
+    item = yt.videos().list(part="snippet,contentDetails", id=vid).execute()["items"][0]
+    sn = item["snippet"]
+    d = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?", item["contentDetails"]["duration"])
+    minutes = int(d.group(1) or 0) * 60 + int(d.group(2) or 0)
+    chapitres = []
+    for l in sn.get("description", "").splitlines():
+        m = re.match(r"^(?:(\d+):)?(\d+):(\d\d) (.+)$", l.strip())
+        if m:
+            t = int(m.group(1) or 0) * 3600 + int(m.group(2)) * 60 + int(m.group(3))
+            chapitres.append((t, m.group(4)))
+    corps = {"id": vid, "snippet": {"title": titre_video(comp, minutes),
+                                    "description": description(comp, chapitres),
+                                    "categoryId": sn["categoryId"], "tags": tags_video(comp),
+                                    "defaultLanguage": "fr", "defaultAudioLanguage": "fr"}}
+    yt.videos().update(part="snippet", body=corps).execute()
+    print(f"✅ {cle} : {sn['title']} -> {corps['snippet']['title']} ({len(chapitres)} chapitres)")
+    if comp.get("nature"):
+        dossier = "travail_metadonnees"
+        os.makedirs(dossier, exist_ok=True)
+        noms = comp["nature"] if isinstance(comp["nature"], list) else [comp["nature"]]
+        NATURE = boucle_nature(noms[0], dossier)
+    else:
+        NATURE = None
+    chemin = f"miniature_{cle}.jpg"
+    miniature(comp, minutes, chemin)
+    if poser_miniature(yt, vid, chemin):
+        print(f"🖼️  miniature {cle}")
+    os.makedirs("echantillons", exist_ok=True)       # pour relire la miniature
+    shutil.copy(chemin, "echantillons/")
+
+
 def retitrer():
     """compilation = « --titres » : remet au format actuel le titre des lectures
     longues deja publiees (videos_compilations.json). Ne publie rien."""
@@ -786,16 +828,68 @@ def retitrer():
         print(f"✅ {cle} : {sn['title']} -> {nouveau}")
 
 
+def texte_reference(ref):
+    """« Matthieu 13:3 » -> texte LSG 1910 (clean_text), lu dans le fichier de la Bible."""
+    m = re.match(r"^(.+?) (\d+):(\d+)$", ref)
+    livre = bot.BOOK_NAME_MAP.get(m.group(1), m.group(1))
+    for x in load_json("bible/lsg1910.json")["verses"]:
+        if x["book_name"] == livre and x["chapter"] == int(m.group(2)) and x["verse"] == int(m.group(3)):
+            return clean_text(strip_rubric(x["text"]))
+    raise ValueError(f"{ref} introuvable")
+
+
+def verset_psaume(ch, v):
+    for x in load_json("bible/lsg1910.json")["verses"]:
+        if x["book_name"].startswith("Psaume") and x["chapter"] == ch and x["verse"] == v:
+            return clean_text(x["text"])
+    raise ValueError(f"Psaumes {ch}:{v} introuvable")
+
+
+# Videos « pour dormir » (BC, 30 nov. 2026) : description et mots-cles tournes vers
+# ce que les gens cherchent (dormir, sommeil, pluie, psaume 91...). Texte approuve.
+def hashtags_dormir(comp):
+    if "psaume" in comp["id"]:
+        return "#Psaumes #Dormir #Bible #Sommeil #PsaumesPourDormir #LouisSegond #LaBibleApp"
+    if "proverbe" in comp["id"]:
+        return "#Proverbes #Dormir #Bible #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+    return "#Bible #Dormir #Sommeil #VersetsBibliques #BiblePourDormir #LouisSegond #LaBibleApp"
+TAGS_DORMIR = ["bible pour dormir", "dormir avec la Bible", "versets pour dormir", "sommeil", "pluie",
+               "bruit de pluie", "Louis Segond", "Bible", "Parole de Dieu", "LSG1910"]
+
+
 def description(comp, chapitres):
-    lignes = [f"{comp['titre']}. {comp['sous_titre']}.",
-              "Le texte de la Bible Louis Segond 1910, lu verset après verset.", ""]
+    if comp.get("pluie"):
+        intro = comp.get("description_intro") or comp["titre"]
+        lignes = ["Endormez-vous avec la Parole de Dieu 🌧️",
+                  f"{intro}, au son d'une pluie douce, sur des paysages de nature.", "",
+                  f"« {verset_psaume(4, 8)} » Psaumes 4:8", ""]
+    elif comp.get("description_intro"):
+        lignes = [comp["description_intro"], ""]
+        if comp.get("description_verset"):
+            ref = comp["description_verset"]
+            lignes += [f"« {texte_reference(ref)} » {ref}", ""]
+    else:
+        lignes = [f"{comp['titre']}. {comp['sous_titre']}.",
+                  "Le texte de la Bible Louis Segond 1910, lu verset après verset.", ""]
     if chapitres and chapitres[0][0] > 0:          # YouTube exige un chapitre a 0:00
         chapitres = [(0, comp["titre"])] + list(chapitres)
     if len(chapitres) >= 3:
         lignes += [f"{hms(t)} {nom}" for t, nom in chapitres] + [""]
     lignes += [f"📖 Lire la Bible : {APP_URL}",
-               f"🎧 Toutes les lectures : la playlist « {PLAYLIST} »", "", HASHTAGS]
+               f"🎧 Toutes les lectures : la playlist « {PLAYLIST} »", "",
+               hashtags_dormir(comp) if comp.get("pluie") else comp.get("hashtags", HASHTAGS)]
     return "\n".join(lignes)[:4900]
+
+
+def tags_video(comp):
+    if comp.get("pluie"):
+        propres = (["psaumes pour dormir", "psaume 91", "psaume 23"] if "psaume" in comp["id"]
+                   else ["proverbes pour dormir", "proverbes"] if "proverbe" in comp["id"] else [])
+        return propres + TAGS_DORMIR + [comp["titre"]]
+    if comp.get("tags"):
+        return comp["tags"] + ["Bible", "Louis Segond", "LSG1910", "Parole de Dieu"]
+    return ["Bible", "Bible audio", "lecture de la Bible", "Louis Segond", "LSG1910",
+            "Parole de Dieu", comp["titre"]]
 
 
 def youtube():
@@ -875,8 +969,7 @@ def upload(video, vignette, comp, minutes, chapitres, progress):
     import yt_commentaire
     yt = youtube()
     body = {"snippet": {"title": titre_video(comp, minutes), "description": description(comp, chapitres),
-                        "tags": ["Bible", "Bible audio", "lecture de la Bible", "Louis Segond", "LSG1910",
-                                 "Parole de Dieu", comp["titre"]],
+                        "tags": tags_video(comp),
                         "categoryId": "22", "defaultLanguage": "fr", "defaultAudioLanguage": "fr"},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
     vid = yt.videos().insert(part="snippet,status", body=body,
@@ -901,13 +994,6 @@ TEXTES_DORMIR = [
     ("Déposez la journée. Reposez-vous dans la Parole 🌧️", 23, 2,
      "Les Psaumes, au son de la pluie, pour toute la nuit."),
 ]
-
-
-def verset_psaume(ch, v):
-    for x in load_json("bible/lsg1910.json")["verses"]:
-        if x["book_name"].startswith("Psaume") and x["chapter"] == ch and x["verse"] == v:
-            return clean_text(x["text"])
-    raise ValueError(f"Psaumes {ch}:{v} introuvable")
 
 
 def message_facebook(comp, lien, progress):
@@ -942,6 +1028,9 @@ def main():
         return
     if len(sys.argv) > 1 and sys.argv[1].strip() == "--playlist":
         rattraper_playlist()
+        return
+    if len(sys.argv) > 1 and sys.argv[1].strip().startswith("--metadonnees"):
+        remettre_metadonnees(sys.argv[1].split()[-1])
         return
     if len(sys.argv) > 1 and sys.argv[1].strip().startswith("--facebook"):
         # rattrapage : lien Facebook d'une lecture deja publiee (« --facebook <id> »)
