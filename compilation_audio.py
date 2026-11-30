@@ -477,37 +477,64 @@ def musique_longue(duree, dossier):
     return sortie
 
 
-# Musique des videos « pour dormir » : « Another August », The Cynic Project
-# (cynicmusic.com), CC0 sur OpenGameArt, choisie par BC le 28 nov. 2026 parmi
-# trois echantillons. Domaine public : hors Bibliotheque audio du YouTube.
-MUSIQUE_DORMIR = "https://opengameart.org/sites/default/files/013_Another_August.mp3"
+# Musique des videos « pour dormir » : pistes de The Cynic Project (cynicmusic.com),
+# CC0 sur OpenGameArt, hors Bibliotheque audio du YouTube. « Another August »
+# choisie par BC le 28 nov. 2026 ; le 30 nov. : « ta muito repetitivo » (une piste
+# de 3 min 30 en boucle sur 4 h). Desormais plusieurs pistes calmes s'enchainent
+# en fondu (~25 min avant que le cycle ne recommence).
+MUSIQUES_DORMIR = [
+    "013_Another_August.mp3",      # Another August
+    "007_Synthwave_421k.mp3",      # Calm Relax 1
+    "001_Synthwave_4k.mp3",        # Calm Ambient 1
+    "006_lifeWave2k.mp3",          # Calm Ambient 3
+    "003_Vaporware.mp3",           # Calm Piano 1
+]
+OGA = "https://opengameart.org/sites/default/files/"
 
 
-def musique_dormir(dossier, fondu=6.0):
-    """Boucle sans raccord de la piste choisie (sa fin se fond dans son debut) :
-    elle tourne sous toute la lecture avec -stream_loop. None si indisponible :
-    la video sort alors avec la voix et la pluie seules."""
+def musique_dormir(dossier, fondu=8.0):
+    """Les pistes s'enchainent en fondu, et la derniere se fond dans la premiere :
+    le cycle tourne sans raccord avec -stream_loop. Une piste indisponible est
+    sautee ; aucune : None (voix et pluie seules)."""
     import requests
-    try:
-        src = os.path.join(dossier, "musique_dormir.mp3")
-        r = requests.get(MUSIQUE_DORMIR, timeout=120, headers={"User-Agent": "Mozilla/5.0"})
-        r.raise_for_status()
-        open(src, "wb").write(r.content)
-        long = bot.duree_media(src)
-        if not long or long < 3 * fondu:
-            raise ValueError(f"duree illisible ({long})")
-        sortie = os.path.join(dossier, "musique_dormir_boucle.wav")
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin", "-i", src, "-i", src,
-                        "-filter_complex",
-                        f"[0:a]atrim={fondu}:{long:.3f},asetpts=PTS-STARTPTS[a];"
-                        f"[1:a]atrim=0:{fondu},asetpts=PTS-STARTPTS[b];"
-                        f"[a][b]acrossfade=d={fondu}:c1=tri:c2=tri,aformat=sample_rates=48000:channel_layouts=stereo[o]",
-                        "-map", "[o]", sortie], check=True)
-        print(f"🎵 Musique : Another August (CC0), boucle de {long - fondu:.0f} s")
-        return sortie
-    except Exception as e:
-        print(f"⚠️  Musique « pour dormir » indisponible ({e}) : voix et pluie seules")
+    pistes = []
+    for nom in MUSIQUES_DORMIR:
+        try:
+            src = os.path.join(dossier, "md_" + nom)
+            r = requests.get(OGA + nom, timeout=120, headers={"User-Agent": "Mozilla/5.0"})
+            r.raise_for_status()
+            open(src, "wb").write(r.content)
+            wav = os.path.join(dossier, "md_" + nom + ".wav")
+            # meme niveau pour toutes les pistes
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin", "-i", src, "-af",
+                            "loudnorm=I=-20:TP=-2:LRA=11,aformat=sample_rates=48000:channel_layouts=stereo",
+                            wav], check=True)
+            long = bot.duree_media(wav)
+            if long and long > 3 * fondu:
+                pistes.append((wav, long))
+        except Exception as e:
+            print(f"⚠️  Musique {nom} indisponible : {e}")
+    if not pistes:
+        print("⚠️  Aucune musique « pour dormir » : voix et pluie seules")
         return None
+    if len(pistes) == 1:
+        pistes = pistes * 2
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-nostdin"]
+    for w, _ in pistes + [pistes[0]]:
+        cmd += ["-i", w]
+    n = len(pistes)
+    fc = f"[0:a]atrim={fondu}:{pistes[0][1]:.3f},asetpts=PTS-STARTPTS[s0];"
+    for k in range(1, n):
+        fc += f"[{k}:a]anull[s{k}];"
+    fc += f"[{n}:a]atrim=0:{fondu},asetpts=PTS-STARTPTS[s{n}];"
+    prec = "[s0]"
+    for k in range(1, n + 1):
+        fc += f"{prec}[s{k}]acrossfade=d={fondu}:c1=tri:c2=tri[x{k}];"
+        prec = f"[x{k}]"
+    sortie = os.path.join(dossier, "musique_dormir_cycle.wav")
+    subprocess.run(cmd + ["-filter_complex", fc.rstrip(";"), "-map", prec, sortie], check=True)
+    print(f"🎵 Musique : {len(pistes)} pistes CC0 en cycle de {bot.duree_media(sortie) / 60:.0f} min")
+    return sortie
 
 def lecture_posee(texte, base):
     """Lecture lente et posee (series « pour dormir », BC 27 nov. 2026 : « a leitura
