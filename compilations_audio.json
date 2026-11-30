@@ -138,7 +138,8 @@
    "91 · 23 · 121 · 4 · 27 · 46",
    "Pluie douce · {duree}"
   ],
-  "description_intro": "Psaumes 91, 23, 121, 4, 27, 46 et d'autres psaumes de confiance"
+  "description_intro": "Psaumes 91, 23, 121, 4, 27, 46 et d'autres psaumes de confiance",
+  "voix": "heygen"
  },
  {
   "id": "psaumes-dormir-1",
@@ -238,7 +239,8 @@
    "Psaumes 74",
    "Psaumes 75"
   ],
-  "description_intro": "Les Psaumes 1 à 75"
+  "description_intro": "Les Psaumes 1 à 75",
+  "voix": "heygen"
  },
  {
   "id": "psaumes-dormir-2",
@@ -338,7 +340,8 @@
    "Psaumes 149",
    "Psaumes 150"
   ],
-  "description_intro": "Les Psaumes 76 à 150"
+  "description_intro": "Les Psaumes 76 à 150",
+  "voix": "heygen"
  },
  {
   "id": "proverbes-dormir",
@@ -394,7 +397,8 @@
    "Proverbes 30",
    "Proverbes 31"
   ],
-  "description_intro": "Le livre des Proverbes"
+  "description_intro": "Le livre des Proverbes",
+  "voix": "heygen"
  },
  {
   "id": "paix",
@@ -419,7 +423,8 @@
    "Versets de paix",
    "pour dormir",
    "au son de la pluie · {duree}"
-  ]
+  ],
+  "voix": "heygen"
  },
  {
   "id": "psaumes-confiance",
@@ -455,7 +460,8 @@
    "Psaumes de confiance",
    "pour dormir",
    "au son de la pluie · {duree}"
-  ]
+  ],
+  "voix": "heygen"
  },
  {
   "id": "esperance",
@@ -480,7 +486,8 @@
    "Versets d’espérance",
    "pour dormir",
    "au son de la pluie · {duree}"
-  ]
+  ],
+  "voix": "heygen"
  },
  {
   "id": "psaumes-louange",
@@ -516,7 +523,8 @@
    "Psaumes de louange",
    "pour dormir",
    "au son de la pluie · {duree}"
-  ]
+  ],
+  "voix": "heygen"
  },
  {
   "id": "promesses",
@@ -541,6 +549,7 @@
    "Promesses de la Bible",
    "pour dormir",
    "au son de la pluie · {duree}"
-  ]
+  ],
+  "voix": "heygen"
  }
 ]

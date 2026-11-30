@@ -539,6 +539,62 @@ def musique_dormir(dossier, fondu=12.0):
     print(f"🎵 Musique : {len(pistes)} pistes CC0 en cycle de {bot.duree_media(sortie) / 60:.0f} min")
     return sortie
 
+# Voix HeyGen « LaBible.app Lecteur grave », creee le 30 nov. 2026 et choisie par
+# BC pour les videos « pour dormir » (baryton grave, lent, solennel ; creee a partir
+# d'une description, elle n'imite personne). API payante, au caractere : la cle
+# HEYGEN_API_KEY est posee par BC dans les secrets du depot.
+HEYGEN_VOIX = "730fedfb2c2344c5a29c303fc87eb70a"
+HEYGEN_URL = "https://api.heygen.com/v3/models/audio/tts"
+
+
+def synthese_heygen(texte, base):
+    """Meme contrat que pm.synthese : texte -> np.float32 mono a pm.SR."""
+    import requests
+    import time
+    mp3 = base + ".heygen.mp3"
+    if not os.path.exists(mp3):
+        corps = {"voice_id": HEYGEN_VOIX, "text": texte, "language": "fr", "speed": 0.85,
+                 "expressiveness_boost": 0.4, "output_format": {"encoding": "mp3"}}
+        derniere = None
+        for essai in range(4):
+            try:
+                r = requests.post(HEYGEN_URL, json=corps, timeout=120,
+                                  headers={"X-Api-Key": os.environ["HEYGEN_API_KEY"]})
+                if r.status_code == 200:
+                    j = r.json()
+                    url = (j.get("data") or j)["audio_url"]
+                    open(mp3, "wb").write(requests.get(url, timeout=120).content)
+                    break
+                derniere = f"HTTP {r.status_code} : {r.text[:200]}"
+                if r.status_code in (400, 401, 402, 403):
+                    break
+            except Exception as e:
+                derniere = f"{type(e).__name__} : {e}"
+            time.sleep(5 * (essai + 1))
+        if not os.path.exists(mp3):
+            raise RuntimeError(f"HeyGen : {derniere}")
+    brut = subprocess.run(["ffmpeg", "-loglevel", "error", "-nostdin", "-i", mp3, "-f", "s16le",
+                           "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(brut, dtype=np.int16).astype(np.float32) / 32768.0
+
+
+def activer_voix(comp, dossier):
+    """Pour une lecture avec "voix": "heygen" : essai d'une phrase, puis toute la
+    lecture avec cette voix. Si l'essai echoue (pas de cle, plus de credits), toute
+    la lecture garde la voix habituelle : jamais deux voix dans une meme video."""
+    if comp.get("voix") != "heygen":
+        return
+    if not os.environ.get("HEYGEN_API_KEY"):
+        print("⚠️  HEYGEN_API_KEY absente : voix habituelle")
+        return
+    try:
+        synthese_heygen("L'Éternel est mon berger.", os.path.join(dossier, "essai_voix"))
+    except Exception as e:
+        signaler_echec("Voix HeyGen", f"{e} : voix habituelle pour cette lecture")
+        return
+    pm.synthese = synthese_heygen
+    print("🎙️  Voix : LaBible.app Lecteur grave (HeyGen)")
+
 def lecture_posee(texte, base):
     """Lecture lente et posee (series « pour dormir », BC 27 nov. 2026 : « a leitura
     deve ser mais lenta e cuidada ») : chaque phrase est lue a part, avec un silence
@@ -575,6 +631,7 @@ def fabriquer(comp):
     # plus longs. Les autres lectures longues gardent les reglages habituels.
     pm.DEBIT_VOIX = comp.get("debit", "-8%")
     avant, apres = comp.get("avant", AVANT), comp.get("apres", APRES)
+    activer_voix(comp, dossier)
     lire = lecture_posee if comp.get("lecture_posee") else pm.synthese
     segs = segments(comp)
     if LIMITE:
