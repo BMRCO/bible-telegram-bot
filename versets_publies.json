@@ -1133,6 +1133,7 @@
 ],
 "thematique_guerison": [
 "3 jean|1|2",
+"deuteronome|32|39",
 "esaie|40|29",
 "esaie|53|5",
 "esaie|57|18",
@@ -1141,8 +1142,11 @@
 "jacques|5|16",
 "jeremie|17|14",
 "jeremie|33|6",
+"job|5|18",
 "malachie|4|2",
 "matthieu|11|28",
+"osee|6|1",
+"proverbes|12|18",
 "proverbes|16|24",
 "psaumes|103|2",
 "psaumes|103|3",
@@ -1153,6 +1157,7 @@
 "psaumes|30|2",
 "psaumes|34|18",
 "psaumes|41|3",
+"psaumes|6|2",
 "psaumes|73|26"
 ],
 "thematique_jesus": [
