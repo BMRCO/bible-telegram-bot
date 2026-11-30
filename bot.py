@@ -1602,6 +1602,28 @@ def category_label(cat_name, hour_utc=None):
 _PHRASES_TITRE = {}
 
 
+def _passage_exact(texte, brut):
+    """Retrouve `brut` dans `texte` en ignorant la ponctuation, les apostrophes
+    et les espaces (l'IA les laisse parfois tomber), puis renvoie le passage TEL
+    QU'IL EST ECRIT dans le verset, ponctuation comprise. None si absent."""
+    import unicodedata
+    def cle(c):
+        c = unicodedata.normalize("NFC", c).lower()
+        return c if c.isalnum() else ""
+    lettres, pos = [], []
+    for i, c in enumerate(texte):
+        k = cle(c)
+        if k:
+            lettres.append(k)
+            pos.append(i)
+    cible = "".join(cle(c) for c in brut)
+    j = "".join(lettres).find(cible) if cible else -1
+    if j < 0:
+        return None
+    debut, fin = pos[j], pos[j + len(cible) - 1] + 1
+    return texte[debut:fin].strip()
+
+
 def phrase_titre(texte):
     """Titres des Shorts (BC, 30 nov. 2026 : plus d'attrait « sans sortir de
     l'Esprit ») : la Parole elle-meme sert d'accroche. L'IA CHOISIT un passage du
@@ -1629,12 +1651,8 @@ def phrase_titre(texte):
         if r.status_code == 200:
             brut = "".join(b.get("text", "") for b in r.json().get("content", [])
                            if b.get("type") == "text").strip().strip("«»\"' ").rstrip(".,;:")
-            def _n(x):
-                return " ".join(x.replace("\u2019", "'").replace("\u00a0", " ").replace("\u202f", " ").split())
-            i = _n(texte).find(_n(brut))
-            if brut and i >= 0 and 3 <= len(brut.split()) <= 12:
-                phrase = _n(texte)[i:i + len(_n(brut))].replace("'", "\u2019")
-            else:
+            phrase = _passage_exact(texte, brut) if brut and 3 <= len(brut.split()) <= 12 else None
+            if not phrase:
                 print(f"⚠️  Phrase de titre refusee (pas dans le verset) : {brut[:80]}")
     except Exception as e:
         print(f"⚠️  Phrase de titre : {type(e).__name__} : {e}")

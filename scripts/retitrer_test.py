@@ -44,6 +44,9 @@ def main():
         sn = item["snippet"]
         if RESTAURER:
             nouveau = e["ancien_titre"]
+        elif e.get("nouveau_titre"):
+            print(f"= {e['ref']} : deja retitre")
+            continue
         else:
             nouveau = bot.titre_avec_phrase(e["ref"], texte_ref(e["ref"]), None)
             if not nouveau:
