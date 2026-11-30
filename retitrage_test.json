@@ -1,0 +1,248 @@
+{
+ "date": "2026-11-30",
+ "note": "Test BC 30 nov. 2026 : 20 Shorts retitres (rangs 1,3,5... du top 40 des Shorts) contre 20 temoins (rangs 2,4,6...). Comparer les vues gagnees dans 2 a 3 semaines.",
+ "test": [
+  {
+   "id": "RQtgU2yxpGk",
+   "ref": "Ésaïe 41:10",
+   "ancien_titre": "Ésaïe 41:10 — Promesses de Dieu | Bible Louis Segond 1910",
+   "vues_avant": 2482
+  },
+  {
+   "id": "CyKDYp7UjZw",
+   "ref": "Psaumes 143:8",
+   "ancien_titre": "Psaumes 143:8 — Psaume du Soir | Bible Louis Segond 1910",
+   "vues_avant": 2179
+  },
+  {
+   "id": "RhAgg23YvFM",
+   "ref": "Psaumes 91:11",
+   "ancien_titre": "Psaumes 91:11 — 🌿 Promesses de Dieu | Bible LSG1910",
+   "vues_avant": 2066
+  },
+  {
+   "id": "FNtrXIWP-ys",
+   "ref": "Psaumes 138:7",
+   "ancien_titre": "Psaumes 138:7 — Psaume du Soir | Bible Louis Segond 1910",
+   "vues_avant": 1933
+  },
+  {
+   "id": "NqwQoBZYaRM",
+   "ref": "Psaumes 63:1",
+   "ancien_titre": "Psaumes 63:1 — 🎵 Psaume du Soir | Bible LSG1910",
+   "vues_avant": 1850
+  },
+  {
+   "id": "omYNVJh55Xg",
+   "ref": "Jacques 1:6-7",
+   "ancien_titre": "Jacques 1:6-7 — 💡 Sagesse Biblique | Bible LSG1910",
+   "vues_avant": 1835
+  },
+  {
+   "id": "lCj60s_39WY",
+   "ref": "Luc 18:27",
+   "ancien_titre": "Luc 18:27 — Paroles de Jésus | Bible Louis Segond 1910",
+   "vues_avant": 1798
+  },
+  {
+   "id": "zuz18-tRTps",
+   "ref": "Apocalypse 7:15",
+   "ancien_titre": "Apocalypse 7:15 — Prophéties Bibliques | Bible Louis Segond 1910",
+   "vues_avant": 1766
+  },
+  {
+   "id": "xEbCoFgscv4",
+   "ref": "Jérémie 1:8",
+   "ancien_titre": "Jérémie 1:8 — Protection Divine | Bible Louis Segond 1910",
+   "vues_avant": 1754
+  },
+  {
+   "id": "B9nj60L3Wy0",
+   "ref": "Apocalypse 3:20",
+   "ancien_titre": "Apocalypse 3:20 — 🌿 Promesses de Dieu | Bible LSG1910",
+   "vues_avant": 1713
+  },
+  {
+   "id": "Oz6rJmFotB8",
+   "ref": "Luc 23:34",
+   "ancien_titre": "Luc 23:34 — Paroles de Jésus | Bible Louis Segond 1910",
+   "vues_avant": 1704
+  },
+  {
+   "id": "925jYhKSqiM",
+   "ref": "Psaumes 121:1-2",
+   "ancien_titre": "Psaumes 121:1-2 — Psaume du Soir | Bible Louis Segond 1910",
+   "vues_avant": 1679
+  },
+  {
+   "id": "i7MTNKoZL54",
+   "ref": "Apocalypse 3:8",
+   "ancien_titre": "✝️ Paroles de Jésus — Apocalypse 3:8 | Bible LSG1910",
+   "vues_avant": 1678
+  },
+  {
+   "id": "iZSy7ujDnxY",
+   "ref": "Sophonie 3:17",
+   "ancien_titre": "Sophonie 3:17 — 🛡️ Protection Divine | Bible LSG1910",
+   "vues_avant": 1667
+  },
+  {
+   "id": "2aJwAduxpYU",
+   "ref": "Lamentations 3:22-23",
+   "ancien_titre": "Lamentations 3:22-23 — 🌿 Promesses de Dieu | Bible LSG1910",
+   "vues_avant": 1630
+  },
+  {
+   "id": "5x1lLMmcIok",
+   "ref": "Jérémie 31:31",
+   "ancien_titre": "Jérémie 31:31 (LSG1910)",
+   "vues_avant": 1628
+  },
+  {
+   "id": "k7G1SqPiwBA",
+   "ref": "Ésaïe 43:1",
+   "ancien_titre": "Ésaïe 43:1 — 🛡️ Protection Divine | Bible LSG1910",
+   "vues_avant": 1606
+  },
+  {
+   "id": "d19GeEO_Ids",
+   "ref": "Jean 7:37",
+   "ancien_titre": "Jean 7:37 — Paroles de Jésus | Bible Louis Segond 1910",
+   "vues_avant": 1596
+  },
+  {
+   "id": "5A-NlsBol6k",
+   "ref": "Psaumes 91:5-6",
+   "ancien_titre": "Psaumes 91:5-6 — Protection Divine | Bible Louis Segond 1910",
+   "vues_avant": 1579
+  },
+  {
+   "id": "cXGQWNblTlE",
+   "ref": "Proverbes 2:1-5",
+   "ancien_titre": "Proverbes 2:1-5 — Sagesse Biblique | Bible Louis Segond 1910",
+   "vues_avant": 1554
+  }
+ ],
+ "temoins": [
+  {
+   "id": "yh8eJaloDIs",
+   "ref": "Matthieu 22:37",
+   "titre": "Matthieu 22:37 — ✝️ Paroles de Jésus | Bible LSG1910",
+   "vues_avant": 2186
+  },
+  {
+   "id": "GCWdQadGIII",
+   "ref": "Matthieu 6:19-20",
+   "titre": "✝️ Paroles de Jésus — Matthieu 6:19-20 | Bible LSG1910",
+   "vues_avant": 2119
+  },
+  {
+   "id": "54CaljdIuas",
+   "ref": "Jean 13:14-15",
+   "titre": "Jean 13:14-15 — Paroles de Jésus | Bible Louis Segond 1910",
+   "vues_avant": 2019
+  },
+  {
+   "id": "7Hq_KQA_Wdg",
+   "ref": "1 Thessaloniciens 5:9-10",
+   "titre": "1 Thessaloniciens 5:9-10 — 📯 Prophéties Bibliques | Bible LSG1910",
+   "vues_avant": 1930
+  },
+  {
+   "id": "NrNaam2O5lI",
+   "ref": "Jean 3:17",
+   "titre": "Jean 3:17 — Paroles de Jésus | Bible Louis Segond 1910",
+   "vues_avant": 1845
+  },
+  {
+   "id": "K8irxbSv0Bs",
+   "ref": "Psaumes 1:1-3",
+   "titre": "Psaumes 1:1-3 — Sagesse Biblique | Bible Louis Segond 1910",
+   "vues_avant": 1815
+  },
+  {
+   "id": "v9oQD4Gk18g",
+   "ref": "Jean 6:51",
+   "titre": "Jean 6:51 — Paroles de Jésus | Bible Louis Segond 1910",
+   "vues_avant": 1773
+  },
+  {
+   "id": "2S8KutMMfac",
+   "ref": "Psaumes 84:11",
+   "titre": "Psaumes 84:11 — 🎵 Psaume du Soir | Bible LSG1910",
+   "vues_avant": 1755
+  },
+  {
+   "id": "5oajiUkfyzI",
+   "ref": "Jean 4:14",
+   "titre": "Jean 4:14 — Paroles de Jésus | Bible Louis Segond 1910",
+   "vues_avant": 1744
+  },
+  {
+   "id": "1WEMuApLSRA",
+   "ref": "Éphésiens 6:10-11",
+   "titre": "Éphésiens 6:10-11 — Protection Divine | Bible Louis Segond 1910",
+   "vues_avant": 1708
+  },
+  {
+   "id": "kF0rbIEJq98",
+   "ref": "Psaumes 37:7",
+   "titre": "Psaumes 37:7 — Sagesse Biblique | Bible Louis Segond 1910",
+   "vues_avant": 1690
+  },
+  {
+   "id": "jZu0n8-9vRE",
+   "ref": "Genèse 2:18",
+   "titre": "Genèse 2:18 — Promesses de Dieu | Bible Louis Segond 1910",
+   "vues_avant": 1678
+  },
+  {
+   "id": "fmPEH2RvVWc",
+   "ref": "Ésaïe 54:17",
+   "titre": "Ésaïe 54:17 — 🛡️ Protection Divine | Bible LSG1910",
+   "vues_avant": 1672
+  },
+  {
+   "id": "xiY7yM0kwpQ",
+   "ref": "Jean 5:24",
+   "titre": "✝️ Paroles de Jésus — Jean 5:24 | Bible LSG1910",
+   "vues_avant": 1643
+  },
+  {
+   "id": "AjA9raORBSk",
+   "ref": "Psaumes 19:7-8",
+   "titre": "Psaumes 19:7-8 — Sagesse Biblique | Bible Louis Segond 1910",
+   "vues_avant": 1628
+  },
+  {
+   "id": "_CpdiXFDHfw",
+   "ref": "1 Jean 4:8",
+   "titre": "1 Jean 4:8 — 💡 Sagesse Biblique | Bible LSG1910",
+   "vues_avant": 1610
+  },
+  {
+   "id": "-e9Z5fYIQzY",
+   "ref": "Psaumes 139:23",
+   "titre": "Psaumes 139:23 — Psaume du Soir | Bible Louis Segond 1910",
+   "vues_avant": 1597
+  },
+  {
+   "id": "e122HTj-aSk",
+   "ref": "Jérémie 33:3",
+   "titre": "Jérémie 33:3 — 🌿 Promesses de Dieu | Bible LSG1910",
+   "vues_avant": 1590
+  },
+  {
+   "id": "c0Ds_Xo-aKI",
+   "ref": "1 Corinthiens 15:58",
+   "titre": "1 Corinthiens 15:58 — 🌿 Promesses de Dieu | Bible LSG1910",
+   "vues_avant": 1578
+  },
+  {
+   "id": "g8ZE_-QlPAc",
+   "ref": "Ésaïe 32:17",
+   "titre": "Ésaïe 32:17 — 🌿 Promesses de Dieu | Bible LSG1910",
+   "vues_avant": 1552
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+name: Test de titres (20 Shorts)
+
+on:
+  workflow_dispatch:
+    inputs:
+      restaurer:
+        description: 'Remettre les anciens titres'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  titres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Dependances
+        run: pip install requests google-api-python-client google-auth-httplib2 google-auth-oauthlib pillow numpy
+      - name: Titres
+        env:
+          TELEGRAM_BOT_TOKEN: unused
+          TELEGRAM_CHANNEL: unused
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          RESTAURER: ${{ inputs.restaurer && '1' || '' }}
+        run: python scripts/retitrer_test.py
+      - name: Garder la trace
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add retitrage_test.json
+          git diff --cached --quiet || git commit -q -m "Test de titres : trace"
+          git pull -q --rebase origin main && git push -q origin HEAD:main
