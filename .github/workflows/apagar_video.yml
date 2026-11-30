@@ -1,0 +1,46 @@
+name: Supprimer une video (sur demande de BC)
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: 'Identifiant YouTube de la video a supprimer'
+        required: true
+        type: string
+      compilation:
+        description: 'Identifiant de la lecture longue a refaire (facultatif)'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  supprimer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests google-api-python-client google-auth-httplib2 google-auth-oauthlib
+      - name: Supprimer
+        env:
+          VIDEO_ID: ${{ inputs.video_id }}
+          COMPILATION: ${{ inputs.compilation }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python scripts/apagar_video.py
+      - name: Commit progress
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add videos_compilations.json progress_compilations.json
+          git diff --cached --quiet || git commit -q -m "Lecture retiree pour etre refaite"
+          git pull -q --rebase origin main && git push -q origin HEAD:main

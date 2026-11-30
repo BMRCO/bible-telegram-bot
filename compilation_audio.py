@@ -487,12 +487,15 @@ MUSIQUES_DORMIR = [
     "007_Synthwave_421k.mp3",      # Calm Relax 1
     "001_Synthwave_4k.mp3",        # Calm Ambient 1
     "006_lifeWave2k.mp3",          # Calm Ambient 3
-    "003_Vaporware.mp3",           # Calm Piano 1
+    "002_Synthwave_15k.mp3",       # Calm Ambient 2 (sautee si le nom ne repond pas)
 ]
+# BC, 30 nov. 2026 : « para dormir tem que ser bem suave e variado » : pas de piano
+# enjoue (Calm Piano 1 retiree), aigus adoucis, fondus longs entre les pistes.
+MUSIQUE_FILTRE = "lowpass=f=5000,loudnorm=I=-22:TP=-3:LRA=9"
 OGA = "https://opengameart.org/sites/default/files/"
 
 
-def musique_dormir(dossier, fondu=8.0):
+def musique_dormir(dossier, fondu=12.0):
     """Les pistes s'enchainent en fondu, et la derniere se fond dans la premiere :
     le cycle tourne sans raccord avec -stream_loop. Une piste indisponible est
     sautee ; aucune : None (voix et pluie seules)."""
@@ -507,7 +510,7 @@ def musique_dormir(dossier, fondu=8.0):
             wav = os.path.join(dossier, "md_" + nom + ".wav")
             # meme niveau pour toutes les pistes
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin", "-i", src, "-af",
-                            "loudnorm=I=-20:TP=-2:LRA=11,aformat=sample_rates=48000:channel_layouts=stereo",
+                            MUSIQUE_FILTRE + ",aformat=sample_rates=48000:channel_layouts=stereo",
                             wav], check=True)
             long = bot.duree_media(wav)
             if long and long > 3 * fondu:
