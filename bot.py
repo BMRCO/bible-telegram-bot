@@ -1599,9 +1599,65 @@ def category_label(cat_name, hour_utc=None):
     }.get(cat_name, "Verset Biblique")
 
 
-def build_yt_title(cat_name, cat, ref, hour_utc):
+_PHRASES_TITRE = {}
+
+
+def phrase_titre(texte):
+    """Titres des Shorts (BC, 30 nov. 2026 : plus d'attrait « sans sortir de
+    l'Esprit ») : la Parole elle-meme sert d'accroche. L'IA CHOISIT un passage du
+    verset, elle n'ecrit rien : le passage n'est garde que s'il se trouve tel quel
+    dans le verset. Sinon None, et le titre reste celui d'avant."""
+    if not ANTHROPIC_API_KEY or not texte:
+        return None
+    if texte in _PHRASES_TITRE:
+        return _PHRASES_TITRE[texte]
+    phrase = None
+    try:
+        import requests
+        consigne = (
+            "Voici un verset de la Bible (Louis Segond 1910) :\n\n« " + texte + " »\n\n"
+            "Choisis dans ce verset le passage de 4 a 10 mots qui porte son idee principale "
+            "(si le verset tourne sur un « Mais », l'idee principale est apres le « Mais »). "
+            "Le passage doit se comprendre seul et parler de Dieu, de sa parole ou de ce qu'il "
+            "donne, de preference. Recopie-le EXACTEMENT, lettre pour lettre, sans rien changer, "
+            "sans guillemets et sans ponctuation finale. Reponds uniquement par ce passage.")
+        r = requests.post("https://api.anthropic.com/v1/messages",
+                          headers={"x-api-key": ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01",
+                                   "content-type": "application/json"},
+                          json={"model": ANTHROPIC_MODEL, "max_tokens": 60,
+                                "messages": [{"role": "user", "content": consigne}]}, timeout=10)
+        if r.status_code == 200:
+            brut = "".join(b.get("text", "") for b in r.json().get("content", [])
+                           if b.get("type") == "text").strip().strip("«»\"' ").rstrip(".,;:")
+            def _n(x):
+                return " ".join(x.replace("\u2019", "'").replace("\u00a0", " ").replace("\u202f", " ").split())
+            i = _n(texte).find(_n(brut))
+            if brut and i >= 0 and 3 <= len(brut.split()) <= 12:
+                phrase = _n(texte)[i:i + len(_n(brut))].replace("'", "\u2019")
+            else:
+                print(f"⚠️  Phrase de titre refusee (pas dans le verset) : {brut[:80]}")
+    except Exception as e:
+        print(f"⚠️  Phrase de titre : {type(e).__name__} : {e}")
+    _PHRASES_TITRE[texte] = phrase
+    return phrase
+
+
+def titre_avec_phrase(ref, texte, ancien):
+    """« phrase » | ref | Bible LSG 1910, sinon l'ancien titre."""
+    phrase = phrase_titre(texte)
+    if phrase:
+        titre = f"« {phrase} » | {ref} | Bible LSG 1910"
+        if len(titre) <= 100:
+            print(f"🏷️  Titre : {titre}")
+            return titre
+    return ancien
+
+
+def build_yt_title(cat_name, cat, ref, hour_utc, text=None):
     label = category_label(cat_name, hour_utc)
     title = f"{ref} | {label} | Bible Louis Segond 1910"
+    if text:
+        title = titre_avec_phrase(ref, text, title)
     if len(title) > 100:
         title = title[:97] + "..."
     return title
@@ -3056,7 +3112,7 @@ def post_to_youtube(video_path, ref, text, cat, cat_name, hour_utc):
         youtube = build("youtube", "v3", credentials=creds)
         from youtube_garde import verifier_chaine
         verifier_chaine(youtube)
-        title = build_yt_title(cat_name, cat, ref, hour_utc)
+        title = build_yt_title(cat_name, cat, ref, hour_utc, text)
         chapter_url = parse_ref_to_chapter_url(ref)
         description = (f"« {text} »\n"
             f"— {ref} (LSG 1910)\n\n"

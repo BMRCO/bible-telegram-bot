@@ -378,8 +378,9 @@ def epingle(video, ref, texte, chapitre):
 
 
 # ─── YouTube ────────────────────────────────────────────────────────────────
-def titre_video(ref):
-    return f"{ref} | Les derniers temps | Bible Louis Segond 1910"
+def titre_video(ref, texte=None):
+    ancien = f"{ref} | Les derniers temps | Bible Louis Segond 1910"
+    return bot.titre_avec_phrase(ref, texte, ancien) if texte else ancien
 
 
 def description(ref, texte, livre, ch):
@@ -433,7 +434,7 @@ def upload(video, ref, texte, livre, ch):
     from googleapiclient.http import MediaFileUpload
     import yt_commentaire
     yt = youtube()
-    body = {"snippet": {"title": titre_video(ref), "description": description(ref, texte, livre, ch),
+    body = {"snippet": {"title": titre_video(ref, texte), "description": description(ref, texte, livre, ch),
                         "tags": ["Bible", "derniers temps", "fin des temps", "retour de Jésus",
                                  "prophétie", "Apocalypse", "Louis Segond", "LSG1910", "Shorts"],
                         "categoryId": "22", "defaultLanguage": "fr"},
@@ -506,7 +507,7 @@ def main():
         os.makedirs("echantillons", exist_ok=True)
         shutil.copy(video, "echantillons/")
         with open("echantillons/description.txt", "w", encoding="utf-8") as f:
-            f.write(titre_video(ref) + "\n\n" + description(ref, texte, livre, ch))
+            f.write(titre_video(ref, texte) + "\n\n" + description(ref, texte, livre, ch))
         print("🧪 ESSAI : rien n'est publié.")
         return
 
