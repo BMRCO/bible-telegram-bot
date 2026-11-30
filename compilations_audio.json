@@ -44,7 +44,26 @@
   "passages": [
    "theme:derniers-temps",
    "liste:derniers_temps_at.json"
-  ]
+  ],
+  "titre_youtube": "La fin des temps selon la Bible ⏳ | Daniel, Matthieu 24, Apocalypse… | Bible Louis Segond 1910",
+  "miniature_lignes": [
+   "La fin des temps",
+   "selon la Bible",
+   "Daniel · Matthieu 24 · Apocalypse"
+  ],
+  "description_intro": "Ce que la Bible annonce sur les derniers temps, lu dans le texte, sans commentaire : les prophéties d'Ésaïe et de Daniel, le discours de Jésus en Matthieu 24, les lettres des apôtres et l'Apocalypse.",
+  "description_verset": "Matthieu 24:35",
+  "tags": [
+   "fin des temps",
+   "derniers temps",
+   "prophéties bibliques",
+   "Apocalypse",
+   "Daniel",
+   "Matthieu 24",
+   "retour de Jésus",
+   "prophétie"
+  ],
+  "hashtags": "#FinDesTemps #DerniersTemps #Apocalypse #Prophétie #Bible #LouisSegond #LaBibleApp"
  },
  {
   "id": "paraboles",
