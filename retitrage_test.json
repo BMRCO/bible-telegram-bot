@@ -12,7 +12,9 @@
    "id": "CyKDYp7UjZw",
    "ref": "Psaumes 143:8",
    "ancien_titre": "Psaumes 143:8 — Psaume du Soir | Bible Louis Segond 1910",
-   "vues_avant": 2179
+   "vues_avant": 2179,
+   "vues_au_changement": 2179,
+   "nouveau_titre": "« Fais-moi connaître le chemin où je dois marcher » | Psaumes 143:8 | Bible LSG 1910"
   },
   {
    "id": "RhAgg23YvFM",
@@ -24,7 +26,9 @@
    "id": "FNtrXIWP-ys",
    "ref": "Psaumes 138:7",
    "ancien_titre": "Psaumes 138:7 — Psaume du Soir | Bible Louis Segond 1910",
-   "vues_avant": 1933
+   "vues_avant": 1933,
+   "vues_au_changement": 1933,
+   "nouveau_titre": "« Tu étends ta main sur la colère de mes ennemis » | Psaumes 138:7 | Bible LSG 1910"
   },
   {
    "id": "NqwQoBZYaRM",
@@ -36,25 +40,33 @@
    "id": "omYNVJh55Xg",
    "ref": "Jacques 1:6-7",
    "ancien_titre": "Jacques 1:6-7 — 💡 Sagesse Biblique | Bible LSG1910",
-   "vues_avant": 1835
+   "vues_avant": 1835,
+   "vues_au_changement": 1835,
+   "nouveau_titre": "« celui qui doute est semblable au flot de la mer » | Jacques 1:6-7 | Bible LSG 1910"
   },
   {
    "id": "lCj60s_39WY",
    "ref": "Luc 18:27",
    "ancien_titre": "Luc 18:27 — Paroles de Jésus | Bible Louis Segond 1910",
-   "vues_avant": 1798
+   "vues_avant": 1798,
+   "vues_au_changement": 1798,
+   "nouveau_titre": "« Ce qui est impossible aux hommes est possible à Dieu » | Luc 18:27 | Bible LSG 1910"
   },
   {
    "id": "zuz18-tRTps",
    "ref": "Apocalypse 7:15",
    "ancien_titre": "Apocalypse 7:15 — Prophéties Bibliques | Bible Louis Segond 1910",
-   "vues_avant": 1766
+   "vues_avant": 1766,
+   "vues_au_changement": 1766,
+   "nouveau_titre": "« Celui qui est assis sur le trône dressera sa tente sur eux » | Apocalypse 7:15 | Bible LSG 1910"
   },
   {
    "id": "xEbCoFgscv4",
    "ref": "Jérémie 1:8",
    "ancien_titre": "Jérémie 1:8 — Protection Divine | Bible Louis Segond 1910",
-   "vues_avant": 1754
+   "vues_avant": 1754,
+   "vues_au_changement": 1754,
+   "nouveau_titre": "« je suis avec toi pour te délivrer » | Jérémie 1:8 | Bible LSG 1910"
   },
   {
    "id": "B9nj60L3Wy0",
@@ -72,13 +84,17 @@
    "id": "925jYhKSqiM",
    "ref": "Psaumes 121:1-2",
    "ancien_titre": "Psaumes 121:1-2 — Psaume du Soir | Bible Louis Segond 1910",
-   "vues_avant": 1679
+   "vues_avant": 1679,
+   "vues_au_changement": 1679,
+   "nouveau_titre": "« Le secours me vient de l’Éternel » | Psaumes 121:1-2 | Bible LSG 1910"
   },
   {
    "id": "i7MTNKoZL54",
    "ref": "Apocalypse 3:8",
    "ancien_titre": "✝️ Paroles de Jésus — Apocalypse 3:8 | Bible LSG1910",
-   "vues_avant": 1678
+   "vues_avant": 1678,
+   "vues_au_changement": 1682,
+   "nouveau_titre": "« j’ai mis devant toi une porte ouverte » | Apocalypse 3:8 | Bible LSG 1910"
   },
   {
    "id": "iZSy7ujDnxY",
@@ -90,7 +106,9 @@
    "id": "2aJwAduxpYU",
    "ref": "Lamentations 3:22-23",
    "ancien_titre": "Lamentations 3:22-23 — 🌿 Promesses de Dieu | Bible LSG1910",
-   "vues_avant": 1630
+   "vues_avant": 1630,
+   "vues_au_changement": 1630,
+   "nouveau_titre": "« Ses compassions ne sont pas à leur terme » | Lamentations 3:22-23 | Bible LSG 1910"
   },
   {
    "id": "5x1lLMmcIok",
@@ -114,13 +132,17 @@
    "id": "5A-NlsBol6k",
    "ref": "Psaumes 91:5-6",
    "ancien_titre": "Psaumes 91:5-6 — Protection Divine | Bible Louis Segond 1910",
-   "vues_avant": 1579
+   "vues_avant": 1579,
+   "vues_au_changement": 1579,
+   "nouveau_titre": "« Tu ne craindras ni les terreurs de la nuit » | Psaumes 91:5-6 | Bible LSG 1910"
   },
   {
    "id": "cXGQWNblTlE",
    "ref": "Proverbes 2:1-5",
    "ancien_titre": "Proverbes 2:1-5 — Sagesse Biblique | Bible Louis Segond 1910",
-   "vues_avant": 1554
+   "vues_avant": 1554,
+   "vues_au_changement": 1555,
+   "nouveau_titre": "« Alors tu comprendras la crainte de l’Éternel » | Proverbes 2:1-5 | Bible LSG 1910"
   }
  ],
  "temoins": [
