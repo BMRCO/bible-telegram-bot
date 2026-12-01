@@ -389,7 +389,7 @@ def legende(ep, reseau):
     if reseau == "telegram":
         import html
         return (f"<b>Lire et comprendre la Bible</b>\n\n{html.escape(texte)}\n\n"
-                f"📖 {url}")[:1000]
+                f"📖 {url}\n\n{tags}")[:1000]
     if reseau == "youtube":
         return (f"{texte}\n\n📖 Lire le passage : {url}\n"
                 f"📱 La Bible complète, gratuite et sans publicité : https://labible.app\n\n"
