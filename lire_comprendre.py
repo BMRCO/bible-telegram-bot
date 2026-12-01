@@ -2,17 +2,25 @@
 """
 LaBible.app : serie « Lire et comprendre la Bible » (idee de BC, 27 nov. 2026).
 
-Un episode de 60 a 90 s explique un detail concret du texte et montre ou il
-se trouve, pour que la personne ouvre sa Bible et suive. Format vertical :
-une image filmee en haut (Pixabay, choisie pour chaque verset), le texte en
-bas, aligne a gauche, avec le passage commente en dore.
+Un episode de 40 a 90 s explique un detail concret du texte et montre ou il
+se trouve, pour que la personne ouvre sa Bible et suive.
 
-Le texte biblique vient toujours de bible/lsg1910.json (passe par clean_text,
-« Éternel » accentue) ; il n'est jamais recopie a la main dans l'episode.
-Chaque passage surligne doit se trouver dans le verset : sinon l'episode
-s'arrete avant toute video.
+Format (BC, 1er dec. 2026, d'apres sa propre version de l'episode 1) :
+- un titre court par partie, en haut, sur l'image (« David parle de Dieu »...) ;
+- une grande image filmee (Pixabay) choisie pour chaque verset ;
+- le passage commente en grand, aligne a gauche, la partie expliquee en dore ;
+- la phrase dite par la voix, en sous-titre lisible ;
+- une question « Pour reflechir » a la fin ;
+- « Lire le passage » et le logo LaBible.app pour finir.
 
-Usage : python lire_comprendre.py <id episode>   (ESSAI=1 : rien n'est publie)
+Le texte biblique vient toujours de bible/lsg1910.json (clean_text, « Éternel »
+accentue) ; un « extrait » doit s'y trouver tel quel, et chaque passage
+surligne aussi : sinon l'episode s'arrete avant toute video.
+
+Voix : « LaBible.app Lecteur grave » (HeyGen) si HEYGEN_API_KEY est presente,
+sinon la voix habituelle. Jamais deux voix dans un meme episode.
+
+Usage : python lire_comprendre.py <id episode>   (ESSAI : rien n'est publie)
 """
 import json
 import os
@@ -28,16 +36,17 @@ from bot import clean_text, strip_rubric, BOOK_NAME_MAP
 import psaume_meditation as pm
 
 W, H, FPS = 1080, 1920, 30
-HAUT_IMAGE = 1120                     # hauteur de la zone filmee
-MARGE = 84
+HAUT_IMAGE = 1150                     # hauteur de la zone filmee
+MARGE = 80
 FOND = (11, 17, 15)
 OR = (235, 196, 96)
-BLANC = (240, 236, 226)
-GRIS = (150, 156, 150)
+BLANC = (242, 238, 228)
+GRIS = (170, 174, 168)
 SERIF = "fonts/EBGaramond-Regular.ttf"
 SERIF_IT = "fonts/EBGaramond-Italic.ttf"
 SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 SANS_GRAS = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+LOGO = "assets/logo-labible.png"
 EPISODES = "lire_comprendre.json"
 SORTIE = "echantillons"
 TEST_LOCAL = os.environ.get("TEST_LOCAL") == "1"   # sans voix ni reseau
@@ -66,6 +75,14 @@ def verset(ref):
     raise ValueError(f"verset introuvable : {ref}")
 
 
+def extrait_exact(texte, extrait):
+    """Le passage tel qu'il est ecrit dans le verset ; erreur s'il n'y est pas."""
+    i = norm(texte).find(norm(extrait))
+    if i < 0:
+        raise ValueError(f"« {extrait} » n'est pas dans : {texte}")
+    return texte[i:i + len(extrait)]
+
+
 def spans(texte, passages):
     """Positions des passages a surligner ; erreur si l'un manque."""
     t = norm(texte)
@@ -76,6 +93,16 @@ def spans(texte, passages):
             raise ValueError(f"« {p} » n'est pas dans : {texte}")
         out.append((i, i + len(p)))
     return out
+
+
+def texte_du_segment(seg):
+    """(reference, texte affiche, zones dorees) ou None pour une partie sans verset."""
+    if not seg.get("verset"):
+        return None
+    texte = verset(seg["verset"])
+    if seg.get("extrait"):
+        texte = extrait_exact(texte, seg["extrait"])
+    return seg["verset"], texte, spans(texte, seg.get("surligne", []))
 
 
 # ─── Calques ─────────────────────────────────────────────────────────────────
@@ -89,13 +116,13 @@ def mots_avec_or(texte, zones):
     for m in re.finditer(r"\S+", texte):
         mot = m.group()
         dore = any(a < m.end() and m.start() < b for a, b in zones)
-        # ponctuation francaise (« ; : ! ? ») jamais seule en debut de ligne,
-        # guillemet ouvrant jamais seul en fin de ligne : espace insecable
+        # ponctuation francaise jamais seule en debut de ligne, guillemet
+        # ouvrant jamais seul en fin de ligne : espace insecable
         if out and re.fullmatch(r"[;:!?»]+", mot):
-            out[-1] = (out[-1][0] + "\u00a0" + mot, out[-1][1])
+            out[-1] = (out[-1][0] + " " + mot, out[-1][1])
             continue
         if out and out[-1][0] == "«":
-            out[-1] = ("«\u00a0" + mot, dore)
+            out[-1] = ("« " + mot, dore or out[-1][1])
             continue
         out.append((mot, dore))
     return out
@@ -116,83 +143,138 @@ def composer_lignes(d, mots, f, largeur):
     return lignes, esp
 
 
+def lignes_simples(d, texte, f, largeur):
+    return [" ".join(m for m, _, _ in l) for l in composer_lignes(d, [(m, False) for m in texte.split()], f, largeur)[0]]
+
+
+def ombre(d, xy, texte, f, coul, decal=3):
+    d.text((xy[0] + decal, xy[1] + decal), texte, font=f, fill=(0, 0, 0, 190))
+    d.text(xy, texte, font=f, fill=coul)
+
+
 def calque(seg, ep):
-    """Image RGBA plein cadre : degrade sous la video, bandeau, verset."""
-    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    """Image RGBA plein cadre : titre de la partie sur l'image, passage, sous-titre."""
     px = np.zeros((H, W, 4), dtype=np.uint8)
     px[..., :3] = FOND
-    # haut transparent, fondu vers le fond de 820 a HAUT_IMAGE, puis plein
     alpha = np.zeros(H, dtype=np.float32)
-    y0 = HAUT_IMAGE - 300
-    alpha[y0:HAUT_IMAGE] = np.linspace(0, 1, HAUT_IMAGE - y0) ** 1.4
+    y0 = HAUT_IMAGE - 320
+    alpha[y0:HAUT_IMAGE] = np.linspace(0, 1, HAUT_IMAGE - y0) ** 1.5
     alpha[HAUT_IMAGE:] = 1
-    alpha[:300] = np.maximum(alpha[:300], np.linspace(0.8, 0, 300) ** 0.8)   # lisibilite du bandeau
+    alpha[:420] = np.maximum(alpha[:420], 0.82 * (1 - np.linspace(0, 1, 420)) ** 0.9)
     px[..., 3] = (alpha[:, None] * 255).astype(np.uint8)
     im = Image.fromarray(px, "RGBA")
     d = ImageDraw.Draw(im)
 
-    # bandeau de la serie, en haut a gauche
-    for dx, dy, coul in ((2, 2, (0, 0, 0, 200)), (0, 0, None)):
-        d.text((MARGE + dx, 92 + dy), "LIRE ET COMPRENDRE LA BIBLE", font=police(SANS_GRAS, 30),
-               fill=coul or OR + (255,))
-        d.text((MARGE + dx, 136 + dy), ep["titre_court"], font=police(SANS, 28),
-               fill=coul or BLANC + (240,))
+    # en haut : la serie, puis le titre de la partie, en grand
+    ombre(d, (MARGE, 96), "LIRE ET COMPRENDRE LA BIBLE", police(SANS_GRAS, 30), OR + (255,), 2)
+    titre = seg.get("titre") or ep.get("titre_court", "")
+    ft = police(SERIF, 76)
+    y = 150
+    for l in lignes_simples(d, titre, ft, W - 2 * MARGE)[:2]:
+        ombre(d, (MARGE, y), l, ft, BLANC + (255,))
+        y += 90
 
-    y = HAUT_IMAGE - 120
+    # sous l'image : le passage, ou la question, ou la formule en grand
+    y = HAUT_IMAGE - 70
+    bas_texte = H - 380                     # place du sous-titre en dessous
     if seg.get("grand"):
-        # une formule courte en grand (« il » → « tu »)
-        f = police(SERIF, 132)
-        d.text((MARGE, y + 150), seg["grand"], font=f, fill=OR + (255,))
+        f = police(SERIF, 140)
+        d.text((MARGE, y + 40), seg["grand"], font=f, fill=OR + (255,))
         if seg.get("sous_grand"):
-            d.text((MARGE, y + 340), seg["sous_grand"], font=police(SERIF_IT, 54), fill=BLANC + (255,))
+            d.text((MARGE, y + 230), seg["sous_grand"], font=police(SERIF_IT, 56), fill=BLANC + (255,))
     else:
-        ref = seg["verset"]
-        texte = verset(ref)
-        zones = spans(texte, seg.get("surligne", []))
-        d.text((MARGE, y), ref.upper(), font=police(SANS_GRAS, 32), fill=OR + (255,))
-        d.line([MARGE, y + 52, MARGE + 90, y + 52], fill=OR + (200,), width=3)
-        mots = mots_avec_or(f"« {texte} »", [(a + 2, b + 2) for a, b in zones])
-        haut_dispo = H - 230 - (y + 100)
-        for taille in range(74, 40, -2):
-            f = police(SERIF, taille)
-            lignes, esp = composer_lignes(d, mots, f, W - 2 * MARGE)
-            pas = int(taille * 1.3)
-            if len(lignes) * pas <= haut_dispo:
-                break
-        # bloc centre verticalement dans la zone du texte, aligne a gauche
-        yy = y + 100 + max(0, (haut_dispo - len(lignes) * pas) // 3)
-        for ligne in lignes:
-            x = MARGE
-            for k, (mot, dore, lm) in enumerate(ligne):
-                d.text((x, yy), mot, font=f, fill=(OR if dore else BLANC) + (255,))
-                if dore:
-                    suite = k + 1 < len(ligne) and ligne[k + 1][1]
-                    fin_trait = x + lm + (esp if suite else 0)
-                    d.line([x, yy + int(taille * 1.08), fin_trait, yy + int(taille * 1.08)],
-                           fill=OR + (150,), width=3)
-                x += lm + esp
-            yy += pas
-    d.text((MARGE, H - 128), "LaBible.app", font=police(SANS_GRAS, 30), fill=OR + (230,))
-    d.text((MARGE + 205, H - 126), "· Louis Segond 1910", font=police(SANS, 28), fill=GRIS + (255,))
+        tds = texte_du_segment(seg)
+        if seg.get("question"):
+            d.text((MARGE, y), "POUR RÉFLÉCHIR", font=police(SANS_GRAS, 32), fill=OR + (255,))
+            fq = police(SERIF, 72)
+            yy = y + 70
+            for l in lignes_simples(d, seg["question"], fq, W - 2 * MARGE)[:3]:
+                d.text((MARGE, yy), l, font=fq, fill=BLANC + (255,))
+                yy += 92
+            y = yy + 50
+        if tds:
+            ref, texte, zones = tds
+            d.text((MARGE, y), ref.upper(), font=police(SANS_GRAS, 32), fill=OR + (255,))
+            d.line([MARGE, y + 52, MARGE + 90, y + 52], fill=OR + (200,), width=3)
+            mots = mots_avec_or(f"« {texte} »", [(a + 2, b + 2) for a, b in zones])
+            haut_dispo = bas_texte - (y + 90)
+            for taille in range(90, 40, -2):
+                f = police(SERIF, taille)
+                lignes, esp = composer_lignes(d, mots, f, W - 2 * MARGE)
+                pas = int(taille * 1.25)
+                if len(lignes) * pas <= haut_dispo:
+                    break
+            yy = y + 90
+            for ligne in lignes:
+                x = MARGE
+                for k, (mot, dore, lm) in enumerate(ligne):
+                    d.text((x, yy), mot, font=f, fill=(OR if dore else BLANC) + (255,))
+                    if dore and any(z[1] - z[0] < len(texte) for z in zones):
+                        suite = k + 1 < len(ligne) and ligne[k + 1][1]
+                        fin_trait = x + lm + (esp if suite else 0)
+                        d.line([x, yy + int(taille * 1.08), fin_trait, yy + int(taille * 1.08)],
+                               fill=OR + (150,), width=3)
+                    x += lm + esp
+                yy += pas
+
+    # sous-titre : la phrase de la voix, lisible sur telephone
+    st = seg.get("legende") or seg["voix"]
+    fs = police(SANS, 40)
+    ls = lignes_simples(d, st, fs, W - 2 * MARGE)[:3]
+    ys = H - 150 - 54 * len(ls)
+    for l in ls:
+        d.text((MARGE, ys), l, font=fs, fill=GRIS + (255,))
+        ys += 54
+    d.text((MARGE, H - 110), "LaBible.app", font=police(SANS_GRAS, 30), fill=OR + (230,))
+    d.text((MARGE + 205, H - 108), "· Louis Segond 1910", font=police(SANS, 28), fill=GRIS + (220,))
     return im
 
 
 def carte_finale(ep):
+    """« Lire le passage », la reference, et le logo LaBible.app (BC, 1er dec. 2026)."""
     im = Image.new("RGB", (W, H), FOND)
     d = ImageDraw.Draw(im)
-    y = 700
-    d.text((MARGE, y), ep["reference_finale"], font=police(SERIF, 96), fill=OR)
-    d.text((MARGE, y + 140), "Louis Segond 1910", font=police(SERIF_IT, 58), fill=BLANC)
-    d.line([MARGE, y + 250, MARGE + 120, y + 250], fill=OR, width=3)
-    d.text((MARGE, y + 300), "LaBible.app", font=police(SERIF, 120), fill=OR)
-    d.text((MARGE, y + 460), "La Bible gratuite, sans publicité", font=police(SANS, 34), fill=GRIS)
+
+    def centre(y, texte, f, coul):
+        d.text(((W - d.textlength(texte, font=f)) // 2, y), texte, font=f, fill=coul)
+
+    centre(520, "Lire le passage", police(SERIF, 92), BLANC)
+    centre(650, ep["reference_finale"], police(SERIF, 84), OR)
+    centre(770, "Louis Segond 1910", police(SERIF_IT, 50), GRIS)
+    if os.path.exists(LOGO):
+        logo = Image.open(LOGO).convert("RGBA").resize((420, 420), Image.LANCZOS)
+        im.paste(logo, ((W - 420) // 2, 880), logo)
+    centre(1320, "LaBible.app", police(SERIF, 104), OR)
+    centre(1460, "La Bible gratuite, sans publicité", police(SANS, 36), GRIS)
     return im
 
 
 # ─── Son ─────────────────────────────────────────────────────────────────────
+HEYGEN = False
+
+
+def choisir_voix(dossier):
+    """HeyGen « Lecteur grave » si la cle est la et qu'un essai passe ; sinon voix habituelle."""
+    global HEYGEN
+    if TEST_LOCAL or not os.environ.get("HEYGEN_API_KEY"):
+        print("🎙️  Voix habituelle")
+        return
+    import compilation_audio as ca
+    ca.HEYGEN_VITESSE = 0.95
+    try:
+        ca.synthese_heygen("L'Éternel est mon berger.", os.path.join(dossier, "essai_voix"))
+        HEYGEN = True
+        print("🎙️  Voix : LaBible.app Lecteur grave (HeyGen)")
+    except Exception as e:
+        print(f"⚠️  HeyGen indisponible ({e}) : voix habituelle")
+
+
 def voix(texte, base):
     if TEST_LOCAL:
         return np.zeros(int(pm.SR * max(1.5, len(texte.split()) * 0.36)), dtype=np.float32)
+    if HEYGEN:
+        import compilation_audio as ca
+        return ca.synthese_heygen(texte, base)
     return pm.synthese(pm.texte_a_lire(texte), base)
 
 
@@ -229,12 +311,11 @@ def segment(i, seg, ep, dossier, duree):
     calque(seg, ep).save(cal)
     tmp, out = os.path.join(dossier, f"seg{i:02d}.tmp.mp4"), os.path.join(dossier, f"seg{i:02d}.mp4")
     debut = float(seg.get("debut", 0))
+    fond = f"0x{FOND[0]:02x}{FOND[1]:02x}{FOND[2]:02x}"
     fc = (f"[0:v]scale={W}:{HAUT_IMAGE}:force_original_aspect_ratio=increase,"
-          f"crop={W}:{HAUT_IMAGE},fps={FPS},setsar=1,"
-          f"pad={W}:{H}:0:0:color=0x{FOND[0]:02x}{FOND[1]:02x}{FOND[2]:02x}[v];"
+          f"crop={W}:{HAUT_IMAGE},fps={FPS},setsar=1,pad={W}:{H}:0:0:color={fond}[v];"
           f"[1:v]format=rgba,fade=t=in:st=0:d=0.45:alpha=1[c];"
-          f"[v][c]overlay=0:0,fade=t=in:st=0:d=0.35:color=0x{FOND[0]:02x}{FOND[1]:02x}{FOND[2]:02x},"
-          f"format=yuv420p[o]")
+          f"[v][c]overlay=0:0,fade=t=in:st=0:d=0.35:color={fond},format=yuv420p[o]")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin",
                     "-ss", str(debut), "-stream_loop", "-1", "-i", src, "-loop", "1", "-i", cal,
                     "-filter_complex", fc, "-map", "[o]", "-t", f"{duree:.3f}", "-an",
@@ -258,13 +339,12 @@ def fin_video(ep, dossier, duree=4.0):
 def produire(ep):
     dossier = os.path.join("travail_lc", ep["id"])
     os.makedirs(dossier, exist_ok=True)
-    # verifier tout le texte avant la moindre video
-    for s in ep["segments"]:
-        if not s.get("grand"):
-            spans(verset(s["verset"]), s.get("surligne", []))
+    for s in ep["segments"]:          # verifier tout le texte avant la moindre video
+        texte_du_segment(s)
+    choisir_voix(dossier)
     pm.DEBIT_VOIX = ep.get("debit", "+0%")
     pistes, fichiers = [], []
-    blanc_avant, blanc_apres = 0.25, 0.55
+    blanc_avant, blanc_apres = 0.2, 0.5
     for i, s in enumerate(ep["segments"]):
         v = voix(s["voix"], os.path.join(dossier, f"v{i:02d}"))
         sig = np.concatenate([np.zeros(int(pm.SR * blanc_avant), np.float32), v,
@@ -287,8 +367,7 @@ def produire(ep):
     final = os.path.join(SORTIE, f"lire_{ep['id']}.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", muet, "-i", wav,
                     "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
-                    "-af", "afade=t=out:st=0:d=0.01", "-shortest", "-movflags", "+faststart", final],
-                   check=True)
+                    "-shortest", "-movflags", "+faststart", final], check=True)
     dur = len(np.concatenate(pistes)) / pm.SR
     print(f"✅ Episode {ep['id']} : {final} ({dur:.0f} s)")
     return final
@@ -299,10 +378,8 @@ def main():
     cid = (sys.argv[1] if len(sys.argv) > 1 else "").strip() or eps[0]["id"]
     ep = next(e for e in eps if e["id"] == cid)
     final = produire(ep)
-    # images de controle : milieu de chaque segment
-    os.makedirs(SORTIE, exist_ok=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", final, "-vf",
-                    "fps=1/6,scale=270:-1,tile=6x2", "-frames:v", "1",
+                    "fps=1/5,scale=270:-1,tile=6x2", "-frames:v", "1",
                     os.path.join(SORTIE, f"lire_{ep['id']}_planche.jpg")], check=True)
 
 

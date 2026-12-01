@@ -54,6 +54,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: unused
           TELEGRAM_CHANNEL: unused
+          HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
         run: python lire_comprendre.py "${{ inputs.episode }}"
 
       - name: Echantillons (branche echantillons-lire)

@@ -546,6 +546,7 @@ def musique_dormir(dossier, fondu=12.0):
 HEYGEN_VOIX = "730fedfb2c2344c5a29c303fc87eb70a"
 HEYGEN_URL = "https://api.heygen.com/v3/models/audio/tts"
 HEYGEN_ACTIF = False
+HEYGEN_VITESSE = 0.85      # lent pour dormir ; les Shorts « Lire et comprendre » prennent 0.95
 PARALLELE = 6
 
 
@@ -555,7 +556,7 @@ def synthese_heygen(texte, base):
     import time
     mp3 = base + ".heygen.mp3"
     if not os.path.exists(mp3):
-        corps = {"voice_id": HEYGEN_VOIX, "text": texte, "language": "fr", "speed": 0.85,
+        corps = {"voice_id": HEYGEN_VOIX, "text": texte, "language": "fr", "speed": HEYGEN_VITESSE,
                  "expressiveness_boost": 0.4, "output_format": {"encoding": "mp3"}}
         derniere = None
         for essai in range(10):
