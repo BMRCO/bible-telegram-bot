@@ -5,44 +5,185 @@
   "titre_court": "Psaume 23 · De « il » à « tu »",
   "reference_finale": "Psaumes 23:1-5",
   "segments": [
-   {"titre": "Un mot change dans la vallée",
+   {
+    "titre": "Un mot change dans la vallée",
     "voix": "Dans le Psaume 23, un seul mot change, au moment où David entre dans la vallée.",
-    "verset": "Psaumes 23:4", "extrait": "la vallée de l’ombre de la mort", "surligne": ["la vallée"],
-    "video": "https://cdn.pixabay.com/video/2018/08/18/17844-285736480_large.mp4"},
-   {"titre": "David parle de Dieu",
+    "verset": "Psaumes 23:4",
+    "extrait": "la vallée de l’ombre de la mort",
+    "surligne": [
+     "la vallée"
+    ],
+    "video": "https://cdn.pixabay.com/video/2018/08/18/17844-285736480_large.mp4"
+   },
+   {
+    "titre": "David parle de Dieu",
     "voix": "Au début, David parle de Dieu comme de son berger : « L'Éternel est mon berger. »",
-    "verset": "Psaumes 23:1", "extrait": "L’Éternel est mon berger", "surligne": ["L’Éternel est mon berger"],
-    "video": "https://cdn.pixabay.com/video/2025/11/24/317821_large.mp4"},
-   {"titre": "David parle de Dieu",
+    "verset": "Psaumes 23:1",
+    "extrait": "L’Éternel est mon berger",
+    "surligne": [
+     "L’Éternel est mon berger"
+    ],
+    "video": "https://cdn.pixabay.com/video/2025/11/24/317821_large.mp4"
+   },
+   {
+    "titre": "David parle de Dieu",
     "voix": "« Il me fait reposer. » « Il me dirige près des eaux paisibles. »",
-    "verset": "Psaumes 23:2", "surligne": ["Il me fait reposer", "Il me dirige"],
-    "video": "https://cdn.pixabay.com/video/2021/07/19/82030-577893668_large.mp4"},
-   {"titre": "Dans la vallée",
+    "verset": "Psaumes 23:2",
+    "surligne": [
+     "Il me fait reposer",
+     "Il me dirige"
+    ],
+    "video": "https://cdn.pixabay.com/video/2021/07/19/82030-577893668_large.mp4"
+   },
+   {
+    "titre": "Dans la vallée",
     "voix": "Puis le paysage change : « la vallée de l'ombre de la mort ».",
-    "verset": "Psaumes 23:4", "extrait": "Quand je marche dans la vallée de l’ombre de la mort", "surligne": ["la vallée de l’ombre de la mort"],
-    "video": "https://cdn.pixabay.com/video/2018/08/18/17844-285736480_large.mp4", "debut": 6},
-   {"titre": "David parle à Dieu",
+    "verset": "Psaumes 23:4",
+    "extrait": "Quand je marche dans la vallée de l’ombre de la mort",
+    "surligne": [
+     "la vallée de l’ombre de la mort"
+    ],
+    "video": "https://cdn.pixabay.com/video/2018/08/18/17844-285736480_large.mp4",
+    "debut": 6
+   },
+   {
+    "titre": "David parle à Dieu",
     "voix": "Et là, il parle directement à Dieu : « car tu es avec moi ». « Il » devient « tu ».",
-    "verset": "Psaumes 23:4", "extrait": "Je ne crains aucun mal, car tu es avec moi", "surligne": ["tu es avec moi"],
-    "video": "https://cdn.pixabay.com/video/2022/03/18/111101-689925384_large.mp4"},
-   {"titre": "« il » devient « tu »",
+    "verset": "Psaumes 23:4",
+    "extrait": "Je ne crains aucun mal, car tu es avec moi",
+    "surligne": [
+     "tu es avec moi"
+    ],
+    "video": "https://cdn.pixabay.com/video/2022/03/18/111101-689925384_large.mp4"
+   },
+   {
+    "titre": "« il » devient « tu »",
     "voix": "Au début du psaume, David parle de Dieu. Au milieu de la vallée, il lui parle.",
-    "grand": "« il » → « tu »", "sous_grand": "Il parle de Dieu. Puis il lui parle.",
-    "video": "https://cdn.pixabay.com/video/2019/11/04/28690-371200522_large.mp4"},
-   {"titre": "Le « tu » continue",
+    "grand": "« il » → « tu »",
+    "sous_grand": "Il parle de Dieu. Puis il lui parle.",
+    "video": "https://cdn.pixabay.com/video/2019/11/04/28690-371200522_large.mp4"
+   },
+   {
+    "titre": "Le « tu » continue",
     "voix": "Et le « tu » continue au verset 5 : « Tu dresses devant moi une table. »",
-    "verset": "Psaumes 23:5", "extrait": "Tu dresses devant moi une table", "surligne": ["Tu dresses"],
-    "video": "https://cdn.pixabay.com/video/2022/05/19/117500-712236883_large.mp4"},
-   {"titre": "David parle à Dieu",
+    "verset": "Psaumes 23:5",
+    "extrait": "Tu dresses devant moi une table",
+    "surligne": [
+     "Tu dresses"
+    ],
+    "video": "https://cdn.pixabay.com/video/2022/05/19/117500-712236883_large.mp4"
+   },
+   {
+    "titre": "David parle à Dieu",
     "voix": "Dans la vallée, Dieu n'est plus celui dont on parle. Il est celui à qui l'on parle, parce qu'il est là.",
-    "verset": "Psaumes 23:4", "extrait": "car tu es avec moi", "surligne": ["car tu es avec moi"],
-    "video": "https://cdn.pixabay.com/video/2025/05/17/279684_large.mp4"},
-   {"titre": "Pour réfléchir",
+    "verset": "Psaumes 23:4",
+    "extrait": "car tu es avec moi",
+    "surligne": [
+     "car tu es avec moi"
+    ],
+    "video": "https://cdn.pixabay.com/video/2025/05/17/279684_large.mp4"
+   },
+   {
+    "titre": "Pour réfléchir",
     "question": "Et si, dans la difficulté, on parlait à Dieu ?",
     "voix": "Et si, dans la difficulté, on prenait un instant pour parler à Dieu ? On peut commencer avec les mots de David : « tu es avec moi ».",
     "legende": "On peut commencer avec les mots de David.",
-    "verset": "Psaumes 23:4", "extrait": "tu es avec moi", "surligne": ["tu es avec moi"],
-    "video": "https://cdn.pixabay.com/video/2019/11/04/28690-371200522_large.mp4", "debut": 8}
+    "verset": "Psaumes 23:4",
+    "extrait": "tu es avec moi",
+    "surligne": [
+     "tu es avec moi"
+    ],
+    "video": "https://cdn.pixabay.com/video/2019/11/04/28690-371200522_large.mp4",
+    "debut": 8
+   }
+  ],
+  "publication": {
+   "titre_youtube": "Pourquoi David passe-t-il de « il » à « tu » ? | Psaume 23 | Bible LSG 1910",
+   "texte": "« L’Éternel est mon berger. » Au début du Psaume 23, David parle de Dieu.\n\nPuis il entre dans « la vallée de l’ombre de la mort ». Et là, un mot change : « car tu es avec moi ». Il ne parle plus de Dieu. Il lui parle.\n\nEt si, dans la difficulté, on parlait à Dieu ?",
+   "hashtags": "#Psaume23 #LireEtComprendre #Bible #ParoleDeDieu #LouisSegond",
+   "tags": [
+    "Psaume 23",
+    "L'Éternel est mon berger",
+    "vallée de l'ombre de la mort",
+    "lire et comprendre la Bible"
+   ]
+  }
+ },
+ {
+  "id": "marc-12-deux-pieces",
+  "titre_youtube": "Qui a donné le plus au temple ? · Marc 12",
+  "titre_court": "Marc 12 · « beaucoup » ou « plus » ?",
+  "reference_finale": "Marc 12:41-44",
+  "segments": [
+   {
+    "titre": "Qui a donné le plus ?",
+    "voix": "Au temple, Jésus s'assied en face du tronc et regarde. Qui donne le plus ?",
+    "verset": "Marc 12:41",
+    "extrait": "Jésus, s'étant assis vis-à-vis du tronc, regardait comment la foule y mettait de l'argent",
+    "surligne": [
+     "regardait"
+    ],
+    "video": "https://cdn.pixabay.com/video/2023/07/20/172469-847505237_large.mp4"
+   },
+   {
+    "titre": "Les riches",
+    "voix": "Marc le note : plusieurs riches mettaient « beaucoup ».",
+    "verset": "Marc 12:41",
+    "extrait": "Plusieurs riches mettaient beaucoup",
+    "surligne": [
+     "beaucoup"
+    ],
+    "video": "https://cdn.pixabay.com/video/2017/11/04/12751-241674238_large.mp4"
+   },
+   {
+    "titre": "Une pauvre veuve",
+    "voix": "Puis vient une pauvre veuve. Elle met deux petites pièces, un quart de sou.",
+    "verset": "Marc 12:42",
+    "extrait": "elle y mit deux petites pièces, faisant un quart de sou",
+    "surligne": [
+     "deux petites pièces"
+    ],
+    "video": "https://cdn.pixabay.com/video/2017/10/22/12564-240358890_large.mp4"
+   },
+   {
+    "titre": "Ce que Jésus voit",
+    "voix": "Jésus appelle ses disciples et leur dit : « cette pauvre veuve a donné plus ».",
+    "verset": "Marc 12:43",
+    "extrait": "cette pauvre veuve a donné plus qu'aucun de ceux qui ont mis dans le tronc",
+    "surligne": [
+     "a donné plus"
+    ],
+    "video": "https://cdn.pixabay.com/video/2023/10/27/186707-878842544_large.mp4"
+   },
+   {
+    "titre": "« beaucoup » ou « plus » ?",
+    "voix": "Marc écrit « beaucoup ». Jésus dit « plus ». La somme est petite, mais Jésus voit ce qu'elle a coûté.",
+    "grand": "« beaucoup » → « plus »",
+    "sous_grand": "La somme est petite. Le don est grand.",
+    "video": "https://cdn.pixabay.com/video/2022/03/19/111279-690770674_large.mp4"
+   },
+   {
+    "titre": "Pourquoi « plus » ?",
+    "voix": "Jésus l'explique : les autres ont donné de leur superflu, elle a donné de son nécessaire.",
+    "verset": "Marc 12:44",
+    "extrait": "tous ont mis de leur superflu, mais elle a mis de son nécessaire",
+    "surligne": [
+     "de son nécessaire"
+    ],
+    "video": "https://cdn.pixabay.com/video/2022/01/29/106037-671587271_large.mp4"
+   },
+   {
+    "titre": "Pour réfléchir",
+    "question": "Voyez-vous ce que coûte un geste discret que l'on vous fait ?",
+    "voix": "Un repas préparé, un moment donné, une aide sans bruit. Voyez-vous ce que ce geste a coûté à celui qui l'a fait ?",
+    "legende": "Un repas préparé, un moment donné, une aide sans bruit.",
+    "verset": "Marc 12:44",
+    "extrait": "tout ce qu'elle avait pour vivre",
+    "surligne": [
+     "tout ce qu'elle avait pour vivre"
+    ],
+    "video": "https://cdn.pixabay.com/video/2023/10/27/186703-878842518_large.mp4"
+   }
   ]
  }
 ]

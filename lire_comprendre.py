@@ -373,8 +373,79 @@ def produire(ep):
     return final
 
 
+# ─── Publication (seulement une video approuvee par BC) ───────────────────────
+def lien_passage(ep):
+    import bot
+    return bot.parse_ref_to_chapter_url(ep["reference_finale"].split("-")[0])
+
+
+def legende(ep, reseau):
+    pub, url = ep["publication"], lien_passage(ep)
+    texte, tags = pub["texte"].strip(), pub["hashtags"]
+    if reseau == "ig":
+        return f"{texte}\n\n📖 Lire le passage sur LaBible.app : lien en bio\n\n{tags}"
+    if reseau == "threads":
+        return f"{texte}\n\n📖 {url}"[:490]
+    if reseau == "telegram":
+        import html
+        return (f"<b>Lire et comprendre la Bible</b>\n\n{html.escape(texte)}\n\n"
+                f"📖 {url}")[:1000]
+    if reseau == "youtube":
+        return (f"{texte}\n\n📖 Lire le passage : {url}\n"
+                f"📱 La Bible complète, gratuite et sans publicité : https://labible.app\n\n"
+                f"Lire et comprendre la Bible · Louis Segond 1910\n#Shorts {tags}")
+    return (f"{texte}\n\n📖 Lire le passage : {url}\n"
+            f"📱 La Bible gratuite, sans publicité : https://labible.app\n\n{tags}")
+
+
+def publier_episode(ep, video):
+    import bot
+    from bot import publier
+    pub = ep["publication"]
+    ref = ep["reference_finale"]
+
+    def youtube():
+        from google.oauth2.credentials import Credentials
+        from google.auth.transport.requests import Request
+        from googleapiclient.discovery import build
+        from googleapiclient.http import MediaFileUpload
+        from youtube_garde import verifier_chaine
+        creds = Credentials(token=None, refresh_token=os.environ["YOUTUBE_REFRESH_TOKEN"],
+                            client_id=os.environ["YOUTUBE_CLIENT_ID"],
+                            client_secret=os.environ["YOUTUBE_CLIENT_SECRET"],
+                            token_uri="https://oauth2.googleapis.com/token", scopes=None)
+        creds.refresh(Request())
+        yt = build("youtube", "v3", credentials=creds)
+        verifier_chaine(yt)
+        body = {"snippet": {"title": pub["titre_youtube"][:100], "description": legende(ep, "youtube"),
+                            "tags": pub.get("tags", []) + ["Bible", "Louis Segond", "LSG1910", "Shorts"],
+                            "categoryId": "22", "defaultLanguage": "fr"},
+                "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
+        vid = yt.videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(
+            video, mimetype="video/mp4", resumable=True)).execute()["id"]
+        print(f"✅ YouTube : https://youtube.com/shorts/{vid}")
+        return vid
+
+    vid = publier("YouTube Lire et comprendre", youtube)
+    # les fonctions Reel de bot.py prennent leur legende dans social_caption
+    bot.social_caption = lambda r, t, c, cn, url=None, reseau="fb": legende(ep, reseau)
+    cat = {"emoji": "📖", "tag": "#Bible"}
+    lien = lien_passage(ep)
+    publier("Facebook reel", bot.post_reel_to_facebook, video, ref, "", cat, "lire", lien)
+    publier("Instagram reel", bot.post_reel_to_instagram, video, ref, "", cat, "lire", lien)
+    publier("Threads reel", bot.post_reel_to_threads, video, ref, "", cat, "lire", lien)
+    publier("Telegram", bot.send_video, video, legende(ep, "telegram"), ref)
+    publies = json.load(open("lire_publies.json")) if os.path.exists("lire_publies.json") else {}
+    publies[ep["id"]] = {"youtube": vid}
+    json.dump(publies, open("lire_publies.json", "w"), ensure_ascii=False, indent=1)
+
+
 def main():
     eps = json.load(open(EPISODES, encoding="utf-8"))
+    if len(sys.argv) > 3 and sys.argv[1] == "--publier":
+        ep = next(e for e in eps if e["id"] == sys.argv[2])
+        publier_episode(ep, sys.argv[3])
+        return
     cid = (sys.argv[1] if len(sys.argv) > 1 else "").strip() or eps[0]["id"]
     ep = next(e for e in eps if e["id"] == cid)
     final = produire(ep)

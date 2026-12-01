@@ -12,6 +12,11 @@ on:
         required: false
         type: string
         default: ''
+      publier:
+        description: 'Publier la video deja approuvee (branche echantillons-lire), sans la refaire'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -37,6 +42,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install pillow requests numpy edge-tts==7.3.1
+          if [ "${{ inputs.publier }}" = "true" ]; then pip install -r requirements.txt; fi
 
       - name: Install ffmpeg
         timeout-minutes: 12
@@ -50,7 +56,38 @@ jobs:
           mkdir -p "$HOME/bin" && ln -sf "$(python3 -c 'import imageio_ffmpeg as i; print(i.get_ffmpeg_exe())')" "$HOME/bin/ffmpeg"
           echo "$HOME/bin" >> "$GITHUB_PATH"
 
+      - name: Publier la video approuvee
+        if: ${{ inputs.publier }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
+          IMGBB_API_KEY: ${{ secrets.IMGBB_API_KEY }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          EP: ${{ inputs.episode }}
+        run: |
+          git fetch -q origin echantillons-lire
+          git show "origin/echantillons-lire:lire_${EP}.mp4" > approuvee.mp4
+          python lire_comprendre.py --publier "$EP" approuvee.mp4
+
+      - name: Commit progress
+        if: ${{ inputs.publier && !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add lire_publies.json
+          git diff --cached --quiet || { git commit -q -m "Lire et comprendre : episode publie"; git pull -q --rebase origin main; git push -q origin HEAD:main; }
+
       - name: Episode
+        if: ${{ !inputs.publier }}
         env:
           TELEGRAM_BOT_TOKEN: unused
           TELEGRAM_CHANNEL: unused
@@ -58,6 +95,7 @@ jobs:
         run: python lire_comprendre.py "${{ inputs.episode }}"
 
       - name: Echantillons (branche echantillons-lire)
+        if: ${{ !inputs.publier }}
         run: |
           mkdir -p /tmp/ech && cp echantillons/* /tmp/ech/
           git config user.name "github-actions[bot]"
