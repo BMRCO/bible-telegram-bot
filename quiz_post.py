@@ -456,6 +456,10 @@ def draw_frame(theme, q, phase, count_left=None, n_opts=None, bar=None):
 
     inner = W - 2 * M - 120
     x0 = M + 60
+    # Zones couvertes par TikTok, les Reels et les Shorts (1er dec. 2026) :
+    # les 380 px du bas (nom, legende) et, plus bas que y=1000, la colonne de
+    # boutons a droite. Options, decompte et reponse restent hors de ces zones.
+    x1 = W - 170
 
     # Bandeau haut : le mot « QUIZ » seul, traite comme un logo.
     # « Testez votre connaissance biblique » est passe dans la legende : dans
@@ -493,31 +497,42 @@ def draw_frame(theme, q, phase, count_left=None, n_opts=None, bar=None):
     # premiere option : un quart de la carte. La hauteur maximale (460) borne
     # toujours les questions longues, qui redescendent d'elles-memes.
     head = q["q"]
-    f_q, q_lines = fit_font(d, head, FONT_SERIF, inner, 460, 76, 34, 18)
     haut_q = py + f_p.size + 78
-    hauteur_q = len(q_lines) * (f_q.size + 18)
-
-    # options — police commune, la plus grande qui fasse tenir les 3 en entier
     f_key = ImageFont.truetype(FONT_SANS, 34)
-    opt_w = inner - 150
-    size = 42
-    while size > 24:
-        f_try = ImageFont.truetype(FONT_SERIF, size)
-        wrapped = [wrap(d, o, f_try, opt_w) for o in q["o"]]
-        if max(len(x) for x in wrapped) <= 3:
-            break
-        size -= 2
-    f_opt = ImageFont.truetype(FONT_SERIF, size)
-    wrapped = [wrap(d, o, f_opt, opt_w) for o in q["o"]]
-    lh = size + 12
-    boxes = [max(130, len(x) * lh + 52) for x in wrapped]
+    opt_w = (x1 - x0) - 140
 
-    # Bloc d'options : aussi bas que possible, la borne « H - 430 - total_opts »
-    # reservant la place du decompte et de la barre de la phase « count ».
-    # Le plafond de 1010 empeche le bloc de descendre trop sur les questions
-    # tres courtes.
-    total_opts = sum(boxes) + 26 * (len(boxes) - 1)
-    y = max(haut_q + hauteur_q + 50, min(1010, H - 430 - total_opts))
+    def options(size):
+        f = ImageFont.truetype(FONT_SERIF, size)
+        w = [wrap(d, o, f, opt_w) for o in q["o"]]
+        bx = [max(130, len(x) * (size + 12) + 52) for x in w]
+        return f, w, bx, sum(bx) + 26 * (len(bx) - 1)
+
+    # options : police commune, la plus grande qui fasse tenir les 3 en entier
+    size = 42
+    while size > 24 and max(len(x) for x in options(size)[1]) > 3:
+        size -= 2
+    # Tout le bloc (verset, options, decompte ou reponse : 190 px) doit finir
+    # au-dessus des 380 px du bas. Sinon on reduit le verset, puis les options.
+    haut_max_q = 460
+    while True:
+        f_q, q_lines = fit_font(d, head, FONT_SERIF, inner, haut_max_q, 76, 34, 18)
+        hauteur_q = len(q_lines) * (f_q.size + 18)
+        f_opt, wrapped, boxes, total_opts = options(size)
+        if haut_q + hauteur_q + 40 + total_opts + 190 <= H - 380:
+            break
+        if haut_max_q > 280:
+            haut_max_q -= 20
+        elif size > 24:
+            size -= 2
+        else:
+            break
+    lh = size + 12
+
+    # Bloc d'options : aussi bas que possible, la borne « H - 590 - total_opts »
+    # reservant la place du decompte et de la barre de la phase « count » au-
+    # dessus de la zone couverte par TikTok. Le plafond de 1010 empeche le bloc
+    # de descendre trop sur les questions tres courtes.
+    y = max(haut_q + hauteur_q + 40, min(1010, H - 590 - total_opts))
 
     # LE VERSET, dessine maintenant : centre dans l'espace qui lui revient,
     # entre la consigne et la premiere option. Colle en haut, il laissait tout
@@ -543,7 +558,7 @@ def draw_frame(theme, q, phase, count_left=None, n_opts=None, bar=None):
         else:
             fill_txt, fill_key = TXT, GOLD
         bh = boxes[i]
-        d.rounded_rectangle([x0, y, W - x0, y + bh], radius=16,
+        d.rounded_rectangle([x0, y, x1, y + bh], radius=16,
                             outline=border, width=width)
         d.text((x0 + 34, y + bh / 2 - 22), chr(65 + i), font=f_key, fill=fill_key)
         lines = wrapped[i]
@@ -553,7 +568,7 @@ def draw_frame(theme, q, phase, count_left=None, n_opts=None, bar=None):
             ty += lh
         if reveal and good:
             f_mark = ImageFont.truetype(FONT_SANS, 46)
-            d.text((W - x0 - 62, y + bh / 2 - 28), "\u2713", font=f_mark, fill=GOLD)
+            d.text((x1 - 62, y + bh / 2 - 28), "\u2713", font=f_mark, fill=GOLD)
         y += bh + 26
 
     # bas de carte
@@ -561,9 +576,9 @@ def draw_frame(theme, q, phase, count_left=None, n_opts=None, bar=None):
     if phase == "count":
         txt = str(count_left)
         f_c = ImageFont.truetype(FONT_SERIF_BOLD, 96)
-        d.text(((W - d.textlength(txt, font=f_c)) / 2, y + 30), txt, font=f_c, fill=GOLD)
+        d.text(((x0 + x1 - d.textlength(txt, font=f_c)) / 2, y + 30), txt, font=f_c, fill=GOLD)
         if bar is not None:
-            bx0, bx1 = x0 + 60, W - x0 - 60
+            bx0, bx1 = x0 + 60, x1 - 60
             by = y + 150
             d.rounded_rectangle([bx0, by, bx1, by + 12], radius=6,
                                 fill=tuple(int(c * 0.28) for c in GOLD))
@@ -573,12 +588,12 @@ def draw_frame(theme, q, phase, count_left=None, n_opts=None, bar=None):
     elif phase == "reveal":
         f_r = ImageFont.truetype(FONT_SERIF_BOLD, 42)
         rt = q["r"]
-        d.text(((W - d.textlength(rt, font=f_r)) / 2, y + 46), rt, font=f_r, fill=GOLD)
+        d.text(((x0 + x1 - d.textlength(rt, font=f_r)) / 2, y + 46), rt, font=f_r, fill=GOLD)
         cta = "Le quiz complet sur labible.app/quiz"
-        d.text(((W - d.textlength(cta, font=f_small)) / 2, y + 112), cta, font=f_small, fill=SIL)
+        d.text(((x0 + x1 - d.textlength(cta, font=f_small)) / 2, y + 112), cta, font=f_small, fill=SIL)
     else:
         cta = "A, B ou C ?"
-        d.text(((W - d.textlength(cta, font=f_small)) / 2, y + 46), cta, font=f_small, fill=SIL)
+        d.text(((x0 + x1 - d.textlength(cta, font=f_small)) / 2, y + 46), cta, font=f_small, fill=SIL)
 
     # pied
     f_foot = ImageFont.truetype(FONT_SANS, 28)
