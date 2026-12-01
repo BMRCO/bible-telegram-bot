@@ -176,9 +176,15 @@ def calque(seg, ep):
 
     # sous l'image : le passage, ou la question, ou la formule en grand
     y = HAUT_IMAGE - 70
-    bas_texte = H - 380                     # place du sous-titre en dessous
+    st = seg.get("legende") or seg["voix"]
+    fs = police(SANS, 40)
+    ls = lignes_simples(d, st, fs, W - 2 * MARGE)[:3]
+    bas_texte = H - 150 - 54 * len(ls) - 40  # le sous-titre occupe le bas
     if seg.get("grand"):
-        f = police(SERIF, 140)
+        for taille in range(140, 60, -4):     # la formule tient toujours en largeur
+            f = police(SERIF, taille)
+            if d.textlength(seg["grand"], font=f) <= W - 2 * MARGE:
+                break
         d.text((MARGE, y + 40), seg["grand"], font=f, fill=OR + (255,))
         if seg.get("sous_grand"):
             d.text((MARGE, y + 230), seg["sous_grand"], font=police(SERIF_IT, 56), fill=BLANC + (255,))
@@ -218,9 +224,6 @@ def calque(seg, ep):
                 yy += pas
 
     # sous-titre : la phrase de la voix, lisible sur telephone
-    st = seg.get("legende") or seg["voix"]
-    fs = police(SANS, 40)
-    ls = lignes_simples(d, st, fs, W - 2 * MARGE)[:3]
     ys = H - 150 - 54 * len(ls)
     for l in ls:
         d.text((MARGE, ys), l, font=fs, fill=GRIS + (255,))
