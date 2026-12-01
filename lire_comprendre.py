@@ -36,8 +36,12 @@ from bot import clean_text, strip_rubric, BOOK_NAME_MAP
 import psaume_meditation as pm
 
 W, H, FPS = 1080, 1920, 30
-HAUT_IMAGE = 1150                     # hauteur de la zone filmee
+HAUT_IMAGE = 1000                     # hauteur de la zone filmee
 MARGE = 80
+# Zones couvertes par l'interface de TikTok, des Reels et des Shorts (nom,
+# legende, boutons) : rien d'important dans les 380 px du bas ni a droite.
+ZONE_BAS = 380
+LARG = W - MARGE - 150
 FOND = (11, 17, 15)
 OR = (235, 196, 96)
 BLANC = (242, 238, 228)
@@ -170,7 +174,7 @@ def calque(seg, ep):
     titre = seg.get("titre") or ep.get("titre_court", "")
     ft = police(SERIF, 76)
     y = 150
-    for l in lignes_simples(d, titre, ft, W - 2 * MARGE)[:2]:
+    for l in lignes_simples(d, titre, ft, LARG)[:2]:
         ombre(d, (MARGE, y), l, ft, BLANC + (255,))
         y += 90
 
@@ -178,12 +182,12 @@ def calque(seg, ep):
     y = HAUT_IMAGE - 70
     st = seg.get("legende") or seg["voix"]
     fs = police(SANS, 40)
-    ls = lignes_simples(d, st, fs, W - 2 * MARGE)[:3]
-    bas_texte = H - 150 - 54 * len(ls) - 40  # le sous-titre occupe le bas
+    ls = lignes_simples(d, st, fs, LARG)[:3]
+    bas_texte = H - ZONE_BAS - 54 * len(ls) - 40   # le sous-titre est juste dessous
     if seg.get("grand"):
         for taille in range(140, 60, -4):     # la formule tient toujours en largeur
             f = police(SERIF, taille)
-            if d.textlength(seg["grand"], font=f) <= W - 2 * MARGE:
+            if d.textlength(seg["grand"], font=f) <= LARG:
                 break
         d.text((MARGE, y + 40), seg["grand"], font=f, fill=OR + (255,))
         if seg.get("sous_grand"):
@@ -192,25 +196,25 @@ def calque(seg, ep):
         tds = texte_du_segment(seg)
         if seg.get("question"):
             d.text((MARGE, y), "POUR RÉFLÉCHIR", font=police(SANS_GRAS, 32), fill=OR + (255,))
-            fq = police(SERIF, 72)
+            fq = police(SERIF, 62)
             yy = y + 70
-            for l in lignes_simples(d, seg["question"], fq, W - 2 * MARGE)[:3]:
+            for l in lignes_simples(d, seg["question"], fq, LARG)[:3]:
                 d.text((MARGE, yy), l, font=fq, fill=BLANC + (255,))
-                yy += 92
-            y = yy + 50
+                yy += 78
+            y = yy + 24
         if tds:
             ref, texte, zones = tds
             d.text((MARGE, y), ref.upper(), font=police(SANS_GRAS, 32), fill=OR + (255,))
             d.line([MARGE, y + 52, MARGE + 90, y + 52], fill=OR + (200,), width=3)
             mots = mots_avec_or(f"« {texte} »", [(a + 2, b + 2) for a, b in zones])
-            haut_dispo = bas_texte - (y + 90)
+            haut_dispo = bas_texte - (y + 80)
             for taille in range(90, 40, -2):
                 f = police(SERIF, taille)
-                lignes, esp = composer_lignes(d, mots, f, W - 2 * MARGE)
+                lignes, esp = composer_lignes(d, mots, f, LARG)
                 pas = int(taille * 1.25)
                 if len(lignes) * pas <= haut_dispo:
                     break
-            yy = y + 90
+            yy = y + 80
             for ligne in lignes:
                 x = MARGE
                 for k, (mot, dore, lm) in enumerate(ligne):
@@ -224,7 +228,7 @@ def calque(seg, ep):
                 yy += pas
 
     # sous-titre : la phrase de la voix, lisible sur telephone
-    ys = H - 150 - 54 * len(ls)
+    ys = H - ZONE_BAS - 54 * len(ls)
     for l in ls:
         d.text((MARGE, ys), l, font=fs, fill=GRIS + (255,))
         ys += 54
