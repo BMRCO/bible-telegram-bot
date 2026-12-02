@@ -118,6 +118,8 @@ def verifier_images(paraboles):
 
 def main():
     paraboles = json.load(open(EPISODES, encoding="utf-8"))
+    if len(sys.argv) == 2 and " " in sys.argv[1]:      # argument unique du workflow
+        sys.argv = [sys.argv[0]] + sys.argv[1].split()
     if len(sys.argv) > 1 and sys.argv[1] == "--verifier":
         # --verifier [fichier] : un autre fichier sert a essayer des candidates
         if len(sys.argv) > 2:
