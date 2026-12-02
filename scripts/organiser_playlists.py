@@ -149,10 +149,14 @@ def main():
 
     # ── Series courtes narrees ──
     for titre, registre, desc in SERIES_COURTES:
-        pid = pls[titre][0] if titre in pls else creer(yt, titre, desc)
+        if titre not in pls:
+            # une playlist toute neuve n'est pas encore lisible par l'API :
+            # le rangement se fera au prochain passage
+            creer(yt, titre, desc)
+            continue
         vids = [v["youtube"] for v in charger(registre).values() if v.get("youtube")]
         if vids:
-            ranger(yt, titre, pid, vids)
+            ranger(yt, titre, pls[titre][0], vids)
 
     print("::group::Playlists de la chaîne")
     for titre, (pid, n) in sorted(mes_playlists(yt).items()):
