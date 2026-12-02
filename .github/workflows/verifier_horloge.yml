@@ -25,7 +25,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           DEPOT: ${{ github.repository }}
         run: |
-          DEPUIS=$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          # 25 h et non 24 : le planificateur de GitHub peut lancer ce controle avec
+          # des heures de retard (le 2 dec. 2026 : 17h22 au lieu de 22h07), et un
+          # run lance quelques minutes plus tot n'est pas toujours deja indexe ; la
+          # marge evite une fausse alerte quand une publication quotidienne tombe
+          # juste au bord de la fenetre.
+          DEPUIS=$(date -u -d '25 hours ago' +%Y-%m-%dT%H:%M:%SZ)
           echo "Lancements depuis $DEPUIS (UTC)"
           MANQUE=0
           # workflow:nombre attendu par jour (voir PLAN dans horloge/worker.js ; derniers_temps :
