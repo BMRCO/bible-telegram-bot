@@ -20,8 +20,10 @@ with sync_playwright() as p:
     nav = p.chromium.launch()
     for chemin, c in captures.items():
         page = nav.new_page(viewport={"width": 390, "height": 760}, device_scale_factor=2)
-        page.goto(c["url"], wait_until="networkidle", timeout=60000)
-        page.wait_for_timeout(1500)
+        # « load » et non « networkidle » : le service worker et le precache
+        # gardent le reseau occupe et la page n'est jamais « idle »
+        page.goto(c["url"], wait_until="load", timeout=60000)
+        page.wait_for_timeout(3000)
         brut = chemin + ".brut.png"
         page.screenshot(path=brut)
         page.close()
