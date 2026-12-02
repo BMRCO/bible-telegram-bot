@@ -36,8 +36,47 @@ def episode(p):
         segs.append({"titre": p["titre"], "verset": ref, "voix": voix,
                      "legende": "", "video": video})
     return {"id": p["id"], "serie": "LES PARABOLES DE JÉSUS", "prefixe": "parabole",
+            "nom_serie": "Les paraboles de Jésus", "registre": "paraboles_publiees.json",
             "titre_court": p["titre"], "reference_finale": p["reference"],
-            "segments": segs, "publication": p.get("publication")}
+            "segments": segs, "publication": publication(p)}
+
+
+def publication(p):
+    """Titre et legende, construits sur le meme modele pour chaque parabole.
+    La citation est le dernier verset lu, tel qu'il est dans la LSG 1910."""
+    nom = p["annonce"].split(". ")[0]                    # « La parabole du semeur »
+    dernier = p["versets"][-1]
+    citation = lc.verset(dernier)
+    texte = f"{nom}, lue dans la Bible Louis Segond 1910."
+    if len(citation) <= 180:
+        texte += f"\n\n« {citation} »\n{dernier}"
+    titre = f"{p['titre']} | Parabole de Jésus | {p['reference']} | Bible LSG 1910"
+    if len(titre) > 100:
+        titre = f"{p['titre']} | {p['reference']} | Bible LSG 1910"
+    return {"titre_youtube": titre, "texte": texte,
+            "hashtags": "#Parabole #Jésus #Bible #ParoleDeDieu #LouisSegond",
+            "tags": [p["titre"], "parabole", "paraboles de Jésus", p["reference"],
+                     "Évangile", "lecture de la Bible"]}
+
+
+PROGRES = "progress_paraboles_narrees.json"
+
+
+def publier_suivante(paraboles):
+    """Creneau quotidien : rend la parabole suivante et la publie. La
+    progression n'avance qu'apres la publication YouTube."""
+    prog = json.load(open(PROGRES)) if os.path.exists(PROGRES) else {"i": 0}
+    i = prog.get("i", 0)
+    if i >= len(paraboles):
+        print("✅ Toutes les paraboles sont publiees.")
+        return
+    ep = episode(paraboles[i])
+    print(f"📖 {i + 1}/{len(paraboles)} : {ep['titre_court']}")
+    final = lc.produire(ep)
+    vid = lc.publier_episode(ep, final)
+    if vid:
+        prog["i"] = i + 1
+        json.dump(prog, open(PROGRES, "w"), indent=1)
 
 
 def verifier_images(paraboles):
@@ -81,6 +120,9 @@ def main():
     paraboles = json.load(open(EPISODES, encoding="utf-8"))
     if len(sys.argv) > 1 and sys.argv[1] == "--verifier":
         verifier_images(paraboles)
+        return
+    if len(sys.argv) > 1 and sys.argv[1] == "--publier-suivante":
+        publier_suivante(paraboles)
         return
     cid = (sys.argv[1] if len(sys.argv) > 1 else "").strip() or paraboles[0]["id"]
     ep = episode(next(p for p in paraboles if p["id"] == cid))

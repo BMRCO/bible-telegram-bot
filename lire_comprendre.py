@@ -395,12 +395,12 @@ def legende(ep, reseau):
         return f"{texte}\n\n📖 {url}"[:490]
     if reseau == "telegram":
         import html
-        return (f"<b>Lire et comprendre la Bible</b>\n\n{html.escape(texte)}\n\n"
+        return (f"<b>{ep.get('nom_serie', 'Lire et comprendre la Bible')}</b>\n\n{html.escape(texte)}\n\n"
                 f"📖 {url}\n\n{tags}")[:1000]
     if reseau == "youtube":
         return (f"{texte}\n\n📖 Lire le passage : {url}\n"
                 f"📱 La Bible complète, gratuite et sans publicité : https://labible.app\n\n"
-                f"Lire et comprendre la Bible · Louis Segond 1910\n#Shorts {tags}")
+                f"{ep.get('nom_serie', 'Lire et comprendre la Bible')} · Louis Segond 1910\n#Shorts {tags}")
     return (f"{texte}\n\n📖 Lire le passage : {url}\n"
             f"📱 La Bible gratuite, sans publicité : https://labible.app\n\n{tags}")
 
@@ -433,7 +433,7 @@ def publier_episode(ep, video):
         print(f"✅ YouTube : https://youtube.com/shorts/{vid}")
         return vid
 
-    vid = publier("YouTube Lire et comprendre", youtube)
+    vid = publier(f"YouTube {ep.get('nom_serie', 'Lire et comprendre')}", youtube)
     # les fonctions Reel de bot.py prennent leur legende dans social_caption
     bot.social_caption = lambda r, t, c, cn, url=None, reseau="fb": legende(ep, reseau)
     cat = {"emoji": "📖", "tag": "#Bible"}
@@ -442,9 +442,11 @@ def publier_episode(ep, video):
     publier("Instagram reel", bot.post_reel_to_instagram, video, ref, "", cat, "lire", lien)
     publier("Threads reel", bot.post_reel_to_threads, video, ref, "", cat, "lire", lien)
     publier("Telegram", bot.send_video, video, legende(ep, "telegram"), ref)
-    publies = json.load(open("lire_publies.json")) if os.path.exists("lire_publies.json") else {}
+    registre = ep.get("registre", "lire_publies.json")
+    publies = json.load(open(registre)) if os.path.exists(registre) else {}
     publies[ep["id"]] = {"youtube": vid}
-    json.dump(publies, open("lire_publies.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(publies, open(registre, "w"), ensure_ascii=False, indent=1)
+    return vid
 
 
 def main():
