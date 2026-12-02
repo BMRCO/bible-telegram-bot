@@ -33,7 +33,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A assets images_a_importer.json captures_a_faire.json
+          git add -A -- assets
+          # listes consommees : enregistrer leur suppression si elles etaient suivies
+          for f in images_a_importer.json captures_a_faire.json; do
+            git ls-files --error-unmatch "$f" >/dev/null 2>&1 && git add -A -- "$f"
+          done
           git diff --cached --quiet && exit 0
           git commit -q -m "Images importees"
           for n in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
