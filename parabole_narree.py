@@ -40,8 +40,48 @@ def episode(p):
             "segments": segs, "publication": p.get("publication")}
 
 
+def verifier_images(paraboles):
+    """Planche de controle : deux images de chaque video, avec son numero
+    Pixabay et ses paraboles, pour reperer un visage ou une image hors sujet
+    sans rendre les episodes (ni depenser de voix)."""
+    from PIL import Image, ImageDraw, ImageFont
+    dossier = os.path.join("travail_lc", "verif")
+    os.makedirs(dossier, exist_ok=True)
+    usages = {}
+    for p in paraboles:
+        for v in p["videos"]:
+            usages.setdefault(v, []).append(p["id"])
+    vignettes = []
+    f = ImageFont.truetype(lc.SANS_GRAS, 22)
+    for url, ids in usages.items():
+        src = lc.telecharger(url, dossier)
+        num = url.split("/")[-1].split("-")[0].split("_")[0]
+        for t in (1, 4):
+            jpg = os.path.join(dossier, f"{num}_{t}.jpg")
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(t), "-i", src,
+                            "-frames:v", "1", "-vf", "scale=360:-2", jpg], check=False)
+            if not os.path.exists(jpg):
+                continue
+            im = Image.open(jpg).convert("RGB").resize((360, 203))
+            d = ImageDraw.Draw(im)
+            d.rectangle([0, 0, 360, 30], fill=(0, 0, 0))
+            d.text((6, 3), f"{num} · {', '.join(ids)[:26]}", font=f, fill=(255, 220, 120))
+            vignettes.append(im)
+    cols = 6
+    rows = (len(vignettes) + cols - 1) // cols
+    planche = Image.new("RGB", (cols * 360, rows * 203), (0, 0, 0))
+    for i, im in enumerate(vignettes):
+        planche.paste(im, ((i % cols) * 360, (i // cols) * 203))
+    os.makedirs(lc.SORTIE, exist_ok=True)
+    planche.save(os.path.join(lc.SORTIE, "paraboles_images.jpg"), quality=85)
+    print(f"✅ {len(usages)} videos verifiees")
+
+
 def main():
     paraboles = json.load(open(EPISODES, encoding="utf-8"))
+    if len(sys.argv) > 1 and sys.argv[1] == "--verifier":
+        verifier_images(paraboles)
+        return
     cid = (sys.argv[1] if len(sys.argv) > 1 else "").strip() or paraboles[0]["id"]
     ep = episode(next(p for p in paraboles if p["id"] == cid))
     final = lc.produire(ep)

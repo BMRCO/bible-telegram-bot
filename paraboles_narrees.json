@@ -1,18 +1,388 @@
 [
  {
+  "id": "fils-prodigue",
+  "titre": "Le fils prodigue",
+  "annonce": "La parabole du fils prodigue. Luc, chapitre 15.",
+  "reference": "Luc 15:11-24",
+  "versets": [
+   "Luc 15:11",
+   "Luc 15:12",
+   "Luc 15:13",
+   "Luc 15:14",
+   "Luc 15:17",
+   "Luc 15:18",
+   "Luc 15:20",
+   "Luc 15:22",
+   "Luc 15:24"
+  ],
+  "videos": [
+   "https://cdn.pixabay.com/video/2024/05/17/212393_large.mp4",
+   "https://cdn.pixabay.com/video/2017/11/04/12751-241674238_large.mp4",
+   "https://cdn.pixabay.com/video/2024/05/18/212480_large.mp4",
+   "https://cdn.pixabay.com/video/2021/04/12/70875-536317026_large.mp4",
+   "https://cdn.pixabay.com/video/2022/07/16/124396-730756820_large.mp4",
+   "https://cdn.pixabay.com/video/2026/07/15/364184_large.mp4",
+   "https://cdn.pixabay.com/video/2025/04/07/270418_large.mp4",
+   "https://cdn.pixabay.com/video/2023/08/25/177733-858853072_large.mp4",
+   "https://cdn.pixabay.com/video/2019/11/04/28690-371200522_large.mp4"
+  ]
+ },
+ {
+  "id": "frere-aine",
+  "titre": "Le frère aîné",
+  "annonce": "La parabole du fils prodigue, la suite : le frère aîné. Luc, chapitre 15.",
+  "reference": "Luc 15:25-32",
+  "versets": [
+   "Luc 15:25",
+   "Luc 15:28",
+   "Luc 15:29",
+   "Luc 15:31",
+   "Luc 15:32"
+  ],
+  "videos": [
+   "https://cdn.pixabay.com/video/2020/04/15/36011-409042514_large.mp4",
+   "https://cdn.pixabay.com/video/2019/01/04/20458-309694541_large.mp4",
+   "https://cdn.pixabay.com/video/2023/07/28/173614-849645970_large.mp4",
+   "https://cdn.pixabay.com/video/2025/01/22/253998_large.mp4",
+   "https://cdn.pixabay.com/video/2023/08/25/177733-858853072_large.mp4"
+  ]
+ },
+ {
+  "id": "bon-samaritain",
+  "titre": "Le bon Samaritain",
+  "annonce": "La parabole du bon Samaritain. Luc, chapitre 10.",
+  "reference": "Luc 10:30-37",
+  "versets": [
+   "Luc 10:30",
+   "Luc 10:31",
+   "Luc 10:32",
+   "Luc 10:33",
+   "Luc 10:34",
+   "Luc 10:36",
+   "Luc 10:37"
+  ],
+  "videos": [
+   "https://cdn.pixabay.com/video/2026/10/22/384342_large.mp4",
+   "https://cdn.pixabay.com/video/2021/04/10/70608-535363203_large.mp4",
+   "https://cdn.pixabay.com/video/2021/04/12/70875-536317026_large.mp4",
+   "https://cdn.pixabay.com/video/2026/07/15/364184_large.mp4",
+   "https://cdn.pixabay.com/video/2023/04/17/159402-818601505_large.mp4",
+   "https://cdn.pixabay.com/video/2022/03/19/111279-690770674_large.mp4",
+   "https://cdn.pixabay.com/video/2019/11/04/28690-371200522_large.mp4"
+  ]
+ },
+ {
+  "id": "drachme-perdue",
+  "titre": "La drachme perdue",
+  "annonce": "La parabole de la drachme perdue. Luc, chapitre 15.",
+  "reference": "Luc 15:8-10",
+  "versets": [
+   "Luc 15:8",
+   "Luc 15:9",
+   "Luc 15:10"
+  ],
+  "videos": [
+   "https://cdn.pixabay.com/video/2021/04/07/70291-534725066_large.mp4",
+   "https://cdn.pixabay.com/video/2017/10/22/12564-240358890_large.mp4",
+   "https://cdn.pixabay.com/video/2019/11/04/28690-371200522_large.mp4"
+  ]
+ },
+ {
   "id": "semeur",
   "titre": "Le semeur",
   "annonce": "La parabole du semeur. Matthieu, chapitre 13.",
   "reference": "Matthieu 13:3-9",
-  "versets": ["Matthieu 13:3", "Matthieu 13:4", "Matthieu 13:5", "Matthieu 13:6", "Matthieu 13:7", "Matthieu 13:8", "Matthieu 13:9"],
+  "versets": [
+   "Matthieu 13:3",
+   "Matthieu 13:4",
+   "Matthieu 13:5",
+   "Matthieu 13:6",
+   "Matthieu 13:7",
+   "Matthieu 13:8",
+   "Matthieu 13:9"
+  ],
   "videos": [
-   "https://cdn.pixabay.com/video/2022/09/17/131615-750742396_large.mp4",
+   "https://cdn.pixabay.com/video/2021/03/23/68807-530629797_large.mp4",
    "https://cdn.pixabay.com/video/2021/02/01/63771-507822918_large.mp4",
-   "https://cdn.pixabay.com/video/2021/09/27/89838-616463653_large.mp4",
+   "https://cdn.pixabay.com/video/2025/04/28/275470_large.mp4",
    "https://cdn.pixabay.com/video/2024/03/08/203449-921267347_large.mp4",
-   "https://cdn.pixabay.com/video/2018/12/26/20264-308335557_large.mp4",
-   "https://cdn.pixabay.com/video/2022/09/17/131615-750742396_large.mp4",
+   "https://cdn.pixabay.com/video/2017/08/04/11125-228400387_large.mp4",
+   "https://cdn.pixabay.com/video/2023/07/28/173614-849645970_large.mp4",
    "https://cdn.pixabay.com/video/2022/02/08/107143-675298848_large.mp4"
+  ]
+ },
+ {
+  "id": "talents",
+  "titre": "Les talents",
+  "annonce": "La parabole des talents. Matthieu, chapitre 25.",
+  "reference": "Matthieu 25:14-29",
+  "versets": [
+   "Matthieu 25:14",
+   "Matthieu 25:15",
+   "Matthieu 25:20",
+   "Matthieu 25:21",
+   "Matthieu 25:24",
+   "Matthieu 25:28",
+   "Matthieu 25:29"
+  ],
+  "videos": [
+   "https://cdn.pixabay.com/video/2022/07/14/124170-730515125_large.mp4",
+   "https://cdn.pixabay.com/video/2017/11/04/12751-241674238_large.mp4",
+   "https://cdn.pixabay.com/video/2017/10/22/12564-240358890_large.mp4",
+   "https://cdn.pixabay.com/video/2019/11/04/28690-371200522_large.mp4",
+   "https://cdn.pixabay.com/video/2020/05/27/40372-425442477_large.mp4",
+   "https://cdn.pixabay.com/video/2017/11/04/12751-241674238_large.mp4",
+   "https://cdn.pixabay.com/video/2019/09/01/26452-358778857_large.mp4"
+  ]
+ },
+ {
+  "id": "brebis-perdue",
+  "titre": "La brebis perdue",
+  "annonce": "La parabole de la brebis perdue. Luc, chapitre 15.",
+  "reference": "Luc 15:3-7",
+  "versets": [
+   "Luc 15:4",
+   "Luc 15:5",
+   "Luc 15:6",
+   "Luc 15:7"
+  ],
+  "videos": [
+   "https://cdn.pixabay.com/video/2025/11/24/317821_large.mp4",
+   "https://cdn.pixabay.com/video/2016/04/04/2677-161512577_large.mp4",
+   "https://cdn.pixabay.com/video/2020/04/18/36516-411342243_large.mp4",
+   "https://cdn.pixabay.com/video/2019/11/04/28690-371200522_large.mp4"
+  ]
+ },
+ {
+  "id": "riche-lazare",
+  "titre": "Le riche et Lazare",
+  "annonce": "Le riche et Lazare. Luc, chapitre 16.",
+  "reference": "Luc 16:19-31",
+  "versets": [
+   "Luc 16:19",
+   "Luc 16:20",
+   "Luc 16:22",
+   "Luc 16:23",
+   "Luc 16:25",
+   "Luc 16:31"
+  ],
+  "videos": [
+   "https://cdn.pixabay.com/video/2023/08/25/177733-858853072_large.mp4",
+   "https://cdn.pixabay.com/video/2023/10/12/184722-873933752_large.mp4",
+   "https://cdn.pixabay.com/video/2019/11/04/28690-371200522_large.mp4",
+   "https://cdn.pixabay.com/video/2018/08/18/17844-285736480_large.mp4",
+   "https://cdn.pixabay.com/video/2019/09/01/26452-358778857_large.mp4",
+   "https://cdn.pixabay.com/video/2022/03/19/111279-690770674_large.mp4"
+  ]
+ },
+ {
+  "id": "pharisien-publicain",
+  "titre": "Le pharisien et le publicain",
+  "annonce": "La parabole du pharisien et du publicain. Luc, chapitre 18.",
+  "reference": "Luc 18:9-14",
+  "versets": [
+   "Luc 18:10",
+   "Luc 18:11",
+   "Luc 18:13",
+   "Luc 18:14"
+  ],
+  "videos": [
+   "https://cdn.pixabay.com/video/2023/07/20/172469-847505237_large.mp4",
+   "https://cdn.pixabay.com/video/2023/07/20/172455-847505218_large.mp4",
+   "https://cdn.pixabay.com/video/2022/01/30/106089-673007809_large.mp4",
+   "https://cdn.pixabay.com/video/2019/11/04/28690-371200522_large.mp4"
+  ]
+ },
+ {
+  "id": "dix-vierges",
+  "titre": "Les dix vierges",
+  "annonce": "La parabole des dix vierges. Matthieu, chapitre 25.",
+  "reference": "Matthieu 25:1-13",
+  "versets": [
+   "Matthieu 25:1",
+   "Matthieu 25:2",
+   "Matthieu 25:3",
+   "Matthieu 25:4",
+   "Matthieu 25:10",
+   "Matthieu 25:12",
+   "Matthieu 25:13"
+  ],
+  "videos": [
+   "https://cdn.pixabay.com/video/2021/04/07/70291-534725066_large.mp4",
+   "https://cdn.pixabay.com/video/2023/01/10/145966-788094566_large.mp4",
+   "https://cdn.pixabay.com/video/2024/04/03/206803_large.mp4",
+   "https://cdn.pixabay.com/video/2023/08/25/177711-858018280_large.mp4",
+   "https://cdn.pixabay.com/video/2016/12/09/6714-195124800_large.mp4",
+   "https://cdn.pixabay.com/video/2019/01/04/20459-309694545_large.mp4",
+   "https://cdn.pixabay.com/video/2019/09/01/26452-358778857_large.mp4"
+  ]
+ },
+ {
+  "id": "festin-noces",
+  "titre": "Le festin de noces",
+  "annonce": "La parabole du festin de noces. Matthieu, chapitre 22.",
+  "reference": "Matthieu 22:1-14",
+  "versets": [
+   "Matthieu 22:2",
+   "Matthieu 22:3",
+   "Matthieu 22:5",
+   "Matthieu 22:9",
+   "Matthieu 22:10",
+   "Matthieu 22:14"
+  ],
+  "videos": [
+   "https://cdn.pixabay.com/video/2023/08/25/177733-858853072_large.mp4",
+   "https://cdn.pixabay.com/video/2016/05/12/3152-166336023_large.mp4",
+   "https://cdn.pixabay.com/video/2020/04/15/36011-409042514_large.mp4",
+   "https://cdn.pixabay.com/video/2026/10/22/384342_large.mp4",
+   "https://cdn.pixabay.com/video/2023/02/09/149935-797511795_large.mp4",
+   "https://cdn.pixabay.com/video/2019/11/04/28690-371200522_large.mp4"
+  ]
+ },
+ {
+  "id": "figuier-sterile",
+  "titre": "Le figuier stérile",
+  "annonce": "La parabole du figuier stérile. Luc, chapitre 13.",
+  "reference": "Luc 13:6-9",
+  "versets": [
+   "Luc 13:6",
+   "Luc 13:7",
+   "Luc 13:8",
+   "Luc 13:9"
+  ],
+  "videos": [
+   "https://cdn.pixabay.com/video/2022/09/13/131158-749706746_large.mp4",
+   "https://cdn.pixabay.com/video/2023/12/07/192357-892475199_large.mp4",
+   "https://cdn.pixabay.com/video/2020/05/27/40372-425442477_large.mp4",
+   "https://cdn.pixabay.com/video/2022/08/31/129720-745175002_large.mp4"
+  ]
+ },
+ {
+  "id": "moutarde-levain",
+  "titre": "Le grain de moutarde et le levain",
+  "annonce": "Les paraboles du grain de moutarde et du levain. Matthieu, chapitre 13.",
+  "reference": "Matthieu 13:31-33",
+  "versets": [
+   "Matthieu 13:31",
+   "Matthieu 13:32",
+   "Matthieu 13:33"
+  ],
+  "videos": [
+   "https://cdn.pixabay.com/video/2023/01/19/147196-790996348_large.mp4",
+   "https://cdn.pixabay.com/video/2020/05/23/39864-424043391_large.mp4",
+   "https://cdn.pixabay.com/video/2022/12/06/141840-778906844_large.mp4"
+  ]
+ },
+ {
+  "id": "tresor-perle",
+  "titre": "Le trésor et la perle",
+  "annonce": "Les paraboles du trésor caché et de la perle. Matthieu, chapitre 13.",
+  "reference": "Matthieu 13:44-46",
+  "versets": [
+   "Matthieu 13:44",
+   "Matthieu 13:45",
+   "Matthieu 13:46"
+  ],
+  "videos": [
+   "https://cdn.pixabay.com/video/2023/10/25/186512-878145188_large.mp4",
+   "https://cdn.pixabay.com/video/2026/09/17/377079_large.mp4",
+   "https://cdn.pixabay.com/video/2026/10/07/381113_large.mp4"
+  ]
+ },
+ {
+  "id": "debiteur",
+  "titre": "Le débiteur impitoyable",
+  "annonce": "La parabole du débiteur impitoyable. Matthieu, chapitre 18.",
+  "reference": "Matthieu 18:23-35",
+  "versets": [
+   "Matthieu 18:23",
+   "Matthieu 18:26",
+   "Matthieu 18:27",
+   "Matthieu 18:32",
+   "Matthieu 18:33",
+   "Matthieu 18:35"
+  ],
+  "videos": [
+   "https://cdn.pixabay.com/video/2023/07/20/172469-847505237_large.mp4",
+   "https://cdn.pixabay.com/video/2022/01/30/106089-673007809_large.mp4",
+   "https://cdn.pixabay.com/video/2017/10/22/12564-240358890_large.mp4",
+   "https://cdn.pixabay.com/video/2019/01/04/20459-309694545_large.mp4",
+   "https://cdn.pixabay.com/video/2017/11/04/12751-241674238_large.mp4",
+   "https://cdn.pixabay.com/video/2019/11/04/28690-371200522_large.mp4"
+  ]
+ },
+ {
+  "id": "deux-fils",
+  "titre": "Les deux fils",
+  "annonce": "La parabole des deux fils. Matthieu, chapitre 21.",
+  "reference": "Matthieu 21:28-31",
+  "versets": [
+   "Matthieu 21:28",
+   "Matthieu 21:29",
+   "Matthieu 21:30",
+   "Matthieu 21:31"
+  ],
+  "videos": [
+   "https://cdn.pixabay.com/video/2024/09/03/229464_large.mp4",
+   "https://cdn.pixabay.com/video/2021/01/15/62078-502737715_large.mp4",
+   "https://cdn.pixabay.com/video/2024/05/17/212393_large.mp4",
+   "https://cdn.pixabay.com/video/2020/09/05/49148-459186463_large.mp4"
+  ]
+ },
+ {
+  "id": "vignerons",
+  "titre": "Les vignerons",
+  "annonce": "La parabole des vignerons. Matthieu, chapitre 21.",
+  "reference": "Matthieu 21:33-41",
+  "versets": [
+   "Matthieu 21:33",
+   "Matthieu 21:37",
+   "Matthieu 21:38",
+   "Matthieu 21:41"
+  ],
+  "videos": [
+   "https://cdn.pixabay.com/video/2024/09/03/229464_large.mp4",
+   "https://cdn.pixabay.com/video/2025/02/15/258363_large.mp4",
+   "https://cdn.pixabay.com/video/2026/09/17/376947_large.mp4",
+   "https://cdn.pixabay.com/video/2020/09/05/49148-459186463_large.mp4"
+  ]
+ },
+ {
+  "id": "semence-pousse",
+  "titre": "La semence qui pousse",
+  "annonce": "La parabole de la semence qui pousse. Marc, chapitre 4.",
+  "reference": "Marc 4:26-29",
+  "versets": [
+   "Marc 4:26",
+   "Marc 4:27",
+   "Marc 4:28",
+   "Marc 4:29"
+  ],
+  "videos": [
+   "https://cdn.pixabay.com/video/2021/03/23/68802-530629785_large.mp4",
+   "https://cdn.pixabay.com/video/2023/01/19/147196-790996348_large.mp4",
+   "https://cdn.pixabay.com/video/2026/04/06/344927_large.mp4",
+   "https://cdn.pixabay.com/video/2025/11/26/318089_large.mp4"
+  ]
+ },
+ {
+  "id": "juge-inique",
+  "titre": "Le juge inique",
+  "annonce": "La parabole du juge inique. Luc, chapitre 18.",
+  "reference": "Luc 18:1-8",
+  "versets": [
+   "Luc 18:1",
+   "Luc 18:3",
+   "Luc 18:5",
+   "Luc 18:7",
+   "Luc 18:8"
+  ],
+  "videos": [
+   "https://cdn.pixabay.com/video/2022/01/30/106089-673007809_large.mp4",
+   "https://cdn.pixabay.com/video/2022/07/14/124170-730515125_large.mp4",
+   "https://cdn.pixabay.com/video/2016/12/09/6714-195124800_large.mp4",
+   "https://cdn.pixabay.com/video/2023/08/25/177711-858018280_large.mp4",
+   "https://cdn.pixabay.com/video/2019/11/04/28690-371200522_large.mp4"
   ]
  }
 ]
