@@ -119,6 +119,9 @@ def verifier_images(paraboles):
 def main():
     paraboles = json.load(open(EPISODES, encoding="utf-8"))
     if len(sys.argv) > 1 and sys.argv[1] == "--verifier":
+        # --verifier [fichier] : un autre fichier sert a essayer des candidates
+        if len(sys.argv) > 2:
+            paraboles = json.load(open(sys.argv[2], encoding="utf-8"))
         verifier_images(paraboles)
         return
     if len(sys.argv) > 1 and sys.argv[1] == "--publier-suivante":
