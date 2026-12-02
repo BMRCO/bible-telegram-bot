@@ -22,6 +22,19 @@ from youtube_garde import verifier_chaine  # noqa: E402
 
 PL_COMPLETE = ba.PLAYLIST_COMPLETE
 PL_PSAUMES = "🎙️ Les Psaumes lus à voix haute"
+# Series courtes narrees (BC, 2 dec. 2026) : la playlist est creee meme vide,
+# et chaque episode publie (registre JSON) y est range dans l'ordre.
+SERIES_COURTES = [
+    ("📖 Lire et comprendre la Bible", "lire_publies.json",
+     "Un détail du texte biblique expliqué en moins d'une minute, pour ouvrir la "
+     "Bible et lire le passage soi-même. Texte de la Bible Louis Segond 1910 "
+     "(domaine public). La Bible complète est accessible gratuitement, hors ligne "
+     "et sans publicité sur LaBible.app."),
+    ("✝️ Les paraboles de Jésus", "paraboles_publiees.json",
+     "Les paraboles de Jésus lues à voix haute dans le texte de la Bible Louis "
+     "Segond 1910 (domaine public), sans commentaire ajouté. Le texte complet est "
+     "accessible gratuitement, hors ligne et sans publicité sur LaBible.app."),
+]
 DESC_PSAUMES = (
     "Les 150 Psaumes lus à voix haute, en entier, dans le texte de la Bible "
     "Louis Segond 1910 (domaine public), sans commentaire ajouté. Un Psaume "
@@ -133,6 +146,13 @@ def main():
         vids = [psaumes[k] for k in sorted(psaumes, key=int)]
         pid = pls[PL_PSAUMES][0] if PL_PSAUMES in pls else creer(yt, PL_PSAUMES, DESC_PSAUMES)
         ranger(yt, PL_PSAUMES, pid, vids)
+
+    # ── Series courtes narrees ──
+    for titre, registre, desc in SERIES_COURTES:
+        pid = pls[titre][0] if titre in pls else creer(yt, titre, desc)
+        vids = [v["youtube"] for v in charger(registre).values() if v.get("youtube")]
+        if vids:
+            ranger(yt, titre, pid, vids)
 
     print("::group::Playlists de la chaîne")
     for titre, (pid, n) in sorted(mes_playlists(yt).items()):

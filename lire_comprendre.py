@@ -431,6 +431,8 @@ def publier_episode(ep, video):
         vid = yt.videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(
             video, mimetype="video/mp4", resumable=True)).execute()["id"]
         print(f"✅ YouTube : https://youtube.com/shorts/{vid}")
+        import yt_playlists
+        yt_playlists.ranger(yt, vid, ep.get("playlist", "lire_comprendre"))
         return vid
 
     vid = publier(f"YouTube {ep.get('nom_serie', 'Lire et comprendre')}", youtube)

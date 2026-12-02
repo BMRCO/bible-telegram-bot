@@ -35,6 +35,10 @@ PLAYLISTS = {
     "quiz":           "\U0001f9e9 Quiz Biblique",
     # Semaine Sainte : holy_week.py
     "semaine_sainte": "✝️ Semaine Sainte / Pâques",
+    # Series courtes narrees : lire_comprendre.py et parabole_narree.py
+    # (playlists creees par scripts/organiser_playlists.py)
+    "lire_comprendre": "\U0001f4d6 Lire et comprendre la Bible",
+    "parabole_narree": "✝️ Les paraboles de Jésus",
 }
 
 # Serie « Versets bibliques » : thematic_meditation.py, cle = theme_key.

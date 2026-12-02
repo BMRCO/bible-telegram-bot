@@ -37,6 +37,7 @@ def episode(p):
                      "legende": "", "video": video})
     return {"id": p["id"], "serie": "LES PARABOLES DE JÉSUS", "prefixe": "parabole",
             "nom_serie": "Les paraboles de Jésus", "registre": "paraboles_publiees.json",
+            "playlist": "parabole_narree",
             "titre_court": p["titre"], "reference_finale": p["reference"],
             "segments": segs, "publication": publication(p)}
 
