@@ -17,13 +17,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install requests
-      - run: python scripts/importer_images.py
+      - run: pip install requests pillow
+      - run: if [ -f images_a_importer.json ]; then python scripts/importer_images.py; fi
+      - name: Captures de la LaBible.app (captures_a_faire.json)
+        run: |
+          [ -f captures_a_faire.json ] || exit 0
+          pip install playwright && python -m playwright install --with-deps chromium
+          python scripts/capture_app.py
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A assets images_a_importer.json
+          git add -A assets images_a_importer.json captures_a_faire.json
           git diff --cached --quiet && exit 0
           git commit -q -m "Images importees"
           for n in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done

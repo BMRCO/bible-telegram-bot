@@ -185,5 +185,104 @@
     "video": "https://cdn.pixabay.com/video/2023/10/27/186703-878842518_large.mp4"
    }
   ]
+ },
+ {
+  "id": "apprendre-01-par-ou-commencer",
+  "serie": "APPRENDRE À LIRE LA BIBLE",
+  "prefixe": "apprendre",
+  "nom_serie": "Apprendre à lire la Bible",
+  "titre_court": "Par où commencer ?",
+  "reference_finale": "Marc 1:1-45",
+  "musique": "013_Another_August.mp3",
+  "transition": 0.8,
+  "titre_youtube": "Par où commencer quand on n'a jamais lu la Bible ?",
+  "segments": [
+   {
+    "titre": "Jamais lu la Bible ?",
+    "voix": "Vous n'avez jamais lu la Bible, et vous ne savez pas par où commencer ?",
+    "grand": "Par où commencer ?",
+    "legende": "",
+    "video": "assets/apprendre/ep01/rouleau.png",
+    "zoom": 1.2
+   },
+   {
+    "titre": "Commencez par Marc",
+    "voix": "Commencez par l'Évangile de Marc : le plus court des quatre, seize chapitres.",
+    "grand": "Marc",
+    "sous_grand": "16 chapitres",
+    "legende": "",
+    "video": "assets/apprendre/ep01/app_marc1.png",
+    "zoom": 1.0
+   },
+   {
+    "titre": "Dès la première ligne",
+    "voix": "Dès la première ligne, il dit de qui il parle : « Commencement de l'Évangile de Jésus-Christ, Fils de Dieu. »",
+    "verset": "Marc 1:1",
+    "surligne": [
+     "Jésus-Christ, Fils de Dieu"
+    ],
+    "legende": "",
+    "video": "assets/apprendre/ep01/rouleau.png",
+    "zoom": 1.35
+   },
+   {
+    "titre": "Ceux qui le voient",
+    "voix": "Jésus enseigne, guérit, appelle des disciples. Ceux qui le voient se demandent : « Qu'est-ce que ceci ? »",
+    "verset": "Marc 1:27",
+    "extrait": "ils se demandaient les uns aux autres : Qu’est-ce que ceci ?",
+    "surligne": [
+     "Qu’est-ce que ceci ?"
+    ],
+    "legende": "Jésus enseigne, guérit, appelle des disciples.",
+    "video": "assets/apprendre/ep01/synagogue.png",
+    "zoom": 1.2
+   },
+   {
+    "titre": "Ses disciples",
+    "voix": "Après la tempête apaisée, ses disciples se demandent à leur tour : « Quel est donc celui-ci ? »",
+    "verset": "Marc 4:41",
+    "extrait": "Quel est donc celui-ci, à qui obéissent même le vent et la mer ?",
+    "surligne": [
+     "Quel est donc celui-ci"
+    ],
+    "legende": "",
+    "video": "assets/apprendre/ep01/barque.png",
+    "zoom": 1.2
+   },
+   {
+    "titre": "Jésus pose la question",
+    "voix": "Au chapitre huit, c'est Jésus qui pose la question : « Et vous, qui dites-vous que je suis ? »",
+    "verset": "Marc 8:29",
+    "extrait": "Et vous, leur demanda-t-il, qui dites-vous que je suis ?",
+    "surligne": [
+     "qui dites-vous que je suis ?"
+    ],
+    "legende": "",
+    "video": "assets/apprendre/ep01/chemin.png",
+    "zoom": 1.2
+   },
+   {
+    "titre": "Essayez",
+    "voix": "Lisez un chapitre par jour, et suivez cette question jusqu'au bout du récit.",
+    "grand": "1 chapitre par jour",
+    "sous_grand": "Marc se lit en 16 jours",
+    "legende": "",
+    "video": "assets/apprendre/ep01/rivage.png",
+    "zoom": 1.2
+   },
+   {
+    "titre": "Et vous ?",
+    "question": "Cette question vous est aussi adressée.",
+    "voix": "Cette question vous est aussi adressée.",
+    "verset": "Marc 8:29",
+    "extrait": "Et vous, leur demanda-t-il, qui dites-vous que je suis ?",
+    "surligne": [
+     "qui dites-vous que je suis ?"
+    ],
+    "legende": "",
+    "video": "assets/apprendre/ep01/chemin.png",
+    "zoom": 1.4
+   }
+  ]
  }
 ]
