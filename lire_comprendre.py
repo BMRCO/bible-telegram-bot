@@ -170,7 +170,7 @@ def calque(seg, ep):
     d = ImageDraw.Draw(im)
 
     # en haut : la serie, puis le titre de la partie, en grand
-    ombre(d, (MARGE, 96), "LIRE ET COMPRENDRE LA BIBLE", police(SANS_GRAS, 30), OR + (255,), 2)
+    ombre(d, (MARGE, 96), ep.get("serie", "LIRE ET COMPRENDRE LA BIBLE"), police(SANS_GRAS, 30), OR + (255,), 2)
     titre = seg.get("titre") or ep.get("titre_court", "")
     ft = police(SERIF, 76)
     y = 150
@@ -180,7 +180,7 @@ def calque(seg, ep):
 
     # sous l'image : le passage, ou la question, ou la formule en grand
     y = HAUT_IMAGE - 70
-    st = seg.get("legende") or seg["voix"]
+    st = seg["legende"] if "legende" in seg else seg["voix"]
     fs = police(SANS, 40)
     ls = lignes_simples(d, st, fs, LARG)[:3]
     bas_texte = H - ZONE_BAS - 54 * len(ls) - 40   # le sous-titre est juste dessous
@@ -371,7 +371,7 @@ def produire(ep):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
                     "-i", liste, "-c", "copy", muet], check=True)
     os.makedirs(SORTIE, exist_ok=True)
-    final = os.path.join(SORTIE, f"lire_{ep['id']}.mp4")
+    final = os.path.join(SORTIE, f"{ep.get('prefixe', 'lire')}_{ep['id']}.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", muet, "-i", wav,
                     "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
                     "-shortest", "-movflags", "+faststart", final], check=True)
@@ -458,7 +458,7 @@ def main():
     final = produire(ep)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", final, "-vf",
                     "fps=1/5,scale=270:-1,tile=6x2", "-frames:v", "1",
-                    os.path.join(SORTIE, f"lire_{ep['id']}_planche.jpg")], check=True)
+                    os.path.join(SORTIE, f"{ep.get('prefixe', 'lire')}_{ep['id']}_planche.jpg")], check=True)
 
 
 if __name__ == "__main__":

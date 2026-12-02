@@ -12,6 +12,12 @@ on:
         required: false
         type: string
         default: ''
+      serie:
+        description: 'lire (Lire et comprendre) ou parabole (paraboles narrees)'
+        required: false
+        type: choice
+        options: [lire, parabole]
+        default: lire
       publier:
         description: 'Publier la video deja approuvee (branche echantillons-lire), sans la refaire'
         required: false
@@ -92,18 +98,23 @@ jobs:
           TELEGRAM_BOT_TOKEN: unused
           TELEGRAM_CHANNEL: unused
           HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
-        run: python lire_comprendre.py "${{ inputs.episode }}"
+          SERIE: ${{ inputs.serie }}
+          EP: ${{ inputs.episode }}
+        run: |
+          if [ "$SERIE" = "parabole" ]; then python parabole_narree.py "$EP"; else python lire_comprendre.py "$EP"; fi
 
-      - name: Echantillons (branche echantillons-lire)
+      - name: Echantillons (branche echantillons-lire ou echantillons-paraboles)
         if: ${{ !inputs.publier }}
+        env:
+          BRANCHE: ${{ inputs.serie == 'parabole' && 'echantillons-paraboles' || 'echantillons-lire' }}
         run: |
           mkdir -p /tmp/ech && cp echantillons/* /tmp/ech/
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout --orphan echantillons-lire
+          git checkout --orphan "$BRANCHE"
           git rm -rq --cached . || true
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp /tmp/ech/* .
           git add .
-          git commit -q -m "Essai Lire et comprendre"
-          git push -f origin echantillons-lire
+          git commit -q -m "Essai $BRANCHE"
+          git push -f origin "$BRANCHE"

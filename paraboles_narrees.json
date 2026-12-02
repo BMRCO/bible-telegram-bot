@@ -1,0 +1,18 @@
+[
+ {
+  "id": "semeur",
+  "titre": "Le semeur",
+  "annonce": "La parabole du semeur. Matthieu, chapitre 13.",
+  "reference": "Matthieu 13:3-9",
+  "versets": ["Matthieu 13:3", "Matthieu 13:4", "Matthieu 13:5", "Matthieu 13:6", "Matthieu 13:7", "Matthieu 13:8", "Matthieu 13:9"],
+  "videos": [
+   "https://cdn.pixabay.com/video/2022/09/17/131615-750742396_large.mp4",
+   "https://cdn.pixabay.com/video/2021/02/01/63771-507822918_large.mp4",
+   "https://cdn.pixabay.com/video/2021/09/27/89838-616463653_large.mp4",
+   "https://cdn.pixabay.com/video/2024/03/08/203449-921267347_large.mp4",
+   "https://cdn.pixabay.com/video/2018/12/26/20264-308335557_large.mp4",
+   "https://cdn.pixabay.com/video/2022/09/17/131615-750742396_large.mp4",
+   "https://cdn.pixabay.com/video/2022/02/08/107143-675298848_large.mp4"
+  ]
+ }
+]
