@@ -322,8 +322,9 @@ def telecharger(url, dossier):
     return nom
 
 
-def segment(i, seg, ep, dossier, duree):
-    """Un fichier par segment : video recadree en haut, calque, fondu d'entree."""
+def segment(i, seg, ep, dossier, duree, noir=True):
+    """Un fichier par segment : video recadree en haut, calque, fondu d'entree
+    (depuis le noir si `noir`, sinon le fondu enchaine se fait au montage)."""
     src = telecharger(seg["video"], dossier)
     cal = os.path.join(dossier, f"cal{i:02d}.png")
     calque(seg, ep).save(cal)
@@ -346,7 +347,8 @@ def segment(i, seg, ep, dossier, duree):
                f"crop={W}:{HAUT_IMAGE},fps={FPS},setsar=1,pad={W}:{H}:0:0:color={fond}[v];")
     fc = (fc0 +
           f"[1:v]format=rgba,fade=t=in:st=0:d=0.45:alpha=1[c];"
-          f"[v][c]overlay=0:0,fade=t=in:st=0:d=0.35:color={fond},format=yuv420p[o]")
+          f"[v][c]overlay=0:0" + (f",fade=t=in:st=0:d=0.35:color={fond}" if noir else "")
+          + ",format=yuv420p[o]")
     entree = (["-loop", "1", "-framerate", str(FPS), "-i", src] if image
               else ["-ss", str(debut), "-stream_loop", "-1", "-i", src])
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin",
@@ -358,15 +360,41 @@ def segment(i, seg, ep, dossier, duree):
     return out
 
 
-def fin_video(ep, dossier, duree=4.0):
+def fin_video(ep, dossier, duree=4.0, noir=True):
     png = os.path.join(dossier, "fin.png")
     carte_finale(ep).save(png)
     out = os.path.join(dossier, "seg99.mp4")
+    fondu = ",fade=t=in:d=0.6" if noir else ""
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin", "-framerate", str(FPS),
-                    "-i", png, "-vf", f"format=yuv420p,loop=-1:1,trim=duration={duree},fade=t=in:d=0.6",
+                    "-i", png, "-vf", f"format=yuv420p,loop=-1:1,trim=duration={duree}{fondu}",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(FPS),
                     "-pix_fmt", "yuv420p", out], check=True)
     return out
+
+
+def musique(ep, dossier, duree):
+    """Fond musical libre de Content ID (CC0, OpenGameArt), tres bas sous la
+    voix, avec fondus d'entree et de sortie. None si indisponible."""
+    nom = ep.get("musique")
+    if not nom or TEST_LOCAL:
+        return None
+    try:
+        import requests
+        import compilation_audio as ca
+        src = os.path.join(dossier, "musique_" + nom)
+        r = requests.get(ca.OGA + nom, timeout=120, headers={"User-Agent": "Mozilla/5.0"})
+        r.raise_for_status()
+        open(src, "wb").write(r.content)
+        out = os.path.join(dossier, "musique.wav")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin", "-stream_loop", "-1",
+                        "-i", src, "-t", f"{duree:.3f}", "-af",
+                        f"{ca.MUSIQUE_FILTRE},volume={ep.get('volume_musique', 0.45)},"
+                        f"afade=t=in:d=2,afade=t=out:st={max(0, duree - 3):.3f}:d=3,"
+                        f"aformat=sample_rates=48000:channel_layouts=stereo", out], check=True)
+        return out
+    except Exception as e:
+        print(f"⚠️  Musique indisponible ({e}) : voix seule")
+        return None
 
 
 def produire(ep):
@@ -376,7 +404,10 @@ def produire(ep):
         texte_du_segment(s)
     choisir_voix(dossier)
     pm.DEBIT_VOIX = ep.get("debit", "+0%")
-    pistes, fichiers = [], []
+    # fondu enchaine entre les plans : chaque plan dure T de plus, et le plan
+    # suivant commence pendant ce supplement ; la voix garde son calage
+    T = float(ep.get("transition", 0))
+    pistes, fichiers, durees = [], [], []
     blanc_avant, blanc_apres = 0.2, 0.5
     for i, s in enumerate(ep["segments"]):
         v = voix(s["voix"], os.path.join(dossier, f"v{i:02d}"))
@@ -385,23 +416,48 @@ def produire(ep):
         n = int(round(len(sig) / pm.SR * FPS))           # duree calee sur une image entiere
         sig = np.pad(sig, (0, max(0, int(n / FPS * pm.SR) - len(sig))))[: int(n / FPS * pm.SR)]
         pistes.append(sig)
-        fichiers.append(segment(i, s, ep, dossier, n / FPS))
+        durees.append(n / FPS)
+        fichiers.append(segment(i, s, ep, dossier, n / FPS + T, noir=(T == 0 or i == 0)))
         print(f"  segment {i + 1}/{len(ep['segments'])} : {n / FPS:.1f} s")
-    fichiers.append(fin_video(ep, dossier))
+    fichiers.append(fin_video(ep, dossier, noir=(T == 0)))
+    durees.append(4.0)
     pistes.append(np.zeros(int(pm.SR * 4.0), np.float32))
     wav = os.path.join(dossier, "voix.wav")
     ecrire_wav(np.concatenate(pistes), wav)
-    liste = os.path.join(dossier, "liste.txt")
-    open(liste, "w").write("".join(f"file '{os.path.abspath(f)}'\n" for f in fichiers))
     muet = os.path.join(dossier, "muet.mp4")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
-                    "-i", liste, "-c", "copy", muet], check=True)
+    if T > 0:
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-nostdin"]
+        for f in fichiers:
+            cmd += ["-i", f]
+        fc, prec, t = "", "[0:v]", 0.0
+        for k in range(1, len(fichiers)):
+            t += durees[k - 1]
+            fc += (f"{prec}[{k}:v]xfade=transition={ep.get('style_transition', 'fade')}:"
+                   f"duration={T}:offset={t:.3f}[x{k}];")
+            prec = f"[x{k}]"
+        subprocess.run(cmd + ["-filter_complex", fc.rstrip(";"), "-map", prec, "-an",
+                              "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                              "-r", str(FPS), "-pix_fmt", "yuv420p", muet], check=True)
+    else:
+        liste = os.path.join(dossier, "liste.txt")
+        open(liste, "w").write("".join(f"file '{os.path.abspath(f)}'\n" for f in fichiers))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
+                        "-i", liste, "-c", "copy", muet], check=True)
     os.makedirs(SORTIE, exist_ok=True)
     final = os.path.join(SORTIE, f"{ep.get('prefixe', 'lire')}_{ep['id']}.mp4")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", muet, "-i", wav,
-                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
-                    "-shortest", "-movflags", "+faststart", final], check=True)
     dur = len(np.concatenate(pistes)) / pm.SR
+    fond = musique(ep, dossier, dur)
+    if fond:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", muet, "-i", wav, "-i", fond,
+                        "-filter_complex",
+                        "[1:a]aformat=sample_rates=48000:channel_layouts=stereo[v];"
+                        "[v][2:a]amix=inputs=2:duration=first:normalize=0[a]",
+                        "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+                        "-shortest", "-movflags", "+faststart", final], check=True)
+    else:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", muet, "-i", wav,
+                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+                        "-shortest", "-movflags", "+faststart", final], check=True)
     print(f"✅ Episode {ep['id']} : {final} ({dur:.0f} s)")
     return final
 

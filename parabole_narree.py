@@ -40,6 +40,8 @@ def episode(p):
     return {"id": p["id"], "serie": "LES PARABOLES DE JÉSUS", "prefixe": "parabole",
             "nom_serie": "Les paraboles de Jésus", "registre": "paraboles_publiees.json",
             "playlist": "parabole_narree",
+            # BC, 2 dec. 2026 : fond musical et transitions plus douces
+            "musique": "013_Another_August.mp3", "transition": 0.8,
             "titre_court": p["titre"], "reference_finale": p["reference"],
             "segments": segs, "publication": publication(p)}
 
