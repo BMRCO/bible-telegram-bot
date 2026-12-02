@@ -22,7 +22,11 @@ with sync_playwright() as p:
         page = nav.new_page(viewport={"width": 390, "height": 760}, device_scale_factor=2)
         # « load » et non « networkidle » : le service worker et le precache
         # gardent le reseau occupe et la page n'est jamais « idle »
-        page.goto(c["url"], wait_until="load", timeout=60000)
+        # https://labible.app/lsg/marc/1 -> page locale /lsg/marc/1.html
+        url = c["url"].replace("https://labible.app", "http://localhost:8080")
+        if "/lsg/" in url and not url.endswith(".html"):
+            url += ".html"
+        page.goto(url, wait_until="load", timeout=60000)
         page.wait_for_timeout(3000)
         brut = chemin + ".brut.png"
         page.screenshot(path=brut)

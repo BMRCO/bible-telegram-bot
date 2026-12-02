@@ -23,6 +23,11 @@ jobs:
         run: |
           [ -f captures_a_faire.json ] || exit 0
           pip install playwright && python -m playwright install --with-deps chromium
+          # le site public est protege par Cloudflare contre les robots : on sert
+          # la PWA localement depuis son depot public (memes pages, memes styles)
+          git clone -q --depth 1 https://github.com/BMRCO/labible.app.git /tmp/pwa
+          (cd /tmp/pwa && python -m http.server 8080 >/dev/null 2>&1 &)
+          sleep 2
           python scripts/capture_app.py
       - name: Commit
         run: |
