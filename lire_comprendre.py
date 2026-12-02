@@ -303,6 +303,8 @@ def est_image(url):
 
 def telecharger(url, dossier):
     nom = os.path.join(dossier, "src_" + re.sub(r"[^0-9a-zA-Z_.]", "_", url.split("?")[0].split("/")[-1]))
+    if not url.startswith("http"):        # image deja dans le depot (assets/...)
+        return url
     if TEST_LOCAL:
         if not os.path.exists(nom):
             teinte = abs(hash(url)) % 360

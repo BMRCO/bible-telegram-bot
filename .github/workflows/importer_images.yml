@@ -1,0 +1,30 @@
+name: Importer des images generees
+
+# Telecharge les images de images_a_importer.json dans le depot (assets/...)
+# et retire la liste de liens signes. Sans danger a relancer.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  importer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - run: python scripts/importer_images.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A assets images_a_importer.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Images importees"
+          for n in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
