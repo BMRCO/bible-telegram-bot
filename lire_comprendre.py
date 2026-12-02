@@ -388,7 +388,7 @@ def musique(ep, dossier, duree):
         out = os.path.join(dossier, "musique.wav")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin", "-stream_loop", "-1",
                         "-i", src, "-t", f"{duree:.3f}", "-af",
-                        f"{ca.MUSIQUE_FILTRE},volume={ep.get('volume_musique', 0.45)},"
+                        f"{ca.MUSIQUE_FILTRE},volume={ep.get('volume_musique', 0.22)},"
                         f"afade=t=in:d=2,afade=t=out:st={max(0, duree - 3):.3f}:d=3,"
                         f"aformat=sample_rates=48000:channel_layouts=stereo", out], check=True)
         return out
