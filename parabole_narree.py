@@ -33,8 +33,10 @@ def episode(p):
     for i, (ref, video) in enumerate(zip(refs, videos)):
         texte = lc.verset(ref)                 # erreur si le verset n'existe pas
         voix = texte if i else f"{p['annonce']} {texte}"
-        segs.append({"titre": p["titre"], "verset": ref, "voix": voix,
-                     "legende": "", "video": video})
+        seg = {"titre": p["titre"], "verset": ref, "voix": voix, "legende": ""}
+        # une video (URL) ou un tableau {"video": url, "cadre": 0..1, "zoom": 1.25}
+        seg.update(video if isinstance(video, dict) else {"video": video})
+        segs.append(seg)
     return {"id": p["id"], "serie": "LES PARABOLES DE JÉSUS", "prefixe": "parabole",
             "nom_serie": "Les paraboles de Jésus", "registre": "paraboles_publiees.json",
             "playlist": "parabole_narree",
@@ -90,6 +92,7 @@ def verifier_images(paraboles):
     usages = {}
     for p in paraboles:
         for v in p["videos"]:
+            v = v["video"] if isinstance(v, dict) else v
             usages.setdefault(v, []).append(p["id"])
     vignettes = []
     f = ImageFont.truetype(lc.SANS_GRAS, 22)

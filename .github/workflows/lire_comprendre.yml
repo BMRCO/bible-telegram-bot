@@ -18,6 +18,11 @@ on:
         type: choice
         options: [lire, parabole]
         default: lire
+      sans_heygen:
+        description: 'Essai avec la voix habituelle, sans depenser de credits HeyGen'
+        required: false
+        type: boolean
+        default: false
       publier:
         description: 'Publier la video deja approuvee (branche echantillons-lire), sans la refaire'
         required: false
@@ -100,6 +105,7 @@ jobs:
           HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
           SERIE: ${{ inputs.serie }}
           EP: ${{ inputs.episode }}
+          SANS_HEYGEN: ${{ inputs.sans_heygen && '1' || '0' }}
         run: |
           if [ "$SERIE" = "parabole" ]; then python parabole_narree.py "$EP"; else python lire_comprendre.py "$EP"; fi
 

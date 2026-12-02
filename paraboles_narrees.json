@@ -16,15 +16,51 @@
    "Luc 15:24"
   ],
   "videos": [
-   "https://cdn.pixabay.com/video/2023/10/28/186814-879045159_large.mp4",
-   "https://cdn.pixabay.com/video/2017/11/04/12751-241674238_large.mp4",
-   "https://cdn.pixabay.com/video/2024/09/16/231775_large.mp4",
-   "https://cdn.pixabay.com/video/2021/04/12/70875-536317026_large.mp4",
-   "https://cdn.pixabay.com/video/2022/07/16/124396-730756820_large.mp4",
-   "https://cdn.pixabay.com/video/2020/09/04/49063-459186405_large.mp4",
-   "https://cdn.pixabay.com/video/2022/09/04/130181-746386450_large.mp4",
-   "https://cdn.pixabay.com/video/2016/09/13/5131-183300018_large.mp4",
-   "https://cdn.pixabay.com/video/2024/10/27/238405_large.mp4"
+   {
+    "video": "https://commons.wikimedia.org/wiki/Special:FilePath/Murillo_-_The_Prodigal_Son_Receiving_his_Portion,_NGI.4540.jpg?width=2000",
+    "cadre": 0.3,
+    "zoom": 1.25
+   },
+   {
+    "video": "https://commons.wikimedia.org/wiki/Special:FilePath/Murillo_-_The_Prodigal_Son_Receiving_his_Portion,_NGI.4540.jpg?width=2000",
+    "cadre": 0.7,
+    "zoom": 1.25
+   },
+   {
+    "video": "https://commons.wikimedia.org/wiki/Special:FilePath/Murillo_-_The_Prodigal_Son_Feasting,_NGI.4542.jpg?width=2000",
+    "cadre": 0.5,
+    "zoom": 1.25
+   },
+   {
+    "video": "https://commons.wikimedia.org/wiki/Special:FilePath/Murillo_-_The_Prodigal_Son_Driven_Out,_NGI.4543.jpg?width=2000",
+    "cadre": 0.5,
+    "zoom": 1.25
+   },
+   {
+    "video": "https://commons.wikimedia.org/wiki/Special:FilePath/Murillo_-_The_Prodigal_Son_Feeding_Swine,_NGI.4544.jpg?width=2000",
+    "cadre": 0.4,
+    "zoom": 1.25
+   },
+   {
+    "video": "https://commons.wikimedia.org/wiki/Special:FilePath/Murillo_-_The_Prodigal_Son_Feeding_Swine,_NGI.4544.jpg?width=2000",
+    "cadre": 0.6,
+    "zoom": 1.25
+   },
+   {
+    "video": "https://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg?width=2000",
+    "cadre": 0.35,
+    "zoom": 1.25
+   },
+   {
+    "video": "https://commons.wikimedia.org/wiki/Special:FilePath/Return_of_the_Prodigal_Son_1667-1670_Murillo.jpg?width=2000",
+    "cadre": 0.5,
+    "zoom": 1.25
+   },
+   {
+    "video": "https://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg?width=2000",
+    "cadre": 0.5,
+    "zoom": 1.1
+   }
   ]
  },
  {

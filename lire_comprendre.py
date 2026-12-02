@@ -263,8 +263,8 @@ HEYGEN = False
 def choisir_voix(dossier):
     """HeyGen « Lecteur grave » si la cle est la et qu'un essai passe ; sinon voix habituelle."""
     global HEYGEN
-    if TEST_LOCAL or not os.environ.get("HEYGEN_API_KEY"):
-        print("🎙️  Voix habituelle")
+    if TEST_LOCAL or not os.environ.get("HEYGEN_API_KEY") or os.environ.get("SANS_HEYGEN") == "1":
+        print("🎙️  Voix habituelle (aucun credit HeyGen depense)")
         return
     import compilation_audio as ca
     ca.HEYGEN_VITESSE = 0.95
@@ -295,8 +295,14 @@ def ecrire_wav(sig, chemin):
 
 
 # ─── Video ───────────────────────────────────────────────────────────────────
+def est_image(url):
+    """Tableau ou photo fixe (Wikimedia Commons...) plutot qu'une video."""
+    base = url.split("?")[0].lower()
+    return base.endswith((".jpg", ".jpeg", ".png", ".webp"))
+
+
 def telecharger(url, dossier):
-    nom = os.path.join(dossier, "src_" + re.sub(r"[^0-9a-zA-Z_.]", "_", url.split("/")[-1]))
+    nom = os.path.join(dossier, "src_" + re.sub(r"[^0-9a-zA-Z_.]", "_", url.split("?")[0].split("/")[-1]))
     if TEST_LOCAL:
         if not os.path.exists(nom):
             teinte = abs(hash(url)) % 360
@@ -305,7 +311,10 @@ def telecharger(url, dossier):
         return nom
     if not os.path.exists(nom):
         import requests
-        r = requests.get(url, timeout=120, headers={"User-Agent": "Mozilla/5.0"})
+        # Wikimedia demande un User-Agent qui dit qui telecharge
+        ua = ("LaBibleApp/1.0 (https://labible.app; bot de publication)"
+              if "wikimedia.org" in url else "Mozilla/5.0")
+        r = requests.get(url, timeout=120, headers={"User-Agent": ua})
         r.raise_for_status()
         open(nom, "wb").write(r.content)
     return nom
@@ -319,12 +328,27 @@ def segment(i, seg, ep, dossier, duree):
     tmp, out = os.path.join(dossier, f"seg{i:02d}.tmp.mp4"), os.path.join(dossier, f"seg{i:02d}.mp4")
     debut = float(seg.get("debut", 0))
     fond = f"0x{FOND[0]:02x}{FOND[1]:02x}{FOND[2]:02x}"
-    fc = (f"[0:v]scale={W}:{HAUT_IMAGE}:force_original_aspect_ratio=increase,"
-          f"crop={W}:{HAUT_IMAGE},fps={FPS},setsar=1,pad={W}:{H}:0:0:color={fond}[v];"
+    image = est_image(seg["video"])
+    if image:
+        # Tableau : lent travelling horizontal, sens alterne d'un plan a l'autre ;
+        # « cadre » (0 a 1) choisit la zone du tableau, 0.5 = centre
+        c = float(seg.get("cadre", 0.5))
+        a, b = (c - 0.12, c + 0.12) if i % 2 == 0 else (c + 0.12, c - 0.12)
+        a, b = max(0.0, min(1.0, a)), max(0.0, min(1.0, b))
+        zoom = float(seg.get("zoom", 1.25))
+        fc0 = (f"[0:v]scale={int(W * zoom)}:{int(HAUT_IMAGE * zoom)}:force_original_aspect_ratio=increase,"
+               f"crop={W}:{HAUT_IMAGE}:x='(iw-ow)*({a}+({b - a})*t/{duree:.3f})':y='(ih-oh)/2',"
+               f"fps={FPS},setsar=1,pad={W}:{H}:0:0:color={fond}[v];")
+    else:
+        fc0 = (f"[0:v]scale={W}:{HAUT_IMAGE}:force_original_aspect_ratio=increase,"
+               f"crop={W}:{HAUT_IMAGE},fps={FPS},setsar=1,pad={W}:{H}:0:0:color={fond}[v];")
+    fc = (fc0 +
           f"[1:v]format=rgba,fade=t=in:st=0:d=0.45:alpha=1[c];"
           f"[v][c]overlay=0:0,fade=t=in:st=0:d=0.35:color={fond},format=yuv420p[o]")
+    entree = (["-loop", "1", "-framerate", str(FPS), "-i", src] if image
+              else ["-ss", str(debut), "-stream_loop", "-1", "-i", src])
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin",
-                    "-ss", str(debut), "-stream_loop", "-1", "-i", src, "-loop", "1", "-i", cal,
+                    *entree, "-loop", "1", "-i", cal,
                     "-filter_complex", fc, "-map", "[o]", "-t", f"{duree:.3f}", "-an",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(FPS), tmp],
                    check=True)
