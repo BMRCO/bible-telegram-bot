@@ -313,14 +313,14 @@
   "segments": [
    {
     "titre": "Une référence",
-    "voix": "Jean 3:16. Vous avez sûrement déjà vu cette référence. Elle se lit en trois parties.",
+    "voix": "Jean 3:16. Une référence comme celle-ci se lit en trois parties.",
     "grand": "Jean 3:16",
     "legende": "",
     "video": "assets/apprendre/ep02/rouleau.mp4"
    },
    {
     "titre": "Le livre",
-    "voix": "Jean, c'est le livre : l'Évangile selon Jean, le quatrième livre du Nouveau Testament.",
+    "voix": "Jean, c'est le livre : l'Évangile selon Jean.",
     "grand": "Jean",
     "sous_grand": "le livre",
     "legende": "",
@@ -329,7 +329,7 @@
    },
    {
     "titre": "Le chapitre",
-    "voix": "3, c'est le chapitre. L'Évangile selon Jean en compte vingt et un.",
+    "voix": "3, c'est le chapitre.",
     "grand": "3",
     "sous_grand": "le chapitre",
     "legende": "",
@@ -338,7 +338,7 @@
    },
    {
     "titre": "Le verset",
-    "voix": "16, c'est le verset : le seizième verset de ce chapitre.",
+    "voix": "16, c'est le verset.",
     "grand": "16",
     "sous_grand": "le verset",
     "legende": "",
@@ -377,7 +377,7 @@
    },
    {
     "titre": "Essayez",
-    "voix": "Cherchez Jean 3:16 dans la LaBible.app, puis 1 Jean 3:16, et comparez.",
+    "voix": "Essayez : cherchez Jean 3:16 dans la LaBible.app, puis 1 Jean 3:16.",
     "grand": "Jean 3:16",
     "sous_grand": "puis 1 Jean 3:16",
     "legende": "",
