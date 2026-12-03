@@ -276,7 +276,18 @@ def choisir_voix(dossier):
         print(f"⚠️  HeyGen indisponible ({e}) : voix habituelle")
 
 
+def references_dites(texte):
+    """« Jean 3:16 » est lu « Jean 3 heures 16 » par les voix (signale par BC,
+    3 dec. 2026). Pour la voix seulement, une reference se dit avec ses mots :
+    « 3:16-17 » -> « chapitre 3, versets 16 a 17 », « 3:16 » -> « chapitre 3,
+    verset 16 ». Le texte affiche ne change pas."""
+    import re
+    texte = re.sub(r"\b(\d+):(\d+)-(\d+)\b", r"chapitre \1, versets \2 à \3", texte)
+    return re.sub(r"\b(\d+):(\d+)\b", r"chapitre \1, verset \2", texte)
+
+
 def voix(texte, base):
+    texte = references_dites(texte)
     if TEST_LOCAL:
         return np.zeros(int(pm.SR * max(1.5, len(texte.split()) * 0.36)), dtype=np.float32)
     if HEYGEN:

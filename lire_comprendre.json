@@ -313,7 +313,7 @@
   "segments": [
    {
     "titre": "Une référence",
-    "voix": "Jean 3:16. Une référence comme celle-ci se lit en trois parties.",
+    "voix": "Jean, trois, seize. Une référence comme celle-ci se lit en trois parties.",
     "grand": "Jean 3:16",
     "legende": "",
     "video": "assets/apprendre/ep02/rouleau.mp4"
@@ -357,7 +357,7 @@
    },
    {
     "titre": "Plusieurs versets",
-    "voix": "Un tiret relie deux versets : Jean 3:16-17, c'est du verset 16 au verset 17.",
+    "voix": "Un tiret relie deux versets : ici, on lit du verset 16 au verset 17.",
     "grand": "Jean 3:16-17",
     "sous_grand": "du verset 16 au verset 17",
     "legende": "",
@@ -366,7 +366,7 @@
    },
    {
     "titre": "Attention au chiffre",
-    "voix": "Attention au chiffre devant le nom : 1 Jean est un autre livre, la première lettre de Jean. Son verset 3:16 n'est pas le même.",
+    "voix": "Attention au chiffre devant le nom : avec un 1 devant, c'est un autre livre, la première épître de Jean. Son chapitre 3, verset 16, n'est pas le même.",
     "verset": "1 Jean 3:16",
     "surligne": [
      "Nous avons connu l'amour"
@@ -377,7 +377,7 @@
    },
    {
     "titre": "Essayez",
-    "voix": "Essayez : cherchez Jean 3:16 dans la LaBible.app, puis 1 Jean 3:16.",
+    "voix": "Essayez : cherchez Jean 3:16 dans la LaBible.app, puis le même chapitre et le même verset dans la première épître de Jean.",
     "grand": "Jean 3:16",
     "sous_grand": "puis 1 Jean 3:16",
     "legende": "",
