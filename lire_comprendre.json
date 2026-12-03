@@ -313,7 +313,7 @@
   "segments": [
    {
     "titre": "Une référence",
-    "voix": "Jean, trois, seize. Une référence comme celle-ci se lit en trois parties.",
+    "voix": "Jean, trois, seize. Elle se lit en trois parties.",
     "grand": "Jean 3:16",
     "legende": "",
     "video": "assets/apprendre/ep02/rouleau.mp4"
@@ -377,7 +377,7 @@
    },
    {
     "titre": "Essayez",
-    "voix": "Essayez : cherchez Jean 3:16 dans la LaBible.app, puis le même chapitre et le même verset dans la première épître de Jean.",
+    "voix": "Essayez : cherchez Jean 3:16, puis le même passage dans la première épître de Jean.",
     "grand": "Jean 3:16",
     "sous_grand": "puis 1 Jean 3:16",
     "legende": "",
