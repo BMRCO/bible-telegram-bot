@@ -3,8 +3,10 @@ bible_audio.py
 ==============
 La Bible entiere lue a voix haute sur YouTube : un chapitre = une video.
 
-Voix Google Algieba, Henri en secours (la meme que la serie des Psaumes, voir psaume_meditation.py),
-musique douce sous la voix, texte du verset a l'ecran le temps de sa lecture.
+Voix HeyGen « LaBible.app Lecteur grave » depuis le 3 dec. 2026 (decision de BC :
+« vamos prosseguir a biblia com a voz do heygen ») ; les chapitres deja publies
+gardent leur voix. Sans cle HeyGen ou en panne : Henri (psaume_meditation.py),
+jamais deux voix dans une meme video. Musique douce sous la voix, texte du verset a l'ecran le temps de sa lecture.
 Deux lectures en parallele (decision de BC, 14 nov. 2026) : chaque jour 3
 chapitres de l'Ancien Testament (Genese, Exode...) et 2 du Nouveau (apres Marc,
 l'Apocalypse, puis Matthieu, Luc, Jean, Actes...). Les Psaumes sont exclus : la
@@ -337,6 +339,41 @@ def vignette_bible(livre, ch, rang, out):
 # ─────────────────────────────────────────────────────────────────────────────
 #  Video
 # ─────────────────────────────────────────────────────────────────────────────
+# Vitesse de la voix HeyGen pour la lecture suivie : proche du Henri a -8 %
+# (0.85 pour dormir, 0.95 pour les Shorts).
+HEYGEN_VITESSE_BIBLE = 0.92
+_SYNTHESE_HENRI = synthese
+
+
+def voix_heygen():
+    """Essai d'une phrase : si la voix HeyGen repond, tout le chapitre la prend.
+    Sinon (pas de cle, plus de credit, panne) : Henri pour tout le chapitre."""
+    global synthese
+    if os.environ.get("SANS_HEYGEN") == "1" or not os.environ.get("HEYGEN_API_KEY"):
+        print("🎙️  Voix : Henri")
+        return False
+    import compilation_audio as ca
+    ca.HEYGEN_VITESSE = HEYGEN_VITESSE_BIBLE
+    os.makedirs("narration", exist_ok=True)
+    try:
+        ca.synthese_heygen("L'Éternel est mon berger.", "narration/essai_voix")
+    except Exception as e:
+        signaler_echec("Voix HeyGen (Bible audio)", f"{e} : Henri pour ce chapitre")
+        print("🎙️  Voix : Henri")
+        return False
+    synthese = ca.synthese_heygen
+    print("🎙️  Voix : LaBible.app Lecteur grave (HeyGen)")
+    return True
+
+
+def voix_henri():
+    """Retour au Henri : la narration deja faite est jetee, pour une seule voix."""
+    global synthese
+    synthese = _SYNTHESE_HENRI
+    shutil.rmtree("narration", ignore_errors=True)
+    print("🎙️  Voix : Henri (chapitre refait)")
+
+
 def faire_video(livre, ch, versets, rang):
     """Rend la video du chapitre. Retourne (chemin_mp4, timeline)."""
     # Couleurs = celles de la vignette du livre (demande de BC, 5 nov. 2026).
@@ -800,8 +837,17 @@ def main():
         print(f"📖 {NOM_PISTE[piste]} : {pos + 1}/{len(liste)}")
     print(f"📖 {nom_affiche(livre)} {ch}")
 
+    heygen = voix_heygen()
     try:
-        video, tl = faire_video(livre, ch, par_chap[(livre, ch)], rang)
+        try:
+            video, tl = faire_video(livre, ch, par_chap[(livre, ch)], rang)
+        except Exception as e:
+            if not heygen:
+                raise
+            signaler_echec("Voix HeyGen (Bible audio)",
+                           f"{type(e).__name__} : {e} : chapitre refait avec Henri")
+            voix_henri()
+            video, tl = faire_video(livre, ch, par_chap[(livre, ch)], rang)
     except Exception as e:
         signaler_echec("Bible audio (vidéo)", f"{type(e).__name__} : {e}")
         finaliser("bible audio")
