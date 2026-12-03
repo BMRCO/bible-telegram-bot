@@ -366,7 +366,7 @@
    },
    {
     "titre": "Attention au chiffre",
-    "voix": "Attention au chiffre devant le nom : 1 Jean est un autre livre, la première lettre de Jean. Son verset 3:16 parle aussi de l'amour : « Nous avons connu l'amour, en ce qu'il a donné sa vie pour nous. »",
+    "voix": "Attention au chiffre devant le nom : 1 Jean est un autre livre, la première lettre de Jean. Son verset 3:16 n'est pas le même.",
     "verset": "1 Jean 3:16",
     "surligne": [
      "Nous avons connu l'amour"
