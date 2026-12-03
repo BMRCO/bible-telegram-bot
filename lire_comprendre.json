@@ -410,5 +410,86 @@
     "debut": 3
    }
   ]
+ },
+ {
+  "id": "apprendre-03-deux-testaments",
+  "serie": "APPRENDRE À LIRE LA BIBLE",
+  "prefixe": "apprendre",
+  "nom_serie": "Apprendre à lire la Bible",
+  "titre_court": "Ancien et Nouveau Testament ?",
+  "reference_finale": "Hébreux 1:1-14",
+  "musique": "013_Another_August.mp3",
+  "transition": 0.8,
+  "playlist": "apprendre_lire",
+  "registre": "apprendre_publies.json",
+  "segments": [
+   {
+    "titre": "Deux parties",
+    "voix": "Pourquoi la Bible a-t-elle deux parties, l'Ancien et le Nouveau Testament ?",
+    "grand": "Ancien et Nouveau Testament ?",
+    "legende": "",
+    "video": "assets/apprendre/ep03/rouleaux.mp4"
+   },
+   {
+    "titre": "66 livres",
+    "voix": "La Bible réunit soixante-six livres, écrits par des hommes, au fil des siècles.",
+    "grand": "66 livres",
+    "sous_grand": "écrits par des hommes",
+    "legende": "",
+    "video": "assets/apprendre/ep03/scribe.mp4"
+   },
+   {
+    "titre": "Inspirés de Dieu",
+    "voix": "Mais pas par leur seule volonté : « poussés par le Saint-Esprit », ils ont parlé de la part de Dieu.",
+    "verset": "2 Pierre 1:21",
+    "surligne": [
+     "poussés par le Saint-Esprit"
+    ],
+    "legende": "",
+    "video": "assets/apprendre/ep03/scribe.mp4",
+    "debut": 3
+   },
+   {
+    "titre": "Ancien Testament",
+    "voix": "Dans l'Ancien Testament, trente-neuf livres, Dieu a parlé par les prophètes, « à plusieurs reprises et de plusieurs manières ».",
+    "verset": "Hébreux 1:1",
+    "surligne": [
+     "par les prophètes"
+    ],
+    "legende": "",
+    "video": "assets/apprendre/ep03/prophete.mp4"
+   },
+   {
+    "titre": "Nouveau Testament",
+    "voix": "Dans le Nouveau, vingt-sept livres, il nous a parlé par le Fils.",
+    "verset": "Hébreux 1:2",
+    "surligne": [
+     "nous a parlé par le Fils"
+    ],
+    "legende": "",
+    "video": "assets/apprendre/ep01/chemin.mp4"
+   },
+   {
+    "titre": "Essayez",
+    "voix": "Essayez : ouvrez Hébreux, chapitre 1, et lisez les deux premiers versets.",
+    "grand": "Hébreux 1:1-2",
+    "sous_grand": "les deux premiers versets",
+    "legende": "",
+    "video": "assets/apprendre/ep03/app_hebreux1.png",
+    "zoom": 1.0
+   },
+   {
+    "titre": "Pour réfléchir",
+    "question": "Qu'est-ce que la Parole vient corriger en vous ?",
+    "voix": "Toute Écriture est inspirée de Dieu, et utile pour enseigner, pour convaincre, pour corriger. Pour réfléchir : qu'est-ce que la Parole vient corriger en vous ?",
+    "verset": "2 Timothée 3:16",
+    "surligne": [
+     "inspirée de Dieu"
+    ],
+    "legende": "",
+    "video": "assets/apprendre/ep03/rouleaux.mp4",
+    "debut": 3
+   }
+  ]
  }
 ]
