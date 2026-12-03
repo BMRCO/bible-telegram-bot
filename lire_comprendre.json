@@ -246,7 +246,7 @@
      "Quel est donc celui-ci"
     ],
     "legende": "",
-    "video": "assets/apprendre/ep01/barque.png",
+    "video": "assets/apprendre/ep01/barque.mp4",
     "zoom": 1.2
    },
    {
@@ -258,7 +258,7 @@
      "qui dites-vous que je suis ?"
     ],
     "legende": "",
-    "video": "assets/apprendre/ep01/chemin.png",
+    "video": "assets/apprendre/ep01/chemin.mp4",
     "zoom": 1.2
    },
    {
@@ -280,7 +280,7 @@
      "qui dites-vous que je suis ?"
     ],
     "legende": "",
-    "video": "assets/apprendre/ep01/chemin.png",
+    "video": "assets/apprendre/ep01/chemin.mp4",
     "zoom": 1.4
    }
   ]
