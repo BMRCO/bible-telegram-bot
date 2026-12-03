@@ -416,7 +416,7 @@
   "serie": "APPRENDRE À LIRE LA BIBLE",
   "prefixe": "apprendre",
   "nom_serie": "Apprendre à lire la Bible",
-  "titre_court": "Ancien et Nouveau Testament ?",
+  "titre_court": "Ancien et Nouveau Testament : quelle différence ?",
   "reference_finale": "Hébreux 1:1-14",
   "musique": "013_Another_August.mp3",
   "transition": 0.8,
@@ -424,50 +424,48 @@
   "registre": "apprendre_publies.json",
   "segments": [
    {
-    "titre": "Deux parties",
-    "voix": "Pourquoi la Bible a-t-elle deux parties, l'Ancien et le Nouveau Testament ?",
-    "grand": "Ancien et Nouveau Testament ?",
+    "titre": "La question",
+    "voix": "Quelle est la différence entre l'Ancien et le Nouveau Testament ?",
+    "grand": "Quelle différence ?",
+    "sous_grand": "Ancien et Nouveau Testament",
     "legende": "",
     "video": "assets/apprendre/ep03/rouleaux.mp4"
    },
    {
-    "titre": "66 livres",
-    "voix": "La Bible réunit soixante-six livres, écrits par des hommes, au fil des siècles.",
-    "grand": "66 livres",
-    "sous_grand": "écrits par des hommes",
-    "legende": "",
-    "video": "assets/apprendre/ep03/scribe.mp4"
-   },
-   {
-    "titre": "Inspirés de Dieu",
-    "voix": "Mais pas par leur seule volonté : « poussés par le Saint-Esprit », ils ont parlé de la part de Dieu.",
-    "verset": "2 Pierre 1:21",
-    "surligne": [
-     "poussés par le Saint-Esprit"
-    ],
-    "legende": "",
-    "video": "assets/apprendre/ep03/scribe.mp4",
-    "debut": 3
-   },
-   {
     "titre": "Ancien Testament",
-    "voix": "Dans l'Ancien Testament, trente-neuf livres, Dieu a parlé par les prophètes, « à plusieurs reprises et de plusieurs manières ».",
-    "verset": "Hébreux 1:1",
-    "surligne": [
-     "par les prophètes"
-    ],
+    "voix": "Dans l'Ancien Testament, trente-neuf livres, avant Jésus, Dieu a parlé par les prophètes.",
+    "grand": "39 livres",
+    "sous_grand": "l'Ancien Testament",
     "legende": "",
     "video": "assets/apprendre/ep03/prophete.mp4"
    },
    {
     "titre": "Nouveau Testament",
-    "voix": "Dans le Nouveau, vingt-sept livres, il nous a parlé par le Fils.",
-    "verset": "Hébreux 1:2",
+    "voix": "Dans le Nouveau Testament, vingt-sept livres, Dieu nous a parlé par son Fils.",
+    "grand": "27 livres",
+    "sous_grand": "le Nouveau Testament",
+    "legende": "",
+    "video": "assets/apprendre/ep01/chemin.mp4"
+   },
+   {
+    "titre": "Hébreux 1",
+    "voix": "C'est ce que dit l'épître aux Hébreux : « Après avoir autrefois, à plusieurs reprises et de plusieurs manières, parlé à nos pères par les prophètes, Dieu, dans ces derniers temps, nous a parlé par le Fils. »",
+    "verset": "Hébreux 1:1-2",
     "surligne": [
+     "par les prophètes",
      "nous a parlé par le Fils"
     ],
     "legende": "",
-    "video": "assets/apprendre/ep01/chemin.mp4"
+    "video": "assets/apprendre/ep03/prophete.mp4",
+    "debut": 3
+   },
+   {
+    "titre": "Une seule Parole",
+    "voix": "Soixante-six livres, une seule Parole : des hommes l'ont écrite, mais c'est Dieu qui l'a inspirée.",
+    "grand": "66 livres",
+    "sous_grand": "une seule Parole",
+    "legende": "",
+    "video": "assets/apprendre/ep03/scribe.mp4"
    },
    {
     "titre": "Essayez",

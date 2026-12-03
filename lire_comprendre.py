@@ -66,17 +66,26 @@ _BIBLE = None
 
 
 def verset(ref):
-    """« Psaumes 23:4 » -> texte LSG 1910 mis en forme par clean_text."""
+    """« Psaumes 23:4 » ou « Hébreux 1:1-2 » -> texte LSG 1910 mis en forme par
+    clean_text. Plusieurs versets : textes bruts mis bout a bout, puis une seule
+    mise en forme (comme FORCE_REF dans bot.py), pour que la phrase reste entiere."""
     global _BIBLE
     if _BIBLE is None:
         _BIBLE = json.load(open("bible/lsg1910.json", encoding="utf-8"))["verses"]
-    m = re.match(r"^(.+?) (\d+):(\d+)$", ref)
-    livre, ch, v = m.group(1), int(m.group(2)), int(m.group(3))
+    m = re.match(r"^(.+?) (\d+):(\d+)(?:-(\d+))?$", ref)
+    if not m:
+        raise ValueError(f"reference illisible : {ref}")
+    livre, ch, v1 = m.group(1), int(m.group(2)), int(m.group(3))
+    v2 = int(m.group(4)) if m.group(4) else v1
     livre = BOOK_NAME_MAP.get(livre, livre)
-    for x in _BIBLE:
-        if x["book_name"] == livre and x["chapter"] == ch and x["verse"] == v:
-            return clean_text(strip_rubric(x["text"]))
-    raise ValueError(f"verset introuvable : {ref}")
+    morceaux = []
+    for v in range(v1, v2 + 1):
+        x = next((x for x in _BIBLE if x["book_name"] == livre and x["chapter"] == ch
+                  and x["verse"] == v), None)
+        if x is None:
+            raise ValueError(f"verset introuvable : {livre} {ch}:{v}")
+        morceaux.append(x["text"])
+    return clean_text(strip_rubric(" ".join(morceaux)))
 
 
 def extrait_exact(texte, extrait):
