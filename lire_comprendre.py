@@ -535,6 +535,19 @@ def publier_episode(ep, video):
 
 def main():
     eps = json.load(open(EPISODES, encoding="utf-8"))
+    if len(sys.argv) > 2 and sys.argv[1] == "--suivant":
+        # Creneau quotidien d'une serie (ex. apprendre.yml a 13:15) : premier
+        # episode de la serie approuve par BC (« approuve »: true) et pas encore
+        # publie. N'affiche rien s'il n'y en a pas : le creneau passe son tour.
+        for e in eps:
+            if e.get("prefixe", "lire") != sys.argv[2] or not e.get("approuve"):
+                continue
+            registre = e.get("registre", "lire_publies.json")
+            publies = json.load(open(registre)) if os.path.exists(registre) else {}
+            if e["id"] not in publies:
+                print(e["id"])
+                return
+        return
     if len(sys.argv) > 3 and sys.argv[1] == "--publier":
         ep = next(e for e in eps if e["id"] == sys.argv[2])
         publier_episode(ep, sys.argv[3])
