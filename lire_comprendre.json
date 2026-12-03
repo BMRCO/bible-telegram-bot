@@ -310,6 +310,19 @@
   "transition": 0.8,
   "playlist": "apprendre_lire",
   "registre": "apprendre_publies.json",
+  "publication": {
+   "titre_youtube": "Que veut dire « Jean 3:16 » ? | Apprendre à lire la Bible | Bible LSG 1910",
+   "texte": "Jean 3:16 : le livre, le chapitre, le verset. Une référence se lit en trois parties.\n\n« Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle. »\n\nAttention au chiffre devant le nom : 1 Jean est un autre livre. Cherchez les deux, et comparez.",
+   "hashtags": "#ApprendreALireLaBible #Jean316 #Bible #ParoleDeDieu #LouisSegond",
+   "tags": [
+    "Apprendre à lire la Bible",
+    "Jean 3:16",
+    "lire une référence biblique",
+    "chapitre et verset",
+    "1 Jean 3:16"
+   ]
+  },
+  "approuve": true,
   "segments": [
    {
     "titre": "Une référence",
