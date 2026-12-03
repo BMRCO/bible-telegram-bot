@@ -39,6 +39,7 @@ PLAYLISTS = {
     # (playlists creees par scripts/organiser_playlists.py)
     "lire_comprendre": "\U0001f4d6 Lire et comprendre la Bible",
     "parabole_narree": "✝️ Les paraboles de Jésus",
+    "apprendre_lire": "\U0001f9ed Apprendre à lire la Bible",
 }
 
 # Serie « Versets bibliques » : thematic_meditation.py, cle = theme_key.

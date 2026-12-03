@@ -34,6 +34,11 @@ SERIES_COURTES = [
      "Les paraboles de Jésus lues à voix haute dans le texte de la Bible Louis "
      "Segond 1910 (domaine public), sans commentaire ajouté. Le texte complet est "
      "accessible gratuitement, hors ligne et sans publicité sur LaBible.app."),
+    ("\U0001f9ed Apprendre à lire la Bible", "apprendre_publies.json",
+     "Des repères simples pour lire la Bible soi-même : par où commencer, comment "
+     "lire un passage, quelle question lui poser. Texte de la Bible Louis Segond "
+     "1910 (domaine public). La Bible complète est accessible gratuitement, hors "
+     "ligne et sans publicité sur LaBible.app."),
 ]
 DESC_PSAUMES = (
     "Les 150 Psaumes lus à voix haute, en entier, dans le texte de la Bible "

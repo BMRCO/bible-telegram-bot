@@ -196,6 +196,20 @@
   "musique": "013_Another_August.mp3",
   "transition": 0.8,
   "titre_youtube": "Par où commencer quand on n'a jamais lu la Bible ?",
+  "playlist": "apprendre_lire",
+  "registre": "apprendre_publies.json",
+  "publication": {
+   "titre_youtube": "Par où commencer à lire la Bible ? | Évangile de Marc | Bible LSG 1910",
+   "texte": "Par où commencer ? Par l'Évangile de Marc : seize chapitres courts, et une question qui revient d'un bout à l'autre.\n\nLes foules s'étonnent. Dans la barque, les disciples se demandent : « Quel est donc celui-ci ? » Puis Jésus se tourne vers eux : « Et vous, qui dites-vous que je suis ? »\n\nLisez un chapitre par jour. Cette question vous est aussi adressée.",
+   "hashtags": "#ApprendreALireLaBible #Marc #Bible #ParoleDeDieu #LouisSegond",
+   "tags": [
+    "Apprendre à lire la Bible",
+    "par où commencer la Bible",
+    "Évangile de Marc",
+    "qui dites-vous que je suis",
+    "lire la Bible"
+   ]
+  },
   "segments": [
    {
     "titre": "Jamais lu la Bible ?",
