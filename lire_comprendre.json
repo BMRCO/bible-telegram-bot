@@ -356,10 +356,10 @@
     "video": "assets/apprendre/ep02/nicodeme.mp4"
    },
    {
-    "titre": "Un repère ajouté plus tard",
-    "voix": "Ces numéros ne viennent pas des auteurs de la Bible. Les chapitres ont été fixés au treizième siècle, et les versets du Nouveau Testament en 1551, par un imprimeur parisien, Robert Estienne.",
-    "grand": "1551",
-    "sous_grand": "les versets du Nouveau Testament",
+    "titre": "Un repère",
+    "voix": "Ces numéros ont été ajoutés bien plus tard, pour retrouver facilement un passage.",
+    "grand": "Un repère",
+    "sous_grand": "pour retrouver un passage",
     "legende": "",
     "video": "assets/apprendre/ep02/rouleau.mp4",
     "debut": 4
