@@ -298,5 +298,93 @@
     "zoom": 1.4
    }
   ]
+ },
+ {
+  "id": "apprendre-02-jean-3-16",
+  "serie": "APPRENDRE À LIRE LA BIBLE",
+  "prefixe": "apprendre",
+  "nom_serie": "Apprendre à lire la Bible",
+  "titre_court": "Que veut dire « Jean 3:16 » ?",
+  "reference_finale": "Jean 3:1-36",
+  "musique": "013_Another_August.mp3",
+  "transition": 0.8,
+  "playlist": "apprendre_lire",
+  "registre": "apprendre_publies.json",
+  "segments": [
+   {
+    "titre": "Une référence",
+    "voix": "Jean 3:16. Vous avez sûrement déjà vu cette référence. Elle se lit en trois parties.",
+    "grand": "Jean 3:16",
+    "legende": "",
+    "video": "assets/apprendre/ep02/rouleau.mp4"
+   },
+   {
+    "titre": "Le livre",
+    "voix": "Jean, c'est le livre : l'Évangile selon Jean, le quatrième livre du Nouveau Testament.",
+    "grand": "Jean",
+    "sous_grand": "le livre",
+    "legende": "",
+    "video": "assets/apprendre/ep02/rouleau.mp4",
+    "debut": 2
+   },
+   {
+    "titre": "Le chapitre",
+    "voix": "3, c'est le chapitre. L'Évangile selon Jean en compte vingt et un.",
+    "grand": "3",
+    "sous_grand": "le chapitre",
+    "legende": "",
+    "video": "assets/apprendre/ep02/app_jean3.png",
+    "zoom": 1.0
+   },
+   {
+    "titre": "Le verset",
+    "voix": "16, c'est le verset : le seizième verset de ce chapitre.",
+    "grand": "16",
+    "sous_grand": "le verset",
+    "legende": "",
+    "video": "assets/apprendre/ep02/app_jean3_v16.png",
+    "zoom": 1.0
+   },
+   {
+    "titre": "Jean 3:16",
+    "voix": "Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle.",
+    "verset": "Jean 3:16",
+    "surligne": [
+     "qu'il a donné son Fils unique"
+    ],
+    "legende": "",
+    "video": "assets/apprendre/ep02/nicodeme.mp4"
+   },
+   {
+    "titre": "Un repère ajouté plus tard",
+    "voix": "Ces numéros ne viennent pas des auteurs de la Bible. Les chapitres ont été fixés au treizième siècle, et les versets du Nouveau Testament en 1551, par un imprimeur parisien, Robert Estienne.",
+    "grand": "1551",
+    "sous_grand": "les versets du Nouveau Testament",
+    "legende": "",
+    "video": "assets/apprendre/ep02/rouleau.mp4",
+    "debut": 4
+   },
+   {
+    "titre": "Essayez",
+    "voix": "Lisez tout le chapitre 3. Ce verset fait partie d'une conversation de Jésus avec Nicodème, venu le voir de nuit.",
+    "grand": "Lisez Jean 3",
+    "sous_grand": "en entier",
+    "legende": "",
+    "video": "assets/apprendre/ep02/app_jean3.png",
+    "zoom": 1.0
+   },
+   {
+    "titre": "Pour réfléchir",
+    "question": "Selon ce verset, qu'est-ce que Dieu a donné, et pour qui ?",
+    "voix": "Pour réfléchir : selon ce verset, qu'est-ce que Dieu a donné, et pour qui ?",
+    "verset": "Jean 3:16",
+    "surligne": [
+     "qu'il a donné son Fils unique"
+    ],
+    "legende": "",
+    "video": "assets/apprendre/ep02/nicodeme.mp4",
+    "debut": 3
+   }
+  ]
  }
 ]

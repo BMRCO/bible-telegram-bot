@@ -3,7 +3,8 @@
 
 Lit captures_a_faire.json :
   { "assets/.../app.png": {"url": "https://labible.app/lsg/marc/1",
-                           "fond": "assets/.../image.png"} }
+                           "fond": "assets/.../image.png",
+                           "verset": 16} }      (verset : facultatif)
 Ouvre la page dans Chromium (format telephone), la pose dans un cadre de
 telephone au centre d'une image 1080 x 1000 (le fond flou et assombri),
 puis supprime la liste."""
@@ -28,6 +29,18 @@ with sync_playwright() as p:
             url += ".html"
         page.goto(url, wait_until="load", timeout=60000)
         page.wait_for_timeout(3000)
+        if c.get("verset"):
+            # « verset »: N -> le verset N au centre de l'ecran, legerement surligne
+            # (comme une selection), pour montrer ou il se trouve dans le chapitre
+            page.evaluate("""n => {
+                const v = [...document.querySelectorAll('p.verse')].find(
+                    p => (p.querySelector('.vnum') || {}).textContent === String(n));
+                if (!v) return;
+                v.scrollIntoView({block: 'center'});
+                v.style.background = 'rgba(214, 178, 106, 0.28)';
+                v.style.borderRadius = '6px';
+            }""", int(c["verset"]))
+            page.wait_for_timeout(800)
         brut = chemin + ".brut.png"
         page.screenshot(path=brut)
         page.close()
