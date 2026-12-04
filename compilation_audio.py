@@ -171,6 +171,12 @@ NATURE_VIDEOS = {
     "aube-montagnes": "https://cdn.pixabay.com/video/2017/01/07/7127-336300875_large.mp4",
     "aube-foret": "https://cdn.pixabay.com/video/2023/11/19/189813-887078786_large.mp4",
     "aube-brouillard": "https://cdn.pixabay.com/video/2025/02/23/260397_large.mp4",
+    # Soir et nuit pour les prieres du soir (4 dec. 2026, a confirmer par BC)
+    "soir-ciel": "https://cdn.pixabay.com/video/2024/01/29/198475-907576412_large.mp4",
+    "nuit-lac-lune": "https://cdn.pixabay.com/video/2025/08/07/295982_large.mp4",
+    "soir-lac-arbres": "https://cdn.pixabay.com/video/2018/04/24/15779-266806346_large.mp4",
+    "soir-reflet": "https://cdn.pixabay.com/video/2022/11/02/137444-766326317_large.mp4",
+    "soir-nuages": "https://cdn.pixabay.com/video/2024/03/13/204006-923133925_large.mp4",
 }
 
 # Sons de la nature sous la voix (BC, 4 dec. 2026 : « fundos com barulhos da manhã »,

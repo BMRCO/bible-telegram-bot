@@ -492,6 +492,58 @@
   "voile": 95
  },
  {
+  "id": "priere-soir",
+  "titre": "Prière du soir",
+  "sous_titre": "Les prières de la Bible pour finir la journée",
+  "passages": [
+   "plage:Psaume 141|Psaumes 141:2",
+   "plage:Psaume 4|Psaumes 4:6-8",
+   "plage:Psaume 63|Psaumes 63:6-7",
+   "plage:Psaume 42|Psaumes 42:8",
+   "plage:Psaume 16|Psaumes 16:7-8",
+   "plage:Psaume 139|Psaumes 139:11-12",
+   "plage:Psaume 3|Psaumes 3:5",
+   "plage:Psaume 91|Psaumes 91:1-2",
+   "plage:Psaume 31|Psaumes 31:5",
+   "plage:Psaume 134|Psaumes 134:3",
+   "plage:La bénédiction|2 Corinthiens 13:14"
+  ],
+  "debit": "-12%",
+  "avant": 0.9,
+  "apres": 2.6,
+  "lecture_posee": true,
+  "prieres": true,
+  "nature": [
+   "nuit-lac-lune",
+   "soir-reflet",
+   "soir-nuages",
+   "soir-ciel"
+  ],
+  "voile": 135,
+  "ambiance": [
+   "grillons",
+   "riviere"
+  ],
+  "volume_musique": 0.08,
+  "titre_youtube": "Prière du soir 🌙 | Psaumes et prières de la Bible | Bible Louis Segond 1910",
+  "miniature_lignes": [
+   "Prière du soir",
+   "les prières de la Bible",
+   "{duree}"
+  ],
+  "description_intro": "Finissez la journée avec les prières de la Bible : des Psaumes du soir et de la nuit, lus tels qu'ils sont écrits dans la Bible Louis Segond 1910.",
+  "description_verset": "Psaumes 4:8",
+  "hashtags": "#PrièreDuSoir #Prière #Psaumes #Bible #LouisSegond #ParoleDeDieu #LaBibleApp",
+  "tags": [
+   "prière du soir",
+   "prière",
+   "psaumes du soir",
+   "prière avant de dormir",
+   "prière biblique"
+  ],
+  "voix": "heygen"
+ },
+ {
   "id": "paix",
   "titre": "Versets de paix",
   "sous_titre": "La paix que donne la Parole",
