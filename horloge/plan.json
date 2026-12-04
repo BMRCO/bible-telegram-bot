@@ -8,6 +8,12 @@
  "05:30": [
   {
    "workflow": "meditation.yml"
+  },
+  {
+   "workflow": "priere_short.yml",
+   "inputs": {
+    "moment": "matin"
+   }
   }
  ],
  "05:45": [
@@ -125,6 +131,12 @@
    "workflow": "bible_audio.yml",
    "inputs": {
     "testament": "nt"
+   }
+  },
+  {
+   "workflow": "priere_short.yml",
+   "inputs": {
+    "moment": "soir"
    }
   }
  ]
