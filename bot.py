@@ -3059,6 +3059,16 @@ def verset_force(reference):
     return texte, ref, CATEGORIES[cat_name], cat_name
 
 
+def telegram_du_creneau():
+    """Le verset du soir (publish.yml, creneau=soir) ne va plus sur Telegram :
+    BC (4 dec. 2026) veut 4 messages par jour sur le canal (verset du matin,
+    quiz, Apprendre a lire la Bible, priere du soir). Les autres reseaux gardent tout."""
+    if os.environ.get("CRENEAU", "").strip() == "soir":
+        print("ℹ️  Telegram : pas de verset du soir (4 messages par jour)")
+        return False
+    return True
+
+
 def pick_verse(progress):
     hour_utc = datetime.datetime.utcnow().hour
     if FORCE_REF:
@@ -3485,7 +3495,8 @@ def main():
     img = make_image(text, ref, cat_name)
     chapter_url = parse_ref_to_chapter_url(ref)
     caption = telegram_caption(ref, text, cat, cat_name, chapter_url)
-    publier("Telegram", send_photo, img, caption, ref)
+    if telegram_du_creneau():
+        publier("Telegram", send_photo, img, caption, ref)
     publier("Facebook", post_to_facebook, img, ref, text, cat, cat_name)
     # Instagram : toujours un reel — les images fixes n'ont quasiment aucune portée sur IG,
     # alors que les reels sont distribués bien plus largement.
@@ -3532,7 +3543,8 @@ def main_reel():
     video = make_reel_video(text, ref, progress, cat_name)
     chapter_url = parse_ref_to_chapter_url(ref)
     caption = telegram_caption(ref, text, cat, cat_name, chapter_url)
-    publier("Telegram", send_video, video, caption, ref)
+    if telegram_du_creneau():
+        publier("Telegram", send_video, video, caption, ref)
     publier("Facebook reel", post_reel_to_facebook, video, ref, text, cat, cat_name)
     publier("Instagram reel", post_reel_to_instagram, video, ref, text, cat, cat_name)
     publier("YouTube", post_to_youtube, video, ref, text, cat, cat_name, hour_utc)

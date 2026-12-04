@@ -340,7 +340,8 @@ def publier_autres_reseaux(video, ref, texte, livre, ch):
     # on la remplace, pour ce passage, par celle de la serie.
     bot.social_caption = lambda r, t, c, cn, url=None, reseau="fb": legende(ref, texte, chapitre, reseau)
     cat = {"emoji": "⏳", "tag": "#DerniersTemps"}
-    publier("Telegram", bot.send_video, video, legende_telegram(ref, texte, chapitre), ref)
+    # Plus de Telegram pour cette serie (BC, 4 dec. 2026 : 4 messages par jour sur le
+    # canal) ; YouTube, Facebook, Instagram et Threads gardent tout.
     publier("Facebook reel", bot.post_reel_to_facebook, video, ref, texte, cat, "prophetie", chapitre)
     publier("Instagram reel", bot.post_reel_to_instagram, video, ref, texte, cat, "prophetie", chapitre)
     publier("Threads reel", bot.post_reel_to_threads, video, ref, texte, cat, "prophetie", chapitre)

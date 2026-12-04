@@ -184,6 +184,8 @@ jobs:
           BOT_CATEGORY: ${{ steps.schedule.outputs.category }}
           ONLY_PLATFORM: ${{ inputs.platform }}
           PUB_MODE: ${{ steps.schedule.outputs.mode }}
+          # creneau du soir : pas de Telegram (BC, 4 dec. 2026 : 4 messages par jour)
+          CRENEAU: ${{ inputs.creneau }}
         run: |
           MODE="$PUB_MODE"
           if [ "$MODE" = "reel" ]; then
