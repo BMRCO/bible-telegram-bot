@@ -1,9 +1,10 @@
-name: Paraboles narrees (Short du jour)
+name: Paraboles narrees (Short du samedi)
 
-# Une parabole par jour, a la place des astuces (BC, 2 dec. 2026).
+# Une parabole chaque samedi (BC, 4 dec. 2026 : « ao sábado »), 16:00 UTC.
 # Declenche par l'horloge Cloudflare (horloge/plan.json) ou a la main.
-# Rend la parabole suivante (paraboles_narrees.json), la publie sur YouTube,
-# Facebook, Instagram, Threads et Telegram, puis enregistre la progression.
+# Publie la parabole suivante (progress_paraboles_narrees.json) seulement si
+# BC a approuve sa video : parabole_<id>.mp4 sur la branche videos-approuvees
+# (jamais refaite ici). Sinon le creneau passe son tour sans erreur.
 
 on:
   workflow_dispatch:
@@ -62,7 +63,15 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
-        run: python parabole_narree.py --publier-suivante
+        run: |
+          EP=$(python3 -c "import json,os; d=json.load(open('paraboles_narrees.json',encoding='utf-8')); i=json.load(open('progress_paraboles_narrees.json')).get('i',0) if os.path.exists('progress_paraboles_narrees.json') else 0; print(d[i]['id'] if i < len(d) else '')")
+          [ -n "$EP" ] || { echo "Toutes les paraboles sont publiees"; exit 0; }
+          git fetch -q origin videos-approuvees || true
+          if ! git show "origin/videos-approuvees:parabole_${EP}.mp4" > approuvee.mp4 2>/dev/null; then
+            echo "::notice::Parabole ${EP} pas encore approuvee : le creneau passe son tour"
+            exit 0
+          fi
+          python parabole_narree.py --publier "$EP" approuvee.mp4
 
       - name: Commit progress
         if: ${{ !cancelled() }}

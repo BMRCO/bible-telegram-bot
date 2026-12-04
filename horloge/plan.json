@@ -91,6 +91,14 @@
    }
   }
  ],
+ "16:00": [
+  {
+   "workflow": "paraboles_narrees.yml",
+   "jours": [
+    6
+   ]
+  }
+ ],
  "16:45": [
   {
    "workflow": "horloge_v2.yml"
