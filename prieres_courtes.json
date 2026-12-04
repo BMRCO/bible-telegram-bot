@@ -1,5 +1,5 @@
 {
- "_regle": "Prieres de la Bible seulement (BC, 4 dec. 2026 : « prières só com a leitura da Bíblia. Não nossas. »). Chaque reference est lue telle qu'elle est dans la LSG 1910 ; rien n'est ajoute. Aucune priere ne se repete (BC, 4 dec. : « a oração não deve repetir ») : ni d'une liste a l'autre, ni avec les longues prieres ; une liste finie ne recommence pas, il faut l'allonger.",
+ "_regle": "Prieres de la Bible seulement (BC, 4 dec. 2026 : « prières só com a leitura da Bíblia. Não nossas. »). Chaque reference est lue telle qu'elle est dans la LSG 1910 ; rien n'est ajoute. Une meme liste ne repete jamais une priere et ne recommence pas a la fin (BC : « a oração não deve repetir ») ; un meme verset peut servir a plusieurs themes (BC : « não têm problema »), mais toujours en verifiant le contexte du passage (BC : « tem que ver sempre o contexto »).",
  "matin": [
   "Psaumes 88:13",
   "Psaumes 119:147",
@@ -52,7 +52,9 @@
  "themes": {
   "protection": [
    "Psaumes 16:1",
+   "Psaumes 91:1-2",
    "Psaumes 91:9-11",
+   "Psaumes 121:7-8",
    "Psaumes 140:1",
    "Psaumes 25:20",
    "Psaumes 140:4",
@@ -76,7 +78,9 @@
   ],
   "paix": [
    "Psaumes 131:2",
+   "Psaumes 4:8",
    "Ésaïe 26:3",
+   "Nombres 6:24-26",
    "Psaumes 85:8",
    "Psaumes 122:6-8",
    "2 Thessaloniciens 3:16",
@@ -84,6 +88,7 @@
   ],
   "louange": [
    "Psaumes 146:2",
+   "Psaumes 103:1-5",
    "Psaumes 86:12",
    "Psaumes 9:2-3",
    "Psaumes 104:1",
