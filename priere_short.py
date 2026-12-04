@@ -78,7 +78,7 @@ def charger(chemin, defaut):
     return json.load(open(chemin, encoding="utf-8")) if os.path.exists(chemin) else defaut
 
 
-def calque(m, ref, texte):
+def calque(m, ref, texte, debut=True, fin=True):
     """Voile, « PRIÈRE DU MATIN » en haut, la priere au centre, la reference et
     LaBible.app dessous. Rien dans les 380 px du bas ni dans les 150 px de droite."""
     im = Image.new("RGBA", (W, H), (0, 0, 0, m["voile"]))
@@ -94,7 +94,8 @@ def calque(m, ref, texte):
     # jamais une ligne (affichage seulement, le texte LSG ne change pas)
     import re
     # (« ¤ » colle les mots pendant la coupe : split() coupe aussi les insecables)
-    affiche = re.sub(r"\s([;:!?»])", "¤\\1", f"« {texte} »").replace("« ", "«¤")
+    entoure = ("« " if debut else "") + texte + (" »" if fin else "")
+    affiche = re.sub(r"\s([;:!?»…])", "¤\\1", entoure).replace("« ", "«¤")
     for taille in range(84, 38, -2):
         f = lc.police(lc.SERIF, taille)
         lignes = [l.replace("¤", " ") for l in lc.lignes_simples(d, affiche, f, larg)]
@@ -124,6 +125,24 @@ def telecharger(url, chemin):
     return chemin
 
 
+def pages(texte, maxi=230):
+    """Decoupe la priere (texte LSG deja mis en forme) en pages lisibles d'un
+    coup, aux fins de phrase ou de membre de phrase ; chaque page est lue a part,
+    pour que l'ecran suive exactement la voix."""
+    import re
+    morceaux = re.split(r"(?<=[.!?;:])\s+", texte.strip())
+    out, cur = [], ""
+    for mo in morceaux:
+        if cur and len(cur) + 1 + len(mo) > maxi:
+            out.append(cur)
+            cur = mo
+        else:
+            cur = f"{cur} {mo}".strip()
+    if cur:
+        out.append(cur)
+    return out
+
+
 def produire(moment, rang, ref, m=None):
     m = m or MOMENTS[moment]
     dossier = os.path.join("travail_prieres", f"{moment}_{rang}")
@@ -131,32 +150,54 @@ def produire(moment, rang, ref, m=None):
     texte = lc.verset(ref)                       # LSG 1910, mis en forme par clean_text
     lc.choisir_voix(dossier)
     ca.HEYGEN_VITESSE = 0.85                     # une priere se dit lentement
-    sig = lc.voix(texte, os.path.join(dossier, "voix"))
+    avant, entre, apres = 1.5, 0.6, 3.5
+    morceaux = pages(texte)
+    import numpy as np
+    sons, debuts, t = [], [], avant
+    for k, page in enumerate(morceaux):
+        sig = lc.voix(page, os.path.join(dossier, f"voix_{k}"))
+        debuts.append(t)
+        sons.append(sig)
+        t += len(sig) / lc.pm.SR + entre
+    silence = np.zeros(int(lc.pm.SR * entre), dtype=np.float32)
+    voix = np.concatenate([x for sig in sons for x in (sig, silence)])
     wav = os.path.join(dossier, "voix.wav")
-    lc.ecrire_wav(sig, wav)
-    avant, apres = 1.5, 3.5
-    total = avant + len(sig) / lc.pm.SR + apres
+    lc.ecrire_wav(voix, wav)
+    total = avant + len(voix) / lc.pm.SR + apres
+    if total > 88:                               # Facebook refuse les reels de plus de 90 s
+        raise ValueError(f"{ref} : {total:.0f} s, trop long pour un Short (video longue)")
 
     cle = m["fonds"][rang % len(m["fonds"])]
     fond = telecharger(ca.NATURE_VIDEOS[cle], os.path.join(dossier, "fond.mp4"))
-    png = os.path.join(dossier, "calque.png")
-    calque(m, ref, texte).save(png)
+    pngs = []
+    for k, page in enumerate(morceaux):
+        png = os.path.join(dossier, f"calque_{k}.png")
+        # derniere page : la reference ; avant : la reference avec « … » de suite
+        calque(m, ref, page, debut=(k == 0), fin=(k == len(morceaux) - 1)).save(png)
+        pngs.append(png)
     musique = lc.musique({"musique": "013_Another_August.mp3", "volume_musique": 0.10},
                          dossier, total)
-    sons = ca.ambiances(m["ambiance"], dossier)
+    sons_nature = ca.ambiances(m["ambiance"], dossier)
 
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-nostdin",
-           "-stream_loop", "-1", "-i", fond, "-i", png, "-i", wav]
-    fc = (f"[0:v]scale=-2:{H},crop={W}:{H},setsar=1,fps=30,trim=duration={total:.3f}[bg];"
-          f"[bg][1:v]overlay=0:0,fade=t=in:d=1,fade=t=out:st={total - 1.2:.3f}:d=1.2[v];"
-          f"[2:a]aformat=sample_rates=48000:channel_layouts=stereo,"
-          f"adelay={int(avant * 1000)}:all=1,apad=whole_dur={total:.3f}[voix]")
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-nostdin", "-stream_loop", "-1", "-i", fond]
+    for png in pngs:
+        cmd += ["-i", png]
+    cmd += ["-i", wav]
+    iw = 1 + len(pngs)
+    fc = f"[0:v]scale=-2:{H},crop={W}:{H},setsar=1,fps=30,trim=duration={total:.3f}[v0]"
+    for k in range(len(pngs)):
+        de = 0 if k == 0 else debuts[k] - entre / 2
+        a = total if k == len(pngs) - 1 else debuts[k + 1] - entre / 2
+        fc += f";[v{k}][{k + 1}:v]overlay=0:0:enable='between(t,{de:.3f},{a:.3f})'[v{k + 1}]"
+    fc += (f";[v{len(pngs)}]fade=t=in:d=1,fade=t=out:st={total - 1.2:.3f}:d=1.2[v]"
+           f";[{iw}:a]aformat=sample_rates=48000:channel_layouts=stereo,"
+           f"adelay={int(avant * 1000)}:all=1,apad=whole_dur={total:.3f}[voix]")
     mix = ["[voix]"]
     if musique:
         cmd += ["-i", musique]
         fc += f";[{cmd.count('-i') - 1}:a]anull[mus]"
         mix.append("[mus]")
-    for k, (f, filtre) in enumerate(sons):
+    for k, (f, filtre) in enumerate(sons_nature):
         cmd += ["-stream_loop", "-1", "-i", f]
         fc += (f";[{cmd.count('-i') - 1}:a]aformat=sample_rates=48000:channel_layouts=stereo,"
                f"{filtre},atrim=duration={total:.3f},"
@@ -169,7 +210,7 @@ def produire(moment, rang, ref, m=None):
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", sortie]
     subprocess.run(cmd, check=True)
-    print(f"✅ {sortie} ({total:.1f} s, fond {cle})")
+    print(f"✅ {sortie} ({total:.1f} s, {len(morceaux)} page(s), fond {cle})")
     return sortie, texte
 
 

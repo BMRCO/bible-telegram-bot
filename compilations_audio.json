@@ -543,6 +543,55 @@
   "voix": "heygen"
  },
  {
+  "id": "priere-protection",
+  "titre": "Prière de protection",
+  "sous_titre": "Les prières de la Bible pour demander la protection de Dieu",
+  "passages": [
+   "plage:Psaume 91|Psaumes 91:1-16",
+   "plage:Psaume 121|Psaumes 121:1-8",
+   "plage:Psaume 27|Psaumes 27:1-14",
+   "plage:Psaume 3|Psaumes 3:3-8",
+   "plage:Psaume 17|Psaumes 17:6-9",
+   "plage:Psaume 61|Psaumes 61:2-5",
+   "plage:Psaume 18|Psaumes 18:2-7",
+   "plage:Psaume 16|Psaumes 16:1"
+  ],
+  "debit": "-10%",
+  "avant": 0.9,
+  "apres": 2.4,
+  "lecture_posee": true,
+  "prieres": true,
+  "nature": [
+   "aube-montagnes",
+   "aube-nuages",
+   "soir-reflet",
+   "aube-brouillard"
+  ],
+  "voile": 110,
+  "ambiance": [
+   "oiseaux-vent",
+   "riviere"
+  ],
+  "volume_musique": 0.08,
+  "titre_youtube": "Prière de protection 🛡️ | Psaume 91 et prières de la Bible | Bible Louis Segond 1910",
+  "miniature_lignes": [
+   "Prière de protection",
+   "Psaume 91 et prières de la Bible",
+   "{duree}"
+  ],
+  "description_intro": "Les prières de protection de la Bible : le Psaume 91, le Psaume 121, le Psaume 27 et les cris de confiance de David, lus tels qu'ils sont écrits dans la Bible Louis Segond 1910.",
+  "description_verset": "Psaumes 91:2",
+  "hashtags": "#PrièreDeProtection #Psaume91 #Prière #Bible #LouisSegond #ParoleDeDieu #LaBibleApp",
+  "tags": [
+   "prière de protection",
+   "psaume 91",
+   "psaume 121",
+   "psaume 27",
+   "prière biblique"
+  ],
+  "voix": "heygen"
+ },
+ {
   "id": "paix",
   "titre": "Versets de paix",
   "sous_titre": "La paix que donne la Parole",
