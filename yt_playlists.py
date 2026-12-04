@@ -40,6 +40,7 @@ PLAYLISTS = {
     "lire_comprendre": "\U0001f4d6 Lire et comprendre la Bible",
     "parabole_narree": "✝️ Les paraboles de Jésus",
     "apprendre_lire": "\U0001f9ed Apprendre à lire la Bible",
+    "prieres": "🙏 Prières de la Bible | Louis Segond 1910",
 }
 
 # Serie « Versets bibliques » : thematic_meditation.py, cle = theme_key.
