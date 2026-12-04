@@ -34,6 +34,10 @@ SERIES_COURTES = [
      "Les paraboles de Jésus lues à voix haute dans le texte de la Bible Louis "
      "Segond 1910 (domaine public), sans commentaire ajouté. Le texte complet est "
      "accessible gratuitement, hors ligne et sans publicité sur LaBible.app."),
+    ("🙏 Prières de la Bible | Louis Segond 1910", "prieres_courtes_publies.json",
+     "Les prières de la Bible, lues telles qu'elles sont écrites dans la Bible Louis "
+     "Segond 1910 : Psaumes, Notre Père, bénédictions. LaBible.app, gratuite et sans "
+     "publicité : https://labible.app"),
     ("\U0001f9ed Apprendre à lire la Bible", "apprendre_publies.json",
      "Des repères simples pour lire la Bible soi-même : par où commencer, comment "
      "lire un passage, quelle question lui poser. Texte de la Bible Louis Segond "
