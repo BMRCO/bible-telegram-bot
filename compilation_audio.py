@@ -163,7 +163,43 @@ NATURE_VIDEOS = {
     "foret-rayons": "https://cdn.pixabay.com/video/2025/10/20/311049_large.mp4",
     "foret-brume": "https://cdn.pixabay.com/video/2026/10/14/382582_large.mp4",
     "brume-matin": "https://cdn.pixabay.com/video/2022/10/23/136182-764387455_large.mp4",
+    # Levers du soleil pour les prieres du matin (choisis par BC le 4 dec. 2026,
+    # sans construction ni personne : planches n.os 2, 3, 4, 5, 9)
+    "aube-nuages": "https://cdn.pixabay.com/video/2025/07/06/289855_large.mp4",
+    "aube-plage": "https://cdn.pixabay.com/video/2024/02/02/199001-909564581_large.mp4",
+    "aube-montagnes": "https://cdn.pixabay.com/video/2017/01/07/7127-336300875_large.mp4",
+    "aube-foret": "https://cdn.pixabay.com/video/2023/11/19/189813-887078786_large.mp4",
+    "aube-brouillard": "https://cdn.pixabay.com/video/2025/02/23/260397_large.mp4",
 }
+
+# Sons de la nature sous la voix (BC, 4 dec. 2026 : « fundos com barulhos da manhã »,
+# « barulhos calmos da noite ») : vrais enregistrements CC0 d'OpenGameArt, en boucle.
+#   oiseaux  : « Ambient Bird Sounds », isaiah658 (CC0), 30 s
+#   riviere  : « Sea and river wave sounds », RandomMind (CC0), 5 min
+#   grillons : « Crickets Ambient Noise - loopable » (CC0), 11 s
+AMBIANCES = {
+    "oiseaux": ("https://opengameart.org/sites/default/files/birds-isaiah658.ogg", 0.30),
+    "riviere": ("https://opengameart.org/sites/default/files/VistulaShort.mp3", 0.22),
+    "grillons": ("https://opengameart.org/sites/default/files/crickets_1.mp3", 0.20),
+}
+
+
+def ambiances(noms, dossier):
+    """[(fichier, volume)] des sons demandes ; un son indisponible est saute."""
+    import requests
+    out = []
+    for nom in noms:
+        url, vol = AMBIANCES[nom]
+        try:
+            r = requests.get(url, timeout=120, headers={"User-Agent": "Mozilla/5.0"})
+            r.raise_for_status()
+            f = os.path.join(dossier, f"ambiance_{nom}{os.path.splitext(url)[1]}")
+            open(f, "wb").write(r.content)
+            out.append((f, vol))
+            print(f"🐦 Ambiance : {nom}")
+        except Exception as e:
+            print(f"⚠️  Ambiance {nom} indisponible ({str(e)[:100]})")
+    return out
 
 
 # Vraie pluie enregistree (BC, 27 nov. : le bruit genere « parece interferencia ») :
@@ -766,7 +802,7 @@ def fabriquer(comp):
     if musique:
         cmd += (["-stream_loop", "-1"] if musique_boucle else []) + ["-i", musique]
         fc = (f"[{1 + o}:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[v][sc];"
-              f"[{2 + o}:a]volume=0.14,afade=t=in:d=3,afade=t=out:st={max(0, total - 6):.2f}:d=6[m0];"
+              f"[{2 + o}:a]volume={comp.get('volume_musique', 0.14)},afade=t=in:d=3,afade=t=out:st={max(0, total - 6):.2f}:d=6[m0];"
               f"[m0][sc]sidechaincompress={pm.DUCKING}[m];"
               f"[v][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[a]")
     else:
@@ -791,6 +827,19 @@ def fabriquer(comp):
                    f"[rp][rb]amix=inputs=2:normalize=0,aformat=sample_rates=48000:channel_layouts=stereo,"
                    f"volume=0.16,afade=t=in:d=4,afade=t=out:st={max(0, total - 6):.2f}:d=6[pl];"
                    f"[a0][pl]amix=inputs=2:duration=first:normalize=0[a]")
+    if comp.get("ambiance") and not comp.get("pluie"):
+        sons = ambiances(comp["ambiance"], dossier)
+        if sons:
+            fin = fc.rfind("[a]")
+            fc = fc[:fin] + "[a0]" + fc[fin + 3:]
+            labels = []
+            for k, (f, vol) in enumerate(sons):
+                idx = cmd.count("-i")
+                cmd += ["-stream_loop", "-1", "-i", f]
+                fc += (f";[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={vol},"
+                       f"afade=t=in:d=4,afade=t=out:st={max(0, total - 6):.2f}:d=6[amb{k}]")
+                labels.append(f"[amb{k}]")
+            fc += f";[a0]{''.join(labels)}amix=inputs={len(labels) + 1}:duration=first:normalize=0[a]"
     if NATURE:
         # au-dela de 3 h : 1280x720, pour un fichier et un rendu raisonnables
         ech = ",scale=1280:720" if total > 3 * 3600 else ""

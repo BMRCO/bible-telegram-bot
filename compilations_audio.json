@@ -462,8 +462,10 @@
   "lecture_posee": true,
   "prieres": true,
   "nature": [
-   "brume-matin",
-   "foret-rayons"
+   "aube-plage",
+   "aube-foret",
+   "aube-brouillard",
+   "aube-nuages"
   ],
   "titre_youtube": "Prière du matin 🙏 | Psaumes et prières de la Bible | Bible Louis Segond 1910",
   "miniature_lignes": [
@@ -481,7 +483,12 @@
    "notre père",
    "prière biblique"
   ],
-  "voix": "heygen"
+  "voix": "heygen",
+  "ambiance": [
+   "oiseaux",
+   "riviere"
+  ],
+  "volume_musique": 0.08
  },
  {
   "id": "paix",
