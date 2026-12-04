@@ -33,14 +33,16 @@ SORTIE = "echantillons"
 MOMENTS = {
     "matin": {
         "titre": "PRIÈRE DU MATIN", "nom": "Prière du matin", "emoji": "🙏",
-        "fonds": ["aube-plage", "aube-foret", "aube-brouillard", "aube-nuages", "aube-montagnes"],
+        # fonds verifies en 9:16 (BC, 4 dec.) : sans la foret (tronc au centre)
+        "fonds": ["aube-plage", "aube-brouillard", "aube-nuages", "aube-montagnes"],
         "ambiance": ["oiseaux-vent", "riviere"], "voile": 95,
         "hashtags": "#PrièreDuMatin #Prière #Bible #LouisSegond #ParoleDeDieu",
         "tags": ["prière du matin", "prière", "prière biblique", "psaumes"],
     },
     "soir": {
         "titre": "PRIÈRE DU SOIR", "nom": "Prière du soir", "emoji": "🌙",
-        "fonds": ["nuit-lac-lune", "soir-reflet", "soir-nuages", "soir-ciel"],
+        # sans le lac a la lune (lune coupee en 9:16) ni le ciel du soir (lumieres de ville)
+        "fonds": ["soir-reflet", "soir-nuages"],
         "ambiance": ["grillons", "riviere"], "voile": 135,
         "hashtags": "#PrièreDuSoir #Prière #Bible #LouisSegond #ParoleDeDieu",
         "tags": ["prière du soir", "prière avant de dormir", "prière", "prière biblique"],
