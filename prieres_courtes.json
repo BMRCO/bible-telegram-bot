@@ -48,5 +48,56 @@
   "Psaumes 143:1",
   "Psaumes 102:2-3",
   "Psaumes 32:7"
- ]
+ ],
+ "themes": {
+  "protection": [
+   "Psaumes 16:1",
+   "Psaumes 17:8",
+   "Psaumes 91:1-2",
+   "Psaumes 91:9-11",
+   "Psaumes 121:7-8",
+   "Psaumes 140:1",
+   "Psaumes 61:3-4",
+   "Psaumes 25:20",
+   "Psaumes 32:7"
+  ],
+  "delivrance": [
+   "Psaumes 40:13",
+   "Psaumes 142:7",
+   "Psaumes 143:9",
+   "Psaumes 31:2",
+   "Psaumes 59:2",
+   "Psaumes 120:2",
+   "Psaumes 25:17",
+   "Psaumes 34:4",
+   "Psaumes 18:3"
+  ],
+  "paix": [
+   "Psaumes 4:8",
+   "Nombres 6:24-26",
+   "Psaumes 94:19",
+   "Psaumes 131:2",
+   "Ésaïe 26:3",
+   "Psaumes 116:7",
+   "Psaumes 85:8"
+  ],
+  "louange": [
+   "Psaumes 103:1-5",
+   "Psaumes 145:2-3",
+   "Psaumes 63:4-5",
+   "Psaumes 146:2",
+   "Psaumes 86:12",
+   "Psaumes 9:2-3"
+  ],
+  "confiance": [
+   "Psaumes 31:14-16",
+   "Psaumes 62:1-2",
+   "Psaumes 71:5",
+   "Psaumes 25:2",
+   "Psaumes 13:6",
+   "Psaumes 9:10",
+   "Psaumes 143:8",
+   "Psaumes 28:7"
+  ]
+ }
 }

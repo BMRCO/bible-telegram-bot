@@ -10,6 +10,7 @@ riviere le soir. Tout tres doux sous la voix.
 Usage :
   python priere_short.py matin            -> prochaine priere du matin, publiee
   python priere_short.py soir --essai     -> rendu seul (echantillons/), rien publie
+  python priere_short.py theme            -> priere du jour par theme (protection, delivrance...)
 
 La liste est dans prieres_courtes.json ; la progression (progress_prieres_courtes.json)
 n'avance qu'apres la publication. Arrivee au bout, la liste recommence.
@@ -48,6 +49,28 @@ MOMENTS = {
         "tags": ["prière du soir", "prière avant de dormir", "prière", "prière biblique"],
     },
 }
+
+# Prieres par theme (BC, 4 dec. 2026 : « esses é para shorts ») : un Short par jour
+# a midi, les themes tournent ; chacun a sa liste dans prieres_courtes.json["themes"].
+THEMES = {
+    "protection": ("PRIÈRE DE PROTECTION", "Prière de protection", "🛡️", "#PrièreDeProtection"),
+    "delivrance": ("PRIÈRE DE DÉLIVRANCE", "Prière de délivrance", "🙏", "#PrièreDeDélivrance"),
+    "paix": ("PRIÈRE POUR LA PAIX", "Prière pour la paix", "🕊️", "#PrièrePourLaPaix"),
+    "louange": ("PRIÈRE DE LOUANGE", "Prière de louange", "🙌", "#Louange"),
+    "confiance": ("PRIÈRE DE CONFIANCE", "Prière de confiance", "🙏", "#Confiance"),
+}
+ORDRE_THEMES = ["protection", "delivrance", "paix", "louange", "confiance"]
+
+
+def moment_theme(theme):
+    titre, nom, emoji, tag = THEMES[theme]
+    return {
+        "titre": titre, "nom": nom, "emoji": emoji,
+        "fonds": ["aube-brouillard", "aube-nuages", "aube-montagnes", "soir-reflet"],
+        "ambiance": ["oiseaux-vent", "riviere"], "voile": 110,
+        "hashtags": f"{tag} #Prière #Bible #LouisSegond #ParoleDeDieu",
+        "tags": [nom.lower(), "prière", "prière biblique", "psaumes"],
+    }
 
 
 def charger(chemin, defaut):
@@ -100,8 +123,8 @@ def telecharger(url, chemin):
     return chemin
 
 
-def produire(moment, rang, ref):
-    m = MOMENTS[moment]
+def produire(moment, rang, ref, m=None):
+    m = m or MOMENTS[moment]
     dossier = os.path.join("travail_prieres", f"{moment}_{rang}")
     os.makedirs(dossier, exist_ok=True)
     texte = lc.verset(ref)                       # LSG 1910, mis en forme par clean_text
@@ -149,9 +172,9 @@ def produire(moment, rang, ref):
     return sortie, texte
 
 
-def episode(moment, rang, ref, texte):
+def episode(moment, rang, ref, texte, m=None):
     """La meme forme qu'un episode de lire_comprendre, pour publier pareil."""
-    m = MOMENTS[moment]
+    m = m or MOMENTS[moment]
     return {
         "id": f"priere-{moment}-{rang:03d}", "nom_serie": m["nom"], "reference_finale": ref,
         "playlist": "prieres", "registre": REGISTRE,
@@ -166,15 +189,25 @@ def episode(moment, rang, ref, texte):
 def main():
     moment = sys.argv[1] if len(sys.argv) > 1 else "matin"
     essai = "--essai" in sys.argv
-    liste = charger(LISTE, {})[moment]
     progres = charger(PROGRES, {})
     rang = progres.get(moment, 0)
-    ref = liste[rang % len(liste)]
-    print(f"🙏 {MOMENTS[moment]['nom']} n.º {rang + 1} : {ref}")
-    video, texte = produire(moment, rang, ref)
+    m = None
+    if moment == "theme":
+        # jour k : theme k % 5, puis la priere suivante de ce theme
+        theme = ORDRE_THEMES[rang % len(ORDRE_THEMES)]
+        liste = charger(LISTE, {})["themes"][theme]
+        ref = liste[(rang // len(ORDRE_THEMES)) % len(liste)]
+        m = moment_theme(theme)
+        cle = f"theme-{theme}"
+    else:
+        liste = charger(LISTE, {})[moment]
+        ref = liste[rang % len(liste)]
+        cle = moment
+    print(f"🙏 {(m or MOMENTS[moment])['nom']} n.º {rang + 1} : {ref}")
+    video, texte = produire(cle, rang, ref, m)
     if essai:
         return
-    lc.publier_episode(episode(moment, rang, ref, texte), video)
+    lc.publier_episode(episode(cle, rang, ref, texte, m), video)
     progres[moment] = rang + 1                   # apres la publication seulement
     json.dump(progres, open(PROGRES, "w"), ensure_ascii=False, indent=1)
     from bot import finaliser

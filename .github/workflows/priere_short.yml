@@ -8,11 +8,11 @@ on:
   workflow_dispatch:
     inputs:
       moment:
-        description: 'matin ou soir'
+        description: 'matin, soir ou theme'
         required: true
         default: 'matin'
         type: choice
-        options: [matin, soir]
+        options: [matin, soir, theme]
       essai:
         description: 'Essai : rendu seul, rien publie'
         required: false
