@@ -439,6 +439,51 @@
   "voix": "heygen"
  },
  {
+  "id": "priere-matin",
+  "titre": "Prière du matin",
+  "sous_titre": "Les prières de la Bible pour commencer la journée",
+  "passages": [
+   "plage:Psaume 5|Psaumes 5:2-3",
+   "plage:Psaume 143|Psaumes 143:8-10",
+   "plage:Lamentations 3|Lamentations 3:22-26",
+   "plage:Psaume 90|Psaumes 90:14-17",
+   "plage:Psaume 63|Psaumes 63:3-5",
+   "plage:Psaume 59|Psaumes 59:16-17",
+   "plage:Psaume 118|Psaumes 118:24",
+   "plage:Psaume 121|Psaumes 121:1-8",
+   "plage:Psaume 139|Psaumes 139:23-24",
+   "plage:Psaume 19|Psaumes 19:14",
+   "plage:Le Notre Père|Matthieu 6:9-13",
+   "plage:La bénédiction|Nombres 6:24-26"
+  ],
+  "debit": "-10%",
+  "avant": 0.9,
+  "apres": 2.4,
+  "lecture_posee": true,
+  "prieres": true,
+  "nature": [
+   "brume-matin",
+   "foret-rayons"
+  ],
+  "titre_youtube": "Prière du matin 🙏 | Psaumes et prières de la Bible | Bible Louis Segond 1910",
+  "miniature_lignes": [
+   "Prière du matin",
+   "les prières de la Bible",
+   "{duree}"
+  ],
+  "description_intro": "Commencez la journée avec les prières de la Bible : des Psaumes du matin, le Notre Père et la bénédiction de Nombres 6, lus tels qu'ils sont écrits dans la Bible Louis Segond 1910.",
+  "description_verset": "Psaumes 5:3",
+  "hashtags": "#PrièreDuMatin #Prière #Psaumes #Bible #LouisSegond #ParoleDeDieu #LaBibleApp",
+  "tags": [
+   "prière du matin",
+   "prière",
+   "psaumes du matin",
+   "notre père",
+   "prière biblique"
+  ],
+  "voix": "heygen"
+ },
+ {
   "id": "paix",
   "titre": "Versets de paix",
   "sous_titre": "La paix que donne la Parole",

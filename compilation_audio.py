@@ -71,6 +71,12 @@ PLAYLIST_DORMIR = "🌙 La Bible pour dormir | Louis Segond 1910"
 PLAYLIST_DORMIR_DESC = ("Endormez-vous avec la Parole de Dieu 🌧️ La Bible Louis Segond 1910 lue "
                         "lentement, au son d'une pluie douce, sur des paysages de nature. "
                         "LaBible.app, gratuite et sans publicité : https://labible.app")
+# Playlist des prieres de la Bible (BC, 4 dec. 2026 : « prières só com a leitura da
+# Bíblia. Não nossas. ») : uniquement des passages ou l'on parle a Dieu, lus tels quels.
+PLAYLIST_PRIERES = "🙏 Prières de la Bible | Louis Segond 1910"
+PLAYLIST_PRIERES_DESC = ("Les prières de la Bible, lues telles qu'elles sont écrites dans la "
+                         "Bible Louis Segond 1910 : Psaumes, Notre Père, bénédictions. "
+                         "LaBible.app, gratuite et sans publicité : https://labible.app")
 HASHTAGS = "#Bible #LouisSegond #LSG1910 #ParoleDeDieu #BibleAudio #LaBibleApp"
 
 
@@ -1035,14 +1041,30 @@ def playlist_dormir(yt, progress):
     return playlist(yt, progress, PLAYLIST_DORMIR, PLAYLIST_DORMIR_DESC, "playlist_dormir")
 
 
-def ajouter_playlist(yt, vid, progress, essais=4, dormir=False):
+# Playlists propres a une serie, en plus de la generale : (titre, description, cle)
+CIBLES = {"dormir": (PLAYLIST_DORMIR, PLAYLIST_DORMIR_DESC, "playlist_dormir"),
+          "prieres": (PLAYLIST_PRIERES, PLAYLIST_PRIERES_DESC, "playlist_prieres")}
+
+
+def cible_serie(comp):
+    """« dormir » (videos avec pluie), « prieres » (comp["prieres"]) ou None."""
+    if comp.get("pluie"):
+        return "dormir"
+    if comp.get("prieres"):
+        return "prieres"
+    return None
+
+
+def ajouter_playlist(yt, vid, progress, essais=4, dormir=False, cible=None):
     """Une playlist tout juste creee repond parfois 409 « The operation was aborted »
     (22 nov. 2026, premiere lecture longue) : on reessaie apres une pause."""
     import time
-    titre = PLAYLIST_DORMIR if dormir else PLAYLIST
+    if dormir:
+        cible = "dormir"
+    titre = CIBLES[cible][0] if cible else PLAYLIST
     for n in range(essais):
         try:
-            pid = playlist_dormir(yt, progress) if dormir else playlist(yt, progress)
+            pid = playlist(yt, progress, *CIBLES[cible]) if cible else playlist(yt, progress)
             yt.playlistItems().insert(part="snippet", body={"snippet": {
                 "playlistId": pid,
                 "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
@@ -1080,17 +1102,20 @@ def rattraper_playlist():
     comps = {c["id"]: c for c in load_json(COMPILATIONS)}
     yt = youtube()
     deja = contenu_playlist(yt, playlist(yt, progress))
-    deja_dormir = contenu_playlist(yt, playlist_dormir(yt, progress))
+    deja_serie = {}
     for cle, vid in videos.items():
         if vid in deja:
             print(f"= {cle} déjà dans la playlist")
         else:
             ajouter_playlist(yt, vid, progress)
-        if comps.get(cle, {}).get("pluie"):
-            if vid in deja_dormir:
-                print(f"= {cle} déjà dans « pour dormir »")
+        cible = cible_serie(comps.get(cle, {}))
+        if cible:
+            if cible not in deja_serie:
+                deja_serie[cible] = contenu_playlist(yt, playlist(yt, progress, *CIBLES[cible]))
+            if vid in deja_serie[cible]:
+                print(f"= {cle} déjà dans « {CIBLES[cible][0]} »")
             else:
-                ajouter_playlist(yt, vid, progress, dormir=True)
+                ajouter_playlist(yt, vid, progress, cible=cible)
     save_json(PROGRESS_FILE, progress)
 
 
@@ -1108,8 +1133,8 @@ def upload(video, vignette, comp, minutes, chapitres, progress):
     print(f"✅ YouTube : https://youtube.com/watch?v={vid}")
     poser_miniature(yt, vid, vignette)
     ajouter_playlist(yt, vid, progress)
-    if comp.get("pluie"):
-        ajouter_playlist(yt, vid, progress, dormir=True)
+    if cible_serie(comp):
+        ajouter_playlist(yt, vid, progress, cible=cible_serie(comp))
     yt_commentaire.commenter(yt, vid, APP_URL, titre=comp["titre"], audio=True)
     return vid
 
