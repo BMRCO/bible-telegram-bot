@@ -545,7 +545,8 @@ def publier_episode(ep, video):
     publier("Facebook reel", bot.post_reel_to_facebook, video, ref, "", cat, "lire", lien)
     publier("Instagram reel", bot.post_reel_to_instagram, video, ref, "", cat, "lire", lien)
     publier("Threads reel", bot.post_reel_to_threads, video, ref, "", cat, "lire", lien)
-    publier("Telegram", bot.send_video, video, legende(ep, "telegram"), ref)
+    if ep.get("telegram", True):      # certaines series ne vont pas sur Telegram
+        publier("Telegram", bot.send_video, video, legende(ep, "telegram"), ref)
     registre = ep.get("registre", "lire_publies.json")
     publies = json.load(open(registre)) if os.path.exists(registre) else {}
     publies[ep["id"]] = {"youtube": vid}
