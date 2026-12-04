@@ -155,6 +155,7 @@ def fond():
 
 FOND = None
 NATURE = None      # chemin de la boucle video de nature (series « pour dormir »)
+VOILE = 150        # voile sombre sur le fond de nature (comp["voile"] : plus clair le matin)
 
 # Fonds de nature (Pixabay, licence Pixabay, sans Content ID), choisis par BC le
 # 27 nov. 2026. Telecharges a la fabrication, jamais gardes dans le depot.
@@ -177,25 +178,31 @@ NATURE_VIDEOS = {
 #   oiseaux  : « Ambient Bird Sounds », isaiah658 (CC0), 30 s
 #   riviere  : « Sea and river wave sounds », RandomMind (CC0), 5 min
 #   grillons : « Crickets Ambient Noise - loopable » (CC0), 11 s
+# BC, 4 dec. : « barulhos mais calmos, não muito agressivos » : volume bas et aigus
+# adoucis (passe-bas), pour un fond lointain qui ne couvre jamais la voix.
 AMBIANCES = {
-    "oiseaux": ("https://opengameart.org/sites/default/files/birds-isaiah658.ogg", 0.30),
-    "riviere": ("https://opengameart.org/sites/default/files/VistulaShort.mp3", 0.22),
-    "grillons": ("https://opengameart.org/sites/default/files/crickets_1.mp3", 0.20),
+    "oiseaux": ("https://opengameart.org/sites/default/files/birds-isaiah658.ogg", 0.12, 3500),
+    "riviere": ("https://opengameart.org/sites/default/files/VistulaShort.mp3", 0.16, 2500),
+    "grillons": ("https://opengameart.org/sites/default/files/crickets_1.mp3", 0.08, 4000),
+    # plus calmes (4 dec.) : « Birds and Wind - Ambient » de Spring (CC0, sans synthe),
+    # « Forest Ambience » de TinyWorlds (CC0, boucle sans raccord)
+    "oiseaux-vent": ("https://opengameart.org/sites/default/files/Birds%20and%20Wind%20-%20Ambient_0.ogg", 0.18, 4000),
+    "foret": ("https://opengameart.org/sites/default/files/Forest_Ambience.mp3", 0.18, 4000),
 }
 
 
 def ambiances(noms, dossier):
-    """[(fichier, volume)] des sons demandes ; un son indisponible est saute."""
+    """[(fichier, filtre ffmpeg)] des sons demandes ; un son indisponible est saute."""
     import requests
     out = []
     for nom in noms:
-        url, vol = AMBIANCES[nom]
+        url, vol, passe_bas = AMBIANCES[nom]
         try:
             r = requests.get(url, timeout=120, headers={"User-Agent": "Mozilla/5.0"})
             r.raise_for_status()
             f = os.path.join(dossier, f"ambiance_{nom}{os.path.splitext(url)[1]}")
             open(f, "wb").write(r.content)
-            out.append((f, vol))
+            out.append((f, f"lowpass=f={passe_bas},volume={vol}"))
             print(f"🐦 Ambiance : {nom}")
         except Exception as e:
             print(f"⚠️  Ambiance {nom} indisponible ({str(e)[:100]})")
@@ -322,7 +329,7 @@ def _centre(d, y, txt, font, fill):
 def cadre(titre_comp):
     if NATURE:
         # calque transparent pose sur la video : un voile sombre pour la lecture
-        im = Image.new("RGBA", (W, H), (0, 0, 0, 150))
+        im = Image.new("RGBA", (W, H), (0, 0, 0, VOILE))
     else:
         im = FOND.copy()
     d = ImageDraw.Draw(im)
@@ -672,8 +679,9 @@ def lecture_posee(texte, base):
 
 
 def fabriquer(comp):
-    global FOND, NATURE
+    global FOND, NATURE, VOILE
     FOND = fond()
+    VOILE = int(comp.get("voile", 150))
     dossier = "compilation_tmp"
     shutil.rmtree(dossier, ignore_errors=True)
     os.makedirs(dossier)
@@ -833,10 +841,10 @@ def fabriquer(comp):
             fin = fc.rfind("[a]")
             fc = fc[:fin] + "[a0]" + fc[fin + 3:]
             labels = []
-            for k, (f, vol) in enumerate(sons):
+            for k, (f, filtre) in enumerate(sons):
                 idx = cmd.count("-i")
                 cmd += ["-stream_loop", "-1", "-i", f]
-                fc += (f";[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={vol},"
+                fc += (f";[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,{filtre},"
                        f"afade=t=in:d=4,afade=t=out:st={max(0, total - 6):.2f}:d=6[amb{k}]")
                 labels.append(f"[amb{k}]")
             fc += f";[a0]{''.join(labels)}amix=inputs={len(labels) + 1}:duration=first:normalize=0[a]"

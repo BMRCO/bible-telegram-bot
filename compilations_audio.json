@@ -485,10 +485,11 @@
   ],
   "voix": "heygen",
   "ambiance": [
-   "oiseaux",
+   "oiseaux-vent",
    "riviere"
   ],
-  "volume_musique": 0.08
+  "volume_musique": 0.08,
+  "voile": 95
  },
  {
   "id": "paix",
