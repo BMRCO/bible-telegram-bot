@@ -1,36 +1,102 @@
 {
- "_regle": "Versets des temps de l'annee (BC, 4 dec. 2026 : « só a palavra que favoriza procura sem comentários de festas »). Le verset du matin (publish.yml, creneau matin) est remplace ces jours-la ; texte LSG seul, legendes habituelles, aucun commentaire sur la fete. Jamais le mot « Noël ».",
- "2026-12-05": {"matin": "Jean 10:22-23"},
- "2026-12-06": {"matin": "Jean 8:12"},
- "2026-12-07": {"matin": "Ésaïe 9:2"},
- "2026-12-08": {"matin": "Psaumes 27:1"},
- "2026-12-09": {"matin": "Jean 1:4-5"},
- "2026-12-10": {"matin": "Psaumes 119:130"},
- "2026-12-11": {"matin": "1 Jean 1:5"},
- "2026-12-12": {"matin": "Ésaïe 60:1"},
- "2026-12-18": {"matin": "Ésaïe 7:14"},
- "2026-12-19": {"matin": "Michée 5:2"},
- "2026-12-20": {"matin": "Ésaïe 9:6"},
- "2026-12-21": {"matin": "Luc 1:30-31"},
- "2026-12-22": {"matin": "Matthieu 1:23"},
- "2026-12-23": {"matin": "Luc 2:10-11"},
- "2026-12-24": {"matin": "Luc 2:14"},
- "2026-12-25": {"matin": "Jean 1:14"},
- "2026-12-28": {"matin": "Psaumes 65:11"},
- "2026-12-29": {"matin": "1 Samuel 7:12"},
- "2026-12-30": {"matin": "Psaumes 126:3"},
- "2026-12-31": {"matin": "Ecclésiaste 3:1"},
- "2027-01-01": {"matin": "Lamentations 3:22-23"},
- "2027-01-02": {"matin": "Ésaïe 43:18-19"},
- "2027-01-03": {"matin": "2 Corinthiens 5:17"},
- "2027-01-04": {"matin": "Philippiens 3:13-14"},
- "2027-01-05": {"matin": "Apocalypse 21:5"},
- "2027-04-22": {"matin": "Exode 12:13"},
- "2027-04-23": {"matin": "1 Corinthiens 5:7"},
- "2027-04-24": {"matin": "Jean 1:29"},
- "2027-10-02": {"matin": "Lévitique 23:24"},
- "2027-10-11": {"matin": "Lévitique 16:30"},
- "2027-10-12": {"matin": "Ésaïe 1:18"},
- "2027-10-16": {"matin": "Lévitique 23:42-43"},
- "2027-10-22": {"matin": "Jean 7:37-38"}
+ "_regle": "Versets des temps de l'annee (BC, 4 dec. 2026 : « só a palavra que favoriza procura sem comentários de festas »). Le verset du matin (publish.yml, creneau matin) est remplace ces jours-la ; texte LSG seul, legendes habituelles, aucun commentaire sur la fete. Jamais le mot « Noël ». Exception a la regle « jamais deux fois le meme verset dans la meme serie » (BC, 4 dec. 2026 : « sim exceção ») : les versets du calendrier peuvent avoir deja ete publies.",
+ "2026-12-05": {
+  "matin": "Jean 10:22-23"
+ },
+ "2026-12-06": {
+  "matin": "Jean 8:12"
+ },
+ "2026-12-07": {
+  "matin": "Ésaïe 9:2"
+ },
+ "2026-12-08": {
+  "matin": "Psaumes 27:1"
+ },
+ "2026-12-09": {
+  "matin": "Jean 1:4-5"
+ },
+ "2026-12-10": {
+  "matin": "Psaumes 119:130"
+ },
+ "2026-12-11": {
+  "matin": "1 Jean 1:5"
+ },
+ "2026-12-12": {
+  "matin": "Ésaïe 60:1"
+ },
+ "2026-12-18": {
+  "matin": "Ésaïe 7:14"
+ },
+ "2026-12-19": {
+  "matin": "Michée 5:2"
+ },
+ "2026-12-20": {
+  "matin": "Ésaïe 9:6"
+ },
+ "2026-12-21": {
+  "matin": "Luc 1:30-31"
+ },
+ "2026-12-22": {
+  "matin": "Matthieu 1:23"
+ },
+ "2026-12-23": {
+  "matin": "Luc 2:10-11"
+ },
+ "2026-12-24": {
+  "matin": "Luc 2:14"
+ },
+ "2026-12-25": {
+  "matin": "Jean 1:14"
+ },
+ "2026-12-28": {
+  "matin": "Psaumes 65:11"
+ },
+ "2026-12-29": {
+  "matin": "1 Samuel 7:12"
+ },
+ "2026-12-30": {
+  "matin": "Psaumes 126:3"
+ },
+ "2026-12-31": {
+  "matin": "Ecclésiaste 3:1"
+ },
+ "2027-01-01": {
+  "matin": "Lamentations 3:22-23"
+ },
+ "2027-01-02": {
+  "matin": "Ésaïe 43:18-19"
+ },
+ "2027-01-03": {
+  "matin": "2 Corinthiens 5:17"
+ },
+ "2027-01-04": {
+  "matin": "Philippiens 3:13-14"
+ },
+ "2027-01-05": {
+  "matin": "Apocalypse 21:5"
+ },
+ "2027-04-22": {
+  "matin": "Exode 12:13"
+ },
+ "2027-04-23": {
+  "matin": "1 Corinthiens 5:7"
+ },
+ "2027-04-24": {
+  "matin": "Jean 1:29"
+ },
+ "2027-10-02": {
+  "matin": "Lévitique 23:24"
+ },
+ "2027-10-11": {
+  "matin": "Lévitique 16:30"
+ },
+ "2027-10-12": {
+  "matin": "Ésaïe 1:18"
+ },
+ "2027-10-16": {
+  "matin": "Lévitique 23:42-43"
+ },
+ "2027-10-22": {
+  "matin": "Jean 7:37-38"
+ }
 }
