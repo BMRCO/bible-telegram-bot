@@ -61,7 +61,7 @@ def calque(m, ref, texte):
     centre = gauche + larg // 2
     f_titre = lc.police(lc.SANS_GRAS, 40)
     tw = d.textlength(m["titre"], font=f_titre)
-    d.text((centre - tw / 2, 300), m["titre"], font=f_titre, fill=lc.OR)
+    lc.ombre(d, (centre - tw / 2, 300), m["titre"], f_titre, lc.OR)
     d.line([(centre - 60, 365), (centre + 60, 365)], fill=lc.OR, width=3)
     # la priere : la plus grande taille qui tient entre 440 et 1380 px
     # espaces insecables avant ; : ! ? » et apres « : la ponctuation ne commence
@@ -78,15 +78,15 @@ def calque(m, ref, texte):
     y = 440 + (940 - haut) // 2
     for l in lignes:
         lw = d.textlength(l, font=f)
-        d.text((centre - lw / 2, y), l, font=f, fill=lc.BLANC)
+        lc.ombre(d, (centre - lw / 2, y), l, f, lc.BLANC)
         y += int(taille * 1.32)
     f_ref = lc.police(lc.SERIF_IT, 46)
     rw = d.textlength(ref, font=f_ref)
-    d.text((centre - rw / 2, y + 30), ref, font=f_ref, fill=lc.OR)
+    lc.ombre(d, (centre - rw / 2, y + 30), ref, f_ref, lc.OR)
     f_app = lc.police(lc.SANS, 30)
     marque = "LaBible.app · Bible Louis Segond 1910"
     aw = d.textlength(marque, font=f_app)
-    d.text((centre - aw / 2, H - lc.ZONE_BAS - 70), marque, font=f_app, fill=lc.GRIS)
+    lc.ombre(d, (centre - aw / 2, H - lc.ZONE_BAS - 70), marque, f_app, lc.BLANC, 2)
     return im
 
 
