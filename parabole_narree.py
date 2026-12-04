@@ -50,7 +50,9 @@ def publication(p):
     """Titre et legende, construits sur le meme modele pour chaque parabole.
     La citation est le dernier verset lu, tel qu'il est dans la LSG 1910."""
     nom = p["annonce"].split(". ")[0]                    # « La parabole du semeur »
-    dernier = p["versets"][-1]
+    # « citation » : le verset a citer, s'il n'est pas le dernier lu (BC, 4 dec. :
+    # pour le fils prodigue, l'etreinte du pere, Luc 15:20)
+    dernier = p.get("citation") or p["versets"][-1]
     citation = lc.verset(dernier)
     texte = f"{nom}, lue dans la Bible Louis Segond 1910."
     if len(citation) <= 180:
@@ -131,6 +133,17 @@ def main():
         if len(sys.argv) > 2:
             paraboles = json.load(open(sys.argv[2], encoding="utf-8"))
         verifier_images(paraboles)
+        return
+    if len(sys.argv) > 3 and sys.argv[1] == "--publier":
+        # --publier <id> <video> : publie la video approuvee par BC (rendue avant,
+        # branche echantillons-paraboles) ; si c'etait la suivante, le creneau
+        # quotidien passera a celle d'apres
+        i = next(k for k, p in enumerate(paraboles) if p["id"] == sys.argv[2])
+        vid = lc.publier_episode(episode(paraboles[i]), sys.argv[3])
+        prog = json.load(open(PROGRES)) if os.path.exists(PROGRES) else {"i": 0}
+        if vid and prog.get("i", 0) == i:
+            prog["i"] = i + 1
+            json.dump(prog, open(PROGRES, "w"), indent=1)
         return
     if len(sys.argv) > 1 and sys.argv[1] == "--publier-suivante":
         publier_suivante(paraboles)

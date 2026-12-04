@@ -84,20 +84,28 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           EP: ${{ inputs.episode }}
+          SERIE: ${{ inputs.serie }}
         run: |
-          git fetch -q origin echantillons-lire
-          # le nom du fichier porte le prefixe de la serie (lire_, apprendre_...)
-          F=$(git ls-tree --name-only origin/echantillons-lire | grep -E "^[a-z]+_${EP}\.mp4$" | head -1)
+          B=echantillons-lire; [ "$SERIE" = "parabole" ] && B=echantillons-paraboles
+          git fetch -q origin "$B"
+          # le nom du fichier porte le prefixe de la serie (lire_, apprendre_, parabole_...)
+          F=$(git ls-tree --name-only "origin/$B" | grep -E "^[a-z]+_${EP}\.mp4$" | head -1)
           [ -n "$F" ] || { echo "::error::Video approuvee introuvable pour $EP"; exit 1; }
-          git show "origin/echantillons-lire:$F" > approuvee.mp4
-          python lire_comprendre.py --publier "$EP" approuvee.mp4
+          git show "origin/$B:$F" > approuvee.mp4
+          if [ "$SERIE" = "parabole" ]; then
+            python parabole_narree.py --publier "$EP" approuvee.mp4
+          else
+            python lire_comprendre.py --publier "$EP" approuvee.mp4
+          fi
 
       - name: Commit progress
         if: ${{ inputs.publier && !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -- *_publies.json
+          for f in *_publies.json paraboles_publiees.json progress_paraboles_narrees.json; do
+            [ -f "$f" ] && git add -- "$f"
+          done
           git diff --cached --quiet || { git commit -q -m "Lire et comprendre : episode publie"; git pull -q --rebase origin main; git push -q origin HEAD:main; }
 
       - name: Episode
