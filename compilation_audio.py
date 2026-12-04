@@ -1056,9 +1056,16 @@ def ajouter_playlist(yt, vid, progress, essais=4, dormir=False):
 
 
 def contenu_playlist(yt, pid):
+    """Videos deja dans la playlist. Une playlist toute neuve repond 404 quelques
+    instants (constate le 4 dec. 2026) : elle est vide, on continue."""
     deja, req = set(), yt.playlistItems().list(part="contentDetails", playlistId=pid, maxResults=50)
     while req is not None:
-        rep_ = req.execute()
+        try:
+            rep_ = req.execute()
+        except Exception as e:
+            if "playlistNotFound" in str(e):
+                return deja
+            raise
         deja |= {i["contentDetails"]["videoId"] for i in rep_.get("items", [])}
         req = yt.playlistItems().list_next(req, rep_)
     return deja
