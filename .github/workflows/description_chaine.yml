@@ -1,0 +1,38 @@
+name: Description de la chaine YouTube
+
+# Lecture par defaut. « ecrire » remplace la description par description_chaine.txt,
+# seulement apres l'accord de BC sur le texte.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ecrire:
+        description: 'Remplacer par description_chaine.txt'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  description:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install google-api-python-client google-auth-httplib2 google-auth-oauthlib requests
+      - name: Description
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          if [ "${{ inputs.ecrire }}" = "true" ]; then
+            python scripts/description_chaine.py --ecrire
+          else
+            python scripts/description_chaine.py
+          fi
