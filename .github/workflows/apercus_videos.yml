@@ -1,0 +1,60 @@
+name: Apercus de videos (choix des fonds)
+
+# Pour choisir un fond video (Pixabay, licence Pixabay) sans le telecharger a la
+# main : chaque URL donne deux images (debut et milieu), reunies sur une planche
+# numerotee, poussee sur la branche jetable « apercus ». Rien n'est publie.
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'URLs mp4 separees par des espaces'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  apercus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Install ffmpeg
+        run: |
+          APT="sudo timeout 150 apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=1"
+          command -v ffmpeg >/dev/null || { $APT update -qq && $APT install -y -qq ffmpeg fonts-dejavu-core; }
+
+      - name: Planche
+        env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          mkdir -p out && cd out
+          n=0; : > liste.txt
+          for u in $URLS; do
+            n=$((n+1))
+            if ! curl -sfL --max-time 120 -o v.mp4 "$u"; then echo "$n ECHEC $u" >> liste.txt; continue; fi
+            d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 v.mp4 | cut -d. -f1)
+            m=$(( ${d:-10} / 2 ))
+            for t in 1 $m; do
+              ffmpeg -v error -y -ss $t -i v.mp4 -frames:v 1 \
+                -vf "scale=480:270:force_original_aspect_ratio=decrease,pad=480:270:(ow-iw)/2:(oh-ih)/2,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='$n':x=12:y=10:fontsize=40:fontcolor=white:box=1:boxcolor=black@0.6" \
+                "f_$(printf %02d $n)_$t.jpg"
+            done
+            echo "$n ${d}s $u" >> liste.txt
+          done
+          ls f_*.jpg | sort > images.txt
+          k=$(wc -l < images.txt)
+          ffmpeg -v error -y $(sed 's/^/-i /' images.txt | tr '\n' ' ') \
+            -filter_complex "xstack=inputs=$k:layout=$(python3 -c "print('|'.join(f'{(i%4)*480}_{(i//4)*270}' for i in range($k)))"):fill=black" planche.jpg
+          rm -f v.mp4 f_*.jpg images.txt
+          cat liste.txt
+
+      - name: Pousser sur la branche apercus
+        run: |
+          cd out
+          git init -q && git checkout -q -b apercus
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -q -m "Apercus"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" apercus
