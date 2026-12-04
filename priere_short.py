@@ -178,9 +178,9 @@ def episode(moment, rang, ref, texte, m=None):
     return {
         "id": f"priere-{moment}-{rang:03d}", "nom_serie": m["nom"], "reference_finale": ref,
         "playlist": "prieres", "registre": REGISTRE,
-        # Telegram : seulement la priere du soir (BC, 4 dec. 2026 : moins de
-        # messages sur Telegram ; YouTube, Facebook, Instagram et Threads gardent tout)
-        "telegram": moment == "soir",
+        # Telegram : la priere du matin et celle du soir, pas celle du theme (BC,
+        # 4 dec. 2026 : 4 messages par jour ; les autres reseaux gardent tout)
+        "telegram": moment in ("matin", "soir"),
         "publication": {
             "titre_youtube": f"{m['nom']} {m['emoji']} | {ref} | Bible LSG 1910",
             "texte": f"« {texte} »\n\n{ref}, Bible Louis Segond 1910.",

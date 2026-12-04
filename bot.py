@@ -3062,7 +3062,8 @@ def verset_force(reference):
 def telegram_du_creneau():
     """Le verset du soir (publish.yml, creneau=soir) ne va plus sur Telegram :
     BC (4 dec. 2026) veut 4 messages par jour sur le canal (verset du matin,
-    quiz, Apprendre a lire la Bible, priere du soir). Les autres reseaux gardent tout."""
+    priere du matin, Apprendre a lire la Bible, priere du soir). Les autres
+    reseaux gardent tout."""
     if os.environ.get("CRENEAU", "").strip() == "soir":
         print("ℹ️  Telegram : pas de verset du soir (4 messages par jour)")
         return False

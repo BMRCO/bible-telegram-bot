@@ -1007,7 +1007,8 @@ if __name__ == "__main__":
     cat = CAT_MAP[theme]
     ref = q["r"]
 
-    publier("Telegram quiz", send_video, video, tg, ref)
+    # Plus de Telegram pour le quiz quotidien (BC, 4 dec. 2026 : 4 messages par jour
+    # sur le canal). Les autres reseaux gardent tout.
     publier("Facebook quiz", fb_reel, video, fb)
     video_url = publier("Hébergement vidéo quiz", upload_video_public, video)
     publier("Instagram quiz", ig_reel, video_url, ig)
