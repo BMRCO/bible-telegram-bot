@@ -363,14 +363,26 @@ def segment(i, seg, ep, dossier, duree, noir=True):
                f"crop={W}:{HAUT_IMAGE}:x='(iw-ow)*({a}+({b - a})*t/{duree:.3f})':y='(ih-oh)/2',"
                f"fps={FPS},setsar=1,pad={W}:{H}:0:0:color={fond}[v];")
     else:
-        fc0 = (f"[0:v]scale={W}:{HAUT_IMAGE}:force_original_aspect_ratio=increase,"
+        # Un plan anime ne recommence jamais (BC, 4 dec. 2026 : « não acaba bem,
+        # recomeça ») : s'il est plus court que la voix, il ralentit un peu (au plus
+        # 1,4 fois), puis s'arrete sur sa derniere image.
+        try:
+            lg = float(subprocess.run(
+                ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src],
+                capture_output=True, text=True, check=True).stdout.strip()) - debut
+        except Exception:
+            lg = duree
+        lent = min(max(duree / lg, 1.0), 1.4) if lg > 0 else 1.0
+        reste = max(0.0, duree - lg * lent) + 0.5
+        fc0 = (f"[0:v]setpts=PTS*{lent:.4f},tpad=stop_mode=clone:stop_duration={reste:.3f},"
+               f"scale={W}:{HAUT_IMAGE}:force_original_aspect_ratio=increase,"
                f"crop={W}:{HAUT_IMAGE},fps={FPS},setsar=1,pad={W}:{H}:0:0:color={fond}[v];")
     fc = (fc0 +
           f"[1:v]format=rgba,fade=t=in:st=0:d=0.45:alpha=1[c];"
           f"[v][c]overlay=0:0" + (f",fade=t=in:st=0:d=0.35:color={fond}" if noir else "")
           + ",format=yuv420p[o]")
     entree = (["-loop", "1", "-framerate", str(FPS), "-i", src] if image
-              else ["-ss", str(debut), "-stream_loop", "-1", "-i", src])
+              else ["-ss", str(debut), "-i", src])
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin",
                     *entree, "-loop", "1", "-i", cal,
                     "-filter_complex", fc, "-map", "[o]", "-t", f"{duree:.3f}", "-an",
