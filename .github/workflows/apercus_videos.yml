@@ -1,6 +1,6 @@
-name: Apercus de videos (choix des fonds)
+name: Apercus de videos et de sons (choix des fonds)
 
-# Pour choisir un fond video (Pixabay, licence Pixabay) sans le telecharger a la
+# Pour choisir un fond video (Pixabay, licence Pixabay) ou un son d'ambiance (CC0) sans le telecharger a la
 # main : chaque URL donne deux images (debut et milieu), reunies sur une planche
 # numerotee, poussee sur la branche jetable « apercus ». Rien n'est publie.
 
@@ -33,6 +33,16 @@ jobs:
           n=0; : > liste.txt
           for u in $URLS; do
             n=$((n+1))
+            case "$u" in
+              *.ogg|*.mp3|*.flac|*.wav|*.OGG|*.MP3)
+                # son : extrait de 25 s (a partir de 5 s) en mp3, pour l'ecouter
+                if curl -sfL --max-time 180 -o "son_$n.src" "$u" && \
+                   ffmpeg -v error -y -ss 5 -t 25 -i "son_$n.src" -af "afade=t=in:d=1,afade=t=out:st=24:d=1" -b:a 128k "son_$(printf %02d $n).mp3"; then
+                  d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "son_$n.src" | cut -d. -f1)
+                  echo "$n son ${d}s $u" >> liste.txt
+                else echo "$n ECHEC $u" >> liste.txt; fi
+                rm -f "son_$n.src"; continue ;;
+            esac
             if ! curl -sfL --max-time 120 -o v.mp4 "$u"; then echo "$n ECHEC $u" >> liste.txt; continue; fi
             d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 v.mp4 | cut -d. -f1)
             m=$(( ${d:-10} / 2 ))
@@ -43,9 +53,9 @@ jobs:
             done
             echo "$n ${d}s $u" >> liste.txt
           done
-          ls f_*.jpg | sort > images.txt
+          ls f_*.jpg 2>/dev/null | sort > images.txt
           k=$(wc -l < images.txt)
-          ffmpeg -v error -y $(sed 's/^/-i /' images.txt | tr '\n' ' ') \
+          [ "$k" -gt 0 ] && ffmpeg -v error -y $(sed 's/^/-i /' images.txt | tr '\n' ' ') \
             -filter_complex "xstack=inputs=$k:layout=$(python3 -c "print('|'.join(f'{(i%4)*480}_{(i//4)*270}' for i in range($k)))"):fill=black" planche.jpg
           rm -f v.mp4 f_*.jpg images.txt
           cat liste.txt
