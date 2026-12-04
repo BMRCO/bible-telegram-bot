@@ -13,7 +13,8 @@ Usage :
   python priere_short.py theme            -> priere du jour par theme (protection, delivrance...)
 
 La liste est dans prieres_courtes.json ; la progression (progress_prieres_courtes.json)
-n'avance qu'apres la publication. Arrivee au bout, la liste recommence.
+n'avance qu'apres la publication. Aucune priere ne se repete : arrivee au bout, la
+liste ne recommence pas (alerte par e-mail, il faut l'allonger).
 """
 import json
 import os
@@ -195,16 +196,31 @@ def main():
     progres = charger(PROGRES, {})
     rang = progres.get(moment, 0)
     m = None
+    listes = charger(LISTE, {})
     if moment == "theme":
-        # jour k : theme k % 5, puis la priere suivante de ce theme
-        theme = ORDRE_THEMES[rang % len(ORDRE_THEMES)]
-        liste = charger(LISTE, {})["themes"][theme]
-        ref = liste[(rang // len(ORDRE_THEMES)) % len(liste)]
+        # themes en alternance (protection, delivrance, paix, louange, confiance),
+        # chacun avancant dans sa liste ; un theme epuise laisse sa place aux autres
+        suite, k = [], 0
+        while any(k < len(listes["themes"][t]) for t in ORDRE_THEMES):
+            suite += [(t, listes["themes"][t][k]) for t in ORDRE_THEMES
+                      if k < len(listes["themes"][t])]
+            k += 1
+    else:
+        suite = [(None, r) for r in listes[moment]]
+    # Aucune priere ne se repete (BC, 4 dec. 2026) : une liste finie ne recommence pas.
+    if rang >= len(suite):
+        from bot import signaler_echec, finaliser
+        signaler_echec(f"Prières ({moment})", "liste terminée, rien publié : ajouter de "
+                       "nouvelles prières de la Bible dans prieres_courtes.json")
+        finaliser(f"priere {moment}")
+        return
+    if len(suite) - rang <= 5:
+        print(f"::warning::Prières ({moment}) : plus que {len(suite) - rang} dans la liste")
+    theme, ref = suite[rang]
+    if theme:
         m = moment_theme(theme)
         cle = f"theme-{theme}"
     else:
-        liste = charger(LISTE, {})[moment]
-        ref = liste[rang % len(liste)]
         cle = moment
     print(f"🙏 {(m or MOMENTS[moment])['nom']} n.º {rang + 1} : {ref}")
     video, texte = produire(cle, rang, ref, m)

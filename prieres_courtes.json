@@ -1,5 +1,5 @@
 {
- "_regle": "Prieres de la Bible seulement (BC, 4 dec. 2026 : « prières só com a leitura da Bíblia. Não nossas. »). Chaque reference est lue telle qu'elle est dans la LSG 1910 ; rien n'est ajoute.",
+ "_regle": "Prieres de la Bible seulement (BC, 4 dec. 2026 : « prières só com a leitura da Bíblia. Não nossas. »). Chaque reference est lue telle qu'elle est dans la LSG 1910 ; rien n'est ajoute. Aucune priere ne se repete (BC, 4 dec. : « a oração não deve repetir ») : ni d'une liste a l'autre, ni avec les longues prieres ; une liste finie ne recommence pas, il faut l'allonger.",
  "matin": [
   "Psaumes 88:13",
   "Psaumes 119:147",
@@ -52,52 +52,58 @@
  "themes": {
   "protection": [
    "Psaumes 16:1",
-   "Psaumes 17:8",
-   "Psaumes 91:1-2",
    "Psaumes 91:9-11",
-   "Psaumes 121:7-8",
    "Psaumes 140:1",
-   "Psaumes 61:3-4",
    "Psaumes 25:20",
-   "Psaumes 32:7"
+   "Psaumes 140:4",
+   "Psaumes 141:9",
+   "Psaumes 119:114",
+   "Psaumes 86:2",
+   "Psaumes 138:7"
   ],
   "delivrance": [
    "Psaumes 40:13",
    "Psaumes 142:7",
-   "Psaumes 143:9",
-   "Psaumes 31:2",
    "Psaumes 59:2",
    "Psaumes 120:2",
    "Psaumes 25:17",
    "Psaumes 34:4",
-   "Psaumes 18:3"
+   "Psaumes 22:19-20",
+   "Psaumes 79:9",
+   "Psaumes 119:153",
+   "Psaumes 119:170",
+   "Psaumes 39:8"
   ],
   "paix": [
-   "Psaumes 4:8",
-   "Nombres 6:24-26",
-   "Psaumes 94:19",
    "Psaumes 131:2",
    "Ésaïe 26:3",
-   "Psaumes 116:7",
-   "Psaumes 85:8"
+   "Psaumes 85:8",
+   "Psaumes 122:6-8",
+   "2 Thessaloniciens 3:16",
+   "Romains 15:13"
   ],
   "louange": [
-   "Psaumes 103:1-5",
-   "Psaumes 145:2-3",
-   "Psaumes 63:4-5",
    "Psaumes 146:2",
    "Psaumes 86:12",
-   "Psaumes 9:2-3"
+   "Psaumes 9:2-3",
+   "Psaumes 104:1",
+   "Psaumes 34:2-3",
+   "Psaumes 150:6",
+   "Apocalypse 4:11",
+   "Psaumes 89:1",
+   "Psaumes 138:1-2"
   ],
   "confiance": [
    "Psaumes 31:14-16",
    "Psaumes 62:1-2",
    "Psaumes 71:5",
-   "Psaumes 25:2",
    "Psaumes 13:6",
    "Psaumes 9:10",
-   "Psaumes 143:8",
-   "Psaumes 28:7"
+   "Psaumes 28:7",
+   "Psaumes 33:20-22",
+   "Psaumes 84:12",
+   "Ésaïe 12:2",
+   "Psaumes 119:117"
   ]
  }
 }
