@@ -83,8 +83,10 @@ def calque(m, ref, texte, debut=True, fin=True):
     LaBible.app dessous. Rien dans les 380 px du bas ni dans les 150 px de droite."""
     im = Image.new("RGBA", (W, H), (0, 0, 0, m["voile"]))
     d = ImageDraw.Draw(im)
-    gauche, larg = lc.MARGE, W - lc.MARGE - 150
-    centre = gauche + larg // 2
+    # marges egales a gauche et a droite (150 px, la colonne des boutons) :
+    # le texte est centre sur l'ecran (BC, 4 dec. 2026)
+    gauche, larg = 150, W - 300
+    centre = W // 2
     f_titre = lc.police(lc.SANS_GRAS, 40)
     tw = d.textlength(m["titre"], font=f_titre)
     lc.ombre(d, (centre - tw / 2, 300), m["titre"], f_titre, lc.OR)
