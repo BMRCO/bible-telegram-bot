@@ -3070,6 +3070,21 @@ def telegram_du_creneau():
     return True
 
 
+def verset_du_calendrier():
+    """Reference prevue pour aujourd'hui (date UTC) et ce creneau (CRENEAU),
+    ou None. Fichier absent ou illisible : None, la rotation continue."""
+    creneau = os.environ.get("CRENEAU", "").strip()
+    if not creneau or not os.path.exists("versets_calendrier.json"):
+        return None
+    try:
+        cal = load_json("versets_calendrier.json")
+    except Exception as e:
+        print(f"⚠️  versets_calendrier.json illisible ({e}) : rotation habituelle")
+        return None
+    jour = datetime.datetime.utcnow().strftime("%Y-%m-%d")
+    return (cal.get(jour) or {}).get(creneau)
+
+
 def pick_verse(progress):
     hour_utc = datetime.datetime.utcnow().hour
     if FORCE_REF:
@@ -3077,6 +3092,14 @@ def pick_verse(progress):
         # intacte pour les publications automatiques.
         texte, ref, cat, cat_name = verset_force(FORCE_REF)
         print(f"✋ Reference forcee : {ref}")
+        return texte, ref, cat, cat_name, hour_utc
+    # Versets des temps de l'annee (versets_calendrier.json, BC 4 dec. 2026) :
+    # ce jour-la, ce creneau-la, le verset du calendrier remplace la rotation,
+    # qui n'avance pas (meme regle que FORCE_REF).
+    special = verset_du_calendrier()
+    if special:
+        texte, ref, cat, cat_name = verset_force(special)
+        print(f"📅 Verset du calendrier : {ref}")
         return texte, ref, cat, cat_name, hour_utc
     # Usar categoria definida pelo publish.yml se disponível
     cat_name = os.environ.get("BOT_CATEGORY", "").strip()
