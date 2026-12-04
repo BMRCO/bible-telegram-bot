@@ -218,7 +218,10 @@ def episode(moment, rang, ref, texte, m=None):
     """La meme forme qu'un episode de lire_comprendre, pour publier pareil."""
     m = m or MOMENTS[moment]
     return {
-        "id": f"priere-{moment}-{rang:03d}", "nom_serie": m["nom"], "reference_finale": ref,
+        # la reference dans l'identifiant : un rang ne designe pas toujours la meme
+        # priere quand une liste change (4 dec. 2026)
+        "id": f"priere-{moment}-{rang:03d}-" + "".join(c if c.isalnum() else "-" for c in ref.lower()),
+        "nom_serie": m["nom"], "reference_finale": ref,
         "playlist": "prieres", "registre": REGISTRE,
         # Telegram : la priere du matin et celle du soir, pas celle du theme (BC,
         # 4 dec. 2026 : 4 messages par jour ; les autres reseaux gardent tout)
