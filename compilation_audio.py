@@ -65,6 +65,12 @@ PLAYLIST = "🎧 Lectures pour méditer | Louis Segond 1910"
 PLAYLIST_DESC = ("Des lectures longues de la Bible Louis Segond 1910, à écouter : Psaumes, "
                  "Évangiles, versets par thème. Le texte seul, lu calmement. "
                  "LaBible.app, gratuite et sans publicité : https://labible.app")
+# Playlist propre aux videos « pour dormir » (BC, 4 dec. 2026). Elles restent aussi
+# dans la playlist generale ci-dessus.
+PLAYLIST_DORMIR = "🌙 La Bible pour dormir | Louis Segond 1910"
+PLAYLIST_DORMIR_DESC = ("Endormez-vous avec la Parole de Dieu 🌧️ La Bible Louis Segond 1910 lue "
+                        "lentement, au son d'une pluie douce, sur des paysages de nature. "
+                        "LaBible.app, gratuite et sans publicité : https://labible.app")
 HASHTAGS = "#Bible #LouisSegond #LSG1910 #ParoleDeDieu #BibleAudio #LaBibleApp"
 
 
@@ -1006,35 +1012,41 @@ def youtube():
     return yt
 
 
-def playlist(yt, progress):
-    if progress.get("playlist"):
-        return progress["playlist"]
+def playlist(yt, progress, titre=PLAYLIST, desc=PLAYLIST_DESC, cle="playlist"):
+    if progress.get(cle):
+        return progress[cle]
     req = yt.playlists().list(part="snippet", mine=True, maxResults=50)
     while req is not None:
         rep = req.execute()
         for p in rep.get("items", []):
-            if p["snippet"]["title"] == PLAYLIST:
-                progress["playlist"] = p["id"]
+            if p["snippet"]["title"] == titre:
+                progress[cle] = p["id"]
                 return p["id"]
         req = yt.playlists().list_next(req, rep)
     pid = yt.playlists().insert(part="snippet,status", body={
-        "snippet": {"title": PLAYLIST, "description": PLAYLIST_DESC, "defaultLanguage": "fr"},
+        "snippet": {"title": titre, "description": desc, "defaultLanguage": "fr"},
         "status": {"privacyStatus": "public"}}).execute()["id"]
-    print(f"✅ Playlist créée : {PLAYLIST}")
-    progress["playlist"] = pid
+    print(f"✅ Playlist créée : {titre}")
+    progress[cle] = pid
     return pid
 
 
-def ajouter_playlist(yt, vid, progress, essais=4):
+def playlist_dormir(yt, progress):
+    return playlist(yt, progress, PLAYLIST_DORMIR, PLAYLIST_DORMIR_DESC, "playlist_dormir")
+
+
+def ajouter_playlist(yt, vid, progress, essais=4, dormir=False):
     """Une playlist tout juste creee repond parfois 409 « The operation was aborted »
     (22 nov. 2026, premiere lecture longue) : on reessaie apres une pause."""
     import time
+    titre = PLAYLIST_DORMIR if dormir else PLAYLIST
     for n in range(essais):
         try:
+            pid = playlist_dormir(yt, progress) if dormir else playlist(yt, progress)
             yt.playlistItems().insert(part="snippet", body={"snippet": {
-                "playlistId": playlist(yt, progress),
+                "playlistId": pid,
                 "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
-            print(f"✅ Ajoutée à « {PLAYLIST} »")
+            print(f"✅ Ajoutée à « {titre} »")
             return True
         except Exception as e:
             if n == essais - 1:
@@ -1043,23 +1055,35 @@ def ajouter_playlist(yt, vid, progress, essais=4):
             time.sleep(10 * (n + 1))
 
 
-def rattraper_playlist():
-    """compilation = « --playlist » : remet dans la playlist les lectures longues
-    deja publiees qui n'y sont pas (videos_compilations.json). Ne publie rien."""
-    progress = load_json(PROGRESS_FILE) if os.path.exists(PROGRESS_FILE) else {}
-    videos = load_json(VIDEOS_FILE) if os.path.exists(VIDEOS_FILE) else {}
-    yt = youtube()
-    pid = playlist(yt, progress)
+def contenu_playlist(yt, pid):
     deja, req = set(), yt.playlistItems().list(part="contentDetails", playlistId=pid, maxResults=50)
     while req is not None:
         rep_ = req.execute()
         deja |= {i["contentDetails"]["videoId"] for i in rep_.get("items", [])}
         req = yt.playlistItems().list_next(req, rep_)
+    return deja
+
+
+def rattraper_playlist():
+    """compilation = « --playlist » : remet dans les playlists les lectures longues
+    deja publiees qui n'y sont pas (videos_compilations.json) : la playlist generale
+    pour toutes, « pour dormir » pour celles avec pluie. Ne publie rien."""
+    progress = load_json(PROGRESS_FILE) if os.path.exists(PROGRESS_FILE) else {}
+    videos = load_json(VIDEOS_FILE) if os.path.exists(VIDEOS_FILE) else {}
+    comps = {c["id"]: c for c in load_json(COMPILATIONS)}
+    yt = youtube()
+    deja = contenu_playlist(yt, playlist(yt, progress))
+    deja_dormir = contenu_playlist(yt, playlist_dormir(yt, progress))
     for cle, vid in videos.items():
         if vid in deja:
             print(f"= {cle} déjà dans la playlist")
         else:
             ajouter_playlist(yt, vid, progress)
+        if comps.get(cle, {}).get("pluie"):
+            if vid in deja_dormir:
+                print(f"= {cle} déjà dans « pour dormir »")
+            else:
+                ajouter_playlist(yt, vid, progress, dormir=True)
     save_json(PROGRESS_FILE, progress)
 
 
@@ -1077,6 +1101,8 @@ def upload(video, vignette, comp, minutes, chapitres, progress):
     print(f"✅ YouTube : https://youtube.com/watch?v={vid}")
     poser_miniature(yt, vid, vignette)
     ajouter_playlist(yt, vid, progress)
+    if comp.get("pluie"):
+        ajouter_playlist(yt, vid, progress, dormir=True)
     yt_commentaire.commenter(yt, vid, APP_URL, titre=comp["titre"], audio=True)
     return vid
 
