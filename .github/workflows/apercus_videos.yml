@@ -11,6 +11,11 @@ on:
         description: 'URLs mp4 separees par des espaces'
         required: true
         type: string
+      vertical:
+        description: 'Cadrage vertical 9:16 (Shorts), une image par video'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -28,6 +33,7 @@ jobs:
       - name: Planche
         env:
           URLS: ${{ inputs.urls }}
+          VERTICAL: ${{ inputs.vertical }}
         run: |
           mkdir -p out && cd out
           n=0; : > liste.txt
@@ -46,17 +52,24 @@ jobs:
             if ! curl -sfL --max-time 120 -o v.mp4 "$u"; then echo "$n ECHEC $u" >> liste.txt; continue; fi
             d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 v.mp4 | cut -d. -f1)
             m=$(( ${d:-10} / 2 ))
+            if [ "$VERTICAL" = "true" ]; then
+              # ce que montre un Short : le centre de l'image, en 9:16
+              ffmpeg -v error -y -ss $m -i v.mp4 -frames:v 1 \
+                -vf "scale=-2:640,crop=360:640,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='$n':x=12:y=10:fontsize=40:fontcolor=white:box=1:boxcolor=black@0.6" \
+                "f_$(printf %02d $n)_$m.jpg"
+            else
             for t in 1 $m; do
               ffmpeg -v error -y -ss $t -i v.mp4 -frames:v 1 \
                 -vf "scale=480:270:force_original_aspect_ratio=decrease,pad=480:270:(ow-iw)/2:(oh-ih)/2,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='$n':x=12:y=10:fontsize=40:fontcolor=white:box=1:boxcolor=black@0.6" \
                 "f_$(printf %02d $n)_$t.jpg"
             done
+            fi
             echo "$n ${d}s $u" >> liste.txt
           done
           ls f_*.jpg 2>/dev/null | sort > images.txt
           k=$(wc -l < images.txt)
           [ "$k" -gt 0 ] && ffmpeg -v error -y $(sed 's/^/-i /' images.txt | tr '\n' ' ') \
-            -filter_complex "xstack=inputs=$k:layout=$(python3 -c "print('|'.join(f'{(i%4)*480}_{(i//4)*270}' for i in range($k)))"):fill=black" planche.jpg
+            -filter_complex "xstack=inputs=$k:layout=$(if [ "$VERTICAL" = "true" ]; then python3 -c "print('|'.join(f'{(i%5)*360}_{(i//5)*640}' for i in range($k)))"; else python3 -c "print('|'.join(f'{(i%4)*480}_{(i//4)*270}' for i in range($k)))"; fi):fill=black" planche.jpg
           rm -f v.mp4 f_*.jpg images.txt
           cat liste.txt
 
