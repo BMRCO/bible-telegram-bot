@@ -61,6 +61,12 @@
   {
    "workflow": "derniers_temps.yml",
    "si_actif": true
+  },
+  {
+   "workflow": "priere_short.yml",
+   "inputs": {
+    "moment": "theme"
+   }
   }
  ],
  "13:15": [
