@@ -311,7 +311,13 @@ def cycle_nature(noms, dossier, plan=180, fondu=4):
 
 
 def _lignes(d, texte, font, largeur):
-    mots, lignes, cur = texte.split(), [], ""
+    # La ponctuation haute (; : ! ? ») reste collee au mot d'avant, et « au mot
+    # d'apres : jamais un « ! » seul en debut de ligne (vu le 4 dec. 2026).
+    # Affichage seulement : le texte LSG ne change pas.
+    import re
+    texte = re.sub(r"\s+([;:!?»])", "\u2060\\1", texte)
+    texte = re.sub(r"«\s+", "«\u2060", texte)
+    mots, lignes, cur = [m.replace("\u2060", " ") for m in texte.split()], [], ""
     for m in mots:
         t = (cur + " " + m).strip()
         if d.textlength(t, font=font) <= largeur:
