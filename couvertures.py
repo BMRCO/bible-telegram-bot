@@ -161,4 +161,10 @@ FIXES = {
     "💡 Astuces LaBible.app": ("astuces", "Astuces", "ampoule", "or", "LaBible.app"),
     "🎧 Lectures pour méditer | Louis Segond 1910": ("lectures-mediter", "Lectures", "casque", "brun", "pour méditer"),
     "✝️ Semaine Sainte / Pâques": ("semaine-sainte", "Semaine sainte", "croix", "pourpre", ""),
+    # Series de decembre 2026 (audit du 5 dec.)
+    "🙏 Prières de la Bible | Louis Segond 1910": ("prieres", "Prières", "croix", "pourpre", "de la Bible"),
+    "🌙 La Bible pour dormir | Louis Segond 1910": ("pour-dormir", "La Bible", "lune", "nuit", "pour dormir"),
+    "🧭 Apprendre à lire la Bible": ("apprendre", "Apprendre", "livre", "or", "à lire la Bible"),
+    "✝️ Les paraboles de Jésus": ("paraboles", "Paraboles", "arche", "brun", "de Jésus"),
+    "📖 Lire et comprendre la Bible": ("lire-comprendre", "Lire et comprendre", "livre", "vert", "la Bible"),
 }

@@ -77,3 +77,21 @@ for p in playlists():
         print(f"🖼️  Couverture posée : {t}")
     else:
         print(f"::warning::Sans couverture et sans modèle : {t}")
+
+# Videos oubliees relevees par l'audit (5 dec. 2026) : rangees dans leur playlist
+# si elles n'y sont pas encore.
+OUBLIEES = {"💡 Astuces LaBible.app": ["jpprDkCEzCA"]}
+for p in playlists():
+    vids = OUBLIEES.get(p["snippet"]["title"])
+    if not vids:
+        continue
+    dedans, req = set(), yt.playlistItems().list(part="contentDetails", playlistId=p["id"], maxResults=50)
+    while req is not None:
+        rep = req.execute()
+        dedans |= {it["contentDetails"]["videoId"] for it in rep.get("items", [])}
+        req = yt.playlistItems().list_next(req, rep)
+    for v in vids:
+        if v not in dedans:
+            yt.playlistItems().insert(part="snippet", body={"snippet": {
+                "playlistId": p["id"], "resourceId": {"kind": "youtube#video", "videoId": v}}}).execute()
+            print(f"➕ Ajoutée à « {p['snippet']['title']} » : {v}")
