@@ -58,7 +58,7 @@ SERIES = {
     "💡 Astuces LaBible.app": "videos_tutoriels.json",
     "🎧 Lectures pour méditer": "videos_compilations.json",
     "🎙️ Les Psaumes lus à voix haute": "videos_psaumes_audio.json",
-    "🎧 Bible audio complète": "videos_bible_audio.json",
+    "🎧 Bible audio |": "videos_bible_audio.json",
 }
 manquants = {}
 for debut, fichier in SERIES.items():

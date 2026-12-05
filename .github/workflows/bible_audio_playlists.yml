@@ -1,0 +1,33 @@
+name: Playlists Bible audio a jour
+
+on:
+  workflow_dispatch:
+    inputs:
+      appliquer:
+        type: boolean
+        description: "Ajouter les videos manquantes (sinon : essai)"
+        default: false
+
+concurrency:
+  group: bible-audio-playlists
+  cancel-in-progress: false
+
+jobs:
+  playlists:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pillow requests numpy google-api-python-client google-auth-httplib2 google-auth-oauthlib
+      - name: Playlists
+        env:
+          TELEGRAM_BOT_TOKEN: "-"
+          TELEGRAM_CHANNEL: "-"
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          APPLIQUER: ${{ inputs.appliquer && '1' || '0' }}
+        run: python scripts/bible_audio_playlists.py

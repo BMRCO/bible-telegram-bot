@@ -65,7 +65,10 @@ FADE = 0.8
 SECS_INTRO_MIN = 5
 SECS_OUTRO = 5
 TITLE_SUFFIX = "Lecture Audio | Bible LSG1910"
-PLAYLIST_COMPLETE = "🎧 Bible audio complète | Louis Segond 1910"
+# Titre change le 5 dec. 2026 (BC : « tirar o complète, está em curso ») ;
+# l'ancien titre reste reconnu tant que la playlist n'est pas renommee.
+PLAYLIST_COMPLETE = "🎧 Bible audio | Louis Segond 1910"
+PLAYLIST_COMPLETE_ANCIEN = "🎧 Bible audio complète | Louis Segond 1910"
 
 # ─── Ordre de lecture (nom du livre tel qu'il est dans lsg1910.json) ───
 NT = ["Marc", "Matthieu", "Luc", "Jean", "Actes", "Romains", "1 Corinthiens",
@@ -719,6 +722,8 @@ def upload(video, livre, ch, tl, rang):
             for it in res.get("items", []):
                 mes_pl.setdefault(it["snippet"]["title"], it["id"])
             r = yt.playlists().list_next(r, res)
+        if PLAYLIST_COMPLETE not in mes_pl and PLAYLIST_COMPLETE_ANCIEN in mes_pl:
+            mes_pl[PLAYLIST_COMPLETE] = mes_pl[PLAYLIST_COMPLETE_ANCIEN]
         nom_pl = f"📖 {nom_affiche(livre)} | Bible audio LSG 1910"
         if nom_pl not in mes_pl:
             mes_pl[nom_pl] = yt.playlists().insert(part="snippet,status", body={
