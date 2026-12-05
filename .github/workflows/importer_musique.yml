@@ -1,0 +1,31 @@
+name: Importer des musiques libres
+
+# Telecharge les musiques de musiques_a_importer.json (CC0) dans
+# music_meditation/ et note leur licence dans music_meditation/LICENCES.md.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  importer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install requests
+      - run: if [ -f musiques_a_importer.json ]; then python scripts/importer_musique.py; fi
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A -- music_meditation
+          git ls-files --error-unmatch musiques_a_importer.json >/dev/null 2>&1 && git add -A -- musiques_a_importer.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Musiques libres importees"
+          for n in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1

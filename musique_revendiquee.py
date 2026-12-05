@@ -26,7 +26,10 @@ import re
 # 5 dec. 2026 : « Flute Meditation Music 15 » revendiquee a son tour (Onetent,
 # Elite Alliance Music, video « La force et le courage »). Tout l'artiste
 # Onetent sort : les « Flute Meditation Music » et les fichiers onetent-*.
-MOTS = ("harmonyofheaven", "heavenswhisper", "flutemeditationmusic", "onetent")
+# 5 dec. 2026 (releve de YouTube Studio) : la piste Jesse Quinn 249458 est
+# revendiquee sous « My Land of Freedom » (Ifeanyi Njoku, RouteNote) dans
+# « Psaumes pour dormir » (aliqkVV7oLA, de 1:40:03 a 1:43:36).
+MOTS = ("harmonyofheaven", "heavenswhisper", "flutemeditationmusic", "onetent", "249458")
 
 
 def _norme(chemin):
