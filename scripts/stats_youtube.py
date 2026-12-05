@@ -2,6 +2,7 @@
 
 Lit les videos de la chaine (Data API : vues, j'aime, commentaires, duree,
 date) et imprime un JSON entre deux balises, pour analyse. Ne modifie rien.
+Avec la description de chaque video et les sections de la page de la chaine.
 Cout : environ 60 unites de quota. N'affiche jamais le jeton ni aucun secret.
 """
 import json
@@ -79,12 +80,18 @@ def main():
                 "vues": int(st.get("viewCount", 0)), "jaime": int(st.get("likeCount", 0)),
                 "comm": int(st.get("commentCount", 0)),
                 "serie": serie(v["snippet"]["title"]),
+                "desc": v["snippet"].get("description", ""),
             })
     out = {"chaine": {"titre": ch["snippet"]["title"],
                       "abonnes": int(ch["statistics"].get("subscriberCount", 0)),
                       "vues": int(ch["statistics"].get("viewCount", 0)),
                       "videos": int(ch["statistics"].get("videoCount", 0))},
-           "videos": videos}
+           "videos": videos,
+           # sections de la page de la chaine (playlists mises en avant)
+           "sections": [{"type": x["snippet"].get("type"), "titre": x["snippet"].get("title", ""),
+                         "playlists": x.get("contentDetails", {}).get("playlists", [])}
+                        for x in yt.channelSections().list(part="snippet,contentDetails",
+                                                           mine=True).execute().get("items", [])]}
     print("=====STATS-DEBUT=====")
     print(json.dumps(out, ensure_ascii=False))
     print("=====STATS-FIN=====")
