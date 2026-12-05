@@ -23,7 +23,10 @@ import re
 # « heavens-whisper » et « Heavens Whisper » donnent tous « heavenswhisper ».
 # (Avant le 11 nov. 2026, l'apostrophe courbe et les tirets faisaient manquer
 # deux des trois pistes de l'ancienne liste.)
-MOTS = ("harmonyofheaven", "heavenswhisper", "flutemeditationmusic8")
+# 5 dec. 2026 : « Flute Meditation Music 15 » revendiquee a son tour (Onetent,
+# Elite Alliance Music, video « La force et le courage »). Tout l'artiste
+# Onetent sort : les « Flute Meditation Music » et les fichiers onetent-*.
+MOTS = ("harmonyofheaven", "heavenswhisper", "flutemeditationmusic", "onetent")
 
 
 def _norme(chemin):
