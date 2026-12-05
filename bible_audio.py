@@ -796,6 +796,35 @@ def poser_vignette(yt, vid, livre, ch, rang, essais=3):
             time.sleep(60 * (n + 1))
 
 
+# Audio seul du chapitre pour l'application mobile (BC, 5 dec. 2026) : les
+# videos YouTube ne peuvent pas jouer ecran eteint. Le son de la video (voix et
+# musique) est extrait en m4a (AAC 64 kb/s mono) et publie dans la release
+# « audio-lsg » de ce depot ; audio_chapitres.json liste les chapitres
+# disponibles ({"marc/1": "marc-1.m4a"}). Un echec ici ne bloque jamais la
+# publication de la video.
+AUDIO_TAG = "audio-lsg"
+AUDIO_FILE = "audio_chapitres.json"
+
+
+def publier_audio(video, cle):
+    nom = cle.replace("/", "-") + ".m4a"
+    try:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin", "-i", video, "-vn",
+                        "-ac", "1", "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart", nom],
+                       check=True)
+        if subprocess.run(["gh", "release", "view", AUDIO_TAG], capture_output=True).returncode != 0:
+            subprocess.run(["gh", "release", "create", AUDIO_TAG, "--title", "Bible audio LSG 1910 (fichiers)",
+                            "--notes", "Audio des chapitres de la Bible Louis Segond 1910, pour l'application LaBible.app."],
+                           check=True, capture_output=True)
+        subprocess.run(["gh", "release", "upload", AUDIO_TAG, nom, "--clobber"], check=True, capture_output=True)
+        liste = load_json(AUDIO_FILE) if os.path.exists(AUDIO_FILE) else {}
+        liste[cle] = nom
+        save_json(AUDIO_FILE, liste)
+        print(f"🎧 Audio pour l'application : {nom}")
+    except Exception as e:
+        print(f"⚠️  Audio de l'application non publie : {str(e)[:160]}")
+
+
 def main():
     par_chap = charger_bible()
     chapitres_ordre = liste_chapitres(par_chap)
@@ -869,6 +898,7 @@ def main():
         videos = load_json(VIDEOS_FILE) if os.path.exists(VIDEOS_FILE) else {}
         videos[f"{slugify_book(nom_affiche(livre))}/{ch}"] = vid
         save_json(VIDEOS_FILE, videos)
+        publier_audio(video, f"{slugify_book(nom_affiche(livre))}/{ch}")
     # La progression n'avance que si la video est en ligne : sinon le meme
     # chapitre est retente au prochain passage (quota YouTube epuise, etc.).
     if vid and progress is not None:

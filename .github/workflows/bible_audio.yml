@@ -94,6 +94,9 @@ jobs:
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
           # Voix HeyGen « Lecteur grave » (BC, 3 dec. 2026). Absente ou en panne : Henri.
           HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
+          # Fichier audio du chapitre (m4a) publie dans la release « audio-lsg »
+          # de ce depot, pour l'application mobile (ecran eteint).
+          GH_TOKEN: ${{ github.token }}
           # Alertes de panne en prive (rien n'est publie sur le canal).
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -149,6 +152,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add progress_bible_audio.json
           if [ -f videos_bible_audio.json ]; then git add videos_bible_audio.json; fi
+          if [ -f audio_chapitres.json ]; then git add audio_chapitres.json; fi
           if git diff --staged --quiet; then
             echo "Aucun changement de progression."
             exit 0
