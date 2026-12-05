@@ -10,7 +10,10 @@
 // une heure ou ajouter une publication = modifier plan.json, sans redeployer.
 // Si le fichier est illisible, le Worker prend la copie PLAN_SECOURS ci-dessous.
 //
-// Un seul Cron Trigger (*/15 * * * *). Heures en UTC.
+// Un seul Cron Trigger (*/15 * * * *).
+// v3 (5 decembre 2026, demande de BC : « hora real da Franca ») : les heures du
+// plan sont l'heure de Paris (Europe/Paris), heure d'ete comprise. Les jours
+// (jours, semaine sainte) se comptent aussi a Paris.
 // Secret requis : GH_TOKEN (jeton GitHub fine-grained, depot
 // BMRCO/bible-telegram-bot seulement, Actions en lecture/ecriture).
 // Il se pose dans le tableau de bord Cloudflare, jamais dans ce fichier.
@@ -19,33 +22,180 @@
 const DEPOT = "BMRCO/bible-telegram-bot";
 const PLAN_URL = "https://raw.githubusercontent.com/" + DEPOT + "/main/horloge/plan.json";
 
-// Copie de secours de horloge/plan.json (25 nov. 2026).
+// Copie de secours de horloge/plan.json (5 dec. 2026), heures de Paris.
 const PLAN_SECOURS = {
-  "04:45": [{ workflow: "horloge_v2.yml" }],
-  "05:30": [{ workflow: "meditation.yml" }],
-  "05:45": [{ workflow: "holy_week.yml", condition: "semaine_sainte" }],
-  "07:15": [{ workflow: "publish.yml", inputs: { mode: "auto", creneau: "matin" } }],
-  "08:15": [{ workflow: "bible_audio.yml", inputs: { testament: "at" } }],
-  "09:30": [{ workflow: "bible_audio.yml", inputs: { testament: "nt" } }],
-  "10:45": [{ workflow: "quiz_du_jour.yml" }],
-  "11:45": [{ workflow: "horloge_v2.yml" }],
-  "12:30": [{ workflow: "derniers_temps.yml", si_actif: true }],
-  "13:15": [{ workflow: "tutoriels.yml", si_actif: true }],
-  "14:00": [{ workflow: "bible_audio.yml", inputs: { testament: "at" } }],
-  "15:30": [{ workflow: "bible_audio.yml", inputs: { testament: "nt" } }],
-  "16:45": [{ workflow: "horloge_v2.yml" }],
-  "17:15": [{ workflow: "thematic_meditation.yml" }],
-  "18:15": [{ workflow: "bible_audio.yml", inputs: { testament: "at" } }],
-  "18:45": [{ workflow: "horloge_v2.yml" }],
-  "19:00": [{ workflow: "publish.yml", inputs: { mode: "auto", creneau: "soir" } }],
-  "19:30": [{ workflow: "compilation_audio.yml", jours: [0, 3] }],
-  "20:30": [{ workflow: "bible_audio.yml", inputs: { testament: "nt" } }]
+  "04:45": [
+    {
+      "workflow": "horloge_v2.yml"
+    }
+  ],
+  "05:30": [
+    {
+      "workflow": "meditation.yml"
+    },
+    {
+      "workflow": "priere_short.yml",
+      "inputs": {
+        "moment": "matin"
+      }
+    }
+  ],
+  "05:45": [
+    {
+      "workflow": "holy_week.yml",
+      "condition": "semaine_sainte"
+    }
+  ],
+  "07:15": [
+    {
+      "workflow": "publish.yml",
+      "inputs": {
+        "mode": "auto",
+        "creneau": "matin"
+      }
+    }
+  ],
+  "08:15": [
+    {
+      "workflow": "bible_audio.yml",
+      "inputs": {
+        "testament": "at"
+      }
+    }
+  ],
+  "09:30": [
+    {
+      "workflow": "bible_audio.yml",
+      "inputs": {
+        "testament": "nt"
+      }
+    }
+  ],
+  "10:45": [
+    {
+      "workflow": "quiz_du_jour.yml"
+    }
+  ],
+  "11:45": [
+    {
+      "workflow": "horloge_v2.yml"
+    }
+  ],
+  "12:30": [
+    {
+      "workflow": "derniers_temps.yml",
+      "si_actif": true
+    },
+    {
+      "workflow": "priere_short.yml",
+      "inputs": {
+        "moment": "theme"
+      }
+    }
+  ],
+  "13:15": [
+    {
+      "workflow": "apprendre.yml",
+      "si_actif": true
+    }
+  ],
+  "14:00": [
+    {
+      "workflow": "bible_audio.yml",
+      "inputs": {
+        "testament": "at"
+      }
+    }
+  ],
+  "15:30": [
+    {
+      "workflow": "bible_audio.yml",
+      "inputs": {
+        "testament": "nt"
+      }
+    }
+  ],
+  "16:00": [
+    {
+      "workflow": "paraboles_narrees.yml",
+      "jours": [
+        6
+      ]
+    }
+  ],
+  "16:45": [
+    {
+      "workflow": "horloge_v2.yml"
+    }
+  ],
+  "17:15": [
+    {
+      "workflow": "thematic_meditation.yml"
+    }
+  ],
+  "18:15": [
+    {
+      "workflow": "bible_audio.yml",
+      "inputs": {
+        "testament": "at"
+      }
+    }
+  ],
+  "18:45": [
+    {
+      "workflow": "horloge_v2.yml"
+    }
+  ],
+  "19:00": [
+    {
+      "workflow": "publish.yml",
+      "inputs": {
+        "mode": "auto",
+        "creneau": "soir"
+      }
+    }
+  ],
+  "19:30": [
+    {
+      "workflow": "compilation_audio.yml",
+      "jours": [
+        0,
+        3
+      ]
+    }
+  ],
+  "20:30": [
+    {
+      "workflow": "bible_audio.yml",
+      "inputs": {
+        "testament": "nt"
+      }
+    },
+    {
+      "workflow": "priere_short.yml",
+      "inputs": {
+        "moment": "soir"
+      }
+    }
+  ]
 };
 
+// Date et heure a Paris pour un instant donne (Intl gere l'heure d'ete).
+const FMT = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", weekday: "short", hour12: false,
+});
+const JOURS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+function paris(ms) {
+  const p = {};
+  for (const x of FMT.formatToParts(new Date(ms))) p[x.type] = x.value;
+  return { an: +p.year, mois: +p.month, jour: +p.day, h: +p.hour % 24, m: +p.minute, dow: JOURS[p.weekday] };
+}
+
 function creneau(ms) {
-  const d = new Date(ms);
-  const m = Math.floor(d.getUTCMinutes() / 15) * 15;
-  return String(d.getUTCHours()).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+  const t = paris(ms);
+  const m = Math.floor(t.m / 15) * 15;
+  return String(t.h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
 }
 
 // Paques (calendrier gregorien, algorithme de Meeus/Butcher), en UTC.
@@ -62,9 +212,9 @@ function paques(annee) {
 }
 
 function semaineSainte(ms) {
-  const d = new Date(ms);
-  const jour = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-  const ecart = (paques(d.getUTCFullYear()) - jour) / 86400000;
+  const t = paris(ms);
+  const jour = Date.UTC(t.an, t.mois - 1, t.jour);
+  const ecart = (paques(t.an) - jour) / 86400000;
   return ecart >= 0 && ecart <= 7;      // du dimanche des Rameaux au dimanche de Paques
 }
 
@@ -125,7 +275,7 @@ async function lancer(env, workflow, inputs) {
 
 async function tache(env, t, ms) {
   if (Array.isArray(t)) t = { workflow: t[0], inputs: t[1] };       // ancien format
-  if (t.jours && !t.jours.includes(new Date(ms).getUTCDay())) return;
+  if (t.jours && !t.jours.includes(paris(ms).dow)) return;
   if (t.condition === "semaine_sainte" && !semaineSainte(ms)) return;
   if (t.si_actif && !(await estActif(env, t.workflow))) {
     console.log("saute : " + t.workflow + " desactive");

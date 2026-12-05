@@ -1,5 +1,5 @@
 {
- "_note": "Plan du Worker labible-horloge (heures UTC, multiples de 15 min). Lu par le Worker a chaque passage : modifier ce fichier suffit, sans redeployer. jours : 0 = dimanche ... 6 = samedi. condition semaine_sainte : du dimanche des Rameaux a Paques. si_actif : saute un workflow desactive (serie terminee). horloge_v2.yml : temoin du Worker v2 (les lancements en chaine des workflows se coupent quand il tourne).",
+ "_note": "Plan du Worker labible-horloge (heures de Paris, heure d'ete comprise, multiples de 15 min ; depuis le 5 dec. 2026, avant : UTC). Lu par le Worker a chaque passage : modifier ce fichier suffit, sans redeployer. jours : 0 = dimanche ... 6 = samedi. condition semaine_sainte : du dimanche des Rameaux a Paques. si_actif : saute un workflow desactive (serie terminee). horloge_v2.yml : temoin du Worker v2 (les lancements en chaine des workflows se coupent quand il tourne).",
  "04:45": [
   {
    "workflow": "horloge_v2.yml"
