@@ -690,6 +690,46 @@ def lecture_posee(texte, base):
     return np.concatenate(sons)
 
 
+# Sous-titres exacts (BC, 5 dec. 2026 : « avança ») : le texte lu, tel qu'il
+# s'affiche (LSG, clean_text), au lieu des sous-titres automatiques de YouTube.
+# Un verset long est coupe en morceaux d'environ 84 signes, chacun avec une
+# part du temps de lecture proportionnelle a sa longueur.
+def _srt_t(x):
+    ms = int(round(x * 1000))
+    h, ms = divmod(ms, 3600000)
+    m, ms = divmod(ms, 60000)
+    s_, ms = divmod(ms, 1000)
+    return f"{h:02d}:{m:02d}:{s_:02d},{ms:03d}"
+
+
+def _morceaux(texte, maxi=84):
+    mots, out, cur = texte.split(), [], ""
+    for w in mots:
+        if cur and len(cur) + 1 + len(w) > maxi:
+            out.append(cur); cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    if cur:
+        out.append(cur)
+    return out
+
+
+def ecrire_srt(cues, chemin):
+    n, lignes = 0, []
+    for d0, d1, texte in cues:
+        parts = _morceaux(texte)
+        total = sum(len(p) for p in parts) or 1
+        t = d0
+        for p in parts:
+            fin = t + (d1 - d0) * len(p) / total
+            n += 1
+            lignes += [str(n), f"{_srt_t(t)} --> {_srt_t(fin)}", p, ""]
+            t = fin
+    with open(chemin, "w", encoding="utf-8") as f:
+        f.write("\n".join(lignes))
+    return chemin
+
+
 def fabriquer(comp):
     global FOND, NATURE, VOILE
     FOND = fond()
@@ -728,11 +768,15 @@ def fabriquer(comp):
     t = 0.0
     k = 0
 
-    def ajouter(img, audio, avant, apres, minimum=0.0):
+    sous_titres = []                         # (debut, fin, texte) : sous-titres exacts (LSG)
+
+    def ajouter(img, audio, avant, apres, minimum=0.0, texte=None):
         nonlocal t
         d = max(minimum, avant + (len(audio) / SR if audio is not None else 0) + apres)
         if audio is not None:
             pistes.append((t + avant, audio))
+            if texte:
+                sous_titres.append((t + avant, t + avant + len(audio) / SR, texte))
         plans.append((img, d))
         t += d
 
@@ -777,12 +821,12 @@ def fabriquer(comp):
             chapitres.append((t, titre_seg))
             img = os.path.join(dossier, f"s{k:04d}{EXT}"); k += 1
             image_segment(comp["titre"], titre_seg, img)
-            ajouter(img, voix_lues.pop(), 0.8, 1.6)
+            ajouter(img, voix_lues.pop(), 0.8, 1.6, texte=f"{titre_seg}.")
         for ref, texte in items:
             propre = clean_text(strip_rubric(texte)).rstrip(".")
             img = os.path.join(dossier, f"v{k:04d}{EXT}"); k += 1
             image_verset(comp["titre"], ref, propre, img)
-            ajouter(img, voix_lues.pop(), avant, apres)
+            ajouter(img, voix_lues.pop(), avant, apres, texte=propre + ".")
     print()
     img = os.path.join(dossier, "fin" + EXT)
     image_fin(img)
@@ -874,6 +918,7 @@ def fabriquer(comp):
     cmd += ["-c:a", "aac", "-b:a", "160k", "-t", f"{total:.2f}", "-movflags", "+faststart", tmp]
     subprocess.run(cmd, check=True)
     os.replace(tmp, sortie)
+    ecrire_srt(sous_titres, f"compilation_{comp['id']}.srt")
     vignette = f"compilation_{comp['id']}.jpg"
     miniature(comp, minutes, vignette)
     print(f"✅ Vidéo : {sortie} ({hms(total)})")
@@ -1201,6 +1246,17 @@ def upload(video, vignette, comp, minutes, chapitres, progress):
                                                         chunksize=50 * 1024 * 1024)).execute()["id"]
     print(f"✅ YouTube : https://youtube.com/watch?v={vid}")
     poser_miniature(yt, vid, vignette)
+    srt = f"compilation_{comp['id']}.srt"
+    if os.path.exists(srt):
+        try:
+            yt.captions().insert(
+                part="snippet",
+                body={"snippet": {"videoId": vid, "language": "fr", "name": "Français", "isDraft": False}},
+                media_body=MediaFileUpload(srt, mimetype="application/octet-stream"),
+            ).execute()
+            print("✅ Sous-titres envoyés")
+        except Exception as e:
+            print(f"⚠️  Sous-titres non envoyés : {str(e)[:160]}")
     ajouter_playlist(yt, vid, progress)
     if cible_serie(comp):
         ajouter_playlist(yt, vid, progress, cible=cible_serie(comp))
@@ -1286,8 +1342,9 @@ def main():
         sys.exit(1)
     if ESSAI:
         os.makedirs("echantillons", exist_ok=True)
-        for f in (video, vignette):
-            shutil.copy(f, "echantillons/")
+        for f in (video, vignette, f"compilation_{comp['id']}.srt"):
+            if os.path.exists(f):
+                shutil.copy(f, "echantillons/")
         with open("echantillons/compilation.txt", "w", encoding="utf-8") as f:
             f.write(titre_video(comp, minutes) + "\n\n" + description(comp, chapitres))
         print("🧪 ESSAI : rien n'est publié.")
