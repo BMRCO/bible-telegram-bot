@@ -11,7 +11,7 @@
 // Si le fichier est illisible, le Worker prend la copie PLAN_SECOURS ci-dessous.
 //
 // Un seul Cron Trigger (*/15 * * * *).
-// v3 (5 decembre 2026, demande de BC : « hora real da Franca ») : les heures du
+// v3 (5 decembre 2026, demande de BC : "hora real da Franca") : les heures du
 // plan sont l'heure de Paris (Europe/Paris), heure d'ete comprise. Les jours
 // (jours, semaine sainte) se comptent aussi a Paris.
 // Secret requis : GH_TOKEN (jeton GitHub fine-grained, depot
