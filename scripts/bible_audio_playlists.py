@@ -37,7 +37,8 @@ def main():
     psa = charger("videos_psaumes_audio.json")
     toutes = dict(chap)
     for k, v in psa.items():                       # « 23 » ou « psaumes/23 »
-        cle = k if "/" in k else f"psaumes/{k}"
+        # meme cle que rang_canonique() : livre « Psaume » de CANON
+        cle = f"{ba.slugify_book(ba.nom_affiche('Psaume'))}/{k.split('/')[-1]}"
         toutes.setdefault(cle, v if isinstance(v, str) else (v or {}).get("id"))
     toutes = {k: v for k, v in toutes.items() if v}
 
