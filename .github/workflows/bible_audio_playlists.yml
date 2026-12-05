@@ -7,6 +7,10 @@ on:
         type: boolean
         description: "Ajouter les videos manquantes (sinon : essai)"
         default: false
+      couverture:
+        type: boolean
+        description: "Poser la couverture « Bible audio »"
+        default: false
 
 concurrency:
   group: bible-audio-playlists
@@ -30,4 +34,5 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           APPLIQUER: ${{ inputs.appliquer && '1' || '0' }}
+          COUVERTURE: ${{ inputs.couverture && '1' || '0' }}
         run: python scripts/bible_audio_playlists.py

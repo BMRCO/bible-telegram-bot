@@ -61,6 +61,12 @@ def main():
             yt.playlists().update(part="snippet", body=body).execute()
         mes_pl[ba.PLAYLIST_COMPLETE] = pid
     complete = mes_pl.get(ba.PLAYLIST_COMPLETE)
+    # COUVERTURE=1 : couverture sans « complète » (BC, 5 dec. 2026)
+    if complete and os.environ.get("COUVERTURE") == "1":
+        import couvertures
+        couvertures.poser(yt, complete, couvertures.dessiner(
+            "couverture_bible_audio.jpg", "Bible audio", "casque", "marine", sous_titre="lue à voix haute"))
+        print("🖼️  Couverture posée : Bible audio")
     if not complete:
         print(f"::error::playlist introuvable : {ba.PLAYLIST_COMPLETE}")
         sys.exit(1)
@@ -74,7 +80,7 @@ def main():
     ajouts = 0
     # Bible complete, dans l'ordre de la Bible (les plus anciens rangs d'abord)
     manquent = sorted((k for k, v in toutes.items() if v not in set(contenu(complete))), key=ba.rang_canonique)
-    print(f"Bible audio complète : {len(contenu(complete))} vidéos, {len(manquent)} manquante(s)")
+    print(f"Bible audio : {len(contenu(complete))} vidéos, {len(manquent)} manquante(s)")
     cles = {v: k for k, v in toutes.items()}
     for k in manquent:
         pos = sum(1 for v in contenu(complete) if ba.rang_canonique(cles.get(v, "?/0")) < ba.rang_canonique(k))
