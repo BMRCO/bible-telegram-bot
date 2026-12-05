@@ -1,0 +1,50 @@
+name: Reponses aux commentaires
+
+# lister : commentaires recents sans reponse de la chaine (lecture seule).
+# repondre : publie les reponses de reponses_commentaires.json, approuvees par BC.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [lister, repondre]
+        default: lister
+      pages:
+        description: "Pages de 100 fils a lire (lister)"
+        default: "4"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reponses-commentaires
+  cancel-in-progress: false
+
+jobs:
+  commentaires:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install google-api-python-client google-auth-httplib2 google-auth-oauthlib
+      - name: Commentaires
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          MODE: ${{ inputs.mode }}
+          PAGES: ${{ inputs.pages }}
+        run: python scripts/reponses_commentaires.py
+      - name: Enregistrer
+        if: ${{ !cancelled() && inputs.mode == 'repondre' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add reponses_faites.json reponses_commentaires.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Reponses aux commentaires publiees"
+          for n in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
