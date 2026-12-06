@@ -275,6 +275,10 @@ def main():
     lc.publier_episode(episode(cle, rang, ref, texte, m), video)
     progres[moment] = rang + 1                   # apres la publication seulement
     json.dump(progres, open(PROGRES, "w"), ensure_ascii=False, indent=1)
+    if moment == "soir":
+        # copie TikTok « Prière du soir · jour N » (BC, 6 dec. 2026 ; publiee a la main)
+        import tiktok
+        tiktok.priere_du_soir(video, rang, ref, texte)
     from bot import finaliser
     finaliser(f"priere {moment}")
 

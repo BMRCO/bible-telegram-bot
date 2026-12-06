@@ -72,6 +72,7 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ "${{ inputs.essai }}" = "true" ]; then
             python priere_short.py "${{ inputs.moment }}" --essai

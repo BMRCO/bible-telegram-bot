@@ -140,6 +140,11 @@
    ]
   }
  ],
+ "19:45": [
+  {
+   "workflow": "tiktok_verset.yml"
+  }
+ ],
  "20:30": [
   {
    "workflow": "bible_audio.yml",
