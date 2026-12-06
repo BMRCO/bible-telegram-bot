@@ -742,5 +742,56 @@
    "au son de la pluie · {duree}"
   ],
   "voix": "heygen"
+ },
+ {
+  "id": "cantique",
+  "titre": "Le Cantique des cantiques",
+  "sous_titre": "Le livre entier, lu à voix haute",
+  "passages": [
+   "Cantique des cantiques 1",
+   "Cantique des cantiques 2",
+   "Cantique des cantiques 3",
+   "Cantique des cantiques 4",
+   "Cantique des cantiques 5",
+   "Cantique des cantiques 6",
+   "Cantique des cantiques 7",
+   "Cantique des cantiques 8"
+  ],
+  "debit": "-12%",
+  "avant": 0.9,
+  "apres": 2.6,
+  "lecture_posee": true,
+  "nature": [
+   "aube-nuages",
+   "foret-rayons",
+   "soir-lac-arbres",
+   "aube-montagnes",
+   "brume-matin"
+  ],
+  "voile": 125,
+  "ambiance": [
+   "oiseaux-vent",
+   "riviere"
+  ],
+  "volume_musique": 0.08,
+  "titre_youtube": "« Je suis à mon bien-aimé, et mon bien-aimé est à moi » | Le Cantique des cantiques | Bible LSG 1910",
+  "miniature_lignes": [
+   "Le Cantique des cantiques",
+   "Je suis à mon bien-aimé",
+   "Lecture intégrale · {duree}"
+  ],
+  "description_intro": "Le Cantique des cantiques, lu en entier, tel qu'il est écrit dans la Bible Louis Segond 1910.",
+  "description_verset": "Cantique des cantiques 8:7",
+  "hashtags": "#CantiqueDesCantiques #Amour #Bible #LouisSegond #ParoleDeDieu #LaBibleApp",
+  "tags": [
+   "cantique des cantiques",
+   "le cantique des cantiques",
+   "amour dans la Bible",
+   "bien-aimé",
+   "Salomon",
+   "Bible",
+   "Louis Segond"
+  ],
+  "voix": "heygen"
  }
 ]
