@@ -1,18 +1,35 @@
-name: "Genealogie de Jesus (essai)"
+name: "Genealogie de Jesus"
 
 # Demande de BC (6 dec. 2026) : Matthieu 1:1-17 lu, l'echelle des generations a
-# l'ecran. Rendu d'essai seul (branche echantillons-genealogie), pour approbation.
+# l'ecran. Essai approuve le 6 dec. ; publication le 24 dec. 2026 a 18:00 (Paris)
+# de la video approuvee (branche videos-approuvees), sur YouTube, Instagram et
+# Threads (Facebook refuse les reels de plus de 90 s). Jamais « Noël ».
 
 on:
+  schedule:
+    - cron: '0 17 24 12 *'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'essai (rendu seul) ou publier'
+        required: true
+        default: 'essai'
+        type: choice
+        options: [essai, publier]
 
 permissions:
   contents: write
 
+concurrency:
+  group: genealogie
+  cancel-in-progress: false
+
 jobs:
-  essai:
+  genealogie:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      MODE: ${{ inputs.mode || 'publier' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,14 +48,33 @@ jobs:
           python3 -m pip install -q imageio-ffmpeg
           mkdir -p "$HOME/bin" && ln -sf "$(python3 -c 'import imageio_ffmpeg as i; print(i.get_ffmpeg_exe())')" "$HOME/bin/ffmpeg"
           echo "$HOME/bin" >> "$GITHUB_PATH"
-      - name: Rendu
+      - name: Genealogie
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
-        run: python genealogie.py --essai
+          ONLY_PLATFORM: youtube,instagram,threads
+        run: |
+          if [ "$MODE" = "essai" ]; then
+            python genealogie.py --essai
+          else
+            git fetch -q origin videos-approuvees
+            git show origin/videos-approuvees:genealogie_matthieu.mp4 > /tmp/genealogie.mp4
+            python genealogie.py --publier /tmp/genealogie.mp4
+          fi
       - name: Echantillon
+        if: ${{ env.MODE == 'essai' }}
         run: |
           mkdir -p /tmp/ech && cp echantillons/genealogie_*.mp4 /tmp/ech/
           cd /tmp/ech
@@ -47,3 +83,13 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add . && git commit -q -m "Essai genealogie"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" echantillons-genealogie
+      - name: Commit registre
+        if: ${{ env.MODE != 'essai' && !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -- genealogie_publiee.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Genealogie de Jesus publiee"
+          for n in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1

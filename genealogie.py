@@ -7,7 +7,13 @@ s'allume au moment ou il est lu, en trois periodes, comme le verset 17 les
 nomme. Aucune explication ajoutee.
 
 Usage :
-  python genealogie.py --essai   -> rendu seul dans echantillons/ (pour approbation)
+  python genealogie.py --essai                 -> rendu seul dans echantillons/
+  python genealogie.py --publier video.mp4     -> publie la video approuvee
+
+BC a approuve l'essai du 6 dec. 2026 (« pode aparecer véspera de Natal ») :
+publiee le 24 decembre 2026. Jamais le mot « Noël » (regle de BC).
+Facebook refuse les reels de plus de 90 s : YouTube, Instagram et Threads
+seulement (ONLY_PLATFORM dans le workflow) ; pas sur Telegram (4 par jour).
 """
 import os
 import re
@@ -106,7 +112,45 @@ def lignes_texte(d, texte, taille, haut, hauteur):
         y += int(t * 1.3)
 
 
+REGISTRE = "genealogie_publiee.json"
+DATE = "2026-12-24"
+
+
+def episode():
+    v1, v17 = lc.verset("Matthieu 1:1"), lc.verset("Matthieu 1:17")
+    return {
+        "id": "genealogie-matthieu-1", "nom_serie": "Lire et comprendre la Bible",
+        "reference_finale": "Matthieu 1:1-17", "playlist": "lire_comprendre",
+        "registre": REGISTRE, "telegram": False,
+        "publication": {
+            "titre_youtube": "La généalogie de Jésus-Christ 📜 | Matthieu 1:1-17 | Bible LSG 1910",
+            "texte": f"« {v1} » Matthieu 1:1\n\n« {v17} » Matthieu 1:17",
+            "hashtags": "#Généalogie #Jésus #Matthieu #Bible #LouisSegond #ParoleDeDieu",
+            "tags": ["généalogie de Jésus", "Matthieu 1", "Abraham", "David", "Jésus-Christ"],
+        },
+    }
+
+
+def publier(video):
+    import datetime
+    import json
+    from zoneinfo import ZoneInfo
+    if os.path.exists(REGISTRE) and json.load(open(REGISTRE)).get("genealogie-matthieu-1"):
+        print("Déjà publiée : rien à faire")
+        return
+    jour = datetime.datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
+    if jour != DATE and os.environ.get("FORCER") != "1":
+        print(f"Pas aujourd'hui ({jour}) : publication prévue le {DATE}")
+        return
+    lc.publier_episode(episode(), video)
+    from bot import finaliser
+    finaliser("genealogie")
+
+
 def main():
+    if "--publier" in sys.argv:
+        publier(sys.argv[sys.argv.index("--publier") + 1])
+        return
     essai = "--essai" in sys.argv
     os.makedirs(DOSSIER, exist_ok=True)
     versets = [lc.verset(f"Matthieu 1:{v}") for v in range(1, 18)]   # LSG 1910
