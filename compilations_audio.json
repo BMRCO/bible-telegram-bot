@@ -793,5 +793,51 @@
    "Louis Segond"
   ],
   "voix": "heygen"
+ },
+ {
+  "id": "dieu-repond-a-job",
+  "titre": "Dieu répond à Job",
+  "sous_titre": "Job, chapitres 38 à 41",
+  "passages": [
+   "Job 38",
+   "Job 39",
+   "Job 40",
+   "Job 41"
+  ],
+  "debit": "-12%",
+  "avant": 0.9,
+  "apres": 2.6,
+  "lecture_posee": true,
+  "nature": [
+   "aube-montagnes",
+   "aube-plage",
+   "soir-nuages",
+   "foret-rayons",
+   "nuit-lac-lune"
+  ],
+  "voile": 125,
+  "ambiance": [
+   "oiseaux-vent",
+   "riviere"
+  ],
+  "volume_musique": 0.08,
+  "titre_youtube": "Dieu répond à Job | « Où étais-tu quand je fondais la terre ? » | Job 38 à 41 | Bible LSG 1910",
+  "miniature_lignes": [
+   "Dieu répond à Job",
+   "Où étais-tu quand je fondais la terre ?",
+   "Job 38 à 41 · {duree}"
+  ],
+  "description_intro": "Dieu répond à Job du milieu de la tempête : les chapitres 38 à 41 du livre de Job, lus en entier, tels qu'ils sont écrits dans la Bible Louis Segond 1910.",
+  "description_verset": "Job 38:4",
+  "hashtags": "#Job #LivreDeJob #Création #Bible #LouisSegond #ParoleDeDieu #LaBibleApp",
+  "tags": [
+   "livre de Job",
+   "Job 38",
+   "Dieu répond à Job",
+   "création",
+   "Bible",
+   "Louis Segond"
+  ],
+  "voix": "heygen"
  }
 ]
