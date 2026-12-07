@@ -41,6 +41,8 @@ PLAYLISTS = {
     "parabole_narree": "✝️ Les paraboles de Jésus",
     "apprendre_lire": "\U0001f9ed Apprendre à lire la Bible",
     "prieres": "🙏 Prières de la Bible | Louis Segond 1910",
+    # Shorts tires des videos pour dormir : shorts_dormir.py
+    "dormir": "🌙 La Bible pour dormir | Louis Segond 1910",
 }
 
 # Serie « Versets bibliques » : thematic_meditation.py, cle = theme_key.

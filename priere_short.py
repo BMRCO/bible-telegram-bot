@@ -152,7 +152,7 @@ def produire(moment, rang, ref, m=None):
     texte = lc.verset(ref)                       # LSG 1910, mis en forme par clean_text
     lc.choisir_voix(dossier)
     ca.HEYGEN_VITESSE = 0.85                     # une priere se dit lentement
-    avant, entre, apres = 1.5, 0.6, 3.5
+    avant, entre, apres = 1.5, 0.6, m.get("apres", 3.5)
     morceaux = pages(texte)
     import numpy as np
     sons, debuts, t = [], [], avant
@@ -180,18 +180,34 @@ def produire(moment, rang, ref, m=None):
     musique = lc.musique({"musique": "013_Another_August.mp3", "volume_musique": 0.10},
                          dossier, total)
     sons_nature = ca.ambiances(m["ambiance"], dossier)
+    if m.get("pluie"):                           # Shorts « pour dormir » (shorts_dormir.py)
+        pluie = ca.pluie_enregistree(dossier)
+        if pluie:
+            sons_nature.append((pluie, ca.PLUIE_FILTRE))
+    fin_png = None
+    if m.get("fin"):                             # carton de fin, pendant les dernieres secondes
+        fin_png = os.path.join(dossier, "fin.png")
+        m["fin"]().save(fin_png)
 
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-nostdin", "-stream_loop", "-1", "-i", fond]
     for png in pngs:
         cmd += ["-i", png]
+    if fin_png:
+        cmd += ["-i", fin_png]
     cmd += ["-i", wav]
-    iw = 1 + len(pngs)
+    iw = 1 + len(pngs) + (1 if fin_png else 0)
+    t_fin = total - apres + 0.4                  # le carton de fin remplace la derniere page
     fc = f"[0:v]scale=-2:{H},crop={W}:{H},setsar=1,fps=30,trim=duration={total:.3f}[v0]"
     for k in range(len(pngs)):
         de = 0 if k == 0 else debuts[k] - entre / 2
-        a = total if k == len(pngs) - 1 else debuts[k + 1] - entre / 2
+        a = (t_fin if fin_png else total) if k == len(pngs) - 1 else debuts[k + 1] - entre / 2
         fc += f";[v{k}][{k + 1}:v]overlay=0:0:enable='between(t,{de:.3f},{a:.3f})'[v{k + 1}]"
-    fc += (f";[v{len(pngs)}]fade=t=in:d=1,fade=t=out:st={total - 1.2:.3f}:d=1.2[v]"
+    dernier = f"v{len(pngs)}"
+    if fin_png:
+        fc += (f";[{len(pngs) + 1}:v]format=rgba,fade=t=in:st={t_fin:.3f}:d=0.8:alpha=1[fin]"
+               f";[{dernier}][fin]overlay=0:0:enable='gte(t,{t_fin:.3f})'[vf]")
+        dernier = "vf"
+    fc += (f";[{dernier}]fade=t=in:d=1,fade=t=out:st={total - 1.2:.3f}:d=1.2[v]"
            f";[{iw}:a]aformat=sample_rates=48000:channel_layouts=stereo,"
            f"adelay={int(avant * 1000)}:all=1,apad=whole_dur={total:.3f}[voix]")
     mix = ["[voix]"]
