@@ -2,7 +2,8 @@
 shorts_dormir.py : Shorts tires des videos « pour dormir ».
 
 Decision de BC (6-7 dec. 2026, apres l'entree dans le Programme Partenaire) :
-trois Shorts par video pour dormir, 45 a 60 s, un passage calme de cette video,
+trois Shorts par video pour dormir, 20 a 60 s, un passage calme de cette video
+(qui finit en paix : verifier la fin du passage),
 lu tel qu'il est ecrit (LSG 1910), au son de la pluie, avec un carton de fin
 « La suite pour dormir » ; la description donne le lien de la video complete.
 La « vidéo associée » est posee a la main par BC dans YouTube Studio (l'API ne
@@ -35,7 +36,7 @@ VIDEOS = {
 
 # Un passage par video, a tour de role ; la liste ne recommence pas.
 LISTE = [
-    ("Psaumes 3:4-7", "psaumes-dormir"),
+    ("Psaumes 3:3-5", "psaumes-dormir"),
     ("Psaumes 1:1-3", "psaumes-dormir-1"),
     ("Psaumes 84:2-5", "psaumes-dormir-2"),
     ("Proverbes 3:21-26", "proverbes-dormir"),
@@ -43,10 +44,10 @@ LISTE = [
     ("Psaumes 46:2-4", "psaumes-dormir-1"),
     ("Psaumes 103:8-14", "psaumes-dormir-2"),
     ("Proverbes 4:20-23", "proverbes-dormir"),
-    ("Psaumes 37:3-7", "psaumes-dormir"),
-    ("Psaumes 62:6-9", "psaumes-dormir-1"),
-    ("Psaumes 147:3-6", "psaumes-dormir-2"),
-    ("Proverbes 6:20-22", "proverbes-dormir"),
+    ("Psaumes 34:5-9", "psaumes-dormir"),
+    ("Psaumes 62:6-8", "psaumes-dormir-1"),
+    ("Psaumes 147:1-5", "psaumes-dormir-2"),
+    ("Proverbes 6:20-23", "proverbes-dormir"),
 ]
 
 FONDS = ["pluie-feuilles", "foret-brume", "foret-rayons", "brume-matin"]

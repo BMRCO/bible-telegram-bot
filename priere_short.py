@@ -192,8 +192,8 @@ def produire(moment, rang, ref, m=None):
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-nostdin", "-stream_loop", "-1", "-i", fond]
     for png in pngs:
         cmd += ["-i", png]
-    if fin_png:
-        cmd += ["-i", fin_png]
+    if fin_png:                                  # image en boucle : le fondu a besoin d'images
+        cmd += ["-loop", "1", "-t", f"{total:.3f}", "-i", fin_png]
     cmd += ["-i", wav]
     iw = 1 + len(pngs) + (1 if fin_png else 0)
     t_fin = total - apres + 0.4                  # le carton de fin remplace la derniere page
