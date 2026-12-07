@@ -153,5 +153,10 @@
     "moment": "soir"
    }
   }
+ ],
+ "21:45": [
+  {
+   "workflow": "shorts_dormir.yml"
+  }
  ]
 }
