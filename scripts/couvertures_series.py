@@ -16,7 +16,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import couvertures as cv  # noqa: E402
 
-W, H = 2560, 1440
+K = 1.5                      # YouTube recommande au moins 3840 x 2160
+W, H = int(2560 * K), int(1440 * K)
 
 SERIES = [
     # (fichier, titre, sous-titre, icone, palette)
@@ -27,6 +28,15 @@ SERIES = [
     ("paraboles", "Paraboles", "de Jésus", "arche", "brun"),
     ("lire-comprendre", "Lire et comprendre", "la Bible", "livre", "vert"),
 ]
+
+
+def _police(d, texte, taille, largeur_max):
+    while taille > 40:
+        f = ImageFont.truetype(cv.FONT, taille)
+        if d.textlength(texte, font=f) <= largeur_max:
+            return f
+        taille -= 4
+    return ImageFont.truetype(cv.FONT, taille)
 
 
 def _fond(palette, cx, cy, rayon):
@@ -63,26 +73,27 @@ def _icone(img, icone, palette, cx, cy, echelle, opacite=255):
 def banniere(chemin, titre, sous_titre, icone, palette):
     _, _, _, c_texte = cv.PALETTES[palette]
     fond = cv.PALETTES[palette][0]
-    cx_ic, cy = 760, H // 2
-    img = _icone(_fond(palette, cx_ic, cy, 620), icone, palette, cx_ic, cy - 20, 2.1)
+    cx_ic, cy = int(760 * K), H // 2
+    img = _icone(_fond(palette, cx_ic, cy, int(620 * K)), icone, palette, cx_ic, cy - int(20 * K), 2.1 * K)
     d = ImageDraw.Draw(img)
-    x0, largeur = 1240, W - 1240 - 180
-    f = cv._police(d, titre, 230, largeur)
-    fs = cv._police(d, sous_titre, 130, largeur)
-    fl = ImageFont.truetype(cv.FONT, 64)
-    hauteur = f.size + 40 + fs.size
-    y = cy - hauteur // 2 - 40
+    x0 = int(1240 * K)
+    largeur = W - x0 - int(180 * K)
+    f = _police(d, titre, int(230 * K), largeur)
+    fs = _police(d, sous_titre, int(130 * K), largeur)
+    fl = ImageFont.truetype(cv.FONT, int(64 * K))
+    hauteur = f.size + int(40 * K) + fs.size
+    y = cy - hauteur // 2 - int(40 * K)
     d.text((x0, y), titre, font=f, fill=c_texte)
-    d.text((x0, y + f.size + 40), sous_titre, font=fs, fill=c_texte)
+    d.text((x0, y + f.size + int(40 * K)), sous_titre, font=fs, fill=c_texte)
     gris = tuple(int(a * 0.75 + b * 0.25) for a, b in zip(c_texte, fond))
-    d.line([(x0, y + hauteur + 70), (x0 + 160, y + hauteur + 70)], fill=gris, width=4)
-    d.text((x0, y + hauteur + 110), "Bible Louis Segond 1910 · LaBible.app", font=fl, fill=gris)
+    d.line([(x0, y + hauteur + int(70 * K)), (x0 + int(160 * K), y + hauteur + int(70 * K))], fill=gris, width=int(4 * K))
+    d.text((x0, y + hauteur + int(110 * K)), "Bible Louis Segond 1910 · LaBible.app", font=fl, fill=gris)
     img.convert("RGB").save(chemin, "JPEG", quality=92)
 
 
 def arriere_plan(chemin, icone, palette):
     cx, cy = int(W * 0.62), H // 2
-    img = _icone(_fond(palette, cx, cy, 900), icone, palette, cx, cy, 3.4, opacite=150)
+    img = _icone(_fond(palette, cx, cy, int(900 * K)), icone, palette, cx, cy, 3.4 * K, opacite=150)
     img.convert("RGB").save(chemin, "JPEG", quality=92)
 
 
