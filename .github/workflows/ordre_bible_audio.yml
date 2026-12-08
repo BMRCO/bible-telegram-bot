@@ -1,15 +1,20 @@
 name: Playlist Bible audio dans l'ordre de la Bible
 
-# Range la playlist « Bible audio complete » de Genese a l'Apocalypse et pose
-# sa couverture. Les nouveaux chapitres s'inserent deja a leur place.
+# Range la playlist « 🎧 Bible audio » de Genese a l'Apocalypse en deplacant le
+# moins de videos possible (8 dec. 2026 : la conversion en serie l'avait rangee
+# par date). 50 unites de quota par deplacement : limiter par passage.
 on:
   workflow_dispatch:
     inputs:
-      sans_couverture:
-        description: 'Ne pas reposer la couverture'
+      appliquer:
+        description: 'Deplacer pour de bon (sinon : essai)'
         required: false
         type: boolean
         default: false
+      max:
+        description: 'Deplacements maximum dans ce passage'
+        required: false
+        default: '70'
 
 permissions:
   contents: read
@@ -24,7 +29,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install pillow requests numpy google-api-python-client google-auth-httplib2 google-auth-oauthlib
-      - name: Ordre et couverture
+      - name: Ordre
         env:
           # bot.py exige ces variables a l'import ; rien n'est envoye sur Telegram.
           TELEGRAM_BOT_TOKEN: "-"
@@ -32,5 +37,6 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          SANS_COUVERTURE: ${{ inputs.sans_couverture && '1' || '' }}
+          APPLIQUER: ${{ inputs.appliquer && '1' || '0' }}
+          MAX_DEPLACEMENTS: ${{ inputs.max }}
         run: python scripts/ordre_bible_audio.py

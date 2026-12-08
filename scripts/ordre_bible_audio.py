@@ -1,99 +1,100 @@
-"""ordre_bible_audio.py : remet la playlist « 🎧 Bible audio complète | Louis
-Segond 1910 » dans l'ordre de la Bible (Genese 1 ... Apocalypse 22) et lui pose
-sa couverture (assets/playlists/bible-audio.jpg). Demande de BC, 15 nov. 2026.
+"""Remet la playlist « 🎧 Bible audio » dans l'ordre de la Bible.
 
-Les nouveaux chapitres s'inserent deja a leur place (bible_audio.py) ; ce
-script range ce qui a ete publie avant et peut etre relance sans risque :
-il ne deplace que les videos mal placees. A lancer a la main."""
+8 dec. 2026 : la conversion en « émission » (series YouTube) a range les videos
+par date de publication ; BC a choisi de revenir a une playlist simple. Ce
+script remet l'ordre biblique en deplacant le moins de videos possible : la
+plus longue suite deja dans le bon ordre reste en place, les autres sont
+deplacees une a une (playlistItems.update, 50 unites de quota chacune).
+
+MAX_DEPLACEMENTS limite les deplacements par passage (quota du jour) ;
+relancer jusqu'a « deja dans l'ordre ». APPLIQUER=1 pour ecrire.
+"""
+import bisect
+import json
 import os
 import sys
 
-from google.oauth2.credentials import Credentials
-from google.auth.transport.requests import Request
-from googleapiclient.discovery import build
-from googleapiclient.http import MediaFileUpload
-
-RACINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path.insert(0, RACINE)
-os.chdir(RACINE)
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import bible_audio as ba  # noqa: E402
-from bot import load_json  # noqa: E402
 from youtube_garde import verifier_chaine  # noqa: E402
 
-COUVERTURE = os.path.join("assets", "playlists", "bible-audio.jpg")
+APPLIQUER = os.environ.get("APPLIQUER") == "1"
+MAX = int(os.environ.get("MAX_DEPLACEMENTS", "70"))
+
+
+def charger(p):
+    try:
+        return json.load(open(p, encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def plus_longue_suite(rangs):
+    """Indices de la plus longue sous-suite croissante (au sens strict)."""
+    fins, idx_fins, parent = [], [], [-1] * len(rangs)
+    for i, r in enumerate(rangs):
+        j = bisect.bisect_left(fins, r)
+        if j == len(fins):
+            fins.append(r)
+            idx_fins.append(i)
+        else:
+            fins[j], idx_fins[j] = r, i
+        parent[i] = idx_fins[j - 1] if j else -1
+    garde, i = set(), idx_fins[-1] if idx_fins else -1
+    while i != -1:
+        garde.add(i)
+        i = parent[i]
+    return garde
 
 
 def main():
-    creds = Credentials(token=None, refresh_token=os.environ["YOUTUBE_REFRESH_TOKEN"],
-                        client_id=os.environ["YOUTUBE_CLIENT_ID"],
-                        client_secret=os.environ["YOUTUBE_CLIENT_SECRET"],
-                        token_uri="https://oauth2.googleapis.com/token", scopes=None)
-    creds.refresh(Request())
-    yt = build("youtube", "v3", credentials=creds)
+    yt = ba.youtube_client()
     verifier_chaine(yt)
+    toutes = dict(charger(ba.VIDEOS_FILE))
+    for k, v in charger("videos_psaumes_audio.json").items():
+        cle = f"{ba.slugify_book(ba.nom_affiche('Psaume'))}/{k.split('/')[-1]}"
+        toutes.setdefault(cle, v if isinstance(v, str) else (v or {}).get("id"))
+    cles = {v: k for k, v in toutes.items() if v}
 
-    pid, req = None, yt.playlists().list(part="snippet", mine=True, maxResults=50)
-    while req is not None and not pid:
-        rep = req.execute()
-        for it in rep.get("items", []):
+    pid = None
+    r = yt.playlists().list(part="snippet", mine=True, maxResults=50)
+    while r is not None and not pid:
+        res = r.execute()
+        for it in res.get("items", []):
             if it["snippet"]["title"] == ba.PLAYLIST_COMPLETE:
                 pid = it["id"]
-        req = yt.playlists().list_next(req, rep)
+        r = yt.playlists().list_next(r, res)
     if not pid:
-        sys.exit(f"Playlist introuvable : {ba.PLAYLIST_COMPLETE}")
+        print(f"::error::playlist introuvable : {ba.PLAYLIST_COMPLETE}")
+        sys.exit(1)
 
-    # Couverture (un seul type accepte : « hero » ; update refuse, donc on
-    # retire l'ancienne image puis on pose la nouvelle).
-    if os.environ.get("SANS_COUVERTURE") != "1":
-        for img in yt.playlistImages().list(part="snippet", parent=pid).execute().get("items", []):
-            yt.playlistImages().delete(id=img["id"]).execute()
-        yt.playlistImages().insert(part="snippet", body={"snippet": {"playlistId": pid, "type": "hero"}},
-                                   media_body=MediaFileUpload(COUVERTURE, mimetype="image/jpeg")).execute()
-        print("✅ Couverture posée")
+    elems = ba.elements_playlist(yt, pid)                 # [(id_element, id_video)]
+    rang = lambda v: ba.rang_canonique(cles.get(v, "?/0"))  # noqa: E731
+    inconnus = [v for _, v in elems if v not in cles]
+    if inconnus:
+        print(f"⚠️  {len(inconnus)} vidéo(s) sans clé (laissées à la fin) : {inconnus[:5]}")
+    garde = plus_longue_suite([rang(v) for _, v in elems])
+    a_deplacer = sorted((e for i, e in enumerate(elems) if i not in garde), key=lambda e: rang(e[1]))
+    print(f"Bible audio : {len(elems)} vidéos, {len(garde)} déjà en ordre, {len(a_deplacer)} à déplacer")
+    if not a_deplacer:
+        print("✅ Déjà dans l'ordre de la Bible")
+        return
 
-    videos = load_json(ba.VIDEOS_FILE)
-    cles = {v: k for k, v in videos.items()}
-
-    # Rattrapage : chaque chapitre publie doit etre dans la playlist de son
-    # livre et dans la Bible complete (15 nov. 2026 : Apocalypse 1 manquait
-    # dans la playlist du livre).
-    titres, req = {}, yt.playlists().list(part="snippet", mine=True, maxResults=50)
-    while req is not None:
-        rep = req.execute()
-        for it in rep.get("items", []):
-            titres.setdefault(it["snippet"]["title"], it["id"])
-        req = yt.playlists().list_next(req, rep)
-    contenu = {}
-    for cle, vid in sorted(videos.items(), key=lambda kv: ba.rang_canonique(kv[0])):
-        i, _ = ba.rang_canonique(cle)
-        if i >= len(ba.CANON):
-            continue
-        nom_pl = f"📖 {ba.nom_affiche(ba.CANON[i])} | Bible audio LSG 1910"
-        for p in (titres.get(nom_pl), pid):
-            if not p:
-                continue
-            if p not in contenu:
-                contenu[p] = {v for _, v in ba.elements_playlist(yt, p)}
-            if vid not in contenu[p]:
-                yt.playlistItems().insert(part="snippet", body={"snippet": {
-                    "playlistId": p, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
-                contenu[p].add(vid)
-                print(f"✅ {cle} ajouté à « {nom_pl if p != pid else ba.PLAYLIST_COMPLETE} »")
-
-    actuel = ba.elements_playlist(yt, pid)
-    voulu = sorted(actuel, key=lambda e: ba.rang_canonique(cles.get(e[1], "?/0")))
-    moves = 0
-    for i, (eid, vid) in enumerate(voulu):
-        if actuel[i][0] == eid:
-            continue
-        yt.playlistItems().update(part="snippet", body={"id": eid, "snippet": {
-            "playlistId": pid, "position": i,
-            "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
-        actuel.remove((eid, vid))
-        actuel.insert(i, (eid, vid))
-        moves += 1
-    print(f"::notice::{len(voulu)} vidéos, {moves} déplacées ; ordre : "
-          + ", ".join(cles.get(v, "?") for _, v in voulu))
+    ordre = list(elems)
+    faits = 0
+    for id_el, vid in a_deplacer[:MAX]:
+        ordre = [e for e in ordre if e[0] != id_el]
+        pos = sum(1 for _, v in ordre if rang(v) < rang(vid))
+        ordre.insert(pos, (id_el, vid))
+        print(f"  → {cles.get(vid, vid)} en position {pos + 1}")
+        if APPLIQUER:
+            yt.playlistItems().update(part="snippet", body={"id": id_el, "snippet": {
+                "playlistId": pid, "position": pos,
+                "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
+            faits += 1
+    reste = len(a_deplacer) - min(len(a_deplacer), MAX)
+    print(f"{'Déplacées' if APPLIQUER else 'À déplacer (essai)'} : {min(len(a_deplacer), MAX)} ; "
+          f"restent {reste} pour un prochain passage")
 
 
 if __name__ == "__main__":
