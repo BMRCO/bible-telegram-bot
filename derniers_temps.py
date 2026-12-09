@@ -79,6 +79,7 @@ REMPLACER = {
     "Actes 1:7": "Actes 1:6-7",
     "Michée 4:3": "Michée 4:2-3",
     "Malachie 3:17": "Malachie 3:16-17",
+    "Hébreux 10:25": "Hébreux 10:24-25",
     "Apocalypse 21:3": "Apocalypse 21:3-4",
     "Apocalypse 21:23": "Apocalypse 21:23-25",
     "Apocalypse 14:7": "Apocalypse 14:6-7",
