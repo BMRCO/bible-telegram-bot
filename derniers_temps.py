@@ -80,6 +80,18 @@ REMPLACER = {
     "Michée 4:3": "Michée 4:2-3",
     "Malachie 3:17": "Malachie 3:16-17",
     "Hébreux 10:25": "Hébreux 10:24-25",
+    # Liste de BC (9 dec. 2026) : passages entiers au lieu de versets epars ; les
+    # autres versets du passage sortent plus loin (deja couverts).
+    "Luc 21:25": "Luc 21:25-26",
+    "2 Timothée 3:1": "2 Timothée 3:1-5",
+    "1 Thessaloniciens 5:4": "1 Thessaloniciens 5:4-6",
+    "1 Thessaloniciens 5:9": "1 Thessaloniciens 5:7-9",
+    "Sophonie 1:15": "Sophonie 1:14-16",
+    "Sophonie 1:18": "Sophonie 1:17-18",
+    "Apocalypse 21:1": "Apocalypse 21:1-2",
+    "Joël 2:30": "Joël 2:30-32",
+    "Joël 2:28": "Joël 2:28-29",
+    "Apocalypse 7:14": "Apocalypse 7:14-17",
     "Apocalypse 21:3": "Apocalypse 21:3-4",
     "Apocalypse 21:23": "Apocalypse 21:23-25",
     "Apocalypse 14:7": "Apocalypse 14:6-7",
