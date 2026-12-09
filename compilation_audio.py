@@ -177,6 +177,21 @@ NATURE_VIDEOS = {
     "soir-lac-arbres": "https://cdn.pixabay.com/video/2018/04/24/15779-266806346_large.mp4",
     "soir-reflet": "https://cdn.pixabay.com/video/2022/11/02/137444-766326317_large.mp4",
     "soir-nuages": "https://cdn.pixabay.com/video/2024/03/13/204006-923133925_large.mp4",
+    # Eau, pluie et matin calme pour les Shorts de priere (verifies en 9:16 le 9 dec. 2026,
+    # planche « apercus » : sans construction ni personne)
+    "ruisseau-foret": "https://cdn.pixabay.com/video/2022/06/17/120641-721759658_large.mp4",
+    "eau-feuilles": "https://cdn.pixabay.com/video/2022/10/23/136189-764387475_large.mp4",
+    "ruisseau-vert": "https://cdn.pixabay.com/video/2024/06/10/216137_large.mp4",
+    "ruisseau-calme": "https://cdn.pixabay.com/video/2024/06/10/216138_large.mp4",
+    "cascade-douce": "https://cdn.pixabay.com/video/2024/06/10/216134_large.mp4",
+    "ruisseau-rayons": "https://cdn.pixabay.com/video/2021/10/08/91342-629589170_large.mp4",
+    "ruisseau-mousse": "https://cdn.pixabay.com/video/2026/10/13/382385_large.mp4",
+    "etang-automne": "https://cdn.pixabay.com/video/2022/12/11/142580-780232346_large.mp4",
+    "perce-neige": "https://cdn.pixabay.com/video/2025/03/25/267473_large.mp4",
+    "pluie-feuille": "https://cdn.pixabay.com/video/2022/11/08/138222-769141498_large.mp4",
+    "pluie-sombre": "https://cdn.pixabay.com/video/2020/12/06/58461-488804256_large.mp4",
+    "pluie-lierre": "https://cdn.pixabay.com/video/2022/03/21/111523-691223030_large.mp4",
+    "pluie-branches": "https://cdn.pixabay.com/video/2022/05/21/117653-712422054_large.mp4",
 }
 
 # Sons de la nature sous la voix (BC, 4 dec. 2026 : « fundos com barulhos da manhã »,

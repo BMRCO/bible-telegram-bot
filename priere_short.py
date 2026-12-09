@@ -31,12 +31,19 @@ LISTE = "prieres_courtes.json"
 PROGRES = "progress_prieres_courtes.json"
 REGISTRE = "prieres_courtes_publies.json"
 SORTIE = "echantillons"
+# pluie sous une priere : plus loin et plus douce que celle des Shorts « pour dormir »
+PLUIE_PRIERE = "lowpass=f=3000,volume=0.15"
 
 MOMENTS = {
     "matin": {
         "titre": "PRIÈRE DU MATIN", "nom": "Prière du matin", "emoji": "🙏",
         # fonds verifies en 9:16 (BC, 4 dec.) : sans la foret (tronc au centre)
-        "fonds": ["aube-plage", "aube-brouillard", "aube-nuages", "aube-montagnes"],
+        # BC, 9 dec. 2026 : plus de fonds et de sons selon le moment du jour, jamais
+        # agressifs ; chaque fond a ses sons (oiseaux le matin, eau, pluie le soir)
+        "fonds": [("aube-plage", ["oiseaux-vent", "riviere"]), ("ruisseau-rayons", ["oiseaux", "riviere"]),
+                  ("aube-brouillard", ["oiseaux-vent"]), ("perce-neige", ["oiseaux", "riviere"]),
+                  ("aube-nuages", ["oiseaux-vent"]), ("ruisseau-foret", ["oiseaux", "foret"]),
+                  ("aube-montagnes", ["oiseaux-vent"]), ("brume-matin", ["oiseaux"])],
         "ambiance": ["oiseaux-vent", "riviere"], "voile": 95,
         "hashtags": "#PrièreDuMatin #Prière #Bible #LouisSegond #ParoleDeDieu",
         "tags": ["prière du matin", "prière", "prière biblique", "psaumes"],
@@ -44,7 +51,9 @@ MOMENTS = {
     "soir": {
         "titre": "PRIÈRE DU SOIR", "nom": "Prière du soir", "emoji": "🌙",
         # sans le lac a la lune (lune coupee en 9:16) ni le ciel du soir (lumieres de ville)
-        "fonds": ["soir-reflet", "soir-nuages"],
+        "fonds": [("soir-reflet", ["grillons", "riviere"]), ("pluie-sombre", ["pluie"]),
+                  ("soir-nuages", ["grillons"]), ("soir-lac-arbres", ["grillons", "riviere"]),
+                  ("pluie-lierre", ["pluie"])],
         "ambiance": ["grillons", "riviere"], "voile": 135,
         "hashtags": "#PrièreDuSoir #Prière #Bible #LouisSegond #ParoleDeDieu",
         "tags": ["prière du soir", "prière avant de dormir", "prière", "prière biblique"],
@@ -67,7 +76,11 @@ def moment_theme(theme):
     titre, nom, emoji, tag = THEMES[theme]
     return {
         "titre": titre, "nom": nom, "emoji": emoji,
-        "fonds": ["aube-brouillard", "aube-nuages", "aube-montagnes", "soir-reflet"],
+        "fonds": [("ruisseau-vert", ["riviere", "oiseaux"]), ("pluie-feuille", ["pluie"]),
+                  ("ruisseau-calme", ["riviere"]), ("etang-automne", ["foret"]),
+                  ("cascade-douce", ["riviere"]), ("pluie-branches", ["pluie"]),
+                  ("ruisseau-mousse", ["riviere", "foret"]), ("eau-feuilles", ["riviere"]),
+                  ("aube-brouillard", ["oiseaux-vent"])],
         "ambiance": ["oiseaux-vent", "riviere"], "voile": 110,
         "hashtags": f"{tag} #Prière #Bible #LouisSegond #ParoleDeDieu",
         "tags": [nom.lower(), "prière", "prière biblique", "psaumes"],
@@ -170,6 +183,9 @@ def produire(moment, rang, ref, m=None):
         raise ValueError(f"{ref} : {total:.0f} s, trop long pour un Short (video longue)")
 
     cle = m["fonds"][rang % len(m["fonds"])]
+    sons_fond = m["ambiance"]
+    if isinstance(cle, tuple):                   # (fond, sons de ce fond)
+        cle, sons_fond = cle
     fond = telecharger(ca.NATURE_VIDEOS[cle], os.path.join(dossier, "fond.mp4"))
     pngs = []
     for k, page in enumerate(morceaux):
@@ -179,11 +195,11 @@ def produire(moment, rang, ref, m=None):
         pngs.append(png)
     musique = lc.musique({"musique": "013_Another_August.mp3", "volume_musique": 0.10},
                          dossier, total)
-    sons_nature = ca.ambiances(m["ambiance"], dossier)
-    if m.get("pluie"):                           # Shorts « pour dormir » (shorts_dormir.py)
+    sons_nature = ca.ambiances([x for x in sons_fond if x != "pluie"], dossier)
+    if m.get("pluie") or "pluie" in sons_fond:        # « pour dormir » (shorts_dormir.py) ou fond de pluie
         pluie = ca.pluie_enregistree(dossier)
         if pluie:
-            sons_nature.append((pluie, ca.PLUIE_FILTRE))
+            sons_nature.append((pluie, ca.PLUIE_FILTRE if m.get("pluie") else PLUIE_PRIERE))
     fin_png = None
     if m.get("fin"):                             # carton de fin, pendant les dernieres secondes
         fin_png = os.path.join(dossier, "fin.png")
