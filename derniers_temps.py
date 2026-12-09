@@ -74,6 +74,23 @@ CREME = (244, 236, 218)
 EXTRA_FILE = "derniers_temps_at.json"
 RETOUR_FILE = "derniers_temps_retour.json"
 ANCRE_RETOUR = 31          # progress_derniers_temps.json le 9 dec. 2026
+# Regle de BC (9 dec. 2026) : jamais un verset isole qui n'a pas de sens seul.
+REMPLACER = {
+    "Actes 1:7": "Actes 1:6-7",
+    "Michée 4:3": "Michée 4:2-3",
+    "Malachie 3:17": "Malachie 3:16-17",
+    "Apocalypse 21:3": "Apocalypse 21:3-4",
+    "Apocalypse 21:23": "Apocalypse 21:23-25",
+    "Apocalypse 14:7": "Apocalypse 14:6-7",
+    "Daniel 12:9": "Daniel 12:8-9",
+    "Ésaïe 25:8": "Ésaïe 25:7-8",
+    "Romains 13:11": "Romains 13:11-12",
+    "2 Thessaloniciens 1:10": None,   # « Ils auront pour chatiment » : contexte trop long
+    "Apocalypse 19:16": None,         # « Il avait sur son vetement » : contexte trop long
+    "Apocalypse 21:27": None,         # « Il n'entrera chez elle »
+    "1 Corinthiens 1:8": None,        # « Il vous affermira » : contexte trop long
+    "Ésaïe 2:4": None,                # meme texte que Michée 4:2-3
+}
 
 
 def refs_du_theme():
@@ -99,7 +116,22 @@ def refs_du_theme():
         i = ANCRE_RETOUR
         reste = [r for r in out[i:] if r not in retour and not (set(deja_publie.cles(r)) & couverts)]
         out = out[:i] + retour + reste
-    return out
+    # Meme regle pour la suite de la liste : un verset qui ne se comprend pas seul
+    # (« Il », « Ils », « Ses » sans le verset d'avant) prend son contexte, ou sort
+    # de la liste s'il n'en a pas de court. Seulement apres l'ancre (deja publie
+    # avant : liste inchangee), et sans publier deux fois le meme verset.
+    import deja_publie
+    debut, suite, couverts = out[:ANCRE_RETOUR], [], set()
+    for r in out[ANCRE_RETOUR:]:
+        r = REMPLACER.get(r, r)
+        if not r:
+            continue
+        k = set(deja_publie.cles(r))
+        if k & couverts:
+            continue
+        couverts |= k
+        suite.append(r)
+    return debut + suite
 
 
 def lire_verset(ref):
@@ -120,8 +152,67 @@ def lire_verset(ref):
         if not t:
             raise ValueError(f"verset introuvable : {livre} {ch}:{n}")
         morceaux.append(clean_text(strip_rubric(t)).rstrip("."))
-    return livre, ch, v, ". ".join(morceaux) if fin == v else " ".join(
-        (x + ("" if x.endswith((";", ",", ":", "!", "?")) else ".")) for x in morceaux[:-1]) + " " + morceaux[-1]
+    if fin == v:
+        return livre, ch, v, morceaux[0]
+    # 9 dec. 2026 : les versets sont joints tels qu'ils sont ecrits, avec leur
+    # propre ponctuation (aucun point ajoute). Le fichier de la Bible finit chaque
+    # verset par un point : quand le verset suivant continue la phrase (minuscule),
+    # ce point devient une virgule. Le dernier perd son point final.
+    entiers = [clean_text(strip_rubric(load_verse(livre, ch, n))).strip() for n in range(v, fin + 1)]
+    out = []
+    for k, x in enumerate(entiers):
+        suivant = entiers[k + 1] if k + 1 < len(entiers) else None
+        if x.endswith(".") and not x.endswith(".."):
+            if suivant is None:
+                x = x[:-1]
+            elif suivant[:1].islower():
+                # dans la LSG 1910 ces fins de verset sont une virgule (parfois un
+                # point-virgule) : la virgule garde la phrase lisible
+                x = x[:-1] + ","
+        out.append(x)
+    return livre, ch, v, " ".join(out)
+
+
+def _brut(livre, ch, n):
+    try:
+        t = load_verse(livre, ch, n)
+    except KeyError:
+        return None
+    return clean_text(strip_rubric(t)).strip() if t else None
+
+
+# Versets qui se comprennent seuls malgre la minuscule, et dont la jonction avec
+# le verset d'avant perdrait la ponctuation (point-virgule devenu point dans le
+# fichier) : laisses seuls.
+SANS_CONTEXTE = set()
+
+
+def avec_contexte(ref, maxi=3):
+    """Regle de BC (9 dec. 2026) : « nunca versiculos isolados se nao tiver
+    sentido ». Un verset qui commence au milieu d'une phrase (minuscule) prend
+    le ou les versets d'avant ; un verset qui s'arrete au milieu d'une phrase
+    (virgule, point-virgule, deux-points, sans ponctuation) prend le ou les
+    suivants. Trois versets de plus au maximum de chaque cote."""
+    if ref in SANS_CONTEXTE:
+        return ref
+    m = re.match(r"^(.+?)\s+(\d+):(\d+)(?:-(\d+))?$", ref.strip())
+    if not m:
+        return ref
+    livre, ch, v = m.group(1), int(m.group(2)), int(m.group(3))
+    fin = int(m.group(4) or v)
+    for _ in range(maxi):
+        t = _brut(livre, ch, v)
+        if v > 1 and t and t[:1].islower() and _brut(livre, ch, v - 1):
+            v -= 1
+        else:
+            break
+    for _ in range(maxi):
+        t = _brut(livre, ch, fin)
+        if t and not t.rstrip().endswith((".", "!", "?", "»")) and _brut(livre, ch, fin + 1):
+            fin += 1
+        else:
+            break
+    return f"{livre} {ch}:{v}" + (f"-{fin}" if fin != v else "")
 
 
 def chapter_url(livre, ch):
@@ -505,7 +596,9 @@ def main():
             arreter_workflow()
             return
         progress["index"] = i
-        ref = refs[i]
+        ref = avec_contexte(refs[i])
+        if ref != refs[i]:
+            print(f"📎 Contexte ajouté : {refs[i]} -> {ref}")
         print(f"⏳ {i + 1}/{len(refs)}")
     try:
         livre, ch, v, texte = lire_verset(ref)
