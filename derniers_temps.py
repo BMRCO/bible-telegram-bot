@@ -72,6 +72,8 @@ CREME = (244, 236, 218)
 
 # ─── Versets ────────────────────────────────────────────────────────────────
 EXTRA_FILE = "derniers_temps_at.json"
+RETOUR_FILE = "derniers_temps_retour.json"
+ANCRE_RETOUR = 31          # progress_derniers_temps.json le 9 dec. 2026
 
 
 def refs_du_theme():
@@ -86,6 +88,17 @@ def refs_du_theme():
         for r in (site[i:i + 1] + extra[i:i + 1]):
             if r not in vus:
                 vus.add(r); out.append(r)
+    # BC, 9 dec. 2026 : « junta os versiculos da vinda de Jesus e arrebatamento ».
+    # Ces versets passent en tete de ce qui restait a publier ce jour-la (index 31
+    # de la progression, fixe pour que la liste ne bouge plus) ; un verset qu'ils
+    # contiennent est retire plus loin dans la liste.
+    retour = load_json(RETOUR_FILE) if os.path.exists(RETOUR_FILE) else []
+    if retour:
+        import deja_publie
+        couverts = {k for r in retour for k in deja_publie.cles(r)}
+        i = ANCRE_RETOUR
+        reste = [r for r in out[i:] if r not in retour and not (set(deja_publie.cles(r)) & couverts)]
+        out = out[:i] + retour + reste
     return out
 
 
