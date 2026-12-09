@@ -2888,10 +2888,19 @@ def _trouver_verset(cat_name, progress):
     cat = CATEGORIES[cat_name]
     for attempt in range(len(load_list(cat["file"])) + 5):
         book, ch, vstart, vend = pick_from_category(cat, progress)
+        # Regle de BC (9 dec. 2026) : jamais un verset isole sans sens (contexte.py)
+        import contexte
+        etendu = contexte.etendre(book, ch, vstart, vend)
+        if etendu is None:
+            print(f"⏭️  Sans contexte court, ignoré : {book} {ch}:{vstart}")
+            continue
+        if etendu != (vstart, vend):
+            print(f"📎 Contexte ajouté : {book} {ch}:{vstart}-{vend} -> {etendu[0]}-{etendu[1]}")
+        vstart, vend = etendu
         r = f"{'Psaumes' if book == 'Psaume' else book} {ch}:{vstart}" + (f"-{vend}" if vend != vstart else "")
         if deja_publie.deja(cat_name, r):
             continue
-        raw_text = " ".join(load_verse(book, ch, vv) for vv in range(vstart, vend + 1))
+        raw_text = contexte.joindre_brut(book, ch, vstart, vend)
         if not is_rubric(raw_text):
             return book, ch, vstart, vend, raw_text
         print(f"⏭️  Rubrique ignorée : {book} {ch}:{vstart}")
@@ -2900,7 +2909,10 @@ def _trouver_verset(cat_name, progress):
     except RuntimeError as e:
         print(f"⚠️  {e}")
         return None
-    return book, ch, vstart, vend, " ".join(load_verse(book, ch, vv) for vv in range(vstart, vend + 1))
+    import contexte
+    etendu = contexte.etendre(book, ch, vstart, vend, pronoms=True) or (vstart, vend)
+    vstart, vend = etendu
+    return book, ch, vstart, vend, contexte.joindre_brut(book, ch, vstart, vend)
 
 
 def verset_de_secours(cat_name):

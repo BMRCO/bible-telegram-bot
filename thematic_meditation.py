@@ -232,7 +232,12 @@ def _verse_text(book, ch, vs):
     bk = _resoudre_livre(book, idx)
     if bk is None:
         raise KeyError(f"livre introuvable dans {BIBLE_FILE} : {book!r}")
-    parts = [clean_text(strip_rubric(idx[bk][int(ch)][int(x)])) for x in vs]
+    parts = [clean_text(strip_rubric(idx[bk][int(ch)][int(x)])).strip() for x in vs]
+    # 9 dec. 2026 : un verset qui continue la phrase (minuscule) : le point de fin
+    # du verset d'avant devient une virgule (ponctuation de la LSG a ces endroits)
+    for k in range(len(parts) - 1):
+        if parts[k + 1][:1].islower() and parts[k].endswith(".") and not parts[k].endswith(".."):
+            parts[k] = parts[k][:-1] + ","
     return " ".join(parts).strip()
 
 
@@ -310,7 +315,17 @@ def versets_inedits(theme_key, n, offset):
     total = len(entries)
     out, pris = [], set()
 
-    def essayer(book, ch, vs):
+    def essayer(book, ch, vs, pronoms=False):
+        # Regle de BC (9 dec. 2026) : jamais un verset isole sans sens (contexte.py).
+        # Un intervalle [debut, fin] est pris en entier (avant : debut et fin seuls).
+        import contexte
+        try:
+            etendu = contexte.etendre(book, ch, int(vs[0]), int(vs[-1]), pronoms=pronoms)
+        except Exception:
+            etendu = (int(vs[0]), int(vs[-1]))
+        if etendu is None:
+            return False
+        vs = list(range(etendu[0], etendu[1] + 1))
         ref = _ref_label(book, ch, vs)
         cles = tuple(deja_publie.cles(ref))
         if not cles or deja_publie.deja(serie, ref) or any(k in pris for k in cles):
@@ -347,7 +362,7 @@ def versets_inedits(theme_key, n, offset):
             for b, c, v in site.get(slug, {}).get("refs", []):
                 if len(out) >= n:
                     break
-                if essayer(b, int(c), [int(v)]):
+                if essayer(b, int(c), [int(v)], pronoms=True):
                     print(f"\U0001f4da Verset pris dans le th\u00e8me \u00ab {slug} \u00bb du site")
             if len(out) >= n:
                 break
