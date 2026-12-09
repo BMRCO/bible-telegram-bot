@@ -13,6 +13,7 @@ import bisect
 import json
 import os
 import sys
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import bible_audio as ba  # noqa: E402
@@ -92,6 +93,7 @@ def main():
                 "playlistId": pid, "position": pos,
                 "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
             faits += 1
+            time.sleep(1.5)                  # laisser YouTube appliquer avant le suivant
     reste = len(a_deplacer) - min(len(a_deplacer), MAX)
     print(f"{'Déplacées' if APPLIQUER else 'À déplacer (essai)'} : {min(len(a_deplacer), MAX)} ; "
           f"restent {reste} pour un prochain passage")

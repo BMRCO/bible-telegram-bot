@@ -1,19 +1,8 @@
 {
- "_note": "Plan du Worker labible-horloge (heures de Paris, heure d'ete comprise, multiples de 15 min ; depuis le 5 dec. 2026, avant : UTC). Lu par le Worker a chaque passage : modifier ce fichier suffit, sans redeployer. jours : 0 = dimanche ... 6 = samedi. condition semaine_sainte : du dimanche des Rameaux a Paques. si_actif : saute un workflow desactive (serie terminee). horloge_v2.yml : temoin du Worker v2 (les lancements en chaine des workflows se coupent quand il tourne).",
+ "_note": "Plan du Worker labible-horloge (heures de Paris, heure d'ete comprise, multiples de 15 min ; depuis le 5 dec. 2026, avant : UTC). Lu par le Worker a chaque passage : modifier ce fichier suffit, sans redeployer. jours : 0 = dimanche ... 6 = samedi. condition semaine_sainte : du dimanche des Rameaux a Paques. si_actif : saute un workflow desactive (serie terminee). horloge_v2.yml : temoin du Worker v2 (les lancements en chaine des workflows se coupent quand il tourne). BC, 9 dec. 2026 : publications etalees de 7:00 a 22:00, une a la fois, environ toutes les 45 min.",
  "04:45": [
   {
    "workflow": "horloge_v2.yml"
-  }
- ],
- "05:30": [
-  {
-   "workflow": "meditation.yml"
-  },
-  {
-   "workflow": "priere_short.yml",
-   "inputs": {
-    "moment": "matin"
-   }
   }
  ],
  "05:45": [
@@ -22,7 +11,20 @@
    "condition": "semaine_sainte"
   }
  ],
- "07:15": [
+ "07:00": [
+  {
+   "workflow": "priere_short.yml",
+   "inputs": {
+    "moment": "matin"
+   }
+  }
+ ],
+ "07:45": [
+  {
+   "workflow": "meditation.yml"
+  }
+ ],
+ "08:30": [
   {
    "workflow": "publish.yml",
    "inputs": {
@@ -31,7 +33,7 @@
    }
   }
  ],
- "08:15": [
+ "09:15": [
   {
    "workflow": "bible_audio.yml",
    "inputs": {
@@ -39,7 +41,12 @@
    }
   }
  ],
- "09:30": [
+ "10:00": [
+  {
+   "workflow": "quiz_du_jour.yml"
+  }
+ ],
+ "10:45": [
   {
    "workflow": "bible_audio.yml",
    "inputs": {
@@ -47,9 +54,10 @@
    }
   }
  ],
- "10:45": [
+ "11:30": [
   {
-   "workflow": "quiz_du_jour.yml"
+   "workflow": "derniers_temps.yml",
+   "si_actif": true
   }
  ],
  "11:45": [
@@ -57,11 +65,7 @@
    "workflow": "horloge_v2.yml"
   }
  ],
- "12:30": [
-  {
-   "workflow": "derniers_temps.yml",
-   "si_actif": true
-  },
+ "12:15": [
   {
    "workflow": "priere_short.yml",
    "inputs": {
@@ -69,13 +73,13 @@
    }
   }
  ],
- "13:15": [
+ "13:00": [
   {
    "workflow": "apprendre.yml",
    "si_actif": true
   }
  ],
- "14:00": [
+ "13:45": [
   {
    "workflow": "bible_audio.yml",
    "inputs": {
@@ -83,12 +87,17 @@
    }
   }
  ],
- "15:30": [
+ "14:30": [
   {
    "workflow": "bible_audio.yml",
    "inputs": {
     "testament": "nt"
    }
+  }
+ ],
+ "15:15": [
+  {
+   "workflow": "thematic_meditation.yml"
   }
  ],
  "16:00": [
@@ -101,28 +110,21 @@
  ],
  "16:45": [
   {
-   "workflow": "horloge_v2.yml"
-  }
- ],
- "17:15": [
-  {
-   "workflow": "thematic_meditation.yml"
-  }
- ],
- "18:15": [
-  {
    "workflow": "bible_audio.yml",
    "inputs": {
     "testament": "at"
    }
   }
  ],
- "18:45": [
+ "17:30": [
   {
-   "workflow": "horloge_v2.yml"
+   "workflow": "bible_audio.yml",
+   "inputs": {
+    "testament": "nt"
+   }
   }
  ],
- "19:00": [
+ "18:15": [
   {
    "workflow": "publish.yml",
    "inputs": {
@@ -131,7 +133,7 @@
    }
   }
  ],
- "19:30": [
+ "19:00": [
   {
    "workflow": "compilation_audio.yml",
    "jours": [
@@ -140,13 +142,7 @@
    ]
   }
  ],
- "20:30": [
-  {
-   "workflow": "bible_audio.yml",
-   "inputs": {
-    "testament": "nt"
-   }
-  },
+ "19:45": [
   {
    "workflow": "priere_short.yml",
    "inputs": {
@@ -154,9 +150,19 @@
    }
   }
  ],
- "21:45": [
+ "20:30": [
+  {
+   "workflow": "horloge_v2.yml"
+  }
+ ],
+ "21:30": [
   {
    "workflow": "shorts_dormir.yml"
+  }
+ ],
+ "22:00": [
+  {
+   "workflow": "horloge_v2.yml"
   }
  ]
 }
