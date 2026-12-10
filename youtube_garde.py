@@ -50,6 +50,28 @@ GENERIQUES = {t.lower() for t in [
     "#Bible", "#ParoleDeDieu", "#LSG1910", "#LouisSegond", "#LaBibleApp", "#Shorts", "#Foi",
     "#Chrétien", "#BibleFrancaise", "#Méditation", "#VersetDuJour", "#BibleLSG1910"]}
 QUEUE = ["#ParoleDeDieu", "#LouisSegond", "#LaBibleApp"]
+# theme lu dans le titre (les anciennes videos ont parfois 16 hashtags sans ordre)
+THEMES_TITRE = [("pour dormir", "#Dormir"), ("derniers temps", "#DerniersTemps"),
+                ("quiz", "#QuizBiblique"), ("promesse", "#PromesseDeDieu"),
+                ("protection", "#Protection"), ("sagesse", "#Sagesse"),
+                ("prophétie", "#Prophétie"), ("parabole", "#Parabole"),
+                ("comment prier", "#CommentPrier"), ("prière", "#Prière"),
+                ("lecture audio", "#BibleAudio"), ("paroles de jésus", "#Jésus")]
+VAGUES = {t.lower() for t in ["#Jésus", "#JésusChrist", "#Dieu", "#Évangile", "#Espérance",
+                               "#GrâceDeDieu", "#Amen", "#Christ"]}
+
+
+def specifiques_tries(anciens, titre):
+    """Hashtags du theme : celui du titre d'abord, les vagues ensuite."""
+    spec = [t for t in anciens if t.lower() not in GENERIQUES]
+    tl = (titre or "").lower()
+    theme = next((h for k, h in THEMES_TITRE if k in tl), None)
+    if theme and theme.lower() not in VAGUES:
+        spec = [theme] + [t for t in spec if t.lower() != theme.lower()]
+    elif theme:
+        spec = [theme] + [t for t in spec if t.lower() != theme.lower()]
+    precis = [t for t in spec if t.lower() not in VAGUES or t == spec[0]]
+    return precis + [t for t in spec if t not in precis]
 MAXI = 8
 
 
@@ -60,11 +82,54 @@ def hashtag_livre(titre):
     if not m:
         return None
     livre = next((x for x in LIVRES if x.lower() == m.group(1).lower()), m.group(1))
+    plage = _re.match(r"\s*(à|-|–)\s*\d", titre[m.end():]) and ":" not in m.group(0)
+    if livre.startswith("Psaume") and plage:
+        return "#Psaumes"
     if livre.startswith("Psaume"):
         return f"#Psaume{m.group(2)}"
     if livre == "Proverbes":
         return f"#Proverbes{m.group(2)}"
     return "#" + "".join(w[:1].upper() + w[1:] for w in livre.split())
+
+
+_LIVRES_TAGS = {"#" + "".join(w[:1].upper() + w[1:] for w in x.split()).lower() for x in LIVRES}
+
+
+def est_livre(t):
+    tl = t.lower()
+    return tl in _LIVRES_TAGS or bool(_re.fullmatch(r"#[\wÀ-ÿ]+?\d+", tl)) and \
+        _re.sub(r"\d+$", "", tl) in _LIVRES_TAGS | {"#psaume"}
+
+
+def ordonner(anciens, titre, avec_marque):
+    """Ordre commun : theme, puis le Psaume ou chapitre (#Psaume91) ou un 2e theme
+    precis, #Bible, puis le reste ; resultat stable si on le repasse."""
+    spec = specifiques_tries(anciens, titre)
+    livres = [t for t in spec if est_livre(t)]
+    spec = [t for t in spec if not est_livre(t)]
+    numerotes = [t for t in livres if _re.search(r"\d$", t)]
+    livre = numerotes[0] if numerotes else (livres[0] if livres else hashtag_livre(titre))
+    numerote = bool(livre and _re.search(r"\d$", livre))
+    precis = [t for t in spec[1:] if t.lower() not in VAGUES]
+    vagues = [t for t in spec[1:] if t.lower() in VAGUES]
+    if numerote:
+        deux = [livre]
+    elif precis:
+        deux = precis[:1]
+    elif livre:
+        deux = [livre]
+    else:
+        deux = vagues[:1]
+    ordre = spec[:1] + deux + ["#Bible"] + precis + ([livre] if livre else []) + vagues[:1]
+    if any(t.lower() == "#versetdujour" for t in anciens):
+        ordre.append("#VersetDuJour")
+    ordre += vagues[1:2] + QUEUE
+    out, vus = [], set()
+    for t in ordre:
+        if t and t.lower() not in vus and (avec_marque or t.lower() not in MARQUE):
+            vus.add(t.lower())
+            out.append(t)
+    return out
 
 
 def hashtags_youtube(body):
@@ -77,7 +142,6 @@ def hashtags_youtube(body):
         anciens = _TAG.findall(lignes.pop()) + anciens
     if not anciens:
         return body                                    # rien a reordonner
-    garder = lambda t: t.lower() not in GENERIQUES
     nouveaux, vus = [], set()
 
     def ajouter(t):
@@ -85,30 +149,7 @@ def hashtags_youtube(body):
             vus.add(t.lower())
             nouveaux.append(t)
 
-    specifiques = [t for t in anciens if garder(t)]
-    livre = hashtag_livre(titre)
-    if livre and any(t.lower().startswith(livre.lower()) for t in specifiques):
-        livre = None                                   # deja la (#Exode39, #Psaume91…)
-    # les 3 premiers (affiches au-dessus du titre) : theme, livre ou 2e theme, #Bible
-    # un Psaume ou un chapitre des Proverbes (#Psaume91) est tres cherche : 2e place ;
-    # un livre seul (#Luc) passe apres #Bible
-    numerote = bool(livre and _re.search(r"\d$", livre))
-    for t in specifiques[:1]:
-        ajouter(t)
-    if numerote:
-        ajouter(livre)
-    for t in specifiques[1:]:
-        if len(nouveaux) >= 2:
-            break
-        ajouter(t)
-    ajouter("#Bible")
-    ajouter(livre)
-    for t in specifiques[1:4]:
-        ajouter(t)
-    if any(t.lower() == "#versetdujour" for t in anciens):
-        ajouter("#VersetDuJour")
-    for t in QUEUE:
-        ajouter(t)
+    nouveaux = ordonner(anciens, titre, avec_marque=True)
     sn["description"] = "\n".join(lignes).rstrip() + "\n\n" + " ".join(nouveaux[:MAXI])
     return body
 
@@ -132,18 +173,6 @@ def hashtags_reseau(texte, reseau):
     if not anciens:
         return texte
     corps = "\n".join(lignes).rstrip()
-    livre = hashtag_livre(corps)
-    specifiques = [t for t in anciens if t.lower() not in GENERIQUES]
-    if livre and any(t.lower().startswith(livre.lower()) for t in specifiques):
-        livre = None
-    numerote = bool(livre and _re.search(r"\d$", livre))
-    ordre = specifiques[:1] + ([livre] if numerote else []) + specifiques[1:2] + ["#Bible"]
-    if any(t.lower() == "#versetdujour" for t in anciens):
-        ordre.append("#VersetDuJour")
-    ordre += specifiques[2:3] + ([livre] if livre and not numerote else []) + ["#ParoleDeDieu"]
-    nouveaux, vus = [], set()
-    for t in ordre:
-        if t and t.lower() not in vus and t.lower() not in MARQUE:
-            vus.add(t.lower())
-            nouveaux.append(t)
+    nouveaux = ordonner(anciens, corps, avec_marque=False)
+    nouveaux = [t for t in nouveaux if t.lower() not in {"#louissegond"}]
     return corps + "\n\n" + " ".join(nouveaux[:MAXI_RESEAU[reseau]])
