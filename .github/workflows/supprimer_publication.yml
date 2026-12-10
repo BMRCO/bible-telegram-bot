@@ -1,0 +1,40 @@
+name: "Supprimer une publication (sur demande de BC)"
+
+# A lancer a la main seulement, avec les identifiants du journal du run.
+on:
+  workflow_dispatch:
+    inputs:
+      yt: {description: 'YouTube (id)', required: false, default: ''}
+      fb: {description: 'Facebook (id)', required: false, default: ''}
+      ig: {description: 'Instagram reel (id)', required: false, default: ''}
+      ig_story: {description: 'Instagram story (id)', required: false, default: ''}
+      threads: {description: 'Threads (id)', required: false, default: ''}
+
+permissions:
+  contents: read
+
+jobs:
+  supprimer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pillow requests numpy google-api-python-client google-auth-httplib2 google-auth-oauthlib
+      - name: Supprimer
+        env:
+          TELEGRAM_BOT_TOKEN: "-"
+          TELEGRAM_CHANNEL: "-"
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          YT: ${{ inputs.yt }}
+          FB: ${{ inputs.fb }}
+          IG: ${{ inputs.ig }}
+          IG_STORY: ${{ inputs.ig_story }}
+          THREADS: ${{ inputs.threads }}
+        run: python scripts/supprimer_publication.py
