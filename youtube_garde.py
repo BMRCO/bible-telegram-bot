@@ -58,7 +58,7 @@ THEMES_TITRE = [("pour dormir", "#Dormir"), ("derniers temps", "#DerniersTemps")
                 ("comment prier", "#CommentPrier"), ("prière", "#Prière"),
                 ("lecture audio", "#BibleAudio"), ("paroles de jésus", "#Jésus")]
 VAGUES = {t.lower() for t in ["#Jésus", "#JésusChrist", "#Dieu", "#Évangile", "#Espérance",
-                               "#GrâceDeDieu", "#Amen", "#Christ"]}
+                               "#GrâceDeDieu", "#Amen", "#Christ", "#Louange", "#Bénédiction"]}
 
 
 def specifiques_tries(anciens, titre):
@@ -108,7 +108,13 @@ def ordonner(anciens, titre, avec_marque):
     livres = [t for t in spec if est_livre(t)]
     spec = [t for t in spec if not est_livre(t)]
     numerotes = [t for t in livres if _re.search(r"\d$", t)]
-    livre = numerotes[0] if numerotes else (livres[0] if livres else hashtag_livre(titre))
+    du_titre = hashtag_livre(titre)
+    if numerotes:
+        livre = numerotes[0]
+    elif du_titre and _re.search(r"\d$", du_titre):
+        livre = du_titre                               # « Psaumes 37:7 » -> #Psaume37
+    else:
+        livre = livres[0] if livres else du_titre
     numerote = bool(livre and _re.search(r"\d$", livre))
     precis = [t for t in spec[1:] if t.lower() not in VAGUES]
     vagues = [t for t in spec[1:] if t.lower() in VAGUES]
