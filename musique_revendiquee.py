@@ -14,7 +14,7 @@ et onetent-relaxing-meditation-music-2 n'avaient pas encore ete utilisees :
 si l'une d'elles est revendiquee, ajouter son nom a MOTS.
 
 Un seul endroit pour cette liste : psaume_meditation.py (donc bible_audio.py),
-thematic_meditation.py, quiz_post.py et bot.py (dossier music/) l'importent.
+thematic_meditation.py, quiz_post.py, bot.py et holy_week.py (dossier music/) l'importent.
 """
 import os
 import re

@@ -595,7 +595,10 @@ def make_holy_week_reel(day_data, music_dir="music"):
 
     import glob, random as _random
     output = "holy_reel.mp4"
-    music_files = glob.glob(f"{music_dir}/*.mp3") + glob.glob(f"{music_dir}/*.m4a")
+    # Pistes revendiquees (Content ID) ecartees : meme liste que bot.py et
+    # les autres scripts (musique_revendiquee.py).
+    from musique_revendiquee import libres
+    music_files = libres(sorted(glob.glob(f"{music_dir}/*.mp3") + glob.glob(f"{music_dir}/*.m4a")))
     if music_files:
         music = _random.choice(music_files)
         subprocess.run([
