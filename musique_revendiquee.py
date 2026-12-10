@@ -14,7 +14,7 @@ et onetent-relaxing-meditation-music-2 n'avaient pas encore ete utilisees :
 si l'une d'elles est revendiquee, ajouter son nom a MOTS.
 
 Un seul endroit pour cette liste : psaume_meditation.py (donc bible_audio.py),
-thematic_meditation.py et quiz_post.py l'importent.
+thematic_meditation.py, quiz_post.py et bot.py (dossier music/) l'importent.
 """
 import os
 import re
@@ -29,7 +29,12 @@ import re
 # 5 dec. 2026 (releve de YouTube Studio) : la piste Jesse Quinn 249458 est
 # revendiquee sous « My Land of Freedom » (Ifeanyi Njoku, RouteNote) dans
 # « Psaumes pour dormir » (aliqkVV7oLA, de 1:40:03 a 1:43:36).
-MOTS = ("harmonyofheaven", "heavenswhisper", "flutemeditationmusic", "onetent", "249458")
+# 10 dec. 2026 : la meme « My Land of Freedom » (Ifeanyi Njoku, RouteNote)
+# revendiquee le 7 dec. dans « Psaume 53 », « Psaume 9 » et « L'amour de Dieu ».
+# music/...249459-LENOVOBC.mp3 est une copie octet pour octet de 249458 (meme
+# md5) et tournait encore dans la rotation de bot.py : elle sort aussi.
+MOTS = ("harmonyofheaven", "heavenswhisper", "flutemeditationmusic", "onetent", "249458",
+        "249459")
 
 
 def _norme(chemin):

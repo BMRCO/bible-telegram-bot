@@ -2608,7 +2608,9 @@ def pick_music(progress):
     """Toca TODAS as faixas distintas antes de repetir (saco baralhado).
     Lida com mudancas na pasta: faixas apagadas sao ignoradas; faixas novas
     entram JA no ciclo atual, sem repetir as ja tocadas."""
-    tracks = list_music("music")
+    # Pistes revendiquees (Content ID) ecartees, comme dans music_meditation/.
+    from musique_revendiquee import libres
+    tracks = libres(list_music("music"))
     if not tracks:
         return None
     tset = set(tracks)
