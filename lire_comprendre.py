@@ -506,7 +506,18 @@ def legende(ep, reseau):
     if reseau == "ig":
         return f"{texte}\n\n📖 Lire le passage sur LaBible.app : lien en bio\n\n{tags}"
     if reseau == "threads":
-        return f"{texte}\n\n📖 {url}"[:490]
+        # Threads : 500 caracteres. Un passage long est coupe a un mot avec « … »,
+        # la reference et le lien restent entiers (10 dec. 2026 : le lien etait coupe)
+        s = f"{texte}\n\n📖 {url}"
+        if len(s) > 490:
+            corps, sep, fin = texte.rpartition("\n\n")
+            if not sep:
+                corps, fin = texte, ""
+            queue = (f"\n\n{fin}" if fin else "") + f"\n\n📖 {url}"
+            place = 490 - len(queue) - 3
+            corps = corps[:place].rsplit(" ", 1)[0].rstrip(" ,;:") + "… »"
+            s = corps + queue
+        return s
     if reseau == "telegram":
         import html
         return (f"<b>{ep.get('nom_serie', 'Lire et comprendre la Bible')}</b>\n\n{html.escape(texte)}\n\n"
