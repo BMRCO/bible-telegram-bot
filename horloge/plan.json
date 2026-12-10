@@ -41,6 +41,16 @@
    }
   }
  ],
+ "09:30": [
+  {
+   "workflow": "hashtags_anciennes_videos.yml",
+   "inputs": {
+    "appliquer": "true",
+    "top": "200",
+    "max": "90"
+   }
+  }
+ ],
  "10:00": [
   {
    "workflow": "quiz_du_jour.yml"
