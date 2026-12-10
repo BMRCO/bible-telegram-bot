@@ -145,7 +145,17 @@ def pages(texte, maxi=230):
     coup, aux fins de phrase ou de membre de phrase ; chaque page est lue a part,
     pour que l'ecran suive exactement la voix."""
     import re
-    morceaux = re.split(r"(?<=[.!?;:])\s+", texte.strip())
+    bruts = re.split(r"(?<=[.!?;:])\s+", texte.strip())
+    # 10 dec. 2026 (BC : « le Père est separe de la priere et crie tres fort ») :
+    # un morceau qui annonce une parole (« dites : ») ou un mot seul (« Père ! »)
+    # reste colle a ce qui suit : jamais en fin de page, la voix le dit dans la phrase
+    morceaux, dernier = [], ""
+    for mo in bruts:
+        if morceaux and (dernier.endswith(":") or len(dernier.split()) < 3):
+            morceaux[-1] += " " + mo
+        else:
+            morceaux.append(mo)
+        dernier = mo
     out, cur = [], ""
     for mo in morceaux:
         if cur and len(cur) + 1 + len(mo) > maxi:
@@ -155,6 +165,9 @@ def pages(texte, maxi=230):
             cur = f"{cur} {mo}".strip()
     if cur:
         out.append(cur)
+    # une derniere page de quelques mots rejoint la precedente si elle tient encore
+    if len(out) > 1 and len(out[-1]) < 60 and len(out[-2]) + len(out[-1]) < maxi * 1.3:
+        out[-2:] = [out[-2] + " " + out[-1]]
     return out
 
 
