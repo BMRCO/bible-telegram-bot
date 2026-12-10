@@ -1257,7 +1257,7 @@ def upload_to_youtube(video_path, num, verses_with_idx, part_label=None):
     }
 
     media = MediaFileUpload(video_path, mimetype="video/mp4", resumable=True, chunksize=1024 * 1024)
-    request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
+    request = youtube.videos().insert(part="snippet,status", body=__import__("youtube_garde").hashtags_youtube(body), media_body=media)
 
     response = None
     while response is None:

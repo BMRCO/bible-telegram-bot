@@ -1256,7 +1256,7 @@ def upload(video, vignette, comp, minutes, chapitres, progress):
                         "tags": tags_video(comp),
                         "categoryId": "22", "defaultLanguage": "fr", "defaultAudioLanguage": "fr"},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
-    vid = yt.videos().insert(part="snippet,status", body=body,
+    vid = yt.videos().insert(part="snippet,status", body=__import__("youtube_garde").hashtags_youtube(body),
                              media_body=MediaFileUpload(video, mimetype="video/mp4", resumable=True,
                                                         chunksize=50 * 1024 * 1024)).execute()["id"]
     print(f"✅ YouTube : https://youtube.com/watch?v={vid}")

@@ -685,7 +685,7 @@ def upload(video, livre, ch, tl, rang):
                     "defaultLanguage": "fr", "defaultAudioLanguage": "fr"},
         "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False},
     }
-    req = yt.videos().insert(part="snippet,status", body=body,
+    req = yt.videos().insert(part="snippet,status", body=__import__("youtube_garde").hashtags_youtube(body),
                              media_body=MediaFileUpload(video, mimetype="video/mp4",
                                                         resumable=True, chunksize=4 * 1024 * 1024))
     resp = None

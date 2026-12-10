@@ -697,7 +697,7 @@ def upload_to_youtube(video_path, theme_key, verses):
         "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False},
     }
     media = MediaFileUpload(video_path, mimetype="video/mp4", resumable=True, chunksize=1024 * 1024)
-    request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
+    request = youtube.videos().insert(part="snippet,status", body=__import__("youtube_garde").hashtags_youtube(body), media_body=media)
     response = None
     while response is None:
         status, response = request.next_chunk()

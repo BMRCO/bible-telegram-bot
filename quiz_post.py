@@ -280,7 +280,7 @@ def yt_upload(video_path, theme, q, seed):
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False},
         }
         media = MediaFileUpload(video_path, mimetype="video/mp4", resumable=True)
-        req = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
+        req = youtube.videos().insert(part="snippet,status", body=__import__("youtube_garde").hashtags_youtube(body), media_body=media)
         resp = None
         while resp is None:
             status, resp = req.next_chunk()

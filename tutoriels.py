@@ -232,7 +232,7 @@ def upload(video, e, progress):
                                  "Louis Segond", "LSG1910", "Shorts"],
                         "categoryId": "22", "defaultLanguage": "fr"},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
-    vid = yt.videos().insert(part="snippet,status", body=body,
+    vid = yt.videos().insert(part="snippet,status", body=__import__("youtube_garde").hashtags_youtube(body),
                              media_body=MediaFileUpload(video, mimetype="video/mp4", resumable=True)
                              ).execute()["id"]
     print(f"✅ YouTube : https://youtube.com/watch?v={vid}")

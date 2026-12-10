@@ -3191,7 +3191,7 @@ def post_to_youtube(video_path, ref, text, cat, cat_name, hour_utc):
             "tags": ["Bible", "LaBible", "VersetDuJour", "LSG1910", "Shorts", "BibleFrancaise"], "categoryId": "22"},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
         media = MediaFileUpload(video_path, mimetype="video/mp4", resumable=True)
-        request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
+        request = youtube.videos().insert(part="snippet,status", body=__import__("youtube_garde").hashtags_youtube(body), media_body=media)
         response = None
         while response is None:
             status, response = request.next_chunk()
@@ -3502,7 +3502,7 @@ def main_parabole():
                 "tags": ["Bible", "Parabole", "Jésus", "LSG1910", "BibleFrancaise"], "categoryId": "22"},
                 "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
             media = MediaFileUpload(video, mimetype="video/mp4", resumable=True)
-            request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
+            request = youtube.videos().insert(part="snippet,status", body=__import__("youtube_garde").hashtags_youtube(body), media_body=media)
             response = None
             while response is None:
                 status, response = request.next_chunk()

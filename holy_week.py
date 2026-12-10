@@ -872,7 +872,7 @@ def post_youtube(path, day_data):
         body = {"snippet":{"title":title,"description":desc,"categoryId":"22",
                            "tags":["SemaineSainte","Bible","Paques","LSG1910","Shorts"]},
                 "status":{"privacyStatus":"public","selfDeclaredMadeForKids":False}}
-        req = yt.videos().insert(part="snippet,status", body=body,
+        req = yt.videos().insert(part="snippet,status", body=__import__("youtube_garde").hashtags_youtube(body),
                                   media_body=MediaFileUpload(path,mimetype="video/mp4",resumable=True))
         response = None
         while response is None:
