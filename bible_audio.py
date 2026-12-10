@@ -611,7 +611,7 @@ def post_to_facebook(vid, livre, ch):
         f"#LaBibleApp #BibleAudio #Bible #LSG1910 #ParoleDeDieu"
     )
     r = requests.post(f"https://graph.facebook.com/v25.0/{page}/feed",
-                      data={"message": message, "link": f"https://www.youtube.com/watch?v={vid}",
+                      data={"message": __import__("youtube_garde").hashtags_reseau(message, "fb"), "link": f"https://www.youtube.com/watch?v={vid}",
                             "access_token": jeton}, timeout=60)
     if r.status_code == 200:
         print(f"✅ Facebook publié : {r.json().get('id')}")

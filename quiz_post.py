@@ -117,7 +117,7 @@ def ig_reel(video_url, caption):
         return
     r = requests.post(
         f"https://graph.facebook.com/v25.0/{bot.IG_ACCOUNT_ID}/media",
-        data={"media_type": "REELS", "video_url": video_url, "caption": caption,
+        data={"media_type": "REELS", "video_url": video_url, "caption": __import__("youtube_garde").hashtags_reseau(caption, "ig"),
               "access_token": bot.FB_PAGE_TOKEN, "thumb_offset": "1000"}, timeout=60)
     if r.status_code != 200:
         signaler_echec("Instagram quiz", f"container — HTTP {r.status_code} — {r.text[:200]}")
@@ -928,7 +928,7 @@ if __name__ == "__main__":
                 with open(path, "rb") as f:
                     r = requests.post(
                         f"https://graph.facebook.com/v25.0/{bot.FB_PAGE_ID}/photos",
-                        data={"message": cap, "access_token": bot.FB_PAGE_TOKEN},
+                        data={"message": __import__("youtube_garde").hashtags_reseau(cap, "fb"), "access_token": bot.FB_PAGE_TOKEN},
                         files={"source": f}, timeout=90)
                 if r.status_code == 200:
                     print("✅ Facebook publié")
@@ -943,7 +943,7 @@ if __name__ == "__main__":
             if img_url and bot.FB_PAGE_TOKEN:
                 r = requests.post(
                     f"https://graph.facebook.com/v25.0/{bot.IG_ACCOUNT_ID}/media",
-                    data={"image_url": img_url, "caption": cap,
+                    data={"image_url": img_url, "caption": __import__("youtube_garde").hashtags_reseau(cap, "ig"),
                           "access_token": bot.FB_PAGE_TOKEN}, timeout=60)
                 if r.status_code == 200:
                     cid = r.json().get("id")

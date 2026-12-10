@@ -1050,7 +1050,7 @@ def post_to_facebook(video_id, num, part_label=None):
     )
     r = requests.post(
         f"https://graph.facebook.com/v25.0/{FB_PAGE_ID}/feed",
-        data={"message": message,
+        data={"message": __import__("youtube_garde").hashtags_reseau(message, "fb"),
               "link": f"https://www.youtube.com/watch?v={video_id}",
               "access_token": FB_PAGE_TOKEN},
         timeout=60,

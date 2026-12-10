@@ -111,3 +111,39 @@ def hashtags_youtube(body):
         ajouter(t)
     sn["description"] = "\n".join(lignes).rstrip() + "\n\n" + " ".join(nouveaux[:MAXI])
     return body
+
+
+# Instagram et Facebook (BC, 10 dec. 2026 : « cuida das hashtags do Facebook e do
+# Instagram tb »). Instagram : Meta conseille 3 a 5 hashtags precis ; Facebook :
+# 2 ou 3 suffisent, au-dela ils encombrent. Ni #LaBibleApp ni #LSG1910 (personne
+# ne les cherche ; la marque est dans le texte et le profil).
+MAXI_RESEAU = {"ig": 5, "fb": 3}
+MARQUE = {"#labibleapp", "#lsg1910", "#shorts", "#biblelsg1910"}
+
+
+def hashtags_reseau(texte, reseau):
+    """Reecrit la derniere ligne de hashtags d'une legende Instagram ou Facebook."""
+    if not texte or reseau not in MAXI_RESEAU:
+        return texte
+    lignes = texte.rstrip().split("\n")
+    anciens = []
+    while lignes and (not lignes[-1].strip() or all(_TAG.fullmatch(w) for w in lignes[-1].split())):
+        anciens = _TAG.findall(lignes.pop()) + anciens
+    if not anciens:
+        return texte
+    corps = "\n".join(lignes).rstrip()
+    livre = hashtag_livre(corps)
+    specifiques = [t for t in anciens if t.lower() not in GENERIQUES]
+    if livre and any(t.lower().startswith(livre.lower()) for t in specifiques):
+        livre = None
+    numerote = bool(livre and _re.search(r"\d$", livre))
+    ordre = specifiques[:1] + ([livre] if numerote else []) + specifiques[1:2] + ["#Bible"]
+    if any(t.lower() == "#versetdujour" for t in anciens):
+        ordre.append("#VersetDuJour")
+    ordre += specifiques[2:3] + ([livre] if livre and not numerote else []) + ["#ParoleDeDieu"]
+    nouveaux, vus = [], set()
+    for t in ordre:
+        if t and t.lower() not in vus and t.lower() not in MARQUE:
+            vus.add(t.lower())
+            nouveaux.append(t)
+    return corps + "\n\n" + " ".join(nouveaux[:MAXI_RESEAU[reseau]])

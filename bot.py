@@ -1911,7 +1911,7 @@ def post_to_facebook(image_path, ref, text, cat, cat_name, link_override=None):
     msg = social_caption(ref, text, cat, cat_name, chapter_url, "fb")
     with open(image_path, "rb") as f:
         r = requests.post(f"https://graph.facebook.com/v25.0/{FB_PAGE_ID}/photos",
-            data={"message": msg, "access_token": FB_PAGE_TOKEN}, files={"source": f}, timeout=60)
+            data={"message": __import__("youtube_garde").hashtags_reseau(msg, "fb"), "access_token": FB_PAGE_TOKEN}, files={"source": f}, timeout=60)
     if r.status_code == 200:
         print(f"\u2705 Facebook publi\u00e9 \u2014 {r.json().get('post_id') or r.json().get('id')}")
     else:
@@ -1927,7 +1927,7 @@ def post_lien_facebook(message, lien):
         signaler_echec("Facebook lien", "FB_PAGE_TOKEN ou FB_PAGE_ID vide")
         return
     r = requests.post(f"https://graph.facebook.com/v25.0/{FB_PAGE_ID}/feed",
-                      data={"message": message, "link": lien, "access_token": FB_PAGE_TOKEN}, timeout=60)
+                      data={"message": __import__("youtube_garde").hashtags_reseau(message, "fb"), "link": lien, "access_token": FB_PAGE_TOKEN}, timeout=60)
     if r.status_code == 200:
         print(f"✅ Facebook (lien) — {r.json().get('id')}")
     else:
@@ -1965,7 +1965,7 @@ def publier_reel_facebook(video_path, description, plateforme="Facebook reel",
         return None
     r = requests.post(base, timeout=60, data={
         "access_token": token, "video_id": video_id, "upload_phase": "finish",
-        "video_state": "PUBLISHED", "description": description,
+        "video_state": "PUBLISHED", "description": __import__("youtube_garde").hashtags_reseau(description, "fb"),
     })
     if r.status_code != 200 or not r.json().get("success"):
         signaler_echec(plateforme, f"finish — HTTP {r.status_code} — {r.text[:200]}")
@@ -2086,7 +2086,7 @@ def post_to_instagram(image_path, ref, text, cat, cat_name, link_override=None):
     chapter_url = link_override or parse_ref_to_chapter_url(ref)
     caption = social_caption(ref, text, cat, cat_name, chapter_url, "ig")
     r = requests.post(f"https://graph.facebook.com/v25.0/{IG_ACCOUNT_ID}/media",
-        data={"image_url": image_url, "caption": caption, "access_token": FB_PAGE_TOKEN}, timeout=60)
+        data={"image_url": image_url, "caption": __import__("youtube_garde").hashtags_reseau(caption, "ig"), "access_token": FB_PAGE_TOKEN}, timeout=60)
     if r.status_code != 200:
         signaler_echec("Instagram", f"container — HTTP {r.status_code} — {r.text[:200]}")
         return
@@ -2131,7 +2131,7 @@ def post_reel_to_instagram(video_path, ref, text, cat, cat_name, link_override=N
     chapter_url = link_override or parse_ref_to_chapter_url(ref)
     caption = social_caption(ref, text, cat, cat_name, chapter_url, "ig")
     r = requests.post(f"https://graph.facebook.com/v25.0/{IG_ACCOUNT_ID}/media",
-        data={"media_type": "REELS", "video_url": video_url, "caption": caption, "access_token": FB_PAGE_TOKEN, "thumb_offset": "7500"}, timeout=60)
+        data={"media_type": "REELS", "video_url": video_url, "caption": __import__("youtube_garde").hashtags_reseau(caption, "ig"), "access_token": FB_PAGE_TOKEN, "thumb_offset": "7500"}, timeout=60)
     if r.status_code != 200:
         signaler_echec("Instagram reel", f"container — HTTP {r.status_code} — {r.text[:200]}")
         return

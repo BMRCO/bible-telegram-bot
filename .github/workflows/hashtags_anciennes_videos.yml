@@ -1,0 +1,45 @@
+name: "YouTube : hashtags des videos deja publiees"
+
+# Hashtags des videos deja publiees, des plus vues aux moins vues (BC, 10 dec. 2026).
+on:
+  workflow_dispatch:
+    inputs:
+      appliquer:
+        description: 'Modifier pour de bon (sinon : essai)'
+        required: false
+        type: boolean
+        default: false
+      top:
+        description: 'Nombre de videos (les plus vues)'
+        required: false
+        default: '200'
+      max:
+        description: 'Modifications maximum dans ce passage'
+        required: false
+        default: '90'
+
+permissions:
+  contents: read
+
+jobs:
+  hashtags:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pillow requests numpy google-api-python-client google-auth-httplib2 google-auth-oauthlib
+      - name: Hashtags
+        env:
+          # bot.py exige ces variables a l'import ; rien n'est envoye sur Telegram.
+          TELEGRAM_BOT_TOKEN: "-"
+          TELEGRAM_CHANNEL: "-"
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          APPLIQUER: ${{ inputs.appliquer && '1' || '0' }}
+          TOP: ${{ inputs.top }}
+          MAX: ${{ inputs.max }}
+        run: python scripts/hashtags_anciennes_videos.py

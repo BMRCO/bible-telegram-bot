@@ -690,7 +690,7 @@ def post_facebook_photo(path, caption):
         return
     with open(path,"rb") as f:
         r = requests.post(f"https://graph.facebook.com/v25.0/{FB_PAGE_ID}/photos",
-                          data={"message":caption,"access_token":FB_PAGE_TOKEN},
+                          data={"message":__import__("youtube_garde").hashtags_reseau(caption, "fb"),"access_token":FB_PAGE_TOKEN},
                           files={"source":f}, timeout=60)
     if r.status_code == 200:
         print(f"✅ Facebook image — {r.json().get('id','?')}")
@@ -729,7 +729,7 @@ def publier_reel_facebook(video_path, description, plateforme="Facebook reel",
         return None
     r = requests.post(base, timeout=60, data={
         "access_token": token, "video_id": video_id, "upload_phase": "finish",
-        "video_state": "PUBLISHED", "description": description,
+        "video_state": "PUBLISHED", "description": __import__("youtube_garde").hashtags_reseau(description, "fb"),
     })
     if r.status_code != 200 or not r.json().get("success"):
         signaler_echec(plateforme, f"finish — HTTP {r.status_code} — {r.text[:200]}")
@@ -754,7 +754,7 @@ def post_instagram_image(path, caption):
         return
     if "cloudinary.com" in url: url = url.replace("/upload/","/upload/f_jpg/")
     r = requests.post(f"https://graph.facebook.com/v25.0/{IG_ACCOUNT_ID}/media",
-                      data={"image_url":url,"caption":caption,"access_token":FB_PAGE_TOKEN}, timeout=60)
+                      data={"image_url":url,"caption":__import__("youtube_garde").hashtags_reseau(caption, "ig"),"access_token":FB_PAGE_TOKEN}, timeout=60)
     if r.status_code != 200:
         signaler_echec("Instagram image", f"container — HTTP {r.status_code} — {r.text[:200]}")
         return
@@ -795,7 +795,7 @@ def post_instagram_reel(path, caption):
         signaler_echec("Instagram reel", "hébergement de la vidéo échoué")
         return
     r = requests.post(f"https://graph.facebook.com/v25.0/{IG_ACCOUNT_ID}/media",
-                      data={"media_type":"REELS","video_url":video_url,"caption":caption,
+                      data={"media_type":"REELS","video_url":video_url,"caption":__import__("youtube_garde").hashtags_reseau(caption, "ig"),
                             "access_token":FB_PAGE_TOKEN,"thumb_offset":"7500"}, timeout=60)
     if r.status_code != 200:
         signaler_echec("Instagram reel", f"container — HTTP {r.status_code} — {r.text[:200]}")
