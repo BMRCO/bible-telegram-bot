@@ -51,6 +51,15 @@
    }
   }
  ],
+ "09:45": [
+  {
+   "workflow": "ordre_bible_audio.yml",
+   "inputs": {
+    "appliquer": "true",
+    "max": "30"
+   }
+  }
+ ],
  "10:00": [
   {
    "workflow": "quiz_du_jour.yml"

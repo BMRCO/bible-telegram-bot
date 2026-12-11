@@ -1,0 +1,31 @@
+name: "YouTube : terminer un envoi incomplet (quota)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      psaume: {description: 'Meditation de Psaume : videoId:numero', required: false, default: ''}
+      playlist: {description: 'Short a ranger : videoId:cle ou categorie', required: false, default: ''}
+
+permissions:
+  contents: read
+
+jobs:
+  reparer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pillow requests numpy edge-tts==7.3.1 google-api-python-client google-auth-httplib2 google-auth-oauthlib
+      - name: Reparer
+        env:
+          TELEGRAM_BOT_TOKEN: "-"
+          TELEGRAM_CHANNEL: "-"
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          PSAUME: ${{ inputs.psaume }}
+          PLAYLIST: ${{ inputs.playlist }}
+        run: python scripts/reparer_youtube.py
