@@ -111,6 +111,10 @@ def main():
     essai = "--essai" in sys.argv
     progres = ps.charger(PROGRES, {"rang": 0})
     rang = progres.get("rang", 0)
+    reprise = os.environ.get("REPRISE_RANG", "").strip()
+    if reprise:                                  # YouTube seul, progression inchangee
+        rang = int(reprise)
+        os.environ["SEULEMENT_YOUTUBE"] = "1"
     if rang >= len(LISTE):
         from bot import signaler_echec, finaliser
         signaler_echec("Shorts pour dormir", "liste terminée, rien publié : "
@@ -126,6 +130,10 @@ def main():
     if essai:
         return
     lc.publier_episode(episode(rang, ref, texte, cle), video)
+    if reprise:
+        from bot import finaliser
+        finaliser("shorts dormir (reprise YouTube)")
+        return
     progres["rang"] = rang + 1                   # apres la publication seulement
     json.dump(progres, open(PROGRES, "w"), ensure_ascii=False, indent=1)
     from bot import finaliser

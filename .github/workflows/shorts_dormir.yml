@@ -12,6 +12,10 @@ on:
         required: false
         default: false
         type: boolean
+      reprise_rang:
+        description: 'Reprise YouTube seul de ce rang (envoi rate), progression inchangee'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -66,6 +70,7 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+          REPRISE_RANG: ${{ inputs.reprise_rang }}
         run: |
           if [ "${{ inputs.essai }}" = "true" ]; then
             python shorts_dormir.py --essai

@@ -561,6 +561,13 @@ def publier_episode(ep, video):
         return vid
 
     vid = publier(f"YouTube {ep.get('nom_serie', 'Lire et comprendre')}", youtube)
+    if os.environ.get("SEULEMENT_YOUTUBE") == "1":
+        # reprise d'un envoi YouTube rate (quota) : les autres reseaux ont deja publie
+        registre = ep.get("registre", "lire_publies.json")
+        publies = json.load(open(registre)) if os.path.exists(registre) else {}
+        publies[ep["id"]] = {"youtube": vid}
+        json.dump(publies, open(registre, "w"), ensure_ascii=False, indent=1)
+        return vid
     # les fonctions Reel de bot.py prennent leur legende dans social_caption
     bot.social_caption = lambda r, t, c, cn, url=None, reseau="fb": legende(ep, reseau)
     cat = {"emoji": "📖", "tag": "#Bible"}
