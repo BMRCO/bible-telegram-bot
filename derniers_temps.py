@@ -92,6 +92,12 @@ REMPLACER = {
     "Joël 2:30": "Joël 2:30-32",
     "Joël 2:28": "Joël 2:28-29",
     "Apocalypse 7:14": "Apocalypse 7:14-17",
+    # Matthieu 24 (BC, 11 dec. 2026 : « Mateus 24 e 25 tem varios ») : passages entiers
+    "Matthieu 24:6": "Matthieu 24:6-8",
+    "Matthieu 24:11": "Matthieu 24:11-13",
+    "Matthieu 24:24": "Matthieu 24:23-26",
+    "Matthieu 24:37": "Matthieu 24:37-39",
+    "Matthieu 24:46": "Matthieu 24:45-47",
     "Apocalypse 21:3": "Apocalypse 21:3-4",
     "Apocalypse 21:23": "Apocalypse 21:23-25",
     "Apocalypse 14:7": "Apocalypse 14:6-7",
