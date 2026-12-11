@@ -70,6 +70,7 @@ THEMES = {
     "confiance": ("PRIÈRE DE CONFIANCE", "Prière de confiance", "🙏", "#Confiance"),
 }
 ORDRE_THEMES = ["protection", "delivrance", "paix", "louange", "confiance"]
+ANCRE_PROTECTION = 6        # progress_prieres_courtes.json["theme"] le 11 dec. 2026
 
 
 def moment_theme(theme):
@@ -300,6 +301,22 @@ def main():
             suite += [(t, listes["themes"][t][k]) for t in ORDRE_THEMES
                       if k < len(listes["themes"][t])]
             k += 1
+        # BC, 11 dec. 2026 (« vamos fazer mais protection ») : apres les 6 deja
+        # publiees, la protection revient un jour sur deux, les autres themes
+        # tournent entre-temps ; le debut deja publie ne bouge pas.
+        tete = suite[:ANCRE_PROTECTION]
+        reste = {t: [r for (tt, r) in suite[ANCRE_PROTECTION:] if tt == t] for t in ORDRE_THEMES}
+        autres = [t for t in ORDRE_THEMES if t != "protection"]
+        suite, j = list(tete), 0
+        while any(reste.values()):
+            if reste["protection"]:
+                suite.append(("protection", reste["protection"].pop(0)))
+            for _ in range(len(autres)):
+                t = autres[j % len(autres)]
+                j += 1
+                if reste[t]:
+                    suite.append((t, reste[t].pop(0)))
+                    break
     else:
         suite = [(None, r) for r in listes[moment]]
     # Aucune priere ne se repete (BC, 4 dec. 2026) : une liste finie ne recommence pas.
