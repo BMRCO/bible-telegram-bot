@@ -255,7 +255,10 @@ def produire(moment, rang, ref, m=None):
     os.makedirs(SORTIE, exist_ok=True)
     sortie = os.path.join(SORTIE, f"priere_{moment}_{rang:03d}.mp4")
     cmd += ["-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+            # 11 dec. 2026 : un fond d'eau tres detaille a donne 50 Mo et Telegram
+            # (bot : 50 Mo maximum) a refuse ; plafond de debit = moins de 40 Mo
+            "-maxrate", "6M", "-bufsize", "12M", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", sortie]
     subprocess.run(cmd, check=True)
     print(f"✅ {sortie} ({total:.1f} s, {len(morceaux)} page(s), fond {cle})")
