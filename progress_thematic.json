@@ -16,17 +16,15 @@
     "famille": 34,
     "sagesse": 47,
     "jesus": 47,
-    "psaumes": 40,
+    "psaumes": 47,
     "propheties": 40,
     "peur": 8,
     "confiance": 40
   },
-  "theme_index": 18,
+  "theme_index": 19,
   "rot": 17,
-  "music_bag": [
-    "music_meditation/yoiyami-the-budding-of-consciousness.mp3"
-  ],
-  "last_music": "music_meditation/cynicmusic-calm-ambient-3.mp3",
+  "music_bag": [],
+  "last_music": "music_meditation/yoiyami-the-budding-of-consciousness.mp3",
   "music_played": [
     "music_meditation/Fundo Musical Relaxante Para Meditação - Royalty-free Music.mp3",
     "music_meditation/nickpanekaiassets-peaceful-piano-background-music-218762.mp3",
@@ -37,6 +35,7 @@
     "music_meditation/jessequinnmedia-beautiful-christian-worship-background-instrumental-piano-peaceful-joy-395073.mp3",
     "music_meditation/cynicmusic-calm-relax-1.mp3",
     "music_meditation/cynicmusic-another-august.mp3",
-    "music_meditation/cynicmusic-calm-ambient-3.mp3"
+    "music_meditation/cynicmusic-calm-ambient-3.mp3",
+    "music_meditation/yoiyami-the-budding-of-consciousness.mp3"
   ]
 }
