@@ -560,6 +560,10 @@ def publier_episode(ep, video):
         yt_playlists.ranger(yt, vid, ep.get("playlist", "lire_comprendre"))
         return vid
 
+    if os.environ.get("SEULEMENT_TELEGRAM") == "1":
+        # envoi Telegram seul (BC, 11 dec. 2026 : priere deja publiee ailleurs)
+        publier("Telegram", bot.send_video, video, legende(ep, "telegram"), ref)
+        return None
     vid = publier(f"YouTube {ep.get('nom_serie', 'Lire et comprendre')}", youtube)
     if os.environ.get("SEULEMENT_YOUTUBE") == "1":
         # reprise d'un envoi YouTube rate (quota) : les autres reseaux ont deja publie

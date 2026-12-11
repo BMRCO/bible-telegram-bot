@@ -292,7 +292,8 @@ def main():
     reprise = os.environ.get("REPRISE_RANG", "").strip()
     if reprise:                                  # envoi YouTube rate : YouTube seul
         rang = int(reprise)
-        os.environ["SEULEMENT_YOUTUBE"] = "1"
+        reseau = os.environ.get("REPRISE_RESEAU", "youtube").strip() or "youtube"
+        os.environ["SEULEMENT_TELEGRAM" if reseau == "telegram" else "SEULEMENT_YOUTUBE"] = "1"
     m = None
     listes = charger(LISTE, {})
     if moment == "theme":

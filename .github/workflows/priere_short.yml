@@ -19,9 +19,13 @@ on:
         default: false
         type: boolean
       reprise_rang:
-        description: 'Reprise YouTube seul de ce rang (envoi rate), progression inchangee'
+        description: 'Reprise de ce rang sur un seul reseau, progression inchangee'
         required: false
         default: ''
+      reprise_reseau:
+        description: 'youtube ou telegram'
+        required: false
+        default: 'youtube'
 
 permissions:
   contents: write
@@ -77,6 +81,7 @@ jobs:
           HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
           REPRISE_RANG: ${{ inputs.reprise_rang }}
+          REPRISE_RESEAU: ${{ inputs.reprise_reseau }}
         run: |
           if [ "${{ inputs.essai }}" = "true" ]; then
             python priere_short.py "${{ inputs.moment }}" --essai
