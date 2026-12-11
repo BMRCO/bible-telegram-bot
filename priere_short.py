@@ -286,6 +286,10 @@ def main():
     essai = "--essai" in sys.argv
     progres = charger(PROGRES, {})
     rang = progres.get(moment, 0)
+    reprise = os.environ.get("REPRISE_RANG", "").strip()
+    if reprise:                                  # envoi YouTube rate : YouTube seul
+        rang = int(reprise)
+        os.environ["SEULEMENT_YOUTUBE"] = "1"
     m = None
     listes = charger(LISTE, {})
     if moment == "theme":
@@ -318,6 +322,10 @@ def main():
     if essai:
         return
     lc.publier_episode(episode(cle, rang, ref, texte, m), video)
+    if reprise:
+        from bot import finaliser
+        finaliser(f"priere {moment} (reprise YouTube)")
+        return
     progres[moment] = rang + 1                   # apres la publication seulement
     json.dump(progres, open(PROGRES, "w"), ensure_ascii=False, indent=1)
     from bot import finaliser
