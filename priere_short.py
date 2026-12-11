@@ -273,7 +273,9 @@ def episode(moment, rang, ref, texte, m=None):
         "playlist": "prieres", "registre": REGISTRE,
         # Telegram : la priere du matin et celle du soir, pas celle du theme (BC,
         # 4 dec. 2026 : 4 messages par jour ; les autres reseaux gardent tout)
-        "telegram": moment in ("matin", "soir"),
+        # BC, 11 dec. 2026 : la priere de protection aussi, pour la reprendre a la
+        # main sur TikTok
+        "telegram": moment in ("matin", "soir", "theme-protection"),
         "publication": {
             "titre_youtube": f"{m['nom']} {m['emoji']} | {ref} | Bible LSG 1910",
             "texte": f"« {texte} »\n\n{ref}, Bible Louis Segond 1910.",
