@@ -605,7 +605,10 @@ def main():
         # Jamais deux fois le meme verset dans la serie (regle de BC, 14 nov. 2026).
         import deja_publie
         i = int(progress.get("index", 0) or 0)
-        while i < len(refs) and deja_publie.deja("derniers_temps", refs[i]):
+        # Exception de BC (11 dec. 2026) : Matthieu 25:34-36 repete le v. 34 deja
+        # sorti, pour que « Car j'ai eu faim » ne soit pas isole.
+        repeter = {"Matthieu 25:34-36"}
+        while i < len(refs) and refs[i] not in repeter and deja_publie.deja("derniers_temps", refs[i]):
             i += 1
         if i >= len(refs):
             # Serie terminee (decision de BC, 14 nov. 2026) : le workflow se
