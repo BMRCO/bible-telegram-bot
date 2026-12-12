@@ -5,6 +5,11 @@ name: Lire et comprendre la Bible (episodes)
 # (les artefacts d'Actions ne sont pas lisibles depuis la session de Claude).
 
 on:
+  # Essai lance par Claude sans navigateur (12 dec. 2026) : un push sur la
+  # branche essai-lire, qui porte essai_episode.txt (l'identifiant). Rien n'est
+  # publie : la video va sur echantillons-lire, comme un essai manuel.
+  push:
+    branches: [essai-lire]
   workflow_dispatch:
     inputs:
       episode:
@@ -119,6 +124,7 @@ jobs:
           EP: ${{ inputs.episode }}
           SANS_HEYGEN: ${{ inputs.sans_heygen && '1' || '0' }}
         run: |
+          if [ -z "$EP" ] && [ -f essai_episode.txt ]; then EP=$(head -1 essai_episode.txt | tr -d '[:space:]'); fi
           if [ "$SERIE" = "parabole" ]; then python parabole_narree.py "$EP"; else python lire_comprendre.py "$EP"; fi
 
       - name: Echantillons (branche echantillons-lire ou echantillons-paraboles)
