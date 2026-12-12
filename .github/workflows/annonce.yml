@@ -57,6 +57,7 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          TELEGRAM_SAUVEGARDE: ${{ secrets.TELEGRAM_SAUVEGARDE }}
           IN_ANNONCE: ${{ inputs.annonce }}
           IN_FORMAT: ${{ inputs.format }}
         run: python annonce.py "$IN_ANNONCE" "$IN_FORMAT"

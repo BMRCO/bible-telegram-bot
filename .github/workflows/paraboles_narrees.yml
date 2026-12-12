@@ -62,6 +62,7 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          TELEGRAM_SAUVEGARDE: ${{ secrets.TELEGRAM_SAUVEGARDE }}
           HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
         run: |
           EP=$(python3 -c "import json,os; d=json.load(open('paraboles_narrees.json',encoding='utf-8')); i=json.load(open('progress_paraboles_narrees.json')).get('i',0) if os.path.exists('progress_paraboles_narrees.json') else 0; print(d[i]['id'] if i < len(d) else '')")

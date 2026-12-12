@@ -140,6 +140,7 @@ def ordonner(anciens, titre, avec_marque):
 
 def hashtags_youtube(body):
     """Reecrit la ligne de hashtags de la description (body de videos().insert)."""
+    installer_archive()          # canal prive d'archive (voir plus bas)
     sn = body.get("snippet", {})
     desc, titre = sn.get("description", ""), sn.get("title", "")
     lignes = desc.rstrip().split("\n")
@@ -182,3 +183,110 @@ def hashtags_reseau(texte, reseau):
     nouveaux = ordonner(anciens, corps, avec_marque=False)
     nouveaux = [t for t in nouveaux if t.lower() not in {"#louissegond"}]
     return corps + "\n\n" + " ".join(nouveaux[:MAXI_RESEAU[reseau]])
+
+
+# ---------------------------------------------------------------------------
+# Canal prive d'archive sur Telegram (BC, 12 dec. 2026 : « um canal privado de
+# backup no telegram para onde vão todos os vídeos postados », pour les
+# reprendre a la main sur d'autres reseaux et en garder une trace).
+#
+# Chaque video que l'API YouTube accepte part aussi dans ce canal, avec son
+# titre et sa description. Un seul point d'entree pour tous les scripts :
+# hashtags_youtube(body) est deja appele avant chaque videos().insert, il pose
+# ici un crochet sur googleapiclient (execute / next_chunk) qui reconnait la
+# reponse « youtube#video » d'un envoi et retrouve le fichier envoye.
+#
+# Jamais bloquant : sans TELEGRAM_SAUVEGARDE (identifiant -100... du canal,
+# secret du depot) rien ne se passe ; une erreur d'archive n'arrete pas la
+# publication. Rien n'est jamais envoye au canal public TELEGRAM_CHANNEL.
+# L'API des bots refuse les fichiers de plus de 50 Mo : au-dela (lectures
+# longues), le canal recoit le titre, la description et le lien YouTube.
+import os as _os
+
+TELEGRAM_MAX = 49 * 1024 * 1024
+_ARCHIVEES = set()
+
+
+def _legende(titre, description, vid):
+    lien = f"https://youtu.be/{vid}"
+    tete = f"{titre}\n{lien}\n\n"
+    return (tete + (description or ""))[:1024]
+
+
+def archiver(chemin, vid, titre, description):
+    canal = _os.environ.get("TELEGRAM_SAUVEGARDE", "").strip()
+    jeton = _os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    if not (canal and jeton) or vid in _ARCHIVEES:
+        return
+    _ARCHIVEES.add(vid)
+    import requests
+    base = f"https://api.telegram.org/bot{jeton}"
+    try:
+        taille = _os.path.getsize(chemin) if chemin and _os.path.exists(chemin) else 0
+        if 0 < taille <= TELEGRAM_MAX:
+            with open(chemin, "rb") as f:
+                r = requests.post(f"{base}/sendVideo", timeout=300,
+                                  data={"chat_id": canal, "caption": _legende(titre, description, vid),
+                                        "supports_streaming": True, "disable_notification": True},
+                                  files={"video": (_os.path.basename(chemin), f, "video/mp4")})
+        else:
+            texte = _legende(titre, description, vid)
+            if taille:
+                texte = f"[{taille / 1048576:.0f} Mo, trop lourd pour Telegram]\n" + texte
+            r = requests.post(f"{base}/sendMessage", timeout=60,
+                              data={"chat_id": canal, "text": texte[:4096], "disable_notification": True})
+        if r.status_code == 200:
+            print(f"🗄️  Archive Telegram : {titre[:60]}")
+        else:
+            print(f"⚠️  Archive Telegram non envoyee : HTTP {r.status_code} {r.text[:150]}")
+    except Exception as e:
+        print(f"⚠️  Archive Telegram non envoyee : {type(e).__name__} : {str(e)[:150]}")
+
+
+def _apres_envoi(req, rep):
+    try:
+        if not (isinstance(rep, dict) and rep.get("kind") == "youtube#video" and rep.get("id")):
+            return
+        media = getattr(req, "resumable", None)
+        chemin = getattr(media, "_filename", None)
+        if not chemin:
+            return
+        import json as _json
+        corps = req.body if isinstance(req.body, str) else (req.body or b"").decode("utf-8", "ignore")
+        try:
+            snippet = _json.loads(corps).get("snippet", {})
+        except ValueError:
+            snippet = {}
+        titre = snippet.get("title") or rep.get("snippet", {}).get("title", "")
+        description = snippet.get("description") or rep.get("snippet", {}).get("description", "")
+        archiver(chemin, rep["id"], titre, description)
+    except Exception as e:
+        print(f"⚠️  Archive Telegram : {type(e).__name__} : {str(e)[:150]}")
+
+
+def installer_archive():
+    try:
+        from googleapiclient import http as _h
+    except ImportError:
+        return
+    if getattr(_h.HttpRequest, "_archive_labible", False):
+        return
+    _execute, _next_chunk = _h.HttpRequest.execute, _h.HttpRequest.next_chunk
+
+    def execute(self, *a, **k):
+        rep = _execute(self, *a, **k)
+        _apres_envoi(self, rep)
+        return rep
+
+    def next_chunk(self, *a, **k):
+        statut, rep = _next_chunk(self, *a, **k)
+        if rep is not None:
+            _apres_envoi(self, rep)
+        return statut, rep
+
+    _h.HttpRequest.execute = execute
+    _h.HttpRequest.next_chunk = next_chunk
+    _h.HttpRequest._archive_labible = True
+
+
+installer_archive()

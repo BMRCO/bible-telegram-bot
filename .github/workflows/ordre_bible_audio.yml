@@ -37,6 +37,7 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          TELEGRAM_SAUVEGARDE: ${{ secrets.TELEGRAM_SAUVEGARDE }}
           APPLIQUER: ${{ inputs.appliquer && '1' || '0' }}
           MAX_DEPLACEMENTS: ${{ inputs.max }}
         run: python scripts/ordre_bible_audio.py
