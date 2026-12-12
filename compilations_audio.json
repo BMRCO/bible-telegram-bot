@@ -592,36 +592,28 @@
   "voix": "heygen"
  },
  {
-  "id": "paix",
-  "titre": "Versets de paix",
-  "sous_titre": "La paix que donne la Parole",
-  "passages": [
-   "theme:paix"
-  ],
-  "debit": "-14%",
-  "avant": 0.9,
-  "apres": 2.8,
-  "lecture_posee": true,
-  "pluie": true,
+  "id": "nuit-paisible",
+  "titre": "La Bible pour dormir",
+  "sous_titre": "Paix, confiance, espérance, louange, promesses",
   "nature": [
    "brume-matin",
    "pluie-feuilles",
    "foret-brume",
    "foret-rayons"
   ],
-  "titre_youtube": "Versets de paix pour dormir 🌧️ | Au son de la pluie | {duree} | Bible Louis Segond 1910",
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "La Bible pour dormir 🌧️ | Paix, confiance et espérance au son de la pluie | {duree} | Bible LSG 1910",
   "miniature_lignes": [
-   "Versets de paix",
-   "pour dormir",
-   "au son de la pluie · {duree}"
+   "La Bible pour dormir",
+   "Paix · Confiance · Espérance",
+   "Pluie douce · {duree}"
   ],
-  "voix": "heygen"
- },
- {
-  "id": "psaumes-confiance",
-  "titre": "Psaumes de confiance",
-  "sous_titre": "Se confier en l’Éternel",
   "passages": [
+   "theme:paix",
    "Psaumes 27",
    "Psaumes 46",
    "Psaumes 56",
@@ -633,58 +625,8 @@
    "Psaumes 125",
    "Psaumes 40",
    "Psaumes 42",
-   "Psaumes 43"
-  ],
-  "debit": "-14%",
-  "avant": 0.9,
-  "apres": 2.8,
-  "lecture_posee": true,
-  "pluie": true,
-  "nature": [
-   "pluie-feuilles",
-   "foret-brume",
-   "foret-rayons",
-   "brume-matin"
-  ],
-  "titre_youtube": "Psaumes de confiance pour dormir 🌧️ | Au son de la pluie | {duree} | Bible Louis Segond 1910",
-  "miniature_lignes": [
-   "Psaumes de confiance",
-   "pour dormir",
-   "au son de la pluie · {duree}"
-  ],
-  "voix": "heygen"
- },
- {
-  "id": "esperance",
-  "titre": "Versets d’espérance",
-  "sous_titre": "L’espérance qui ne trompe point",
-  "passages": [
-   "theme:esperance"
-  ],
-  "debit": "-14%",
-  "avant": 0.9,
-  "apres": 2.8,
-  "lecture_posee": true,
-  "pluie": true,
-  "nature": [
-   "foret-brume",
-   "foret-rayons",
-   "brume-matin",
-   "pluie-feuilles"
-  ],
-  "titre_youtube": "Versets d’espérance pour dormir 🌧️ | Au son de la pluie | {duree} | Bible Louis Segond 1910",
-  "miniature_lignes": [
-   "Versets d’espérance",
-   "pour dormir",
-   "au son de la pluie · {duree}"
-  ],
-  "voix": "heygen"
- },
- {
-  "id": "psaumes-louange",
-  "titre": "Psaumes de louange",
-  "sous_titre": "Louez l’Éternel",
-  "passages": [
+   "Psaumes 43",
+   "theme:esperance",
    "Psaumes 100",
    "Psaumes 103",
    "Psaumes 145",
@@ -696,51 +638,10 @@
    "Psaumes 98",
    "Psaumes 34",
    "Psaumes 8",
-   "Psaumes 19"
-  ],
-  "debit": "-14%",
-  "avant": 0.9,
-  "apres": 2.8,
-  "lecture_posee": true,
-  "pluie": true,
-  "nature": [
-   "foret-rayons",
-   "brume-matin",
-   "pluie-feuilles",
-   "foret-brume"
-  ],
-  "titre_youtube": "Psaumes de louange pour dormir 🌧️ | Au son de la pluie | {duree} | Bible Louis Segond 1910",
-  "miniature_lignes": [
-   "Psaumes de louange",
-   "pour dormir",
-   "au son de la pluie · {duree}"
-  ],
-  "voix": "heygen"
- },
- {
-  "id": "promesses",
-  "titre": "Les promesses de la Bible",
-  "sous_titre": "Des promesses pour chaque jour",
-  "passages": [
+   "Psaumes 19",
    "theme:promesses"
   ],
-  "debit": "-14%",
-  "avant": 0.9,
-  "apres": 2.8,
-  "lecture_posee": true,
-  "pluie": true,
-  "nature": [
-   "brume-matin",
-   "pluie-feuilles",
-   "foret-brume",
-   "foret-rayons"
-  ],
-  "titre_youtube": "Les promesses de la Bible pour dormir 🌧️ | Au son de la pluie | {duree} | Bible Louis Segond 1910",
-  "miniature_lignes": [
-   "Promesses de la Bible",
-   "pour dormir",
-   "au son de la pluie · {duree}"
-  ],
+  "description_intro": "Des versets de paix et d'espérance, des Psaumes de confiance et de louange, et les promesses de la Bible",
   "voix": "heygen"
  },
  {
@@ -842,8 +743,8 @@
  },
  {
   "id": "noe",
-  "titre": "L'histoire de Noé pour dormir",
-  "sous_titre": "Genèse 6 à 9",
+  "titre": "La création et l'histoire de Noé pour dormir",
+  "sous_titre": "Genèse 1, 2 et 6 à 9",
   "nature": [
    "pluie-feuilles",
    "foret-brume",
@@ -855,24 +756,27 @@
   "apres": 2.8,
   "lecture_posee": true,
   "pluie": true,
-  "titre_youtube": "L'histoire de Noé pour dormir 🌧️ | Genèse 6 à 9 au son de la pluie | {duree} | Bible LSG 1910",
+  "titre_youtube": "La création et l'histoire de Noé pour dormir 🌧️ | Genèse 1, 2 et 6 à 9 | {duree} | Bible LSG 1910",
   "miniature_lignes": [
-   "Noé",
+   "La création et Noé",
    "pour dormir",
-   "Genèse 6 à 9 · {duree}"
+   "Genèse 1, 2 et 6 à 9 · {duree}"
   ],
   "passages": [
+   "Genèse 1",
+   "Genèse 2",
    "Genèse 6",
    "Genèse 7",
    "Genèse 8",
    "Genèse 9"
   ],
-  "description_intro": "L'histoire de Noé et du déluge, lue dans la Genèse, chapitres 6 à 9",
+  "description_intro": "La création du monde, Genèse 1 et 2, et l'histoire de Noé et du déluge, Genèse 6 à 9, lues en entier",
   "tags": [
+   "la création",
+   "Genèse 1",
    "histoire de Noé",
-   "Noé",
-   "le déluge",
    "arche de Noé",
+   "le déluge",
    "Genèse"
   ],
   "voix": "heygen",
@@ -1853,5 +1757,43 @@
   ],
   "voix": "heygen",
   "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "romains-paix",
+  "titre": "La paix avec Dieu pour dormir",
+  "sous_titre": "Romains 5 à 8",
+  "nature": [
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "La paix avec Dieu pour dormir 🌧️ | Romains 5 à 8 au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "La paix avec Dieu",
+   "pour dormir",
+   "Romains 5 à 8 · {duree}"
+  ],
+  "passages": [
+   "Romains 5",
+   "Romains 6",
+   "Romains 7",
+   "Romains 8"
+  ],
+  "description_intro": "L'épître aux Romains, chapitres 5 à 8, de la paix avec Dieu jusqu'à « ne pourra nous séparer de l'amour de Dieu », lus en entier",
+  "tags": [
+   "Romains 8",
+   "Romains 5",
+   "paix avec Dieu",
+   "épître aux Romains",
+   "amour de Dieu"
+  ],
+  "voix": "heygen",
+  "hashtags": "#Romains8 #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
  }
 ]
