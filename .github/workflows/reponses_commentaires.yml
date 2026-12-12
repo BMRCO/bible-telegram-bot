@@ -3,6 +3,12 @@ name: Reponses aux commentaires
 # lister : commentaires recents sans reponse de la chaine (lecture seule).
 # repondre : publie les reponses de reponses_commentaires.json, approuvees par BC.
 on:
+  # Sans navigateur (Claude, 12 dec. 2026) : push sur la branche commentaires-cmd,
+  # qui porte mode.txt (lister ou repondre). En mode lister, la liste part sur la
+  # branche commentaires-liste (liste.json). En mode repondre, seules les reponses
+  # approuvees par BC dans reponses_commentaires.json de cette branche partent.
+  push:
+    branches: [commentaires-cmd]
   workflow_dispatch:
     inputs:
       mode:
@@ -26,6 +32,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Mode
+        id: mode
+        run: |
+          M="${{ inputs.mode }}"
+          if [ "${{ github.event_name }}" = "push" ]; then M=$(head -1 mode.txt | tr -d '[:space:]'); fi
+          echo "mode=${M:-lister}" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -35,16 +47,33 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          MODE: ${{ inputs.mode }}
+          MODE: ${{ steps.mode.outputs.mode }}
           PAGES: ${{ inputs.pages }}
-        run: python scripts/reponses_commentaires.py
+        run: python scripts/reponses_commentaires.py | tee /tmp/sortie.txt
+      - name: Liste (branche commentaires-liste)
+        if: ${{ github.event_name == 'push' && steps.mode.outputs.mode == 'lister' }}
+        run: |
+          sed -n '/=====COMMENTAIRES=====/,/=====FIN=====/p' /tmp/sortie.txt | sed '1d;$d' > /tmp/liste.json
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan commentaires-liste
+          git rm -rq --cached . || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp /tmp/liste.json liste.json
+          git add liste.json && git commit -q -m "Commentaires sans reponse" && git push -qf origin commentaires-liste
       - name: Enregistrer
-        if: ${{ !cancelled() && inputs.mode == 'repondre' }}
+        if: ${{ !cancelled() && steps.mode.outputs.mode == 'repondre' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add reponses_faites.json reponses_commentaires.json
-          git diff --cached --quiet && exit 0
-          git commit -q -m "Reponses aux commentaires publiees"
-          for n in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          # le registre seul repart sur main (jamais mode.txt d'une branche commentaires-cmd)
+          cp reponses_faites.json /tmp/faites.json
+          for n in 1 2 3; do
+            git fetch -q origin main && git checkout -q -f -B maj origin/main
+            cp /tmp/faites.json reponses_faites.json
+            git add reponses_faites.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Reponses aux commentaires publiees"
+            git push -q origin HEAD:main && exit 0; sleep 5
+          done
           exit 1
