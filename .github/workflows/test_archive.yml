@@ -1,0 +1,37 @@
+name: Test du canal d'archive Telegram
+
+# Verifie que le bot peut ecrire dans le canal prive d'archive (secret
+# TELEGRAM_SAUVEGARDE, BC 12 dec. 2026). Envoie un seul message texte.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Message d'essai
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_SAUVEGARDE: ${{ secrets.TELEGRAM_SAUVEGARDE }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.parse, urllib.request
+          canal = os.environ.get("TELEGRAM_SAUVEGARDE", "").strip()
+          if not canal:
+              sys.exit("::error::secret TELEGRAM_SAUVEGARDE absent")
+          if not canal.startswith("-100"):
+              print("::warning::l'identifiant ne commence pas par -100 (canal ?)")
+          data = urllib.parse.urlencode({"chat_id": canal, "disable_notification": "true",
+                  "text": "🗄️ Canal d'archive LaBible.app : chaque vidéo envoyée au YouTube arrivera ici."}).encode()
+          url = f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/sendMessage"
+          try:
+              r = json.load(urllib.request.urlopen(url, data=data, timeout=30))
+              chat = r["result"]["chat"]
+              print(f"OK : message envoye dans « {chat.get('title')} » (type {chat.get('type')})")
+          except urllib.error.HTTPError as e:
+              sys.exit(f"::error::Telegram refuse : {e.code} {e.read()[:200]!r}")
+          PY
