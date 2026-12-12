@@ -213,8 +213,19 @@ def _legende(titre, description, vid):
     return (tete + (description or ""))[:1024]
 
 
+def canal_archive():
+    """Identifiant du canal. Telegram Web (version K) affiche « -123... » sans le
+    « 100 » des canaux : on le remet, l'API ne connait que « -100123... »."""
+    c = _os.environ.get("TELEGRAM_SAUVEGARDE", "").strip()
+    if c.startswith("-") and not c.startswith("-100") and c[1:].isdigit():
+        c = "-100" + c[1:]
+    elif c.isdigit():
+        c = "-100" + c
+    return c
+
+
 def archiver(chemin, vid, titre, description):
-    canal = _os.environ.get("TELEGRAM_SAUVEGARDE", "").strip()
+    canal = canal_archive()
     jeton = _os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     if not (canal and jeton) or vid in _ARCHIVEES:
         return
