@@ -2,9 +2,10 @@ name: Lectures longues (compilations audio)
 
 # Decision de BC (21 novembre 2026) : des videos longues a ecouter (Psaumes pour
 # la nuit, Evangile de Jean, versets par theme...), YouTube seulement. Voir
-# compilation_audio.py et compilations_audio.json. Le mercredi et le dimanche
-# soir (BC : « Psaumes de la nuit é melhor sair à noite ») : 19h30 UTC par le Worker
-# labible-horloge (horloge/plan.json). Avant le Worker v2 : lance par publish.yml.
+# compilation_audio.py et compilations_audio.json. Chaque soir depuis le 12 dec.
+# 2026 (BC : « 1 vídeo longo todos os dias », histoires des patriarches, prophetes,
+# rois et heros de la foi, pour dormir, avec la pluie) ; avant : mercredi et dimanche.
+# 19:00 heure de Paris par le Worker labible-horloge (horloge/plan.json).
 on:
   workflow_dispatch:
     inputs:

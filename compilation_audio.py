@@ -1088,6 +1088,8 @@ def verset_psaume(ch, v):
 # Videos « pour dormir » (BC, 30 nov. 2026) : description et mots-cles tournes vers
 # ce que les gens cherchent (dormir, sommeil, pluie, psaume 91...). Texte approuve.
 def hashtags_dormir(comp):
+    if comp.get("hashtags"):          # histoires de la Bible (BC, 12 dec. 2026)
+        return comp["hashtags"]
     if "psaume" in comp["id"]:
         return "#Psaumes #Dormir #Bible #Sommeil #PsaumesPourDormir #LouisSegond #LaBibleApp"
     if "proverbe" in comp["id"]:
@@ -1125,6 +1127,8 @@ def tags_video(comp):
     if comp.get("pluie"):
         propres = (["psaumes pour dormir", "psaume 91", "psaume 23"] if "psaume" in comp["id"]
                    else ["proverbes pour dormir", "proverbes"] if "proverbe" in comp["id"] else [])
+        # histoires de la Bible (BC, 12 dec. 2026) : les mots que l'on cherche (« histoire de Joseph »)
+        propres = comp.get("tags", []) + ["histoires de la Bible"] + propres if comp.get("tags") else propres
         return propres + TAGS_DORMIR + [comp["titre"]]
     if comp.get("tags"):
         return comp["tags"] + ["Bible", "Louis Segond", "LSG1910", "Parole de Dieu"]

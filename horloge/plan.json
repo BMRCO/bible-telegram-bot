@@ -1,5 +1,5 @@
 {
- "_note": "Plan du Worker labible-horloge (heures de Paris, heure d'ete comprise, multiples de 15 min ; depuis le 5 dec. 2026, avant : UTC). Lu par le Worker a chaque passage : modifier ce fichier suffit, sans redeployer. jours : 0 = dimanche ... 6 = samedi. condition semaine_sainte : du dimanche des Rameaux a Paques. si_actif : saute un workflow desactive (serie terminee). horloge_v2.yml : temoin du Worker v2 (les lancements en chaine des workflows se coupent quand il tourne). BC, 9 dec. 2026 : publications etalees de 7:00 a 22:00, une a la fois, environ toutes les 45 min.",
+ "_note": "Plan du Worker labible-horloge (heures de Paris, heure d'ete comprise, multiples de 15 min ; depuis le 5 dec. 2026, avant : UTC). Lu par le Worker a chaque passage : modifier ce fichier suffit, sans redeployer. jours : 0 = dimanche ... 6 = samedi. condition semaine_sainte : du dimanche des Rameaux a Paques. si_actif : saute un workflow desactive (serie terminee). horloge_v2.yml : temoin du Worker v2 (les lancements en chaine des workflows se coupent quand il tourne). BC, 9 dec. 2026 : publications etalees de 7:00 a 22:00, une a la fois, environ toutes les 45 min. BC, 12 dec. 2026 : une lecture longue pour dormir chaque soir (19:00, la video sort vers 19:30).",
  "04:45": [
   {
    "workflow": "horloge_v2.yml"
@@ -165,11 +165,7 @@
  ],
  "19:00": [
   {
-   "workflow": "compilation_audio.yml",
-   "jours": [
-    0,
-    3
-   ]
+   "workflow": "compilation_audio.yml"
   }
  ],
  "19:45": [

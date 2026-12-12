@@ -839,5 +839,1019 @@
    "Louis Segond"
   ],
   "voix": "heygen"
+ },
+ {
+  "id": "noe",
+  "titre": "L'histoire de Noé pour dormir",
+  "sous_titre": "Genèse 6 à 9",
+  "nature": [
+   "pluie-feuilles",
+   "foret-brume",
+   "foret-rayons",
+   "brume-matin"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "L'histoire de Noé pour dormir 🌧️ | Genèse 6 à 9 au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Noé",
+   "pour dormir",
+   "Genèse 6 à 9 · {duree}"
+  ],
+  "passages": [
+   "Genèse 6",
+   "Genèse 7",
+   "Genèse 8",
+   "Genèse 9"
+  ],
+  "description_intro": "L'histoire de Noé et du déluge, lue dans la Genèse, chapitres 6 à 9",
+  "tags": [
+   "histoire de Noé",
+   "Noé",
+   "le déluge",
+   "arche de Noé",
+   "Genèse"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "abraham",
+  "titre": "L'histoire d'Abraham pour dormir",
+  "sous_titre": "Genèse 12 à 25",
+  "nature": [
+   "foret-brume",
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "L'histoire d'Abraham pour dormir 🌧️ | Genèse 12 à 25 au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Abraham",
+   "pour dormir",
+   "Genèse 12 à 25 · {duree}"
+  ],
+  "passages": [
+   "Genèse 12",
+   "Genèse 13",
+   "Genèse 14",
+   "Genèse 15",
+   "Genèse 16",
+   "Genèse 17",
+   "Genèse 18",
+   "Genèse 20",
+   "Genèse 21",
+   "Genèse 22",
+   "Genèse 23",
+   "Genèse 24",
+   "plage:Genèse 25|Genèse 25:7-11"
+  ],
+  "description_intro": "L'histoire d'Abraham, lue dans la Genèse, chapitres 12 à 25",
+  "tags": [
+   "histoire d'Abraham",
+   "Abraham",
+   "patriarches",
+   "Genèse",
+   "foi d'Abraham"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "isaac-jacob",
+  "titre": "L'histoire d'Isaac et de Jacob pour dormir",
+  "sous_titre": "Genèse 25 à 35",
+  "nature": [
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "L'histoire d'Isaac et de Jacob pour dormir 🌧️ | Genèse 25 à 35 | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Isaac et Jacob",
+   "pour dormir",
+   "Genèse 25 à 35 · {duree}"
+  ],
+  "passages": [
+   "plage:Genèse 25|Genèse 25:19-34",
+   "Genèse 26",
+   "Genèse 27",
+   "Genèse 28",
+   "Genèse 29",
+   "Genèse 30",
+   "Genèse 31",
+   "Genèse 32",
+   "Genèse 33",
+   "Genèse 35"
+  ],
+  "description_intro": "L'histoire d'Isaac et de Jacob, lue dans la Genèse, chapitres 25 à 35",
+  "tags": [
+   "histoire de Jacob",
+   "Isaac",
+   "Jacob",
+   "patriarches",
+   "Genèse"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "joseph",
+  "titre": "L'histoire de Joseph pour dormir",
+  "sous_titre": "Genèse 37 à 50",
+  "nature": [
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume",
+   "foret-rayons"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "L'histoire de Joseph pour dormir 🌧️ | Genèse 37 à 50 au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Joseph",
+   "pour dormir",
+   "Genèse 37 à 50 · {duree}"
+  ],
+  "passages": [
+   "Genèse 37",
+   "Genèse 39",
+   "Genèse 40",
+   "Genèse 41",
+   "Genèse 42",
+   "Genèse 43",
+   "Genèse 44",
+   "Genèse 45",
+   "Genèse 46",
+   "Genèse 47",
+   "Genèse 48",
+   "Genèse 49",
+   "Genèse 50"
+  ],
+  "description_intro": "L'histoire de Joseph, lue dans la Genèse, chapitres 37 à 50",
+  "tags": [
+   "histoire de Joseph",
+   "Joseph",
+   "Joseph en Égypte",
+   "patriarches",
+   "Genèse"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "moise-egypte",
+  "titre": "L'histoire de Moïse pour dormir",
+  "sous_titre": "Exode 1 à 15",
+  "nature": [
+   "pluie-feuilles",
+   "foret-brume",
+   "foret-rayons",
+   "brume-matin"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "L'histoire de Moïse pour dormir 🌧️ | Exode 1 à 15 au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Moïse",
+   "pour dormir",
+   "Exode 1 à 15 · {duree}"
+  ],
+  "passages": [
+   "Exode 1",
+   "Exode 2",
+   "Exode 3",
+   "Exode 4",
+   "Exode 5",
+   "Exode 6",
+   "Exode 7",
+   "Exode 8",
+   "Exode 9",
+   "Exode 10",
+   "Exode 11",
+   "Exode 12",
+   "Exode 13",
+   "Exode 14",
+   "Exode 15"
+  ],
+  "description_intro": "L'histoire de Moïse et de la sortie d'Égypte, lue dans l'Exode, chapitres 1 à 15",
+  "tags": [
+   "histoire de Moïse",
+   "Moïse",
+   "sortie d'Égypte",
+   "mer Rouge",
+   "Exode"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "moise-desert",
+  "titre": "Moïse au désert pour dormir",
+  "sous_titre": "Exode 16 à 20",
+  "nature": [
+   "foret-brume",
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "Moïse au désert pour dormir 🌧️ | Exode 16 à 20 au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Moïse au désert",
+   "pour dormir",
+   "Exode 16 à 20 · {duree}"
+  ],
+  "passages": [
+   "Exode 16",
+   "Exode 17",
+   "Exode 18",
+   "Exode 19",
+   "Exode 20",
+   "Deutéronome 34"
+  ],
+  "description_intro": "Moïse et le peuple au désert, la manne et les dix commandements, lus dans l'Exode, chapitres 16 à 20, et la mort de Moïse, Deutéronome 34",
+  "tags": [
+   "Moïse",
+   "dix commandements",
+   "la manne",
+   "mont Sinaï",
+   "Exode"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "josue",
+  "titre": "L'histoire de Josué pour dormir",
+  "sous_titre": "Josué 1 à 6",
+  "nature": [
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "L'histoire de Josué pour dormir 🌧️ | Josué 1 à 6 au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Josué",
+   "pour dormir",
+   "Josué 1 à 6 · {duree}"
+  ],
+  "passages": [
+   "Josué 1",
+   "Josué 2",
+   "Josué 3",
+   "Josué 4",
+   "Josué 5",
+   "Josué 6",
+   "Josué 23",
+   "Josué 24"
+  ],
+  "description_intro": "L'histoire de Josué, lue dans le livre de Josué, chapitres 1 à 6, 23 et 24",
+  "tags": [
+   "histoire de Josué",
+   "Josué",
+   "Jéricho",
+   "terre promise",
+   "héros de la foi"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "debora-gedeon",
+  "titre": "L'histoire de Débora et de Gédéon pour dormir",
+  "sous_titre": "Juges 4 à 8",
+  "nature": [
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume",
+   "foret-rayons"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "L'histoire de Débora et de Gédéon pour dormir 🌧️ | Juges 4 à 8 | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Débora et Gédéon",
+   "pour dormir",
+   "Juges 4 à 8 · {duree}"
+  ],
+  "passages": [
+   "Juges 4",
+   "Juges 5",
+   "Juges 6",
+   "Juges 7",
+   "Juges 8"
+  ],
+  "description_intro": "L'histoire de Débora et de Gédéon, lue dans le livre des Juges, chapitres 4 à 8",
+  "tags": [
+   "Gédéon",
+   "Débora",
+   "livre des Juges",
+   "juges d'Israël",
+   "héros de la foi"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "ruth",
+  "titre": "L'histoire de Ruth pour dormir",
+  "sous_titre": "Le livre de Ruth",
+  "nature": [
+   "pluie-feuilles",
+   "foret-brume",
+   "foret-rayons",
+   "brume-matin"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "L'histoire de Ruth pour dormir 🌧️ | le livre de Ruth au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Ruth",
+   "pour dormir",
+   "Le livre de Ruth · {duree}"
+  ],
+  "passages": [
+   "Ruth 1",
+   "Ruth 2",
+   "Ruth 3",
+   "Ruth 4"
+  ],
+  "description_intro": "Le livre de Ruth, lu en entier",
+  "tags": [
+   "histoire de Ruth",
+   "Ruth et Naomi",
+   "livre de Ruth",
+   "Booz",
+   "héros de la foi"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "samuel",
+  "titre": "L'histoire de Samuel pour dormir",
+  "sous_titre": "1 Samuel 1 à 7",
+  "nature": [
+   "foret-brume",
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "L'histoire de Samuel pour dormir 🌧️ | 1 Samuel 1 à 7 au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Samuel",
+   "pour dormir",
+   "1 Samuel 1 à 7 · {duree}"
+  ],
+  "passages": [
+   "1 Samuel 1",
+   "1 Samuel 2",
+   "1 Samuel 3",
+   "1 Samuel 4",
+   "1 Samuel 5",
+   "1 Samuel 6",
+   "1 Samuel 7"
+  ],
+  "description_intro": "L'histoire du prophète Samuel, lue dans le premier livre de Samuel, chapitres 1 à 7",
+  "tags": [
+   "prophète Samuel",
+   "Samuel",
+   "Anne",
+   "Éli",
+   "prophètes"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "saul",
+  "titre": "L'histoire du roi Saül pour dormir",
+  "sous_titre": "1 Samuel 8 à 15",
+  "nature": [
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "L'histoire du roi Saül pour dormir 🌧️ | 1 Samuel 8 à 15 au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Saül",
+   "pour dormir",
+   "1 Samuel 8 à 15 · {duree}"
+  ],
+  "passages": [
+   "1 Samuel 8",
+   "1 Samuel 9",
+   "1 Samuel 10",
+   "1 Samuel 11",
+   "1 Samuel 12",
+   "1 Samuel 13",
+   "1 Samuel 14",
+   "1 Samuel 15"
+  ],
+  "description_intro": "L'histoire du roi Saül, lue dans le premier livre de Samuel, chapitres 8 à 15",
+  "tags": [
+   "roi Saül",
+   "Saül",
+   "rois d'Israël",
+   "Samuel",
+   "1 Samuel"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "david-berger",
+  "titre": "L'histoire de David pour dormir",
+  "sous_titre": "1 Samuel 16 à 24",
+  "nature": [
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume",
+   "foret-rayons"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "L'histoire de David pour dormir 🌧️ | 1 Samuel 16 à 24 au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "David",
+   "pour dormir",
+   "1 Samuel 16 à 24 · {duree}"
+  ],
+  "passages": [
+   "1 Samuel 16",
+   "1 Samuel 17",
+   "1 Samuel 18",
+   "1 Samuel 19",
+   "1 Samuel 20",
+   "1 Samuel 21",
+   "1 Samuel 22",
+   "1 Samuel 23",
+   "1 Samuel 24"
+  ],
+  "description_intro": "L'histoire de David, du berger au fugitif, lue dans le premier livre de Samuel, chapitres 16 à 24",
+  "tags": [
+   "histoire de David",
+   "David et Goliath",
+   "roi David",
+   "rois d'Israël",
+   "1 Samuel"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "david-roi",
+  "titre": "L'histoire du roi David pour dormir",
+  "sous_titre": "2 Samuel 1 à 7",
+  "nature": [
+   "pluie-feuilles",
+   "foret-brume",
+   "foret-rayons",
+   "brume-matin"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "L'histoire du roi David pour dormir 🌧️ | 2 Samuel 1 à 7 au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Le roi David",
+   "pour dormir",
+   "2 Samuel 1 à 7 · {duree}"
+  ],
+  "passages": [
+   "2 Samuel 1",
+   "2 Samuel 2",
+   "2 Samuel 3",
+   "2 Samuel 4",
+   "2 Samuel 5",
+   "2 Samuel 6",
+   "2 Samuel 7"
+  ],
+  "description_intro": "Le règne de David, lu dans le second livre de Samuel, chapitres 1 à 7",
+  "tags": [
+   "roi David",
+   "David",
+   "rois d'Israël",
+   "Jérusalem",
+   "2 Samuel"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "salomon",
+  "titre": "L'histoire du roi Salomon pour dormir",
+  "sous_titre": "1 Rois 3 à 10",
+  "nature": [
+   "foret-brume",
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "L'histoire du roi Salomon pour dormir 🌧️ | 1 Rois 3 à 10 | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Salomon",
+   "pour dormir",
+   "1 Rois 3 à 10 · {duree}"
+  ],
+  "passages": [
+   "1 Rois 3",
+   "1 Rois 4",
+   "1 Rois 5",
+   "1 Rois 6",
+   "1 Rois 7",
+   "1 Rois 8",
+   "1 Rois 9",
+   "1 Rois 10"
+  ],
+  "description_intro": "L'histoire du roi Salomon, lue dans le premier livre des Rois, chapitres 3 à 10",
+  "tags": [
+   "roi Salomon",
+   "Salomon",
+   "sagesse de Salomon",
+   "temple de Salomon",
+   "rois d'Israël"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "elie-elisee",
+  "titre": "L'histoire d'Élie et d'Élisée pour dormir",
+  "sous_titre": "1 Rois 17 à 2 Rois 7",
+  "nature": [
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "L'histoire d'Élie et d'Élisée pour dormir 🌧️ | 1 Rois 17 à 2 Rois 7 | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Élie et Élisée",
+   "pour dormir",
+   "1 Rois 17 à 2 Rois 7 · {duree}"
+  ],
+  "passages": [
+   "1 Rois 17",
+   "1 Rois 18",
+   "1 Rois 19",
+   "2 Rois 2",
+   "2 Rois 4",
+   "2 Rois 5",
+   "2 Rois 6",
+   "2 Rois 7"
+  ],
+  "description_intro": "L'histoire des prophètes Élie et Élisée, lue dans le premier livre des Rois, chapitres 17 à 19, et le second, chapitres 2 et 4 à 7",
+  "tags": [
+   "prophète Élie",
+   "Élisée",
+   "Élie",
+   "prophètes",
+   "livre des Rois"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "jonas",
+  "titre": "L'histoire de Jonas pour dormir",
+  "sous_titre": "Le livre de Jonas",
+  "nature": [
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume",
+   "foret-rayons"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "L'histoire de Jonas pour dormir 🌧️ | le livre de Jonas au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Jonas",
+   "pour dormir",
+   "Le livre de Jonas · {duree}"
+  ],
+  "passages": [
+   "Jonas 1",
+   "Jonas 2",
+   "Jonas 3",
+   "Jonas 4"
+  ],
+  "description_intro": "Le livre de Jonas, lu en entier",
+  "tags": [
+   "histoire de Jonas",
+   "Jonas",
+   "Ninive",
+   "prophètes",
+   "livre de Jonas"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "rois-fideles",
+  "titre": "Les rois fidèles de Juda pour dormir",
+  "sous_titre": "2 Chroniques 17 à 2 Rois 23",
+  "nature": [
+   "pluie-feuilles",
+   "foret-brume",
+   "foret-rayons",
+   "brume-matin"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "Les rois fidèles de Juda pour dormir 🌧️ | 2 Chroniques 17 à 2 Rois 23 | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Josaphat, Ézéchias, Josias",
+   "pour dormir",
+   "2 Chroniques 17 à 2 Rois 23 · {duree}"
+  ],
+  "passages": [
+   "2 Chroniques 17",
+   "2 Chroniques 18",
+   "2 Chroniques 19",
+   "2 Chroniques 20",
+   "2 Rois 18",
+   "2 Rois 19",
+   "2 Rois 20",
+   "2 Rois 22",
+   "plage:2 Rois 23|2 Rois 23:1-25"
+  ],
+  "description_intro": "Trois rois fidèles de Juda : Josaphat, lu dans le second livre des Chroniques, chapitres 17 à 20, Ézéchias et Josias, lus dans le second livre des Rois, chapitres 18 à 23",
+  "tags": [
+   "Ézéchias",
+   "Josias",
+   "Josaphat",
+   "rois de Juda",
+   "rois d'Israël"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "esaie-consolation",
+  "titre": "Le prophète Ésaïe pour dormir",
+  "sous_titre": "Ésaïe 40 à 55",
+  "nature": [
+   "foret-brume",
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "Le prophète Ésaïe pour dormir 🌧️ | Ésaïe 40 à 55 au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Ésaïe",
+   "pour dormir",
+   "Ésaïe 40 à 55 · {duree}"
+  ],
+  "passages": [
+   "Ésaïe 40",
+   "Ésaïe 41",
+   "Ésaïe 42",
+   "Ésaïe 43",
+   "Ésaïe 44",
+   "Ésaïe 45",
+   "Ésaïe 46",
+   "Ésaïe 47",
+   "Ésaïe 48",
+   "Ésaïe 49",
+   "Ésaïe 50",
+   "Ésaïe 51",
+   "Ésaïe 52",
+   "Ésaïe 53",
+   "Ésaïe 54",
+   "Ésaïe 55"
+  ],
+  "description_intro": "Le prophète Ésaïe, chapitres 40 à 55, lus en entier",
+  "tags": [
+   "Ésaïe 40",
+   "Ésaïe 53",
+   "prophète Ésaïe",
+   "consolation",
+   "prophètes"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "esaie-gloire",
+  "titre": "Le prophète Ésaïe pour dormir",
+  "sous_titre": "Ésaïe 56 à 66",
+  "nature": [
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "Le prophète Ésaïe pour dormir 🌧️ | Ésaïe 56 à 66 au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Ésaïe",
+   "pour dormir",
+   "Ésaïe 56 à 66 · {duree}"
+  ],
+  "passages": [
+   "Ésaïe 56",
+   "Ésaïe 57",
+   "Ésaïe 58",
+   "Ésaïe 59",
+   "Ésaïe 60",
+   "Ésaïe 61",
+   "Ésaïe 62",
+   "Ésaïe 63",
+   "Ésaïe 64",
+   "Ésaïe 65",
+   "Ésaïe 66"
+  ],
+  "description_intro": "Le prophète Ésaïe, chapitres 56 à 66, lus en entier",
+  "tags": [
+   "Ésaïe 60",
+   "prophète Ésaïe",
+   "nouveaux cieux",
+   "prophètes",
+   "Ésaïe"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "jeremie",
+  "titre": "Le prophète Jérémie pour dormir",
+  "sous_titre": "Jérémie 1, 18, 29, 31 et 33",
+  "nature": [
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume",
+   "foret-rayons"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "Le prophète Jérémie pour dormir 🌧️ | Jérémie 1, 18, 29, 31 et 33 | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Jérémie",
+   "pour dormir",
+   "Jérémie 1, 18, 29, 31 et 33 · {duree}"
+  ],
+  "passages": [
+   "Jérémie 1",
+   "Jérémie 18",
+   "Jérémie 29",
+   "Jérémie 31",
+   "Jérémie 33"
+  ],
+  "description_intro": "Le prophète Jérémie, chapitres 1, 18, 29, 31 et 33",
+  "tags": [
+   "prophète Jérémie",
+   "Jérémie 29",
+   "Jérémie 31",
+   "nouvelle alliance",
+   "prophètes"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "ezechiel",
+  "titre": "Le prophète Ézéchiel pour dormir",
+  "sous_titre": "Ézéchiel 34, 36, 37 et 47",
+  "nature": [
+   "pluie-feuilles",
+   "foret-brume",
+   "foret-rayons",
+   "brume-matin"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "Le prophète Ézéchiel pour dormir 🌧️ | Ézéchiel 34, 36, 37 et 47 | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Ézéchiel",
+   "pour dormir",
+   "Ézéchiel 34, 36, 37 et 47 · {duree}"
+  ],
+  "passages": [
+   "Ézéchiel 34",
+   "Ézéchiel 36",
+   "Ézéchiel 37",
+   "Ézéchiel 47"
+  ],
+  "description_intro": "Le prophète Ézéchiel, chapitres 34, 36, 37 et 47",
+  "tags": [
+   "prophète Ézéchiel",
+   "Ézéchiel 37",
+   "ossements desséchés",
+   "prophètes",
+   "Ézéchiel"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "daniel",
+  "titre": "L'histoire de Daniel pour dormir",
+  "sous_titre": "Daniel 1 à 6",
+  "nature": [
+   "foret-brume",
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "L'histoire de Daniel pour dormir 🌧️ | Daniel 1 à 6 au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Daniel",
+   "pour dormir",
+   "Daniel 1 à 6 · {duree}"
+  ],
+  "passages": [
+   "Daniel 1",
+   "Daniel 2",
+   "Daniel 3",
+   "Daniel 4",
+   "Daniel 5",
+   "Daniel 6"
+  ],
+  "description_intro": "L'histoire de Daniel, lue dans le livre de Daniel, chapitres 1 à 6",
+  "tags": [
+   "histoire de Daniel",
+   "Daniel dans la fosse aux lions",
+   "fournaise ardente",
+   "prophètes",
+   "Daniel"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "esther",
+  "titre": "L'histoire d'Esther pour dormir",
+  "sous_titre": "Le livre d'Esther",
+  "nature": [
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "L'histoire d'Esther pour dormir 🌧️ | le livre d'Esther au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Esther",
+   "pour dormir",
+   "Le livre d'Esther · {duree}"
+  ],
+  "passages": [
+   "Esther 1",
+   "Esther 2",
+   "Esther 3",
+   "Esther 4",
+   "Esther 5",
+   "Esther 6",
+   "Esther 7",
+   "Esther 8",
+   "Esther 9",
+   "Esther 10"
+  ],
+  "description_intro": "Le livre d'Esther, lu en entier",
+  "tags": [
+   "histoire d'Esther",
+   "reine Esther",
+   "Mardochée",
+   "livre d'Esther",
+   "héros de la foi"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+ },
+ {
+  "id": "nehemie",
+  "titre": "L'histoire de Néhémie pour dormir",
+  "sous_titre": "Néhémie 1 à 8",
+  "nature": [
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume",
+   "foret-rayons"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "L'histoire de Néhémie pour dormir 🌧️ | Néhémie 1 à 8 au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Néhémie",
+   "pour dormir",
+   "Néhémie 1 à 8 · {duree}"
+  ],
+  "passages": [
+   "Néhémie 1",
+   "Néhémie 2",
+   "Néhémie 3",
+   "Néhémie 4",
+   "Néhémie 5",
+   "Néhémie 6",
+   "Néhémie 7",
+   "Néhémie 8"
+  ],
+  "description_intro": "L'histoire de Néhémie et des murailles de Jérusalem, lue dans le livre de Néhémie, chapitres 1 à 8",
+  "tags": [
+   "Néhémie",
+   "murailles de Jérusalem",
+   "Esdras",
+   "livre de Néhémie",
+   "héros de la foi"
+  ],
+  "voix": "heygen",
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
  }
 ]
