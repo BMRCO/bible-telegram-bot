@@ -217,6 +217,10 @@ def canal_archive():
     """Identifiant du canal. Telegram Web (version K) affiche « -123... » sans le
     « 100 » des canaux : on le remet, l'API ne connait que « -100123... »."""
     c = _os.environ.get("TELEGRAM_SAUVEGARDE", "").strip()
+    # l'adresse entiere de Telegram Web collee telle quelle (« https://web.telegram.org/k/#-123... »)
+    m = _re.search(r"(-?\d{6,})\s*$", c.split("#")[-1])
+    if m:
+        c = m.group(1)
     if c.startswith("-") and not c.startswith("-100") and c[1:].isdigit():
         c = "-100" + c[1:]
     elif c.isdigit():
