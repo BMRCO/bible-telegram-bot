@@ -36,5 +36,27 @@ jobs:
               chat = r["result"]["chat"]
               print(f"OK : message envoye dans « {chat.get('title')} » (type {chat.get('type')})")
           except urllib.error.HTTPError as e:
-              sys.exit(f"::error::Telegram refuse : {e.code} {e.read()[:200]!r}")
+              print(f"::error::Telegram refuse : {e.code} {e.read()[:200]!r}")
+              print(f"Identifiant essaye : {canal[:5]}...{canal[-3:]} ({len(canal)} caracteres)")
+              # Canaux ou le bot a ete ajoute recemment (mises a jour des dernieres 24 h)
+              base = f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}"
+              try:
+                  info = json.load(urllib.request.urlopen(f"{base}/getWebhookInfo", timeout=30))["result"]
+                  if info.get("url"):
+                      print("Webhook actif : getUpdates indisponible")
+                  else:
+                      vus = {}
+                      for u in json.load(urllib.request.urlopen(f"{base}/getUpdates?allowed_updates=%5B%22my_chat_member%22%2C%22channel_post%22%5D", timeout=30))["result"]:
+                          for k in ("my_chat_member", "channel_post"):
+                              c = (u.get(k) or {}).get("chat")
+                              if c and c.get("type") == "channel":
+                                  st = (u.get(k) or {}).get("new_chat_member", {}).get("status", "")
+                                  vus[c["id"]] = f"{c.get('title')} {st}"
+                      for i, t in vus.items():
+                          print(f"Canal vu par le bot : {i}  {t}")
+                      if not vus:
+                          print("Aucun canal vu par le bot dans les dernieres 24 h : le bot est-il administrateur du canal ?")
+              except Exception as e2:
+                  print(f"getUpdates : {e2}")
+              sys.exit(1)
           PY
