@@ -489,5 +489,105 @@
     "debut": 3
    }
   ]
+ },
+ {
+  "id": "parole-epee-esprit",
+  "serie": "LA PAROLE DE DIEU",
+  "prefixe": "parole",
+  "nom_serie": "La parole de Dieu",
+  "titre_court": "L'épée de l'Esprit",
+  "titre_youtube": "L'épée de l'Esprit, qui est la parole de Dieu",
+  "reference_finale": "Éphésiens 6:10-18",
+  "musique": "013_Another_August.mp3",
+  "transition": 0.8,
+  "playlist": "lire_comprendre",
+  "registre": "lire_publies.json",
+  "segments": [
+   {
+    "titre": "L'épée de l'Esprit",
+    "voix": "La Bible appelle la parole de Dieu « l'épée de l'Esprit ».",
+    "verset": "Éphésiens 6:17",
+    "extrait": "l’épée de l’Esprit, qui est la parole de Dieu",
+    "surligne": [
+     "l’épée de l’Esprit"
+    ],
+    "video": "assets/apprendre/ep02/rouleau.mp4"
+   },
+   {
+    "titre": "Elle enseigne et corrige",
+    "voix": "« Toute Écriture est inspirée de Dieu, et utile pour enseigner, pour convaincre, pour corriger. »",
+    "verset": "2 Timothée 3:16",
+    "extrait": "utile pour enseigner, pour convaincre, pour corriger, pour instruire dans la justice",
+    "surligne": [
+     "enseigner",
+     "corriger"
+    ],
+    "video": "assets/apprendre/ep03/scribe.mp4"
+   },
+   {
+    "titre": "Elle guide",
+    "voix": "« Ta parole est une lampe à mes pieds, et une lumière sur mon sentier. »",
+    "verset": "Psaumes 119:105",
+    "surligne": [
+     "une lampe à mes pieds"
+    ],
+    "video": "assets/apprendre/ep01/chemin.mp4"
+   },
+   {
+    "titre": "Elle démasque le mensonge",
+    "voix": "Tenté dans le désert, Jésus répond par l'Écriture : « Il est écrit ».",
+    "verset": "Matthieu 4:4",
+    "extrait": "Il est écrit : L’homme ne vivra pas de pain seulement, mais de toute parole qui sort de la bouche de Dieu",
+    "surligne": [
+     "Il est écrit"
+    ],
+    "video": "https://cdn.pixabay.com/video/2018/08/18/17844-285736480_large.mp4"
+   },
+   {
+    "titre": "Elle encourage",
+    "voix": "Elle encourage : « par la consolation que donnent les Écritures, nous possédions l'espérance. »",
+    "verset": "Romains 15:4",
+    "extrait": "par la consolation que donnent les Ecritures, nous possédions l’espérance",
+    "surligne": [
+     "la consolation"
+    ],
+    "video": "https://cdn.pixabay.com/video/2025/05/17/279684_large.mp4"
+   },
+   {
+    "titre": "Elle est vivante",
+    "voix": "« Car la parole de Dieu est vivante et efficace. »",
+    "verset": "Hébreux 4:12",
+    "extrait": "Car la parole de Dieu est vivante et efficace",
+    "surligne": [
+     "vivante et efficace"
+    ],
+    "video": "assets/apprendre/ep03/rouleaux.mp4"
+   },
+   {
+    "titre": "Pour réfléchir",
+    "question": "Quelle parole garderez-vous dans votre cœur aujourd'hui ?",
+    "voix": "Quelle parole garderez-vous aujourd'hui ? Le psalmiste disait : « Je serre ta parole dans mon cœur. »",
+    "legende": "« Je serre ta parole dans mon cœur »",
+    "verset": "Psaumes 119:11",
+    "extrait": "Je serre ta parole dans mon cœur",
+    "surligne": [
+     "dans mon cœur"
+    ],
+    "video": "https://cdn.pixabay.com/video/2019/11/04/28690-371200522_large.mp4"
+   }
+  ],
+  "publication": {
+   "titre_youtube": "L'épée de l'Esprit, qui est la parole de Dieu | Éphésiens 6:17 | Bible LSG 1910",
+   "texte": "« l'épée de l'Esprit, qui est la parole de Dieu. » Éphésiens 6:17\n\nElle enseigne et corrige. Elle guide. Elle démasque le mensonge : « Il est écrit ». Elle encourage. Elle est vivante et efficace.\n\n« Je serre ta parole dans mon cœur, Afin de ne pas pécher contre toi. » Psaumes 119:11",
+   "hashtags": "#ParoleDeDieu #Éphésiens6 #Bible #LouisSegond",
+   "tags": [
+    "parole de Dieu",
+    "épée de l'Esprit",
+    "Éphésiens 6:17",
+    "Psaume 119:105",
+    "2 Timothée 3:16",
+    "Hébreux 4:12"
+   ]
+  }
  }
 ]
