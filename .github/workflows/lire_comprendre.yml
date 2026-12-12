@@ -48,6 +48,23 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Lancement manuel : les champs du formulaire. Push sur essai-lire (Claude,
+      # sans navigateur) : essai_episode.txt donne l'episode ; publier_episode.txt
+      # present = publier la video deja approuvee par BC (12 dec. 2026).
+      - name: Mode
+        id: mode
+        run: |
+          P="${{ inputs.publier }}"; E="${{ inputs.episode }}"
+          if [ "${{ github.event_name }}" = "push" ]; then
+            E=$(head -1 essai_episode.txt | tr -d '[:space:]')
+            if [ -f publier_episode.txt ]; then P=true; else P=false; fi
+          fi
+          echo "publier=${P:-false}" >> "$GITHUB_OUTPUT"
+          echo "ep=$E" >> "$GITHUB_OUTPUT"
+          echo "Episode : $E  publier : ${P:-false}"
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -58,7 +75,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install pillow requests numpy edge-tts==7.3.1
-          if [ "${{ inputs.publier }}" = "true" ]; then pip install -r requirements.txt; fi
+          if [ "${{ steps.mode.outputs.publier }}" = "true" ]; then pip install -r requirements.txt; fi
 
       - name: Install ffmpeg
         timeout-minutes: 12
@@ -73,7 +90,7 @@ jobs:
           echo "$HOME/bin" >> "$GITHUB_PATH"
 
       - name: Publier la video approuvee
-        if: ${{ inputs.publier }}
+        if: ${{ steps.mode.outputs.publier == 'true' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
@@ -89,7 +106,7 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           TELEGRAM_SAUVEGARDE: ${{ secrets.TELEGRAM_SAUVEGARDE }}
-          EP: ${{ inputs.episode }}
+          EP: ${{ steps.mode.outputs.ep }}
           SERIE: ${{ inputs.serie }}
         run: |
           B=echantillons-lire; [ "$SERIE" = "parabole" ] && B=echantillons-paraboles
@@ -105,30 +122,36 @@ jobs:
           fi
 
       - name: Commit progress
-        if: ${{ inputs.publier && !cancelled() }}
+        if: ${{ steps.mode.outputs.publier == 'true' && !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Les registres seuls repartent sur main (jamais les fichiers d'essai
+          # d'une branche essai-lire)
+          mkdir -p /tmp/reg
           for f in *_publies.json paraboles_publiees.json progress_paraboles_narrees.json; do
-            [ -f "$f" ] && git add -- "$f"
+            [ -f "$f" ] && cp -- "$f" /tmp/reg/
           done
-          git diff --cached --quiet || { git commit -q -m "Lire et comprendre : episode publie"; git pull -q --rebase origin main; git push -q origin HEAD:main; }
+          git fetch -q origin main && git checkout -q -f -B maj origin/main
+          cp /tmp/reg/* . 2>/dev/null || true
+          for f in /tmp/reg/*; do [ -e "$f" ] && git add -- "$(basename "$f")"; done
+          git diff --cached --quiet || { git commit -q -m "Lire et comprendre : episode publie"; git push -q origin HEAD:main; }
 
       - name: Episode
-        if: ${{ !inputs.publier }}
+        if: ${{ steps.mode.outputs.publier != 'true' }}
         env:
           TELEGRAM_BOT_TOKEN: unused
           TELEGRAM_CHANNEL: unused
           HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
           SERIE: ${{ inputs.serie }}
-          EP: ${{ inputs.episode }}
+          EP: ${{ steps.mode.outputs.ep }}
           SANS_HEYGEN: ${{ inputs.sans_heygen && '1' || '0' }}
         run: |
           if [ -z "$EP" ] && [ -f essai_episode.txt ]; then EP=$(head -1 essai_episode.txt | tr -d '[:space:]'); fi
           if [ "$SERIE" = "parabole" ]; then python parabole_narree.py "$EP"; else python lire_comprendre.py "$EP"; fi
 
       - name: Echantillons (branche echantillons-lire ou echantillons-paraboles)
-        if: ${{ !inputs.publier }}
+        if: ${{ steps.mode.outputs.publier != 'true' }}
         env:
           BRANCHE: ${{ inputs.serie == 'parabole' && 'echantillons-paraboles' || 'echantillons-lire' }}
         run: |
