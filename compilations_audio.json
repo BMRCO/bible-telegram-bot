@@ -1010,6 +1010,63 @@
   "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
  },
  {
+  "id": "naissance-de-jesus",
+  "titre": "La naissance de Jésus",
+  "sous_titre": "De la promesse à Bethléhem",
+  "passages": [
+   "plage:La promesse|Ésaïe 7:14",
+   "plage:Un enfant nous est né|Ésaïe 9:6-7",
+   "plage:Bethléhem|Michée 5:2",
+   "plage:Le rejeton d'Isaï|Ésaïe 11:1-2",
+   "plage:L'ange Gabriel et Marie|Luc 1:26-38",
+   "plage:Joseph|Matthieu 1:18-25",
+   "plage:La naissance|Luc 2:1-7",
+   "plage:Les bergers|Luc 2:8-20",
+   "plage:Siméon|Luc 2:25-32",
+   "plage:Les mages|Matthieu 2:1-12",
+   "plage:La Parole a été faite chair|Jean 1:14"
+  ],
+  "debit": "-12%",
+  "avant": 0.9,
+  "apres": 2.6,
+  "lecture_posee": true,
+  "nature": [
+   "aube-nuages",
+   "soir-reflet",
+   "brume-matin",
+   "aube-montagnes",
+   "nuit-lac-lune"
+  ],
+  "voile": 125,
+  "ambiance": [
+   "oiseaux-vent",
+   "riviere"
+  ],
+  "volume_musique": 0.08,
+  "titre_youtube": "La naissance de Jésus | De la promesse à Bethléhem | Bible LSG 1910",
+  "miniature_lignes": [
+   "La naissance de Jésus",
+   "De la promesse à Bethléhem",
+   "Ésaïe · Michée · Matthieu · Luc · {duree}"
+  ],
+  "description_intro": "Les prophéties d'Ésaïe et de Michée, puis la naissance de Jésus racontée par Matthieu et Luc : l'ange Gabriel et Marie, Joseph, Bethléhem, les bergers, Siméon et les mages. Les passages sont lus tels qu'ils sont écrits dans la Bible Louis Segond 1910.",
+  "description_verset": "Luc 2:11",
+  "hashtags": "#NaissanceDeJésus #Jésus #Bible #Luc2 #LouisSegond #ParoleDeDieu #LaBibleApp",
+  "tags": [
+   "naissance de Jésus",
+   "Luc 2",
+   "Matthieu 1",
+   "Ésaïe 9:6",
+   "Michée 5:2",
+   "Bethléhem",
+   "les bergers",
+   "les mages",
+   "Bible",
+   "Louis Segond"
+  ],
+  "voix": "heygen"
+ },
+ {
   "id": "josue",
   "titre": "L'histoire de Josué pour dormir",
   "sous_titre": "Josué 1 à 6",
