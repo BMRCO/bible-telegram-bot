@@ -148,7 +148,7 @@ def hashtags_youtube(body):
     while lignes and (not lignes[-1].strip() or all(_TAG.fullmatch(w) for w in lignes[-1].split())):
         anciens = _TAG.findall(lignes.pop()) + anciens
     if not anciens:
-        return body                                    # rien a reordonner
+        return limiter_octets(body)                    # rien a reordonner
     nouveaux, vus = [], set()
 
     def ajouter(t):
@@ -158,6 +158,24 @@ def hashtags_youtube(body):
 
     nouveaux = ordonner(anciens, titre, avec_marque=True)
     sn["description"] = "\n".join(lignes).rstrip() + "\n\n" + " ".join(nouveaux[:MAXI])
+    return limiter_octets(body)
+
+
+def limiter_octets(body, maxi=4990):
+    """YouTube refuse une description de plus de 5000 octets (UTF-8) ; on coupe le
+    texte avant la ligne de hashtags, a une fin de ligne (14 dec. 2026)."""
+    sn = body.get("snippet", {})
+    desc = sn.get("description", "")
+    if len(desc.encode("utf-8")) <= maxi:
+        return body
+    corps, sep, tags = desc.rpartition("\n\n")
+    if not sep or not tags.startswith("#"):
+        corps, tags = desc, ""
+    queue = ("\n\n" + tags) if tags else ""
+    place = maxi - len(queue.encode("utf-8")) - 4
+    coupe = corps.encode("utf-8")[:place].decode("utf-8", "ignore")
+    coupe = coupe[:coupe.rfind("\n")] if "\n" in coupe else coupe
+    sn["description"] = coupe.rstrip() + "\n…" + queue
     return body
 
 

@@ -642,11 +642,16 @@ def description(livre, ch, tl):
         f"🔗 {APP_URL}/liens\n\n"
         f"#{tag}{ch} #BibleAudio #Bible #LSG1910 #ParoleDeDieu #LaBibleApp"
     )
-    if len(desc) > 5000:
-        exces = len(desc) - 5000 + 40
-        coupe = versets_txt[:max(0, len(versets_txt) - exces)]
-        coupe = coupe[:coupe.rfind("\n")] if "\n" in coupe else coupe
-        desc = desc.replace(versets_txt, coupe + f"\n… (suite : {url})")[:5000]
+    # YouTube compte 5000 OCTETS (14 dec. 2026 : Lévitique 7, 4 894 caracteres mais
+    # 5 359 octets, refuse) ; on enleve des versets entiers jusqu'a 4 900 octets
+    if len(desc.encode("utf-8")) > 4900:
+        lignes = versets_txt.split("\n")
+        while lignes:
+            lignes.pop()
+            essai = desc.replace(versets_txt, "\n".join(lignes) + f"\n… (suite : {url})")
+            if len(essai.encode("utf-8")) <= 4900:
+                desc = essai
+                break
     return desc
 
 
