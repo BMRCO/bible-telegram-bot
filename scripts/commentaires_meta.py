@@ -188,6 +188,14 @@ def repondre():
             x.raise_for_status()
             faites.append(r["parent"])
             print(f"::notice::{r['reseau']} : reponse publiee")
+        except requests.HTTPError as e:
+            echecs += 1
+            try:
+                err = e.response.json().get("error", {})
+                detail = f"code {err.get('code')}/{err.get('error_subcode')} : {err.get('message', '')[:160]}"
+            except Exception:
+                detail = f"HTTP {e.response.status_code}"
+            print(f"::error::{r['reseau']} : echec de la reponse ({detail})")
         except Exception as e:
             echecs += 1
             print(f"::error::{r['reseau']} : echec de la reponse ({type(e).__name__})")
