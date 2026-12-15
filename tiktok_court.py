@@ -122,25 +122,34 @@ def legende(texte, ref):
     return f"« {texte.rstrip()} »\n{ref} (LSG 1910)\n\n{tags}"
 
 
+def envoyer_fichier(chemin, legende_):
+    """Video et legende vers le canal prive TELEGRAM_SAUVEGARDE (jamais le canal public)."""
+    import requests
+    from youtube_garde import canal_archive
+    canal = canal_archive()
+    jeton = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    if not (canal and jeton):
+        print("⏭️  TikTok : pas de canal de sauvegarde")
+        return False
+    with open(chemin, "rb") as f:
+        r = requests.post(f"https://api.telegram.org/bot{jeton}/sendVideo",
+                          data={"chat_id": canal, "caption": legende_[:1024], "supports_streaming": True},
+                          files={"video": f}, timeout=180)
+    if r.status_code == 200:
+        print(f"✅ Version TikTok envoyee au canal prive : {chemin}")
+        return True
+    print(f"::warning::Version TikTok : HTTP {r.status_code} {r.text[:150]}")
+    return False
+
+
 def envoyer(texte, ref, cat_name):
     try:
-        import requests
         from youtube_garde import canal_archive
-        canal = canal_archive()
-        jeton = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-        if not (canal and jeton):
+        if not (canal_archive() and os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()):
             print("⏭️  TikTok court : pas de canal de sauvegarde")
             return
         chemin, duree = faire(texte, ref, cat_name)
         tete = f"🎵 TikTok (test) : version courte, {duree:g} s, sans musique. Ajoutez un son TikTok.\n\n"
-        with open(chemin, "rb") as f:
-            r = requests.post(f"https://api.telegram.org/bot{jeton}/sendVideo",
-                              data={"chat_id": canal, "caption": (tete + legende(texte, ref))[:1024],
-                                    "supports_streaming": True},
-                              files={"video": f}, timeout=120)
-        if r.status_code == 200:
-            print(f"✅ TikTok court envoye ({duree:g} s)")
-        else:
-            print(f"::warning::TikTok court : HTTP {r.status_code} {r.text[:150]}")
+        envoyer_fichier(chemin, tete + legende(texte, ref))
     except Exception as e:
         print(f"::warning::TikTok court en panne ({type(e).__name__} : {e})")

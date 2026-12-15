@@ -16,8 +16,10 @@ La liste est dans prieres_courtes.json ; la progression (progress_prieres_courte
 n'avance qu'apres la publication. Aucune priere ne se repete : arrivee au bout, la
 liste ne recommence pas (alerte par e-mail, il faut l'allonger).
 """
+import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -172,25 +174,56 @@ def pages(texte, maxi=230):
     return out
 
 
-def produire(moment, rang, ref, m=None):
+# BC, 15 dec. 2026 : pour les prieres de prieres_contexte.json, la video commence
+# aux premiers mots de la priere ; le recit qui l'introduit (« Asa invoqua
+# l'Eternel, son Dieu, et dit : ») n'est pas lu. La legende dit qui prie et a
+# quel moment, puis quand la prier. Le texte LSG n'est pas change : on lit la
+# meme priere, a partir de ses premiers mots.
+CONTEXTE = "prieres_contexte.json"
+_INTRO = re.compile(r"\b(dit|dirent|disant|répondit|pria)\b[^:]{0,60}:\s*")
+
+
+def contexte(ref):
+    """[qui et quand, quand la prier] ou None."""
+    c = charger(CONTEXTE, {}).get(ref)
+    return c if isinstance(c, list) and len(c) == 2 else None
+
+
+def separer(texte, ref):
+    """(debut narratif, priere). Hors de prieres_contexte.json : ("", texte)."""
+    if not contexte(ref):
+        return "", texte
+    m = _INTRO.search(texte)
+    if m and m.start() < 220 and m.end() < len(texte) - 20:
+        return texte[:m.end()].strip(), texte[m.end():].strip()
+    print(f"::warning::{ref} : debut narratif introuvable, priere lue en entier")
+    return "", texte
+
+
+def produire(moment, rang, ref, m=None, tiktok=False):
     m = m or MOMENTS[moment]
     dossier = os.path.join("travail_prieres", f"{moment}_{rang}")
     os.makedirs(dossier, exist_ok=True)
     texte = lc.verset(ref)                       # LSG 1910, mis en forme par clean_text
+    intro, texte = separer(texte, ref)
     lc.choisir_voix(dossier)
     ca.HEYGEN_VITESSE = 0.85                     # une priere se dit lentement
     avant, entre, apres = 1.5, 0.6, m.get("apres", 3.5)
+    if tiktok:                                   # TikTok : la voix des la premiere seconde,
+        avant, apres = 0.3, 0.8                  # fin sur le dernier mot (BC, 15 dec. 2026)
     morceaux = pages(texte)
     import numpy as np
     sons, debuts, t = [], [], avant
     for k, page in enumerate(morceaux):
-        sig = lc.voix(page, os.path.join(dossier, f"voix_{k}"))
+        # nom tire du texte : la version TikTok reprend les memes pages sans
+        # nouvelle synthese (HeyGen garde le fichier deja fait)
+        sig = lc.voix(page, os.path.join(dossier, "voix_" + hashlib.md5(page.encode("utf-8")).hexdigest()[:10]))
         debuts.append(t)
         sons.append(sig)
         t += len(sig) / lc.pm.SR + entre
     silence = np.zeros(int(lc.pm.SR * entre), dtype=np.float32)
     voix = np.concatenate([x for sig in sons for x in (sig, silence)])
-    wav = os.path.join(dossier, "voix.wav")
+    wav = os.path.join(dossier, "voix_tiktok.wav" if tiktok else "voix.wav")
     lc.ecrire_wav(voix, wav)
     total = avant + len(voix) / lc.pm.SR + apres
     if total > 88:                               # Facebook refuse les reels de plus de 90 s
@@ -215,7 +248,7 @@ def produire(moment, rang, ref, m=None):
         if pluie:
             sons_nature.append((pluie, ca.PLUIE_FILTRE if m.get("pluie") else PLUIE_PRIERE))
     fin_png = None
-    if m.get("fin"):                             # carton de fin, pendant les dernieres secondes
+    if m.get("fin") and not tiktok:              # carton de fin, pendant les dernieres secondes
         fin_png = os.path.join(dossier, "fin.png")
         m["fin"]().save(fin_png)
 
@@ -237,7 +270,8 @@ def produire(moment, rang, ref, m=None):
         fc += (f";[{len(pngs) + 1}:v]format=rgba,fade=t=in:st={t_fin:.3f}:d=0.8:alpha=1[fin]"
                f";[{dernier}][fin]overlay=0:0:enable='gte(t,{t_fin:.3f})'[vf]")
         dernier = "vf"
-    fc += (f";[{dernier}]fade=t=in:d=1,fade=t=out:st={total - 1.2:.3f}:d=1.2[v]"
+    fondus = "null" if tiktok else f"fade=t=in:d=1,fade=t=out:st={total - 1.2:.3f}:d=1.2"
+    fc += (f";[{dernier}]{fondus}[v]"
            f";[{iw}:a]aformat=sample_rates=48000:channel_layouts=stereo,"
            f"adelay={int(avant * 1000)}:all=1,apad=whole_dur={total:.3f}[voix]")
     mix = ["[voix]"]
@@ -249,11 +283,12 @@ def produire(moment, rang, ref, m=None):
         cmd += ["-stream_loop", "-1", "-i", f]
         fc += (f";[{cmd.count('-i') - 1}:a]aformat=sample_rates=48000:channel_layouts=stereo,"
                f"{filtre},atrim=duration={total:.3f},"
-               f"afade=t=in:d=2,afade=t=out:st={total - 2.5:.3f}:d=2.5[amb{k}]")
+               + (f"afade=t=out:st={total - 0.5:.3f}:d=0.5[amb{k}]" if tiktok else
+                f"afade=t=in:d=2,afade=t=out:st={total - 2.5:.3f}:d=2.5[amb{k}]"))
         mix.append(f"[amb{k}]")
     fc += f";{''.join(mix)}amix=inputs={len(mix)}:duration=first:normalize=0[a]"
     os.makedirs(SORTIE, exist_ok=True)
-    sortie = os.path.join(SORTIE, f"priere_{moment}_{rang:03d}.mp4")
+    sortie = os.path.join(SORTIE, f"priere_{moment}_{rang:03d}" + ("_tiktok" if tiktok else "") + ".mp4")
     cmd += ["-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
             # 11 dec. 2026 : un fond d'eau tres detaille a donne 50 Mo et Telegram
@@ -263,6 +298,28 @@ def produire(moment, rang, ref, m=None):
     subprocess.run(cmd, check=True)
     print(f"✅ {sortie} ({total:.1f} s, {len(morceaux)} page(s), fond {cle})")
     return sortie, texte
+
+
+def tete_legende(ref):
+    """Les deux lignes de contexte en tete de legende, ou ""."""
+    c = contexte(ref)
+    return f"{c[0]}\n{c[1]}\n\n" if c else ""
+
+
+def envoyer_tiktok(moment, rang, ref, m=None, envoyer=True, hashtags=None):
+    """Version TikTok vers le canal prive (test, BC 15 dec. 2026). Jamais bloquant."""
+    m = m or MOMENTS[moment]
+    try:
+        video, _ = produire(moment, rang, ref, m, tiktok=True)
+        if not envoyer:
+            return video
+        import tiktok_court
+        leg = ("🎵 TikTok (test) : la prière commence tout de suite, voix gardée.\n\n"
+               + tete_legende(ref) + f"{ref} (LSG 1910)\n\n" + (hashtags or m["hashtags"]))
+        tiktok_court.envoyer_fichier(video, leg)
+        return video
+    except Exception as e:
+        print(f"::warning::Version TikTok de la prière en panne ({type(e).__name__} : {e})")
 
 
 def episode(moment, rang, ref, texte, m=None):
@@ -281,7 +338,7 @@ def episode(moment, rang, ref, texte, m=None):
         "telegram": moment in ("matin", "soir", "theme-protection"),
         "publication": {
             "titre_youtube": f"{m['nom']} {m['emoji']} | {ref} | Bible LSG 1910",
-            "texte": f"« {texte} »\n\n{ref}, Bible Louis Segond 1910.",
+            "texte": tete_legende(ref) + f"« {texte} »\n\n{ref}, Bible Louis Segond 1910.",
             "hashtags": m["hashtags"], "tags": m["tags"],
         },
     }
@@ -342,9 +399,14 @@ def main():
         cle = moment
     print(f"🙏 {(m or MOMENTS[moment])['nom']} n.º {rang + 1} : {ref}")
     video, texte = produire(cle, rang, ref, m)
+    tiktok = cle in ("matin", "soir", "theme-protection")
     if essai:
+        if tiktok:
+            envoyer_tiktok(cle, rang, ref, m, envoyer=False)
         return
     lc.publier_episode(episode(cle, rang, ref, texte, m), video)
+    if tiktok and not reprise:                   # test TikTok (BC, 15 dec. 2026)
+        envoyer_tiktok(cle, rang, ref, m)
     if reprise:
         from bot import finaliser
         finaliser(f"priere {moment} (reprise YouTube)")

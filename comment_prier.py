@@ -98,8 +98,10 @@ def main():
     print(f"🙏 Comment prier ? n.º {rang + 1} : {question} ({ref})")
     video, texte = ps.produire("comment-prier", rang, ref, moment(question))
     if essai:
+        ps.envoyer_tiktok("comment-prier", rang, ref, moment(question), envoyer=False)
         return
     lc.publier_episode(episode(rang, question, ref, texte), video)
+    ps.envoyer_tiktok("comment-prier", rang, ref, moment(question))   # test TikTok (BC, 15 dec. 2026)
     progres["rang"] = rang + 1                   # apres la publication seulement
     json.dump(progres, open(PROGRES, "w"), ensure_ascii=False, indent=1)
     from bot import finaliser
