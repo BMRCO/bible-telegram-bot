@@ -1,0 +1,32 @@
+name: "Prieres : contexte en tete des descriptions YouTube"
+
+# BC, 15 dec. 2026 : legendes plus completes pour les prieres deja publiees.
+# Lancement : Run workflow, ou push sur la branche legendes-prieres-cmd.
+on:
+  workflow_dispatch:
+  push:
+    branches: [legendes-prieres-cmd]
+
+permissions:
+  contents: read
+
+jobs:
+  legendes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pillow requests numpy edge-tts==7.3.1 google-api-python-client google-auth-httplib2 google-auth-oauthlib
+      - name: Descriptions
+        env:
+          TELEGRAM_BOT_TOKEN: "-"
+          TELEGRAM_CHANNEL: "-"
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python scripts/legendes_prieres_youtube.py

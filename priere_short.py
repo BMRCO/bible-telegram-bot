@@ -191,13 +191,12 @@ def contexte(ref):
 
 def separer(texte, ref):
     """(debut narratif, priere). Hors de prieres_contexte.json : ("", texte)."""
-    if not contexte(ref):
-        return "", texte
+    if not contexte(ref) or ref.startswith(("Psaume", "Psaumes")):
+        return "", texte                         # un Psaume se lit en entier
     m = _INTRO.search(texte)
     if m and m.start() < 220 and m.end() < len(texte) - 20:
         return texte[:m.end()].strip(), texte[m.end():].strip()
-    print(f"::warning::{ref} : debut narratif introuvable, priere lue en entier")
-    return "", texte
+    return "", texte                             # pas de recit : legende seule
 
 
 def produire(moment, rang, ref, m=None, tiktok=False):
