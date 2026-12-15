@@ -180,7 +180,7 @@ def pages(texte, maxi=230):
 # quel moment, puis quand la prier. Le texte LSG n'est pas change : on lit la
 # meme priere, a partir de ses premiers mots.
 CONTEXTE = "prieres_contexte.json"
-_INTRO = re.compile(r"\b(dit|dirent|disant|répondit|pria)\b[^:]{0,60}:\s*")
+_INTRO = re.compile(r"\b(dit|dirent|disant|disait|disaient|répondit|pria)\b[^:]{0,60}:\s*")
 
 
 def contexte(ref):
