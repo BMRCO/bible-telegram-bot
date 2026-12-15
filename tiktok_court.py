@@ -149,7 +149,6 @@ def envoyer(texte, ref, cat_name):
             print("⏭️  TikTok court : pas de canal de sauvegarde")
             return
         chemin, duree = faire(texte, ref, cat_name)
-        tete = f"🎵 TikTok (test) : version courte, {duree:g} s, sans musique. Ajoutez un son TikTok.\n\n"
-        envoyer_fichier(chemin, tete + legende(texte, ref))
+        envoyer_fichier(chemin, legende(texte, ref))   # legende prete a coller (BC, 15 dec.)
     except Exception as e:
         print(f"::warning::TikTok court en panne ({type(e).__name__} : {e})")

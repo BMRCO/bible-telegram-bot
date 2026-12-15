@@ -313,8 +313,7 @@ def envoyer_tiktok(moment, rang, ref, m=None, envoyer=True, hashtags=None):
         if not envoyer:
             return video
         import tiktok_court
-        leg = ("🎵 TikTok (test) : la prière commence tout de suite, voix gardée.\n\n"
-               + tete_legende(ref) + f"{ref} (LSG 1910)\n\n" + (hashtags or m["hashtags"]))
+        leg = tete_legende(ref) + f"{ref} (LSG 1910)\n\n" + (hashtags or m["hashtags"])   # prete a coller
         tiktok_court.envoyer_fichier(video, leg)
         return video
     except Exception as e:
