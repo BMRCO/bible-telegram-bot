@@ -3553,6 +3553,8 @@ def main():
             except Exception as e:
                 print(f"⚠️ Logo : {e}")
         video_ig = make_reel_video(text, ref, progress, cat_name)
+        # test TikTok (BC, 15 dec. 2026) : version courte, canal prive seulement
+        __import__("tiktok_court").envoyer(text, ref, cat_name)
         publier("Instagram reel", post_reel_to_instagram, video_ig, ref, text, cat, cat_name)
         publier("YouTube", post_to_youtube, video_ig, ref, text, cat, cat_name, hour_utc)
     publier("Pinterest", post_to_pinterest, img, ref, text, cat, cat_name)
@@ -3579,6 +3581,8 @@ def main_reel():
         except Exception as e:
             print(f"⚠️ Logo : {e}")
     video = make_reel_video(text, ref, progress, cat_name)
+    # test TikTok (BC, 15 dec. 2026) : version courte, canal prive seulement
+    __import__("tiktok_court").envoyer(text, ref, cat_name)
     chapter_url = parse_ref_to_chapter_url(ref)
     caption = telegram_caption(ref, text, cat, cat_name, chapter_url)
     if telegram_du_creneau():
