@@ -3,7 +3,8 @@ la description YouTube des prieres deja publiees (BC, 15 dec. 2026 : « refaz as
 legendas tambem das oracoes passadas para ficarem mais completas »).
 
 Textes : prieres_contexte.json (approuves par BC). Le reste de la description ne
-change pas. Une video qui a deja ses lignes est sautee : relancer ne double rien.
+change pas. Une video qui a deja ses lignes est sautee : relancer ne double rien ;
+si la 2e ligne a change (15 dec. : plus de « À prier » partout), elle est remplacee.
 Seul YouTube : le bot n'a pas garde les identifiants Facebook, Instagram ne
 permet pas de changer une legende par l'API, Threads ne permet pas d'editer.
 Cout : 1 + 50 unites de quota par video.
@@ -61,10 +62,13 @@ def main():
                 continue
             sn = trouves[vid]["snippet"]
             desc = sn.get("description", "")
-            if desc.startswith(c[0]):
+            tete = f"{c[0]}\n{c[1]}\n\n"
+            if desc.startswith(tete):
                 sautes += 1
                 continue
-            nouv = f"{c[0]}\n{c[1]}\n\n{desc}"
+            if desc.startswith(c[0] + "\n"):              # ancienne 2e ligne (« À prier… ») : remplacee
+                desc = desc.split("\n\n", 1)[1] if "\n\n" in desc else desc
+            nouv = tete + desc
             while len(nouv.encode("utf-8")) > 4990:      # limite YouTube : 5000 octets
                 nouv = nouv[:-50]
             corps = {"id": vid, "snippet": {k: sn[k] for k in (
