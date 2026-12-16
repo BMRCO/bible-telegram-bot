@@ -1,5 +1,3 @@
 [
- {"workflow": "priere_short.yml", "inputs": {"moment": "soir", "reprise_rang": "11", "reprise_reseau": "youtube"}},
- {"workflow": "playlists_themes.yml"},
- {"workflow": "commentaires_anciens.yml"}
+ {"workflow": "priere_short.yml", "inputs": {"moment": "matin", "reprise_rang": "11", "reprise_reseau": "youtube"}}
 ]
