@@ -1156,7 +1156,14 @@
    "héros de la foi"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Josué",
+   "citation": "Fortifie-toi et prends courage ? Ne t’effraie point",
+   "ref": "Josué 1:9",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/josue.jpg"
+  }
  },
  {
   "id": "debora-gedeon",
@@ -1195,7 +1202,15 @@
    "héros de la foi"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Gédéon",
+   "citation": "L’Éternel est avec toi, vaillant héros !",
+   "ref": "Juges 6:12",
+   "cote": "gauche",
+   "surtitre": "DÉBORA ET GÉDÉON · POUR DORMIR",
+   "image": "assets/capas_dormir/debora-gedeon.jpg"
+  }
  },
  {
   "id": "ruth",
@@ -1233,7 +1248,14 @@
    "héros de la foi"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Ruth",
+   "citation": "Où tu iras j’irai, où tu demeureras je demeurerai ; ton peuple sera mon peuple",
+   "ref": "Ruth 1:16",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/ruth.jpg"
+  }
  },
  {
   "id": "samuel",
@@ -1274,7 +1296,14 @@
    "prophètes"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Samuel",
+   "citation": "Parle, car ton serviteur écoute.",
+   "ref": "1 Samuel 3:10",
+   "cote": "droite",
+   "image": "assets/capas_dormir/samuel.jpg"
+  }
  },
  {
   "id": "saul",
@@ -1316,7 +1345,14 @@
    "1 Samuel"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Saül",
+   "citation": "l’obéissance vaut mieux que les sacrifices",
+   "ref": "1 Samuel 15:22",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/saul.jpg"
+  }
  },
  {
   "id": "david-berger",
@@ -1359,7 +1395,14 @@
    "1 Samuel"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "David",
+   "citation": "l’homme regarde à ce qui frappe les yeux, mais l’Éternel regarde au cœur",
+   "ref": "1 Samuel 16:7",
+   "cote": "droite",
+   "image": "assets/capas_dormir/david-berger.jpg"
+  }
  },
  {
   "id": "david-roi",
