@@ -1,3 +1,5 @@
 [
- {"workflow": "priere_short.yml", "inputs": {"moment": "matin", "reprise_rang": "11", "reprise_reseau": "youtube"}}
+ {"workflow": "maj_vignettes_psaumes.yml", "inputs": {"seulement": "84"}},
+ {"workflow": "compilation_audio.yml", "inputs": {"compilation": "--metadonnees cantique"}},
+ {"workflow": "compilation_audio.yml", "inputs": {"compilation": "--metadonnees dieu-repond-a-job"}}
 ]
