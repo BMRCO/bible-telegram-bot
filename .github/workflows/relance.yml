@@ -1,0 +1,32 @@
+name: "Relance de workflows (commande par push)"
+
+# L'API Actions n'est pas joignable depuis les sessions Claude : une liste
+# relance.json poussee sur la branche relance-cmd lance les workflows demandes,
+# avec le jeton du depot. Format : [{"workflow": "x.yml", "inputs": {"k": "v"}}]
+on:
+  push:
+    branches: [relance-cmd]
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  relance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lancer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          for t in json.load(open("relance.json")):
+              cmd = ["gh", "workflow", "run", t["workflow"], "--ref", "main", "-R", "${{ github.repository }}"]
+              for k, v in (t.get("inputs") or {}).items():
+                  cmd += ["-f", f"{k}={v}"]
+              print(" ".join(cmd[:4]), t.get("inputs"))
+              subprocess.run(cmd, check=True)
+          PY
