@@ -4,6 +4,10 @@ name: Importer des images generees
 # et retire la liste de liens signes. Sans danger a relancer.
 on:
   workflow_dispatch:
+  # aussi des qu'une liste arrive (l'API Actions n'est pas joignable depuis les sessions Claude)
+  push:
+    branches: [main]
+    paths: [images_a_importer.json]
 
 permissions:
   contents: write
