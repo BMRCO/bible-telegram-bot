@@ -234,7 +234,9 @@ def ambiances(noms, dossier):
 # « Rain (loopable) » de Ylmir, OpenGameArt, licence CC0 (sans attribution),
 # quatre boucles de 25 a 45 s enregistrees a une fenetre.
 PLUIE_ZIP = "https://opengameart.org/sites/default/files/Rain%20OGG.zip"
-PLUIE_FILTRE = "lowpass=f=3800,volume=0.22"   # pluie legere (BC, 28 nov. 2026)
+# pluie legere (BC, 28 nov. 2026) ; plus douce encore (BC, 16 dec. 2026 : « suavizar a
+# chuva, ta muito forte ») : environ -5 dB et aigus plus adoucis
+PLUIE_FILTRE = "lowpass=f=3000,volume=0.12"
 
 
 def pluie_enregistree(dossier):
@@ -906,7 +908,7 @@ def fabriquer(comp):
             fc += (f";anoisesrc=c=pink:a=0.5:d={total + 1:.1f},highpass=f=500,lowpass=f=7000,volume=0.45[rp];"
                    f"anoisesrc=c=brown:a=0.5:d={total + 1:.1f},lowpass=f=700,volume=0.7[rb];"
                    f"[rp][rb]amix=inputs=2:normalize=0,aformat=sample_rates=48000:channel_layouts=stereo,"
-                   f"volume=0.16,afade=t=in:d=4,afade=t=out:st={max(0, total - 6):.2f}:d=6[pl];"
+                   f"volume=0.09,afade=t=in:d=4,afade=t=out:st={max(0, total - 6):.2f}:d=6[pl];"
                    f"[a0][pl]amix=inputs=2:duration=first:normalize=0[a]")
     if comp.get("ambiance") and not comp.get("pluie"):
         sons = ambiances(comp["ambiance"], dossier)
