@@ -673,14 +673,16 @@ def activer_voix(comp, dossier):
     """Pour une lecture avec "voix": "heygen" : essai d'une phrase, puis toute la
     lecture avec cette voix. Si l'essai echoue (pas de cle, plus de credits), toute
     la lecture garde la voix habituelle : jamais deux voix dans une meme video."""
-    if comp.get("voix") != "heygen":
-        return
-    if not os.environ.get("HEYGEN_API_KEY"):
-        print("⚠️  HEYGEN_API_KEY absente : voix habituelle")
+    # BC, 16 dec. 2026 : « fazemos todas as vozes com o heygen » ; HeyGen par
+    # defaut, "voix": "henri" dans l'entree pour garder l'ancienne voix.
+    if comp.get("voix") == "henri" or not os.environ.get("HEYGEN_API_KEY"):
+        pm.MOTEUR = "edge"
+        print("⚠️  Voix habituelle (Henri)")
         return
     try:
         synthese_heygen("L'Éternel est mon berger.", os.path.join(dossier, "essai_voix"))
     except Exception as e:
+        pm.MOTEUR = "edge"                       # repli : Henri pour toute la lecture
         signaler_echec("Voix HeyGen", f"{e} : voix habituelle pour cette lecture")
         return
     global HEYGEN_ACTIF, PARALLELE

@@ -463,7 +463,9 @@ def _tts_google(texte, chemin):
 def choisir_moteur():
     """Fixa a voz do vídeo inteiro antes da primeira síntese : HeyGen se
     responder (BC, 16 dez. 2026 : os Salmos com a voz HeyGen, como a Bible
-    audio), senão Enceladus/Henri (com aviso no registo). Nunca duas vozes."""
+    audio ; « fazemos todas as vozes com o heygen »), senão Enceladus/Henri
+    (com aviso no registo). Nunca duas vozes. MOTEUR = "edge" imposto de fora
+    (repli d'une serie apres un echec HeyGen) : Henri, sans nouvel essai."""
     global MOTEUR
     if MOTEUR:
         return MOTEUR
@@ -471,7 +473,8 @@ def choisir_moteur():
     if os.environ.get("SANS_HEYGEN") != "1" and os.environ.get("HEYGEN_API_KEY", "").strip():
         try:
             import compilation_audio as ca
-            ca.HEYGEN_VITESSE = 0.92             # lecture suivie, comme la Bible audio
+            if __name__ == "__main__":           # Psaumes et Proverbes lus : comme la Bible audio
+                ca.HEYGEN_VITESSE = 0.92         # (les autres series gardent leur vitesse)
             os.makedirs("narration", exist_ok=True)
             ca.synthese_heygen("L'Éternel est mon berger.", "narration/_essai_heygen")
             MOTEUR = "heygen"

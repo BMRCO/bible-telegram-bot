@@ -273,6 +273,7 @@ def choisir_voix(dossier):
     """HeyGen « Lecteur grave » si la cle est la et qu'un essai passe ; sinon voix habituelle."""
     global HEYGEN
     if TEST_LOCAL or not os.environ.get("HEYGEN_API_KEY") or os.environ.get("SANS_HEYGEN") == "1":
+        pm.MOTEUR = "edge"
         print("🎙️  Voix habituelle (aucun credit HeyGen depense)")
         return
     import compilation_audio as ca
@@ -282,6 +283,7 @@ def choisir_voix(dossier):
         HEYGEN = True
         print("🎙️  Voix : LaBible.app Lecteur grave (HeyGen)")
     except Exception as e:
+        pm.MOTEUR = "edge"
         print(f"⚠️  HeyGen indisponible ({e}) : voix habituelle")
 
 

@@ -1,4 +1,5 @@
-"""Voix du narrateur (Henri, edge-tts, debit -8 %) des tutoriels.
+"""Voix du narrateur des tutoriels : HeyGen « Lecteur grave » (BC, 16 dec. 2026 :
+« fazemos todas as vozes com o heygen ») ; Henri si HEYGEN_API_KEY manque.
 Une phrase = un fichier : sortie/ep<NN>_<i>.mp3. Usage : python narration_tutoriels.py <ep> [<ep>...] sortie"""
 import asyncio, json, os, sys
 import edge_tts
@@ -47,6 +48,25 @@ def google(phrase, out):
     open(out, "wb").write(base64.b64decode(r.json()["audioContent"]))
 
 
+HEYGEN = not VOIX_TUTO and bool(os.environ.get("HEYGEN_API_KEY", "").strip())
+
+
+def heygen(phrase, out):
+    """Meme voix et memes reglages que compilation_audio.synthese_heygen (vitesse
+    des Shorts), sans importer le bot : ce workflow n'installe que requests."""
+    import requests, time
+    corps = {"voice_id": "730fedfb2c2344c5a29c303fc87eb70a", "text": phrase, "language": "fr",
+             "speed": 0.95, "expressiveness_boost": 0.4, "output_format": {"encoding": "mp3"}}
+    r = requests.post("https://api.heygen.com/v3/models/audio/tts", json=corps, timeout=120,
+                      headers={"X-Api-Key": os.environ["HEYGEN_API_KEY"]})
+    if r.status_code == 429:
+        time.sleep(20)
+    if r.status_code != 200:
+        raise RuntimeError(f"HeyGen HTTP {r.status_code} : {r.text[:200]}")
+    j = r.json()
+    open(out, "wb").write(requests.get((j.get("data") or j)["audio_url"], timeout=120).content)
+
+
 def _mkssml_fr(tc, txt):
     # meme SSML que psaume_meditation.py : langue imposee en francais
     if isinstance(txt, bytes):
@@ -69,6 +89,8 @@ async def main(eps, sortie):
                 try:
                     if PIPER:
                         piper(phrase.replace("’", "'"), out)
+                    elif HEYGEN:
+                        heygen(phrase.replace("’", "'"), out)
                     elif GOOGLE:
                         google(phrase.replace("’", "'"), out)
                     else:
@@ -77,7 +99,7 @@ async def main(eps, sortie):
                 except Exception as e:
                     print(f"⚠️  {out} : {e}")
                     await asyncio.sleep(3)
-            print("ok", out, VOIX_TUTO or "Henri")
+            print("ok", out, VOIX_TUTO or ("HeyGen" if HEYGEN else "Henri"))
 
 if __name__ == "__main__":
     asyncio.run(main(sys.argv[1:-1], sys.argv[-1]))

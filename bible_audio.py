@@ -372,6 +372,8 @@ def voix_heygen():
 def voix_henri():
     """Retour au Henri : la narration deja faite est jetee, pour une seule voix."""
     global synthese
+    import psaume_meditation as _pm
+    _pm.MOTEUR = "edge"                          # pas de nouvel essai HeyGen dans le repli
     synthese = _SYNTHESE_HENRI
     shutil.rmtree("narration", ignore_errors=True)
     print("🎙️  Voix : Henri (chapitre refait)")

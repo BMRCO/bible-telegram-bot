@@ -66,6 +66,7 @@ jobs:
           VOIX_TUTO: ${{ inputs.voix }}
           DEBIT_TUTO: ${{ inputs.debit }}
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+          HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
         run: python scripts/narration_tutoriels.py $EPS echantillons
 
       - name: Publish samples on the echantillons-voix branch
