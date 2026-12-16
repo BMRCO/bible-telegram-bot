@@ -739,7 +739,15 @@
    "Bible",
    "Louis Segond"
   ],
-  "voix": "heygen"
+  "voix": "heygen",
+  "capa": {
+   "nom": "Job",
+   "citation": "Où étais-tu quand je fondais la terre ?",
+   "ref": "Job 38:4",
+   "cote": "gauche",
+   "surtitre": "DIEU RÉPOND À JOB",
+   "image": "assets/capas_dormir/dieu-repond-a-job.jpg"
+  }
  },
  {
   "id": "noe",
@@ -780,7 +788,14 @@
    "Genèse"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Noé",
+   "citation": "j’ai placé mon arc dans la nue, et il servira de signe d’alliance entre moi et la terre",
+   "ref": "Genèse 9:13",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/noe.jpg"
+  }
  },
  {
   "id": "abraham",
@@ -827,7 +842,14 @@
    "foi d'Abraham"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Abraham",
+   "citation": "Regarde vers le ciel, et compte les étoiles, si tu peux les compter",
+   "ref": "Genèse 15:5",
+   "cote": "droite",
+   "image": "assets/capas_dormir/abraham.jpg"
+  }
  },
  {
   "id": "isaac-jacob",
@@ -871,7 +893,14 @@
    "Genèse"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Jacob",
+   "citation": "Certainement, l’Éternel est en ce lieu, et moi, je ne le savais pas !",
+   "ref": "Genèse 28:16",
+   "cote": "droite",
+   "image": "assets/capas_dormir/isaac-jacob.jpg"
+  }
  },
  {
   "id": "joseph",
@@ -918,7 +947,14 @@
    "Genèse"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Joseph",
+   "citation": "Vous aviez médité de me faire du mal : Dieu l’a changé en bien",
+   "ref": "Genèse 50:20",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/joseph.jpg"
+  }
  },
  {
   "id": "moise-egypte",
@@ -967,7 +1003,14 @@
    "Exode"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Moïse",
+   "citation": "ôte tes souliers de tes pieds, car le lieu sur lequel tu te tiens est une terre sainte",
+   "ref": "Exode 3:5",
+   "cote": "droite",
+   "image": "assets/capas_dormir/moise-egypte.jpg"
+  }
  },
  {
   "id": "moise-desert",
@@ -1007,7 +1050,14 @@
    "Exode"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Moïse au désert",
+   "citation": "C’est le pain que L’Éternel vous donne pour nourriture",
+   "ref": "Exode 16:15",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/moise-desert.jpg"
+  }
  },
  {
   "id": "naissance-de-jesus",

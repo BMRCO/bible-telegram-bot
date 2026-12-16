@@ -413,8 +413,76 @@ def image_fin(chemin):
     im.save(chemin, quality=92)
 
 
+DMS = "fonts/DMSerifDisplay-Regular.ttf"
+DMS_IT = "fonts/DMSerifDisplay-Italic.ttf"
+POPPINS = "fonts/Poppins-Medium.ttf"
+
+
+def _espace(d, xy, txt, ft, fill, track):
+    x, y = xy
+    for c in txt:
+        d.text((x, y), c, font=ft, fill=fill)
+        x += d.textlength(c, font=ft) + track
+
+
+def miniature_illustree(comp, minutes, chemin):
+    """Capa ilustrada (BC, 16 dec. 2026 : « agora sim ») : cena da historia sem
+    rostos (fotografia de cinema ou pintura a oleo), o nome em grande, uma frase
+    LSG do momento forte, « HISTOIRE BIBLIQUE POUR DORMIR » em cima e
+    « PLUIE DOUCE · duree · LABIBLE.APP » em baixo.
+    comp["capa"] = {"image", "nom", "citation", "ref", "cote": "gauche"|"droite",
+    "surtitre" (facultatif)}"""
+    from PIL import ImageFilter
+    c = comp["capa"]
+    w, h = 1280, 720
+    im = Image.open(c["image"]).convert("RGB").resize((w, h)).convert("RGBA")
+    droite = c.get("cote") == "droite"
+    voile = Image.new("L", (w, h))
+    dv = ImageDraw.Draw(voile)
+    for x in range(w):
+        t = x / w if droite else 1 - x / w
+        dv.line([(x, 0), (x, h)], fill=int(max(0, min(215, (t - 0.35) * 2.2 * 215))))
+    im.alpha_composite(Image.merge("RGBA", (*Image.new("RGB", (w, h), (6, 8, 12)).split(), voile)))
+    cal = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(cal)
+    x0 = 700 if droite else 70
+    larg = w - x0 - 60 if droite else 560
+    dore, creme = (214, 170, 92, 255), (244, 236, 222, 255)
+    _espace(d, (x0, 150), c.get("surtitre", "HISTOIRE BIBLIQUE POUR DORMIR"), _f(POPPINS, 21), dore, 3)
+    t = 150
+    while t > 60 and d.textlength(c["nom"], font=_f(DMS, t)) > larg:
+        t -= 6
+    d.text((x0 - 4, 185), c["nom"], font=_f(DMS, t), fill=creme)
+    y = 185 + int(t * 1.05) + 10
+    d.line([(x0, y), (x0 + 90, y)], fill=dore, width=3)
+    y += 26
+    fc = _f(DMS_IT, 38)
+    lignes, ligne = [], ""
+    for m in ("« " + c["citation"] + " »").split():
+        if ligne and d.textlength(ligne + " " + m, font=fc) > larg:
+            lignes.append(ligne)
+            ligne = m
+        else:
+            ligne = (ligne + " " + m).strip()
+    lignes.append(ligne)
+    for l in lignes:
+        d.text((x0, y), l, font=fc, fill=(236, 226, 206, 240))
+        y += 48
+    d.text((x0, y + 8), c["ref"], font=_f(POPPINS, 20), fill=(200, 190, 170, 230))
+    pied = "PLUIE DOUCE  ·  " if comp.get("pluie") else ""
+    pied += (duree_lisible(minutes) + "  ·  " if minutes >= 60 else "") + "LABIBLE.APP"   # pas de minutes (BC, 24 nov.)
+    _espace(d, (x0, h - 70), pied, _f(POPPINS, 19), (214, 200, 176, 220), 2)
+    ombre = Image.new("RGBA", (w, h), (0, 0, 0, 200))
+    ombre.putalpha(cal.split()[3].filter(ImageFilter.GaussianBlur(6)))
+    im.alpha_composite(ombre, (2, 4))
+    im.alpha_composite(cal)
+    im.convert("RGB").save(chemin, quality=92)
+
+
 def miniature(comp, minutes, chemin):
     w, h = 1280, 720
+    if comp.get("capa") and os.path.exists(comp["capa"]["image"]):
+        return miniature_illustree(comp, minutes, chemin)
     if NATURE:
         image = chemin + ".nature.jpg"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin", "-ss", "3", "-i", NATURE,
