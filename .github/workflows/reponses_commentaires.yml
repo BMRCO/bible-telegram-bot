@@ -42,6 +42,23 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install google-api-python-client google-auth-httplib2 google-auth-oauthlib
+      - name: Registre a jour (main)
+        # la copie d'une branche de commande peut etre ancienne : on y ajoute les
+        # ids de main, pour ne jamais repondre deux fois au meme commentaire
+        run: |
+          cat > /tmp/fusion.py <<'PY'
+          # fusion.py BASE AJOUTS SORTIE : union des ids, sans doublon, ordre garde
+          import json, os, sys
+          base, ajouts, sortie = sys.argv[1:]
+          lire = lambda p: json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
+          ids = list(dict.fromkeys(lire(base) + lire(ajouts)))
+          json.dump(ids, open(sortie, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          PY
+          git fetch -q --depth 1 origin main
+          if git cat-file -e FETCH_HEAD:reponses_faites.json 2>/dev/null; then
+            git show FETCH_HEAD:reponses_faites.json > /tmp/main.json
+          fi
+          python3 /tmp/fusion.py /tmp/main.json reponses_faites.json reponses_faites.json
       - name: Commentaires
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
@@ -70,7 +87,8 @@ jobs:
           cp reponses_faites.json /tmp/faites.json
           for n in 1 2 3; do
             git fetch -q origin main && git checkout -q -f -B maj origin/main
-            cp /tmp/faites.json reponses_faites.json
+            # ajouter aux ids de main, jamais remplacer le fichier
+            python3 /tmp/fusion.py reponses_faites.json /tmp/faites.json reponses_faites.json
             git add reponses_faites.json
             git diff --cached --quiet && exit 0
             git commit -q -m "Reponses aux commentaires publiees"
