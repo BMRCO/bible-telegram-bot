@@ -93,6 +93,8 @@ jobs:
           TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
           # Voix Google Chirp 3 HD (Enceladus). Absente ou en panne : Henri.
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+          # Voix HeyGen (BC, 16 dec. 2026). Absente ou en panne : Henri.
+          HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
           # Conversation privee pour les alertes de panne. Vide = pas d'alerte
           # privee, mais la run sort quand meme en erreur (e-mail GitHub).
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}

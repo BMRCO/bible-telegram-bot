@@ -461,12 +461,24 @@ def _tts_google(texte, chemin):
 
 
 def choisir_moteur():
-    """Fixa a voz do vídeo inteiro antes da primeira síntese : Enceladus se a
-    Google responder, senão Henri (com aviso no registo)."""
+    """Fixa a voz do vídeo inteiro antes da primeira síntese : HeyGen se
+    responder (BC, 16 dez. 2026 : os Salmos com a voz HeyGen, como a Bible
+    audio), senão Enceladus/Henri (com aviso no registo). Nunca duas vozes."""
     global MOTEUR
     if MOTEUR:
         return MOTEUR
     MOTEUR = "edge"
+    if os.environ.get("SANS_HEYGEN") != "1" and os.environ.get("HEYGEN_API_KEY", "").strip():
+        try:
+            import compilation_audio as ca
+            ca.HEYGEN_VITESSE = 0.92             # lecture suivie, comme la Bible audio
+            os.makedirs("narration", exist_ok=True)
+            ca.synthese_heygen("L'Éternel est mon berger.", "narration/_essai_heygen")
+            MOTEUR = "heygen"
+            print("🎙️  Voix : LaBible.app Lecteur grave (HeyGen)")
+            return MOTEUR
+        except Exception as e:
+            print(f"::warning::Voix HeyGen indisponible ({str(e)[:160]}) : autre voix pour tout le vidéo")
     if GOOGLE_ACTIF and os.environ.get("GOOGLE_TTS_KEY", "").strip():
         try:
             MOTEUR = "google"
@@ -486,7 +498,9 @@ def choisir_moteur():
 def synthese(texte, base):
     """Lê `texte` com a voz escolhida. Devolve um array float32 mono a SR Hz.
     3 tentativas : os serviços de voz falham de vez em quando."""
-    choisir_moteur()
+    if choisir_moteur() == "heygen":
+        import compilation_audio as ca
+        return ca.synthese_heygen(texte, base)
     mp3, wav = base + ".mp3", base + ".wav"
     derniere = None
     for essai in range(3):
