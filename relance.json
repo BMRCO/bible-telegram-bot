@@ -1,5 +1,1 @@
-[
- {"workflow": "maj_vignettes_psaumes.yml", "inputs": {"seulement": "84"}},
- {"workflow": "compilation_audio.yml", "inputs": {"compilation": "--metadonnees cantique"}},
- {"workflow": "compilation_audio.yml", "inputs": {"compilation": "--metadonnees dieu-repond-a-job"}}
-]
+[{"workflow": "maj_vignettes_psaumes.yml", "inputs": {"seulement": "125"}}]
