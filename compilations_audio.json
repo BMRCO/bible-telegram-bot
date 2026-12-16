@@ -1443,7 +1443,14 @@
    "2 Samuel"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "David roi",
+   "citation": "Ta maison et ton règne seront pour toujours assurés",
+   "ref": "2 Samuel 7:16",
+   "cote": "droite",
+   "image": "assets/capas_dormir/david-roi.jpg"
+  }
  },
  {
   "id": "salomon",
@@ -1485,7 +1492,14 @@
    "rois d'Israël"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Salomon",
+   "citation": "Accorde donc à ton serviteur un cœur intelligent",
+   "ref": "1 Rois 3:9",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/salomon.jpg"
+  }
  },
  {
   "id": "elie-elisee",
@@ -1527,7 +1541,15 @@
    "livre des Rois"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Élie",
+   "citation": "Et après le feu, un murmure doux et léger.",
+   "ref": "1 Rois 19:12",
+   "cote": "droite",
+   "image": "assets/capas_dormir/elie-elisee.jpg",
+   "surtitre": "ÉLIE ET ÉLISÉE · POUR DORMIR"
+  }
  },
  {
   "id": "jonas",
@@ -1565,7 +1587,14 @@
    "livre de Jonas"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Jonas",
+   "citation": "Le salut vient de l’Éternel.",
+   "ref": "Jonas 2:9",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/jonas.jpg"
+  }
  },
  {
   "id": "rois-fideles",
@@ -1608,7 +1637,15 @@
    "rois d'Israël"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Josaphat",
+   "citation": "ce ne sera pas vous qui combattrez, ce sera Dieu",
+   "ref": "2 Chroniques 20:15",
+   "cote": "droite",
+   "image": "assets/capas_dormir/rois-fideles.jpg",
+   "surtitre": "LES ROIS FIDÈLES DE JUDA"
+  }
  },
  {
   "id": "esaie-consolation",
@@ -1658,7 +1695,15 @@
    "prophètes"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Ésaïe",
+   "citation": "ceux qui se confient en l’Éternel renouvellent leur force",
+   "ref": "Ésaïe 40:31",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/esaie-consolation.jpg",
+   "surtitre": "LECTURE BIBLIQUE POUR DORMIR"
+  }
  },
  {
   "id": "esaie-gloire",
@@ -1703,7 +1748,15 @@
    "Ésaïe"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Ésaïe",
+   "citation": "Lève-toi, sois éclairée, car ta lumière arrive",
+   "ref": "Ésaïe 60:1",
+   "cote": "droite",
+   "image": "assets/capas_dormir/esaie-gloire.jpg",
+   "surtitre": "LECTURE BIBLIQUE POUR DORMIR"
+  }
  },
  {
   "id": "jeremie",
@@ -1742,7 +1795,15 @@
    "prophètes"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Jérémie",
+   "citation": "Je t’aime d’un amour éternel",
+   "ref": "Jérémie 31:3",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/jeremie.jpg",
+   "surtitre": "LECTURE BIBLIQUE POUR DORMIR"
+  }
  },
  {
   "id": "ezechiel",
@@ -1780,7 +1841,15 @@
    "Ézéchiel"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Ézéchiel",
+   "citation": "Je vous donnerai un cœur nouveau, et je mettrai en vous un esprit nouveau",
+   "ref": "Ézéchiel 36:26",
+   "cote": "droite",
+   "image": "assets/capas_dormir/ezechiel.jpg",
+   "surtitre": "LECTURE BIBLIQUE POUR DORMIR"
+  }
  },
  {
   "id": "daniel",
@@ -1820,7 +1889,14 @@
    "Daniel"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Daniel",
+   "citation": "Mon Dieu a envoyé son ange et fermé la gueule des lions",
+   "ref": "Daniel 6:22",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/daniel.jpg"
+  }
  },
  {
   "id": "esther",
@@ -1864,7 +1940,14 @@
    "héros de la foi"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Esther",
+   "citation": "qui sait si ce n’est pas pour un temps comme celui-ci",
+   "ref": "Esther 4:14",
+   "cote": "droite",
+   "image": "assets/capas_dormir/esther.jpg"
+  }
  },
  {
   "id": "nehemie",
@@ -1906,7 +1989,14 @@
    "héros de la foi"
   ],
   "voix": "heygen",
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Néhémie",
+   "citation": "la joie de l’Éternel sera votre force",
+   "ref": "Néhémie 8:10",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/nehemie.jpg"
+  }
  },
  {
   "id": "romains-paix",
@@ -1944,6 +2034,14 @@
    "amour de Dieu"
   ],
   "voix": "heygen",
-  "hashtags": "#Romains8 #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp"
+  "hashtags": "#Romains8 #Bible #Dormir #Sommeil #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "La paix avec Dieu",
+   "citation": "rien ne pourra nous séparer de l’amour de Dieu",
+   "ref": "Romains 8:39",
+   "cote": "droite",
+   "image": "assets/capas_dormir/romains-paix.jpg",
+   "surtitre": "LECTURE BIBLIQUE POUR DORMIR"
+  }
  }
 ]
