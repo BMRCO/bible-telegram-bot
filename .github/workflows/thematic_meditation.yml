@@ -112,7 +112,7 @@ jobs:
               exit 0
             fi
             echo "Push refuse (tentative $i) — rebase puis nouvel essai."
-            git pull --rebase origin main || true
+            git pull --rebase --autostash origin main || true
             sleep 5
           done
           # Echec silencieux interdit : sans progression enregistree, le meme

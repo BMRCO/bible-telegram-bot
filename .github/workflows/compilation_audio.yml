@@ -107,7 +107,7 @@ jobs:
           git commit -m "Update compilations progress [skip ci]"
           for i in 1 2 3; do
             if git push; then echo "Progression enregistree."; exit 0; fi
-            git pull --rebase origin main || true
+            git pull --rebase --autostash origin main || true
             sleep 5
           done
           echo "::error::Progression NON enregistree apres 3 tentatives."

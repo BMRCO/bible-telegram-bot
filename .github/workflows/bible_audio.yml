@@ -164,7 +164,7 @@ jobs:
               echo "Progression enregistree."
               exit 0
             fi
-            git pull --rebase origin main || true
+            git pull --rebase --autostash origin main || true
             sleep 5
           done
           echo "::error::Progression NON enregistree apres 3 tentatives."
