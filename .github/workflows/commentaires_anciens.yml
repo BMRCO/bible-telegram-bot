@@ -42,7 +42,7 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           TELEGRAM_SAUVEGARDE: ${{ secrets.TELEGRAM_SAUVEGARDE }}
-          MAX: ${{ inputs.max || '30' }}
+          MAX: ${{ inputs.max || '15' }}   # quota (BC, 17 dec. 2026)
           VIDEOS: ${{ inputs.videos }}
         run: python scripts/commentaires_anciens.py
       - name: Enregistrer
