@@ -1,0 +1,367 @@
+{
+ "date_test": "2026-11-30",
+ "test": [
+  {
+   "id": "RQtgU2yxpGk",
+   "ref": "Ésaïe 41:10",
+   "titre_actuel": "« Je te fortifie, je viens à ton secours » | Ésaïe 41:10 | Bible LSG 1910",
+   "base": 2482,
+   "maintenant": 2487,
+   "gain": 5,
+   "retitre": true
+  },
+  {
+   "id": "CyKDYp7UjZw",
+   "ref": "Psaumes 143:8",
+   "titre_actuel": "« Fais-moi connaître le chemin où je dois marcher » | Psaumes 143:8 | Bible LSG 1910",
+   "base": 2179,
+   "maintenant": 2179,
+   "gain": 0,
+   "retitre": true
+  },
+  {
+   "id": "RhAgg23YvFM",
+   "ref": "Psaumes 91:11",
+   "titre_actuel": "« Car il ordonnera à ses anges De te garder » | Psaumes 91:11 | Bible LSG 1910",
+   "base": 2066,
+   "maintenant": 2066,
+   "gain": 0,
+   "retitre": true
+  },
+  {
+   "id": "FNtrXIWP-ys",
+   "ref": "Psaumes 138:7",
+   "titre_actuel": "« Tu étends ta main sur la colère de mes ennemis » | Psaumes 138:7 | Bible LSG 1910",
+   "base": 1933,
+   "maintenant": 1934,
+   "gain": 1,
+   "retitre": true
+  },
+  {
+   "id": "NqwQoBZYaRM",
+   "ref": "Psaumes 63:1",
+   "titre_actuel": "« Mon âme a soif de toi, mon corps soupire après toi » | Psaumes 63:1 | Bible LSG 1910",
+   "base": 1850,
+   "maintenant": 1861,
+   "gain": 11,
+   "retitre": true
+  },
+  {
+   "id": "omYNVJh55Xg",
+   "ref": "Jacques 1:6-7",
+   "titre_actuel": "« celui qui doute est semblable au flot de la mer » | Jacques 1:6-7 | Bible LSG 1910",
+   "base": 1835,
+   "maintenant": 1835,
+   "gain": 0,
+   "retitre": true
+  },
+  {
+   "id": "lCj60s_39WY",
+   "ref": "Luc 18:27",
+   "titre_actuel": "« Ce qui est impossible aux hommes est possible à Dieu » | Luc 18:27 | Bible LSG 1910",
+   "base": 1798,
+   "maintenant": 1802,
+   "gain": 4,
+   "retitre": true
+  },
+  {
+   "id": "zuz18-tRTps",
+   "ref": "Apocalypse 7:15",
+   "titre_actuel": "« Celui qui est assis sur le trône dressera sa tente sur eux » | Apocalypse 7:15 | Bible LSG 1910",
+   "base": 1766,
+   "maintenant": 1771,
+   "gain": 5,
+   "retitre": true
+  },
+  {
+   "id": "xEbCoFgscv4",
+   "ref": "Jérémie 1:8",
+   "titre_actuel": "« je suis avec toi pour te délivrer » | Jérémie 1:8 | Bible LSG 1910",
+   "base": 1754,
+   "maintenant": 1764,
+   "gain": 10,
+   "retitre": true
+  },
+  {
+   "id": "B9nj60L3Wy0",
+   "ref": "Apocalypse 3:20",
+   "titre_actuel": "« je me tiens à la porte, et je frappe » | Apocalypse 3:20 | Bible LSG 1910",
+   "base": 1713,
+   "maintenant": 1716,
+   "gain": 3,
+   "retitre": true
+  },
+  {
+   "id": "Oz6rJmFotB8",
+   "ref": "Luc 23:34",
+   "titre_actuel": "« Père, pardonne-leur, car ils ne savent ce qu’ils font » | Luc 23:34 | Bible LSG 1910",
+   "base": 1704,
+   "maintenant": 1709,
+   "gain": 5,
+   "retitre": true
+  },
+  {
+   "id": "925jYhKSqiM",
+   "ref": "Psaumes 121:1-2",
+   "titre_actuel": "« Le secours me vient de l’Éternel » | Psaumes 121:1-2 | Bible LSG 1910",
+   "base": 1679,
+   "maintenant": 1695,
+   "gain": 16,
+   "retitre": true
+  },
+  {
+   "id": "i7MTNKoZL54",
+   "ref": "Apocalypse 3:8",
+   "titre_actuel": "« j’ai mis devant toi une porte ouverte » | Apocalypse 3:8 | Bible LSG 1910",
+   "base": 1682,
+   "maintenant": 1684,
+   "gain": 2,
+   "retitre": true
+  },
+  {
+   "id": "iZSy7ujDnxY",
+   "ref": "Sophonie 3:17",
+   "titre_actuel": "« L’Éternel, ton Dieu, est au milieu de toi » | Sophonie 3:17 | Bible LSG 1910",
+   "base": 1667,
+   "maintenant": 1669,
+   "gain": 2,
+   "retitre": true
+  },
+  {
+   "id": "2aJwAduxpYU",
+   "ref": "Lamentations 3:22-23",
+   "titre_actuel": "« Ses compassions ne sont pas à leur terme » | Lamentations 3:22-23 | Bible LSG 1910",
+   "base": 1630,
+   "maintenant": 1631,
+   "gain": 1,
+   "retitre": true
+  },
+  {
+   "id": "5x1lLMmcIok",
+   "ref": "Jérémie 31:31",
+   "titre_actuel": "Jérémie 31:31 (LSG1910)",
+   "base": 1628,
+   "maintenant": 1631,
+   "gain": 3,
+   "retitre": false
+  },
+  {
+   "id": "k7G1SqPiwBA",
+   "ref": "Ésaïe 43:1",
+   "titre_actuel": "« Ne crains rien, car je te rachète » | Ésaïe 43:1 | Bible LSG 1910",
+   "base": 1606,
+   "maintenant": 1617,
+   "gain": 11,
+   "retitre": true
+  },
+  {
+   "id": "d19GeEO_Ids",
+   "ref": "Jean 7:37",
+   "titre_actuel": "« Si quelqu’un a soif, qu’il vienne à moi, et qu’il boive » | Jean 7:37 | Bible LSG 1910",
+   "base": 1596,
+   "maintenant": 1600,
+   "gain": 4,
+   "retitre": true
+  },
+  {
+   "id": "5A-NlsBol6k",
+   "ref": "Psaumes 91:5-6",
+   "titre_actuel": "« Tu ne craindras ni les terreurs de la nuit » | Psaumes 91:5-6 | Bible LSG 1910",
+   "base": 1579,
+   "maintenant": 1582,
+   "gain": 3,
+   "retitre": true
+  },
+  {
+   "id": "cXGQWNblTlE",
+   "ref": "Proverbes 2:1-5",
+   "titre_actuel": "« Alors tu comprendras la crainte de l’Éternel » | Proverbes 2:1-5 | Bible LSG 1910",
+   "base": 1555,
+   "maintenant": 1568,
+   "gain": 13,
+   "retitre": true
+  }
+ ],
+ "temoins": [
+  {
+   "id": "yh8eJaloDIs",
+   "ref": "Matthieu 22:37",
+   "titre_actuel": "Matthieu 22:37 — ✝️ Paroles de Jésus | Bible LSG1910",
+   "base": 2186,
+   "maintenant": 2196,
+   "gain": 10,
+   "retitre": false
+  },
+  {
+   "id": "GCWdQadGIII",
+   "ref": "Matthieu 6:19-20",
+   "titre_actuel": "✝️ Paroles de Jésus — Matthieu 6:19-20 | Bible LSG1910",
+   "base": 2119,
+   "maintenant": 2127,
+   "gain": 8,
+   "retitre": false
+  },
+  {
+   "id": "54CaljdIuas",
+   "ref": "Jean 13:14-15",
+   "titre_actuel": "Jean 13:14-15 — Paroles de Jésus | Bible Louis Segond 1910",
+   "base": 2019,
+   "maintenant": 2040,
+   "gain": 21,
+   "retitre": false
+  },
+  {
+   "id": "7Hq_KQA_Wdg",
+   "ref": "1 Thessaloniciens 5:9-10",
+   "titre_actuel": "1 Thessaloniciens 5:9-10 — 📯 Prophéties Bibliques | Bible LSG1910",
+   "base": 1930,
+   "maintenant": 1933,
+   "gain": 3,
+   "retitre": false
+  },
+  {
+   "id": "NrNaam2O5lI",
+   "ref": "Jean 3:17",
+   "titre_actuel": "Jean 3:17 — Paroles de Jésus | Bible Louis Segond 1910",
+   "base": 1845,
+   "maintenant": 1863,
+   "gain": 18,
+   "retitre": false
+  },
+  {
+   "id": "K8irxbSv0Bs",
+   "ref": "Psaumes 1:1-3",
+   "titre_actuel": "Psaumes 1:1-3 — Sagesse Biblique | Bible Louis Segond 1910",
+   "base": 1815,
+   "maintenant": 1825,
+   "gain": 10,
+   "retitre": false
+  },
+  {
+   "id": "v9oQD4Gk18g",
+   "ref": "Jean 6:51",
+   "titre_actuel": "Jean 6:51 — Paroles de Jésus | Bible Louis Segond 1910",
+   "base": 1773,
+   "maintenant": 1776,
+   "gain": 3,
+   "retitre": false
+  },
+  {
+   "id": "2S8KutMMfac",
+   "ref": "Psaumes 84:11",
+   "titre_actuel": "Psaumes 84:11 — 🎵 Psaume du Soir | Bible LSG1910",
+   "base": 1755,
+   "maintenant": 1760,
+   "gain": 5,
+   "retitre": false
+  },
+  {
+   "id": "5oajiUkfyzI",
+   "ref": "Jean 4:14",
+   "titre_actuel": "Jean 4:14 — Paroles de Jésus | Bible Louis Segond 1910",
+   "base": 1744,
+   "maintenant": 1753,
+   "gain": 9,
+   "retitre": false
+  },
+  {
+   "id": "1WEMuApLSRA",
+   "ref": "Éphésiens 6:10-11",
+   "titre_actuel": "Éphésiens 6:10-11 — Protection Divine | Bible Louis Segond 1910",
+   "base": 1708,
+   "maintenant": 1724,
+   "gain": 16,
+   "retitre": false
+  },
+  {
+   "id": "kF0rbIEJq98",
+   "ref": "Psaumes 37:7",
+   "titre_actuel": "Psaumes 37:7 — Sagesse Biblique | Bible Louis Segond 1910",
+   "base": 1690,
+   "maintenant": 1691,
+   "gain": 1,
+   "retitre": false
+  },
+  {
+   "id": "jZu0n8-9vRE",
+   "ref": "Genèse 2:18",
+   "titre_actuel": "Genèse 2:18 — Promesses de Dieu | Bible Louis Segond 1910",
+   "base": 1678,
+   "maintenant": 1691,
+   "gain": 13,
+   "retitre": false
+  },
+  {
+   "id": "fmPEH2RvVWc",
+   "ref": "Ésaïe 54:17",
+   "titre_actuel": "Ésaïe 54:17 — 🛡️ Protection Divine | Bible LSG1910",
+   "base": 1672,
+   "maintenant": 1675,
+   "gain": 3,
+   "retitre": false
+  },
+  {
+   "id": "xiY7yM0kwpQ",
+   "ref": "Jean 5:24",
+   "titre_actuel": "✝️ Paroles de Jésus — Jean 5:24 | Bible LSG1910",
+   "base": 1643,
+   "maintenant": 1643,
+   "gain": 0,
+   "retitre": false
+  },
+  {
+   "id": "AjA9raORBSk",
+   "ref": "Psaumes 19:7-8",
+   "titre_actuel": "Psaumes 19:7-8 — Sagesse Biblique | Bible Louis Segond 1910",
+   "base": 1628,
+   "maintenant": 1628,
+   "gain": 0,
+   "retitre": false
+  },
+  {
+   "id": "_CpdiXFDHfw",
+   "ref": "1 Jean 4:8",
+   "titre_actuel": "1 Jean 4:8 — 💡 Sagesse Biblique | Bible LSG1910",
+   "base": 1610,
+   "maintenant": 1610,
+   "gain": 0,
+   "retitre": false
+  },
+  {
+   "id": "-e9Z5fYIQzY",
+   "ref": "Psaumes 139:23",
+   "titre_actuel": "Psaumes 139:23 — Psaume du Soir | Bible Louis Segond 1910",
+   "base": 1597,
+   "maintenant": 1600,
+   "gain": 3,
+   "retitre": false
+  },
+  {
+   "id": "e122HTj-aSk",
+   "ref": "Jérémie 33:3",
+   "titre_actuel": "Jérémie 33:3 — 🌿 Promesses de Dieu | Bible LSG1910",
+   "base": 1590,
+   "maintenant": 1593,
+   "gain": 3,
+   "retitre": false
+  },
+  {
+   "id": "c0Ds_Xo-aKI",
+   "ref": "1 Corinthiens 15:58",
+   "titre_actuel": "1 Corinthiens 15:58 — 🌿 Promesses de Dieu | Bible LSG1910",
+   "base": 1578,
+   "maintenant": 1578,
+   "gain": 0,
+   "retitre": false
+  },
+  {
+   "id": "g8ZE_-QlPAc",
+   "ref": "Ésaïe 32:17",
+   "titre_actuel": "Ésaïe 32:17 — 🌿 Promesses de Dieu | Bible LSG1910",
+   "base": 1552,
+   "maintenant": 1553,
+   "gain": 1,
+   "retitre": false
+  }
+ ]
+}
