@@ -1,0 +1,35 @@
+name: "Bilan du test de titres (lecture seule)"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bilan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install google-api-python-client google-auth-httplib2 google-auth-oauthlib
+      - name: Bilan
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python scripts/bilan_retitrage.py
+      - name: Publier sur la branche bilan-retitrage
+        run: |
+          cp bilan_retitrage.json /tmp/
+          git config user.name BMRCO
+          git config user.email 62664168+BMRCO@users.noreply.github.com
+          git checkout --orphan bilan-retitrage
+          git rm -rq --cached .
+          cp /tmp/bilan_retitrage.json .
+          git add bilan_retitrage.json
+          git commit -qm "Bilan du test de titres"
+          git push -f origin bilan-retitrage
