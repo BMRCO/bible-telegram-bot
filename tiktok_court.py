@@ -133,7 +133,8 @@ def envoyer_fichier(chemin, legende_):
         return False
     with open(chemin, "rb") as f:
         r = requests.post(f"https://api.telegram.org/bot{jeton}/sendVideo",
-                          data={"chat_id": canal, "caption": legende_[:1024], "supports_streaming": True},
+                          data={"chat_id": canal, "caption": ("tk\n\n" + legende_)[:1024],   # « tk » : reperer les envois TikTok (BC, 18 dec.)
+                                "supports_streaming": True},
                           files={"video": f}, timeout=180)
     if r.status_code == 200:
         print(f"✅ Version TikTok envoyee au canal prive : {chemin}")
