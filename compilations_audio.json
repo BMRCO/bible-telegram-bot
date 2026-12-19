@@ -2043,5 +2043,63 @@
    "image": "assets/capas_dormir/romains-paix.jpg",
    "surtitre": "LECTURE BIBLIQUE POUR DORMIR"
   }
+ },
+ {
+  "id": "psaumes-nuit-pluie",
+  "titre": "Psaumes pour dormir",
+  "sous_titre": "Psaumes 4, 23, 91 et d'autres psaumes de paix",
+  "passages": [
+   "Psaumes 4",
+   "Psaumes 23",
+   "Psaumes 91",
+   "Psaumes 121",
+   "Psaumes 131",
+   "Psaumes 134",
+   "Psaumes 139",
+   "Psaumes 16",
+   "Psaumes 62",
+   "Psaumes 63",
+   "Psaumes 3",
+   "Psaumes 127"
+  ],
+  "nature": [
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "voix": "heygen",
+  "titre_youtube": "Psaumes pour dormir 🌧️ | Psaumes 4, 23 et 91 au son de la pluie",
+  "miniature_lignes": [
+   "Psaumes pour dormir",
+   "4 · 23 · 91",
+   "Pluie douce · {duree}"
+  ],
+  "description_intro": "Le Psaume 4, le Psaume 23, le Psaume 91 et d'autres psaumes de paix, lus en entier au son d'une pluie douce, pour s'endormir avec la Parole de Dieu.",
+  "description_verset": "Psaumes 4:8",
+  "tags": [
+   "psaumes pour dormir",
+   "psaume 4",
+   "psaume 23",
+   "psaume 91",
+   "pluie",
+   "bible pour dormir",
+   "lecture de la Bible",
+   "Louis Segond"
+  ],
+  "hashtags": "#Psaumes #Psaume23 #Psaume91 #Bible #Dormir #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Psaumes pour dormir",
+   "citation": "Je me couche et je m’endors en paix",
+   "ref": "Psaumes 4:8",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/psaumes-nuit-pluie.jpg",
+   "surtitre": "PSAUMES POUR DORMIR"
+  }
  }
 ]
