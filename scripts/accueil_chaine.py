@@ -9,6 +9,7 @@ Les autres sections restent, dans leur ordre, juste en dessous.
   python scripts/accueil_chaine.py              -> affiche les sections
   python scripts/accueil_chaine.py --appliquer  -> place les trois en tete
 
+Les sections de RETIRER sortent d'abord (limite de 12).
 Une section deja presente pour l'une de ces playlists est deplacee (update),
 pas recreee. Cout : ~50 unites de quota par section ecrite.
 """
@@ -24,6 +25,9 @@ from youtube_garde import verifier_chaine  # noqa: E402
 from yt_playlists import PLAYLISTS  # noqa: E402
 
 EN_TETE = ["dormir", "apprendre_lire", "prieres"]
+# Limite YouTube : 12 sections. BC (19 dec. 2026, option « A ») : ces trois
+# sections sortent de l'accueil (les playlists restent sur la chaine).
+RETIRER = ["semaine_sainte", "psaume_soir", "prophetie"]
 
 
 def client():
@@ -75,6 +79,12 @@ def main():
             print(f"⚠️  Playlist introuvable sur la chaine : {t}")
             sys.exit(1)
         voulues.append(titres[t])
+    for cle in RETIRER:
+        pid = titres.get(PLAYLISTS[cle].strip())
+        for s in sections(yt):
+            if pid and s.get("contentDetails", {}).get("playlists") == [pid]:
+                yt.channelSections().delete(id=s["id"]).execute()
+                print(f"➖ Section retiree de l'accueil : {PLAYLISTS[cle]}")
     existantes = sections(yt)
     for pos, pid in enumerate(voulues):
         deja = [s for s in existantes if s["snippet"]["type"] == "singlePlaylist"
