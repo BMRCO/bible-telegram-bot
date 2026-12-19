@@ -31,31 +31,33 @@ LISTE = [
     ("QUAND PRIER ?", "Psaumes 55:16-17"),
     ("PRIER CHAQUE JOUR", "Daniel 6:10"),
     ("PRIER AVEC FOI", "Marc 11:24-25"),
-    ("PRIER ENSEMBLE", "Matthieu 18:19-20"),
-    ("PRIER LONGTEMPS", "Luc 6:12"),
-    ("AU NOM DE JÉSUS", "Jean 16:23-24"),
-    ("SANS SE RELÂCHER", "Luc 18:1"),
-    ("VEILLER ET PRIER", "Matthieu 26:41"),
-    ("QUAND ON NE SAIT PAS PRIER", "Romains 8:26-27"),
-    ("AU LIEU DE S'INQUIÉTER", "Philippiens 4:6-7"),
-    ("PRIER SANS CESSE", "1 Thessaloniciens 5:16-18"),
-    ("PRIER POUR QUI ?", "1 Timothée 2:1-2"),
-    ("PRIER POUR SES ENNEMIS", "Matthieu 5:44"),
-    ("LE CŒUR EN PAIX", "1 Timothée 2:8"),
-    ("POURQUOI PAS DE RÉPONSE ?", "Jacques 4:2-3"),
-    ("DEMANDER LA SAGESSE", "Jacques 1:5-6"),
-    ("DANS LA SOUFFRANCE", "Jacques 5:13-16"),
-    ("AVEC ASSURANCE", "Hébreux 4:16"),
-    ("SELON SA VOLONTÉ", "1 Jean 5:14-15"),
-    ("DIEU EST-IL PROCHE ?", "Psaumes 145:18"),
-    ("DIEU RÉPOND-IL ?", "Jérémie 33:3"),
-    ("DE TOUT SON CŒUR", "Jérémie 29:12-13"),
-    ("AVANT MÊME DE DEMANDER", "Ésaïe 65:24"),
-    ("QUI DIEU ÉCOUTE-T-IL ?", "Proverbes 15:29"),
-    ("ÉLEVER SON CŒUR", "Lamentations 3:41"),
-    ("S'HUMILIER", "2 Chroniques 7:13-14"),
-    ("PERSÉVÉRER", "Colossiens 4:2"),
-    ("EN TOUT TEMPS", "Éphésiens 6:18"),
+    # A partir du n.o 9 : des questions concretes, auxquelles le passage
+    # repond tel qu'il est ecrit (BC, 19 dec. 2026 : test).
+    ("COMMENT PRIER QUAND LES MOTS MANQUENT ?", "Romains 8:26-27"),
+    ("POURQUOI PRIER À PLUSIEURS ?", "Matthieu 18:19-20"),
+    ("JÉSUS PRIAIT-IL LONGTEMPS ?", "Luc 6:12"),
+    ("AU NOM DE QUI PRIER ?", "Jean 16:23-24"),
+    ("QUE FAIRE QUAND ON SE LASSE DE PRIER ?", "Luc 18:1"),
+    ("COMMENT PRIER FACE À LA TENTATION ?", "Matthieu 26:41"),
+    ("COMMENT PRIER QUAND ON EST INQUIET ?", "Philippiens 4:6-7"),
+    ("PEUT-ON PRIER SANS CESSE ?", "1 Thessaloniciens 5:16-18"),
+    ("POUR QUI FAUT-IL PRIER ?", "1 Timothée 2:1-2"),
+    ("FAUT-IL PRIER POUR SES ENNEMIS ?", "Matthieu 5:44"),
+    ("PEUT-ON PRIER AVEC DE LA COLÈRE ?", "1 Timothée 2:8"),
+    ("POURQUOI CERTAINES PRIÈRES RESTENT SANS RÉPONSE ?", "Jacques 4:2-3"),
+    ("COMMENT PRIER QUAND ON NE SAIT PAS QUOI DÉCIDER ?", "Jacques 1:5-6"),
+    ("COMMENT PRIER QUAND ON SOUFFRE ?", "Jacques 5:13-16"),
+    ("PEUT-ON S'APPROCHER DE DIEU AVEC ASSURANCE ?", "Hébreux 4:16"),
+    ("COMMENT SAVOIR QUE DIEU NOUS ÉCOUTE ?", "1 Jean 5:14-15"),
+    ("DIEU EST-IL PROCHE QUAND ON PRIE ?", "Psaumes 145:18"),
+    ("DIEU RÉPOND-IL QUAND ON L'INVOQUE ?", "Jérémie 33:3"),
+    ("COMMENT CHERCHER DIEU DANS LA PRIÈRE ?", "Jérémie 29:12-13"),
+    ("DIEU ENTEND-IL AVANT QU'ON PARLE ?", "Ésaïe 65:24"),
+    ("DIEU ÉCOUTE-T-IL TOUTES LES PRIÈRES ?", "Proverbes 15:29"),
+    ("VERS QUI ÉLEVER SON CŒUR ?", "Lamentations 3:41"),
+    ("COMMENT PRIER POUR SON PAYS ?", "2 Chroniques 7:13-14"),
+    ("COMMENT PERSÉVÉRER DANS LA PRIÈRE ?", "Colossiens 4:2"),
+    ("FAUT-IL PRIER EN TOUT TEMPS ?", "Éphésiens 6:18"),
 ]
 
 
@@ -71,12 +73,16 @@ def moment(question):
 
 def episode(rang, question, ref, texte):
     q = question[:1] + question[1:].lower()
+    for nom in ("Dieu", "Jésus", "Éternel"):      # noms propres apres .lower()
+        q = q.replace(" " + nom.lower(), " " + nom)
     return {
         "id": f"comment-prier-{rang:03d}-" + "".join(c if c.isalnum() else "-" for c in ref.lower()),
         "nom_serie": "Comment prier ?", "reference_finale": ref,
         "playlist": "prieres", "registre": REGISTRE, "telegram": False,
         "publication": {
-            "titre_youtube": f"Comment prier ? 🙏 | {q} | {ref} | Bible LSG 1910",
+            # une question complete fait le titre seule ; sinon « Comment prier ? »
+            "titre_youtube": (f"{q} 🙏 | {ref} | Bible LSG 1910" if q.endswith("?") and len(q) > 22
+                              else f"Comment prier ? 🙏 | {q} | {ref} | Bible LSG 1910"),
             "texte": f"« {texte} »\n\n{ref}, Bible Louis Segond 1910.",
             "hashtags": "#CommentPrier #Prière #Bible #LouisSegond #ParoleDeDieu",
             "tags": ["comment prier", "prière", "apprendre à prier", "Bible", "Louis Segond"],

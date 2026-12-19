@@ -104,8 +104,20 @@ def calque(m, ref, texte, debut=True, fin=True):
     gauche, larg = 150, W - 300
     centre = W // 2
     f_titre = lc.police(lc.SANS_GRAS, 40)
-    tw = d.textlength(m["titre"], font=f_titre)
-    lc.ombre(d, (centre - tw / 2, 300), m["titre"], f_titre, lc.OR)
+    # titre long (une question « Comment prier ? ») : deux lignes equilibrees
+    mots = m["titre"].split()
+    if d.textlength(m["titre"], font=f_titre) <= larg or len(mots) < 2:
+        lignes_titre = [m["titre"]]
+    else:
+        coupe = min(range(1, len(mots)), key=lambda i: abs(
+            d.textlength(" ".join(mots[:i]), font=f_titre)
+            - d.textlength(" ".join(mots[i:]), font=f_titre)))
+        lignes_titre = [" ".join(mots[:coupe]), " ".join(mots[coupe:])]
+    yt = 300 - 50 * (len(lignes_titre) - 1)
+    for lt in lignes_titre:
+        tw = d.textlength(lt, font=f_titre)
+        lc.ombre(d, (centre - tw / 2, yt), lt, f_titre, lc.OR)
+        yt += 50
     d.line([(centre - 60, 365), (centre + 60, 365)], fill=lc.OR, width=3)
     # la priere : la plus grande taille qui tient entre 440 et 1380 px
     # espaces insecables avant ; : ! ? » et apres « : la ponctuation ne commence

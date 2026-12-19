@@ -1,0 +1,38 @@
+name: Accueil de la chaine YouTube
+
+# Lecture par defaut. « appliquer » place en tete : La Bible pour dormir,
+# Apprendre a lire la Bible, Prieres de la Bible (BC, 19 dec. 2026).
+
+on:
+  workflow_dispatch:
+    inputs:
+      appliquer:
+        description: 'Placer les trois sections en tete'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  accueil:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install google-api-python-client google-auth-httplib2 google-auth-oauthlib requests
+      - name: Sections
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          if [ "${{ inputs.appliquer }}" = "true" ]; then
+            python scripts/accueil_chaine.py --appliquer
+          else
+            python scripts/accueil_chaine.py
+          fi
