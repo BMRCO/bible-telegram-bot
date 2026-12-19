@@ -27,7 +27,10 @@ from yt_playlists import PLAYLISTS  # noqa: E402
 EN_TETE = ["dormir", "apprendre_lire", "prieres"]
 # Limite YouTube : 12 sections. BC (19 dec. 2026, option « A ») : ces trois
 # sections sortent de l'accueil (les playlists restent sur la chaine).
-RETIRER = ["semaine_sainte", "psaume_soir", "prophetie"]
+RETIRER = ["semaine_sainte", "psaume_soir", "prophetie", "proverbe"]
+# La limite est en fait de 10 : « Toutes les playlists » sort aussi (BC, 19 dec.),
+# avec Sagesse Biblique (cle « proverbe »).
+RETIRER_TYPES = ["allplaylists"]
 
 
 def client():
@@ -85,6 +88,10 @@ def main():
             if pid and s.get("contentDetails", {}).get("playlists") == [pid]:
                 yt.channelSections().delete(id=s["id"]).execute()
                 print(f"➖ Section retiree de l'accueil : {PLAYLISTS[cle]}")
+    for s in sections(yt):
+        if s["snippet"]["type"].lower() in RETIRER_TYPES:
+            yt.channelSections().delete(id=s["id"]).execute()
+            print(f"➖ Section retiree de l'accueil : {s['snippet']['type']}")
     existantes = sections(yt)
     for pos, pid in enumerate(voulues):
         deja = [s for s in existantes if s["snippet"]["type"] == "singlePlaylist"
