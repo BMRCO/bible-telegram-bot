@@ -1,0 +1,5 @@
+{
+ "assets/mages/lecture.mp3": "https://heygen-resources-prod.s3.amazonaws.com/text_to_speech/4906379efdf848009bd3021ac26be2e9/730fedfb2c2344c5a29c303fc87eb70a/id%3Dc85ea8c9f1a64d109cc499e509c38c8b.mp3?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3FLD4S3A4KKUO6OV%2F20261219%2Fus-east-2%2Fs3%2Faws4_request&X-Amz-Date=20261219T212757Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=67ed1bf6a78b5bbab9a55b53af0511f1582a57fe649c8298503dd5dc30c071a8",
+ "assets/mages/anim8.mp4": "https://resource2.heygen.ai/videos/4906379efdf848009bd3021ac26be2e9/4906379efdf848009bd3021ac26be2e9/01a29034-f2eb-7863-b753-3ad18366bed9.mp4",
+ "assets/mages/anim9.mp4": "https://resource2.heygen.ai/videos/4906379efdf848009bd3021ac26be2e9/4906379efdf848009bd3021ac26be2e9/01a29034-fafa-72f6-a638-586eea6b06d7.mp4"
+}
