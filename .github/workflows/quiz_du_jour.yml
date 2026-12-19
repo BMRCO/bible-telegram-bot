@@ -1,0 +1,129 @@
+name: Quiz du jour
+
+on:
+  # Plus de « schedule » GitHub depuis le 9 novembre 2026 : il arrivait 4 a 8 h
+  # en retard. Le Worker Cloudflare labible-horloge (horloge/worker.js) lance
+  # ce workflow a l'heure exacte par workflow_dispatch. Horaires : voir PLAN.
+  workflow_dispatch:
+    inputs:
+      theme:
+        description: "Thème forcé (psaumes, promesses, jesus, proverbes, propheties, protection). Vide = rotation."
+        required: false
+        default: ""
+      annonce:
+        description: "Publier la carte d'annonce au lieu d'une question (true/false)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+# Groupe distinct par run : une execution retardee n'est plus annulee par la
+# suivante (meme regle que les autres workflows du projet).
+concurrency:
+  group: quiz-post-${{ github.event.schedule || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  quiz:
+    if: github.event_name != 'schedule'
+    # Epingle le 9 octobre 2026. ubuntu-latest passe a Ubuntu 26 entre le
+    # 19 octobre et le 19 novembre 2026, progressivement : la bascule peut
+    # arriver SANS AUCUN COMMIT et casser ffmpeg, Pillow ou les polices.
+    # Ne pas remettre ubuntu-latest sans avoir teste l'image 26.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ffmpeg
+        # 11 novembre 2026 : apt-get est reste bloque 1 h 19 (miroirs Ubuntu muets) et
+        # le job a ete tue sans rien publier. apt-get est donc borne (un essai), et
+        # s'il echoue on prend le ffmpeg statique du paquet PyPI imageio-ffmpeg
+        # (libx264 + aac, tout ce que les scripts utilisent ; pas de ffprobe, inutilise).
+        timeout-minutes: 12
+        run: |
+          APT="sudo timeout 150 apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=1"
+          if command -v ffmpeg >/dev/null || { $APT update -qq && $APT install -y -qq ffmpeg; }; then
+            ffmpeg -version | head -1; exit 0
+          fi
+          echo "::warning::apt-get indisponible : ffmpeg statique (imageio-ffmpeg) utilise a la place"
+          python3 -m pip install -q imageio-ffmpeg
+          sudo ln -sf "$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          ffmpeg -version | head -1
+
+      - name: Installer les dépendances
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Publier le quiz du jour
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+          # Conversation privee pour les alertes de panne. Vide = pas d'alerte
+          # privee, mais la run sort quand meme en erreur (e-mail GitHub).
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          TELEGRAM_SAUVEGARDE: ${{ secrets.TELEGRAM_SAUVEGARDE }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
+          PINTEREST_BOARD_ID: ${{ secrets.PINTEREST_BOARD_ID }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          IMGBB_API_KEY: ${{ secrets.IMGBB_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          THEME_INPUT: ${{ github.event.inputs.theme }}
+          ANNONCE_INPUT: ${{ github.event.inputs.annonce }}
+        run: |
+          ARGS=""
+          if [ "$ANNONCE_INPUT" = "true" ]; then
+            ARGS="--annonce"
+          elif [ -n "$THEME_INPUT" ]; then
+            ARGS="$THEME_INPUT"
+          fi
+          python quiz_post.py $ARGS
+
+      - name: Enregistrer la progression
+        # Ajoute le 10 octobre 2026. SANS CE `if:`, GitHub saute ce pas des
+        # que le pas precedent echoue. Depuis que finaliser() sort en code 1
+        # sur une panne partielle, la progression n'etait plus commitee et le
+        # contenu ressortait le lendemain sur les plateformes qui l'avaient
+        # deja recu. Republier est pire que rater. !cancelled() = on commite
+        # en succes ET en echec, mais pas si le job a ete tue (timeout) :
+        # dans ce cas on ne sait pas ou le script s'est arrete.
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add progress_quiz.json
+          if git diff --staged --quiet; then
+            echo "Aucun changement de progression."
+            exit 0
+          fi
+          git commit -m "Quiz du jour — progression"
+          # Un commit peut arriver pendant l'execution du workflow : sans rebase
+          # prealable le push est rejete (« fetch first »). On reessaie 3 fois.
+          for i in 1 2 3; do
+            if git push; then
+              echo "Progression enregistree."
+              exit 0
+            fi
+            echo "Push refuse (tentative $i) — rebase puis nouvel essai."
+            git pull --rebase origin main || true
+            sleep 5
+          done
+          # Echec silencieux interdit : sans progression enregistree, la meme
+          # question serait republiee. Sortie en erreur -> e-mail GitHub.
+          echo "::error::Progression NON enregistree apres 3 tentatives."
+          exit 1
