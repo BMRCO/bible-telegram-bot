@@ -92,9 +92,18 @@ def main():
         if s["snippet"]["type"].lower() in RETIRER_TYPES:
             yt.channelSections().delete(id=s["id"]).execute()
             print(f"➖ Section retiree de l'accueil : {s['snippet']['type']}")
+    # l'API renvoie les types en minuscules (« singleplaylist ») ; une section
+    # en double pour la meme playlist est retiree (une seule par playlist)
+    vues = set()
+    for s in sections(yt):
+        pl = tuple(s.get("contentDetails", {}).get("playlists", []))
+        if s["snippet"]["type"].lower() == "singleplaylist" and pl in vues:
+            yt.channelSections().delete(id=s["id"]).execute()
+            print(f"➖ Section en double retiree : {pl}")
+        vues.add(pl)
     existantes = sections(yt)
     for pos, pid in enumerate(voulues):
-        deja = [s for s in existantes if s["snippet"]["type"] == "singlePlaylist"
+        deja = [s for s in existantes if s["snippet"]["type"].lower() == "singleplaylist"
                 and s.get("contentDetails", {}).get("playlists") == [pid]]
         if deja:
             s = deja[0]
