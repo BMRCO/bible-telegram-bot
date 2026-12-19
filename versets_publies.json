@@ -1361,9 +1361,11 @@
 "1 corinthiens|15|57",
 "1 jean|1|9",
 "1 thessaloniciens|5|18",
+"2 corinthiens|1|3",
 "actes|20|24",
 "actes|2|38",
 "actes|3|19",
+"apocalypse|22|21",
 "colossiens|3|13",
 "colossiens|3|17",
 "daniel|9|9",
@@ -1373,6 +1375,9 @@
 "esaie|1|18",
 "esaie|43|25",
 "esaie|55|7",
+"hebreux|4|16",
+"jacques|1|16",
+"jacques|1|17",
 "jeremie|31|34",
 "luc|6|37",
 "marc|11|25",
@@ -1385,7 +1390,8 @@
 "psaumes|32|1",
 "psaumes|32|5",
 "psaumes|86|5",
-"romains|6|14"
+"romains|6|14",
+"tite|2|11"
 ],
 "thematique_peur": [
 "1 jean|4|18",

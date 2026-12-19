@@ -6,7 +6,7 @@
     "amour": 38,
     "priere": 34,
     "promesses": 44,
-    "pardon": 27,
+    "pardon": 32,
     "guerison": 0,
     "deuil": 25,
     "solitude": 13,
@@ -21,15 +21,14 @@
     "peur": 8,
     "confiance": 45
   },
-  "theme_index": 6,
+  "theme_index": 7,
   "rot": 17,
   "music_bag": [
-    "music_meditation/cynicmusic-calm-ambient-1.mp3",
     "music_meditation/Fundo Musical Relaxante Para Meditação - Royalty-free Music.mp3",
     "music_meditation/yoiyami-the-budding-of-consciousness.mp3",
     "music_meditation/nickpanekaiassets-peaceful-piano-background-music-218762.mp3"
   ],
-  "last_music": "music_meditation/cynicmusic-another-august.mp3",
+  "last_music": "music_meditation/cynicmusic-calm-ambient-1.mp3",
   "music_played": [
     "music_meditation/cynicmusic-calm-relax-1.mp3",
     "music_meditation/Fundo musical relaxante para oração e meditação - Royalty-free Music.mp3",
@@ -37,6 +36,7 @@
     "music_meditation/jessequinnmedia-beautiful-christian-worship-background-instrumental-piano-peaceful-joy-395073.mp3",
     "music_meditation/jessequinn-christian-worship-instrumental-calm-emotional-piano-by-jesse-quinn-164626.mp3",
     "music_meditation/cynicmusic-calm-ambient-3.mp3",
-    "music_meditation/cynicmusic-another-august.mp3"
+    "music_meditation/cynicmusic-another-august.mp3",
+    "music_meditation/cynicmusic-calm-ambient-1.mp3"
   ]
 }
