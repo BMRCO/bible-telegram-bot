@@ -184,11 +184,6 @@
    "workflow": "horloge_v2.yml"
   }
  ],
- "21:30": [
-  {
-   "workflow": "shorts_dormir.yml"
-  }
- ],
  "22:00": [
   {
    "workflow": "horloge_v2.yml"
