@@ -1,12 +1,12 @@
 name: "Les mages (Matthieu 2)"
 
-# Short approuve par BC le 20 dec. 2026 (version 7) : publication le lundi
-# 21 dec. 2026 a 17:00 (Paris), apres « Comment prier ? » de 16:00. Video sur la
+# Short approuve par BC le 20 dec. 2026 (version 7) : publication le vendredi
+# 25 dec. 2026 a 17:00 (Paris) (BC, 20 dec.), apres « Comment prier ? » de 16:00. Video sur la
 # branche videos-approuvees (mages_matthieu2.mp4). Pas sur Telegram.
 
 on:
   schedule:
-    - cron: '0 16 21 12 *'
+    - cron: '0 16 25 12 *'
   workflow_dispatch:
 
 permissions:
