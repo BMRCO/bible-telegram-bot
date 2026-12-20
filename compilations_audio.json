@@ -2373,14 +2373,14 @@
   "lecture_posee": true,
   "pluie": true,
   "voix": "heygen",
-  "titre_youtube": "Les paraboles de Jésus pour dormir 🌧️ | Le fils prodigue, le bon Samaritain… | Bible LSG 1910",
+  "titre_youtube": "Les paraboles de Jésus pour dormir 🌧️ | Le semeur, le fils prodigue, le bon Samaritain… | LSG",
   "miniature_lignes": [
    "Les paraboles de Jésus",
    "pour dormir",
    "Pluie douce · {duree}"
   ],
   "description_intro": "Vingt paraboles de Jésus, du fils prodigue au juge inique, lues telles quelles au son d'une pluie douce, pour s'endormir avec la Parole de Dieu.",
-  "description_verset": "Luc 15:20",
+  "description_verset": "Matthieu 13:3",
   "tags": [
    "paraboles de Jésus",
    "fils prodigue",
@@ -2393,8 +2393,8 @@
   "hashtags": "#Paraboles #Jésus #Bible #Dormir #BiblePourDormir #LouisSegond #LaBibleApp",
   "capa": {
    "nom": "Les paraboles de Jésus",
-   "citation": "Son père le vit et fut ému de compassion",
-   "ref": "Luc 15:20",
+   "citation": "Un semeur sortit pour semer",
+   "ref": "Matthieu 13:3",
    "cote": "gauche",
    "image": "assets/capas_dormir/paraboles-pluie.jpg",
    "surtitre": "HISTOIRES BIBLIQUES POUR DORMIR"
