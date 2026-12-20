@@ -2101,5 +2101,55 @@
    "image": "assets/capas_dormir/psaumes-nuit-pluie.jpg",
    "surtitre": "PSAUMES POUR DORMIR"
   }
+ },
+ {
+  "id": "sans-peur",
+  "titre": "Versets pour dormir sans peur",
+  "sous_titre": "Protection, confiance et promesses de Dieu",
+  "passages": [
+   "theme:peur",
+   "theme:protection",
+   "theme:confiance"
+  ],
+  "nature": [
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "voix": "heygen",
+  "titre_youtube": "Versets pour dormir sans peur 🌧️ | « Ne crains rien, car je suis avec toi » | Bible LSG 1910",
+  "miniature_lignes": [
+   "Dormir sans peur",
+   "Versets de protection",
+   "Pluie douce · {duree}"
+  ],
+  "description_intro": "Des versets de la Bible sur la peur, la protection et la confiance en Dieu, lus au son d'une pluie douce, pour s'endormir en paix avec la Parole de Dieu.",
+  "description_verset": "Ésaïe 41:10",
+  "tags": [
+   "versets pour dormir",
+   "dormir sans peur",
+   "versets contre la peur",
+   "protection de Dieu",
+   "psaume 91",
+   "Ésaïe 41:10",
+   "bible pour dormir",
+   "pluie",
+   "Louis Segond"
+  ],
+  "hashtags": "#Bible #Dormir #BiblePourDormir #Peur #Protection #Psaume91 #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Dormir sans peur",
+   "citation": "Ne crains rien, car je suis avec toi",
+   "ref": "Ésaïe 41:10",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/sans-peur.jpg",
+   "surtitre": "VERSETS POUR DORMIR"
+  }
  }
 ]
