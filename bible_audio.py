@@ -837,11 +837,64 @@ def publier_audio(video, cle):
         print(f"⚠️  Audio de l'application non publie : {str(e)[:160]}")
 
 
+# Refaire avec la voix HeyGen les chapitres lus par Henri (BC, 21 dec. 2026 :
+# « um livro importante a começar seria o Apocalipse »). File d'attente dans
+# REFAIRE_FILE ({"file": ["apocalypse/1", ...], "faits": {...}}). La nouvelle
+# video prend la place de l'ancienne dans les deux playlists ; l'ancienne reste
+# publique (comme les lectures pour dormir refaites).
+REFAIRE_FILE = "refaire_bible_audio.json"
+
+
+def remplacer_dans_playlists(yt, ancien, nouveau, livre):
+    titres = {f"📖 {nom_affiche(livre)} | Bible audio LSG 1910", PLAYLIST_COMPLETE, PLAYLIST_COMPLETE_ANCIEN}
+    r = yt.playlists().list(part="snippet", mine=True, maxResults=50)
+    pids = []
+    while r is not None:
+        res = r.execute()
+        pids += [it["id"] for it in res.get("items", []) if it["snippet"]["title"] in titres]
+        r = yt.playlists().list_next(r, res)
+    for pid in dict.fromkeys(pids):
+        items, req = [], yt.playlistItems().list(part="snippet", playlistId=pid, maxResults=50)
+        while req is not None:
+            rep = req.execute()
+            items += rep.get("items", [])
+            req = yt.playlistItems().list_next(req, rep)
+        vieux = [it for it in items if it["snippet"]["resourceId"]["videoId"] == ancien]
+        neuf = [it for it in items if it["snippet"]["resourceId"]["videoId"] == nouveau]
+        if not vieux:
+            continue
+        pos = vieux[0]["snippet"]["position"]
+        if neuf:
+            it = neuf[0]
+            yt.playlistItems().update(part="snippet", body={"id": it["id"], "snippet": {
+                "playlistId": pid, "position": pos,
+                "resourceId": {"kind": "youtube#video", "videoId": nouveau}}}).execute()
+        else:
+            yt.playlistItems().insert(part="snippet", body={"snippet": {
+                "playlistId": pid, "position": pos,
+                "resourceId": {"kind": "youtube#video", "videoId": nouveau}}}).execute()
+        for it in vieux:
+            yt.playlistItems().delete(id=it["id"]).execute()
+        print(f"🔁 Playlist {pid} : ancienne video remplacee (position {pos + 1})")
+
+
 def main():
     par_chap = charger_bible()
     chapitres_ordre = liste_chapitres(par_chap)
     args = sys.argv[1:]
     progress = None
+    refaire = None
+    if os.environ.get("REFAIRE") == "1" and not args:
+        refaire = load_json(REFAIRE_FILE) if os.path.exists(REFAIRE_FILE) else {"file": [], "faits": {}}
+        reste = [c for c in refaire.get("file", []) if c not in refaire.get("faits", {})]
+        if not reste:
+            print("🏁 Rien a refaire.")
+            return
+        cle_r = reste[0]
+        slug, _, n = cle_r.partition("/")
+        livre = next(l for l in ORDRE if slugify_book(nom_affiche(l)) == slug)
+        args = [nom_affiche(livre), n]
+        print(f"🔁 Refaire avec la voix HeyGen : {cle_r} ({len(reste)} restant(s))")
     if args:
         livre, ch = " ".join(args[:-1]), int(args[-1])
         livre = {v: k for k, v in NOM_AFFICHE.items()}.get(livre, livre)
@@ -879,6 +932,8 @@ def main():
     print(f"📖 {nom_affiche(livre)} {ch}")
 
     heygen = voix_heygen()
+    if refaire is not None and not heygen:
+        sys.exit("Refaire : HeyGen indisponible, on ne refait pas avec Henri.")
     try:
         try:
             video, tl = faire_video(livre, ch, par_chap[(livre, ch)], rang)
@@ -904,7 +959,24 @@ def main():
         print("🧪 ESSAI : rien n'est publié.")
         return
 
+    cle_ch = f"{slugify_book(nom_affiche(livre))}/{ch}"
+    ancien = (load_json(VIDEOS_FILE) if os.path.exists(VIDEOS_FILE) else {}).get(cle_ch)
     vid = publier("YouTube Bible audio", upload, video, livre, ch, tl, rang)
+    if vid and refaire is not None:
+        if ancien:
+            try:
+                remplacer_dans_playlists(youtube_client(), ancien, vid, livre)
+            except Exception as e:
+                print(f"⚠️  Playlists non remplacees : {str(e)[:160]}")
+        videos = load_json(VIDEOS_FILE) if os.path.exists(VIDEOS_FILE) else {}
+        videos[cle_ch] = vid
+        save_json(VIDEOS_FILE, videos)
+        publier_audio(video, cle_ch)
+        refaire.setdefault("faits", {})[cle_ch] = {"nouveau": vid, "ancien": ancien}
+        save_json(REFAIRE_FILE, refaire)
+        print(f"💾 Refait : {cle_ch} ({ancien} -> {vid})")
+        finaliser("bible audio")
+        return
     if vid:
         publier("Facebook Bible audio", post_to_facebook, vid, livre, ch)
         videos = load_json(VIDEOS_FILE) if os.path.exists(VIDEOS_FILE) else {}

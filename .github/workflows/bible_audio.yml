@@ -22,7 +22,7 @@ on:
         type: string
         default: ''
       testament:
-        description: 'Lecture : at (Ancien Testament), nt (Nouveau) ; vide = selon l heure'
+        description: 'Lecture : at (Ancien Testament), nt (Nouveau), refaire (voix HeyGen, refaire_bible_audio.json) ; vide = selon l heure'
         required: false
         type: choice
         default: ''
@@ -30,6 +30,7 @@ on:
           - ''
           - at
           - nt
+          - refaire
       essai:
         description: 'Essai : genere la video sans rien publier (branche echantillons-voix)'
         required: false
@@ -119,6 +120,11 @@ jobs:
             # 25 nov.). Le Worker labible-horloge lance 6 passages
             # avec testament=at ou nt. Sans precision (lancement a la main) :
             # avant 18h UTC un chapitre de chaque, apres un de l'AT.
+            if [ "$IN_TESTAMENT" = "refaire" ]; then
+              # BC, 21 dec. 2026 : chapitres lus par Henri refaits avec la voix HeyGen.
+              REFAIRE=1 python bible_audio.py
+              exit $?
+            fi
             if [ -n "$IN_TESTAMENT" ]; then LECTURES="$IN_TESTAMENT"
             elif [ "$(date -u +%H)" -lt 18 ]; then LECTURES="at nt"
             else LECTURES="at"; fi
@@ -154,6 +160,7 @@ jobs:
           git add progress_bible_audio.json
           if [ -f videos_bible_audio.json ]; then git add videos_bible_audio.json; fi
           if [ -f audio_chapitres.json ]; then git add audio_chapitres.json; fi
+          if [ -f refaire_bible_audio.json ]; then git add refaire_bible_audio.json; fi
           if git diff --staged --quiet; then
             echo "Aucun changement de progression."
             exit 0
