@@ -26,6 +26,7 @@ API = "https://partner.api.dailymotion.com"
 TOKEN_URL = API + "/oauth/v1/token"
 PUBLIC_API = "https://api.dailymotion.com"
 PSEUDO = "LaBible.app"
+CHAINE = "x6xt2x2"          # xid public de LaBible.App
 # Categorie Dailymotion de la chaine.
 CATEGORIE = "lifestyle"
 DUREE_MAX = 2 * 3600 - 30
@@ -59,19 +60,19 @@ def _ok(r, quoi):
 
 
 def chaine(tok=None):
-    """Identifiant (xid) de la chaine. DAILYMOTION_CHANNEL_ID s'il est donne."""
+    """Identifiant (xid) de la chaine LaBible.App.
+
+    Pas « /rest/me » : avec une cle privee, il renvoie le compte technique de
+    la cle (dm_...), et les videos y partaient (21 dec. 2026).
+    """
     xid = os.environ.get("DAILYMOTION_CHANNEL_ID", "").strip()
     if xid:
         return xid
-    if tok:
-        try:
-            r = requests.get(API + "/rest/me", headers=_h(tok), params={"fields": "id"}, timeout=30)
-            if r.status_code == 200 and r.json().get("id"):
-                return r.json()["id"]
-        except requests.RequestException:
-            pass
-    r = requests.get(f"{PUBLIC_API}/user/{PSEUDO}", params={"fields": "id"}, timeout=30)
-    return _ok(r, "chaine Dailymotion")["id"]
+    try:
+        r = requests.get(f"{PUBLIC_API}/user/{PSEUDO}", params={"fields": "id"}, timeout=30)
+        return _ok(r, "chaine Dailymotion")["id"]
+    except Exception:
+        return CHAINE
 
 
 def duree(chemin):
