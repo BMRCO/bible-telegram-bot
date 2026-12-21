@@ -1,1 +1,1 @@
-[{"workflow": "dailymotion_essai.yml", "inputs": {}}]
+[{"workflow": "priere_short.yml", "inputs": {"moment": "matin", "reprise_rang": "16", "reprise_reseau": "dailymotion"}}, {"workflow": "priere_short.yml", "inputs": {"moment": "soir", "reprise_rang": "17", "reprise_reseau": "dailymotion"}}]
