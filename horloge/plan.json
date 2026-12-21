@@ -139,6 +139,17 @@
     4,
     5
    ]
+  },
+  {
+   "workflow": "royaume.yml",
+   "jours": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
   }
  ],
  "16:45": [
@@ -153,7 +164,7 @@
   {
    "workflow": "bible_audio.yml",
    "inputs": {
-    "testament": "refaire"
+    "testament": "nt"
    }
   }
  ],
@@ -182,12 +193,6 @@
  "20:30": [
   {
    "workflow": "horloge_v2.yml"
-  }
- ],
- "21:15": [
-  {
-   "workflow": "royaume.yml",
-   "inputs": {}
   }
  ],
  "22:00": [

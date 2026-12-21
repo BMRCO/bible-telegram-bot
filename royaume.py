@@ -148,8 +148,21 @@ def creer_playlist():
         print(f"⚠️  Playlist non créée : {str(e)[:200]}")
 
 
+def comment_prier_en_cours():
+    """BC, 21 dec. 2026 : la serie commence quand « Comment prier ? » est finie
+    (meme creneau de 16:00, du dimanche au vendredi)."""
+    try:
+        import comment_prier
+        return ps.charger(comment_prier.PROGRES, {"rang": 0}).get("rang", 0) < len(comment_prier.LISTE)
+    except Exception:
+        return False
+
+
 def main():
     essai = "--essai" in sys.argv
+    if not essai and comment_prier_en_cours():
+        print("⏳ Le royaume de Dieu attend la fin de « Comment prier ? ».")
+        return
     progres = ps.charger(PROGRES, {"rang": 0})
     rang = progres.get("rang", 0)
     if rang >= len(LISTE):
