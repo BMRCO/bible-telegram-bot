@@ -878,6 +878,21 @@ def remplacer_dans_playlists(yt, ancien, nouveau, livre):
         print(f"🔁 Playlist {pid} : ancienne video remplacee (position {pos + 1})")
 
 
+def envoyer_dailymotion(video, livre, ch, tl, rang):
+    """Copie sur Dailymotion (essai d'un mois, BC 21 dec. 2026), apres YouTube."""
+    import dailymotion
+    if not dailymotion.actif():
+        return
+    vignette = "/tmp/vignette_dailymotion.png"
+    try:
+        vignette_bible(livre, ch, rang, vignette)
+    except Exception as e:
+        print(f"⚠️  Vignette Dailymotion : {str(e)[:160]}")
+        vignette = None
+    publier("Dailymotion Bible audio", dailymotion.envoyer, video, titre_video(livre, ch),
+            description(livre, ch, tl), tags(livre, ch), PLAYLIST_COMPLETE, vignette)
+
+
 def main():
     par_chap = charger_bible()
     chapitres_ordre = liste_chapitres(par_chap)
@@ -983,6 +998,7 @@ def main():
         videos[f"{slugify_book(nom_affiche(livre))}/{ch}"] = vid
         save_json(VIDEOS_FILE, videos)
         publier_audio(video, f"{slugify_book(nom_affiche(livre))}/{ch}")
+        envoyer_dailymotion(video, livre, ch, tl, rang)
     # La progression n'avance que si la video est en ligne : sinon le meme
     # chapitre est retente au prochain passage (quota YouTube epuise, etc.).
     if vid and progress is not None:

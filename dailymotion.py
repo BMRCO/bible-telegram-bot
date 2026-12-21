@@ -1,0 +1,206 @@
+"""Envoi des videos longues sur Dailymotion (chaine LaBible.App).
+
+Choix de BC (21 dec. 2026) : seulement les videos longues (lectures pour
+dormir et Bible audio), a l'essai pendant un mois.
+
+Cle API privee (organisation Creator), lue dans l'environnement :
+  DAILYMOTION_CLIENT_ID      la « API key »
+  DAILYMOTION_CLIENT_SECRET  le « API secret »
+Sans ces deux variables, l'envoi est simplement saute (rien n'echoue).
+
+Limites d'un compte Creator Standard : 2 h et 4 Go par fichier. Une video
+plus longue n'est pas envoyee (message dans le journal, pas d'echec).
+
+Usage :
+  python dailymotion.py --essai   envoie une video de 5 s en prive puis la supprime
+"""
+import os
+import subprocess
+import sys
+import tempfile
+import time
+
+import requests
+
+API = "https://partner.api.dailymotion.com"
+TOKEN_URL = API + "/oauth/v1/token"
+PUBLIC_API = "https://api.dailymotion.com"
+PSEUDO = "LaBible.app"
+# Categorie Dailymotion de la chaine.
+CATEGORIE = "lifestyle"
+DUREE_MAX = 2 * 3600 - 30
+TAILLE_MAX = 4 * 1024 ** 3 - 50 * 1024 ** 2
+
+
+def actif():
+    return bool(os.environ.get("DAILYMOTION_CLIENT_ID") and os.environ.get("DAILYMOTION_CLIENT_SECRET"))
+
+
+def jeton():
+    r = requests.post(TOKEN_URL, data={
+        "grant_type": "client_credentials",
+        "client_id": os.environ["DAILYMOTION_CLIENT_ID"],
+        "client_secret": os.environ["DAILYMOTION_CLIENT_SECRET"],
+        "scope": "manage_videos manage_playlists",
+    }, timeout=30)
+    if r.status_code != 200:
+        raise RuntimeError(f"jeton Dailymotion : HTTP {r.status_code} {r.text[:200]}")
+    return r.json()["access_token"]
+
+
+def _h(tok):
+    return {"Authorization": f"Bearer {tok}"}
+
+
+def _ok(r, quoi):
+    if r.status_code >= 400:
+        raise RuntimeError(f"{quoi} : HTTP {r.status_code} {r.text[:200]}")
+    return r.json() if r.content else {}
+
+
+def chaine(tok=None):
+    """Identifiant (xid) de la chaine. DAILYMOTION_CHANNEL_ID s'il est donne."""
+    xid = os.environ.get("DAILYMOTION_CHANNEL_ID", "").strip()
+    if xid:
+        return xid
+    if tok:
+        try:
+            r = requests.get(API + "/rest/me", headers=_h(tok), params={"fields": "id"}, timeout=30)
+            if r.status_code == 200 and r.json().get("id"):
+                return r.json()["id"]
+        except requests.RequestException:
+            pass
+    r = requests.get(f"{PUBLIC_API}/user/{PSEUDO}", params={"fields": "id"}, timeout=30)
+    return _ok(r, "chaine Dailymotion")["id"]
+
+
+def duree(chemin):
+    try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                              "-of", "default=nw=1:nk=1", chemin],
+                             capture_output=True, text=True, timeout=60).stdout.strip()
+        return float(out)
+    except Exception:
+        return 0.0
+
+
+def televerser(tok, chemin, essais=3):
+    """Envoie un fichier sur le serveur d'upload ; renvoie son url."""
+    for n in range(1, essais + 1):
+        try:
+            up = _ok(requests.get(API + "/rest/file/upload", headers=_h(tok), timeout=30),
+                     "url d'upload")["upload_url"]
+            with open(chemin, "rb") as f:
+                r = requests.post(up, files={"file": (os.path.basename(chemin), f)}, timeout=3600)
+            return _ok(r, "upload du fichier")["url"]
+        except (requests.RequestException, RuntimeError) as e:
+            if n == essais:
+                raise
+            print(f"⚠️  Dailymotion upload, essai {n} : {str(e)[:160]}")
+            time.sleep(20 * n)
+
+
+def playlist(tok, xid, nom):
+    """Id de la playlist « nom » de la chaine, creee si elle manque."""
+    page = 1
+    while True:
+        r = requests.get(f"{API}/rest/user/{xid}/playlists", headers=_h(tok),
+                         params={"fields": "id,name", "limit": 100, "page": page}, timeout=30)
+        d = _ok(r, "playlists")
+        for p in d.get("list", []):
+            if p.get("name") == nom:
+                return p["id"]
+        if not d.get("has_more"):
+            break
+        page += 1
+    r = requests.post(f"{API}/rest/user/{xid}/playlists", headers=_h(tok),
+                      data={"name": nom}, timeout=30)
+    pid = _ok(r, "creation de la playlist")["id"]
+    print(f"📂 Dailymotion : playlist creee « {nom} »")
+    return pid
+
+
+def envoyer(video, titre, description, tags=None, playlist_nom=None, vignette=None, prive=False):
+    """Publie une video sur Dailymotion. Renvoie son id, ou None si l'envoi est saute."""
+    if not actif():
+        print("ℹ️  Dailymotion : cle absente, envoi saute.")
+        return None
+    d = duree(video)
+    if d > DUREE_MAX or os.path.getsize(video) > TAILLE_MAX:
+        print(f"ℹ️  Dailymotion : video trop longue ou trop lourde ({d / 60:.0f} min), envoi saute.")
+        return None
+    tok = jeton()
+    xid = chaine(tok)
+    url = televerser(tok, video)
+    champs = {
+        "url": url,
+        "title": titre[:255],
+        "description": (description or "")[:3000],
+        "channel": CATEGORIE,
+        "language": "fr",
+        "published": "true",
+        "private": "true" if prive else "false",
+        "is_created_for_kids": "false",
+    }
+    if tags:
+        propres = []
+        for t in tags:
+            t = str(t).replace(",", " ").strip().lstrip("#")
+            if t and t.lower() not in [p.lower() for p in propres]:
+                propres.append(t[:50])
+        champs["tags"] = ",".join(propres[:30])
+    r = requests.post(f"{API}/rest/user/{xid}/videos", headers=_h(tok), data=champs, timeout=120)
+    vid = _ok(r, "creation de la video")["id"]
+    print(f"✅ Dailymotion : https://www.dailymotion.com/video/{vid}")
+    # Vignette et playlist : un echec ici ne remet pas la video en cause.
+    if vignette and os.path.exists(vignette):
+        try:
+            img = televerser(tok, vignette)
+            _ok(requests.post(f"{API}/rest/video/{vid}", headers=_h(tok),
+                              data={"thumbnail_url": img}, timeout=60), "vignette")
+            print("🖼️  Dailymotion : vignette posee")
+        except Exception as e:
+            print(f"⚠️  Dailymotion vignette : {str(e)[:160]}")
+    if playlist_nom:
+        try:
+            pid = playlist(tok, xid, playlist_nom)
+            _ok(requests.post(f"{API}/rest/playlist/{pid}/videos/{vid}", headers=_h(tok), timeout=30),
+                "ajout a la playlist")
+            print(f"📂 Dailymotion : ajoutee a « {playlist_nom} »")
+        except Exception as e:
+            print(f"⚠️  Dailymotion playlist : {str(e)[:160]}")
+    return vid
+
+
+def supprimer(vid):
+    tok = jeton()
+    _ok(requests.delete(f"{API}/rest/video/{vid}", headers=_h(tok), timeout=30), "suppression")
+    print(f"🗑️  Dailymotion : video d'essai {vid} supprimee")
+
+
+def essai():
+    """Video de 5 s en prive, puis suppression : verifie la cle et toute la chaine d'envoi."""
+    if not actif():
+        sys.exit("DAILYMOTION_CLIENT_ID / DAILYMOTION_CLIENT_SECRET absents")
+    tok = jeton()
+    print("🔑 Dailymotion : jeton obtenu")
+    print(f"📺 Dailymotion : chaine {chaine(tok)}")
+    with tempfile.TemporaryDirectory() as tmp:
+        mp4 = os.path.join(tmp, "essai.mp4")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i",
+                        "color=c=0x101820:s=1280x720:d=5", "-f", "lavfi", "-i",
+                        "anullsrc=r=44100:cl=stereo", "-t", "5", "-c:v", "libx264",
+                        "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", mp4], check=True)
+        vid = envoyer(mp4, "Essai technique LaBible.app", "Essai d'envoi, supprime aussitot.",
+                      ["essai"], prive=True)
+    if not vid:
+        sys.exit("envoi saute")
+    time.sleep(10)
+    supprimer(vid)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "--essai":
+        essai()
+    else:
+        sys.exit("usage : python dailymotion.py --essai")

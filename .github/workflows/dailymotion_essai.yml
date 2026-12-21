@@ -1,0 +1,28 @@
+name: "Dailymotion : essai d'envoi"
+
+# Envoie une video de 5 s en prive sur la chaine Dailymotion, puis la supprime.
+# Verifie la cle API (DAILYMOTION_CLIENT_ID / DAILYMOTION_CLIENT_SECRET).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  essai:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependances
+        run: |
+          pip install -q requests==2.32.3
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+      - name: Essai
+        env:
+          DAILYMOTION_CLIENT_ID: ${{ secrets.DAILYMOTION_CLIENT_ID }}
+          DAILYMOTION_CLIENT_SECRET: ${{ secrets.DAILYMOTION_CLIENT_SECRET }}
+        run: python dailymotion.py --essai

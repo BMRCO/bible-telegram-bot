@@ -1389,6 +1389,16 @@ def lien_facebook(comp, vid, progress):
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+def envoyer_dailymotion(video, vignette, comp, minutes, chapitres):
+    """Copie sur Dailymotion (essai d'un mois, BC 21 dec. 2026), apres YouTube."""
+    import dailymotion
+    if not dailymotion.actif():
+        return
+    nom = CIBLES[cible_serie(comp)][0] if cible_serie(comp) else PLAYLIST
+    publier("Dailymotion compilation", dailymotion.envoyer, video, titre_video(comp, minutes),
+            description(comp, chapitres), tags_video(comp), nom, vignette)
+
+
 def main():
     comps = load_json(COMPILATIONS)
     progress = load_json(PROGRESS_FILE) if os.path.exists(PROGRESS_FILE) else {}
@@ -1448,6 +1458,7 @@ def main():
         save_json(VIDEOS_FILE, videos)
         lien_facebook(comp, vid, progress)
         save_json(PROGRESS_FILE, progress)
+        envoyer_dailymotion(video, vignette, comp, minutes, chapitres)
     finaliser("compilation")
 
 
