@@ -7,10 +7,17 @@ Une carte par type de priere : le nom du type (seul texte de notre part) et un
 verset LSG 1910 lu dans bible/lsg1910.json, tel quel. Format 1080x1350 (4:5).
 
   python carrousel_prieres.py            -> cartes dans echantillons/carrousel_prieres/
+  python carrousel_prieres.py --publier  -> Instagram et Facebook (carrousel), Threads,
+                                            Telegram (album) ; une seule fois (registre)
+
+Approuve par BC le 21 dec. 2026, publie le samedi 26 dec. (carrousel_prieres.yml).
 """
+import json
+import time
 import os
 import sys
 
+import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 import lire_comprendre as lc
@@ -135,7 +142,154 @@ def faire():
     return chemins
 
 
+REGISTRE = "carrousel_prieres_publie.json"
+GRAPH = "https://graph.facebook.com/v25.0"
+
+
+def legende(reseau):
+    import bot
+    texte = lc.verset(INTRO)
+    lien = bot.parse_ref_to_chapter_url(INTRO)
+    tags = "#Prière #Bible #LouisSegond #CommentPrier #ParoleDeDieu"
+    corps = f"{TITRE}\n\n« {texte} »\n{INTRO}, Bible Louis Segond 1910."
+    if reseau == "telegram":
+        return f"<b>{TITRE}</b>\n\n« {texte} »\n<i>{INTRO}</i>\n\n📖 <a href=\"{lien}\">Lire sur LaBible.app</a>"
+    if reseau == "threads":
+        return f"{corps}\n\n📖 {lien}"
+    lire = "📖 Lire la Bible sur LaBible.app : lien en bio" if reseau == "ig" else f"📖 {lien}"
+    return f"{corps}\n\n{lire}\n\n{tags}"
+
+
+def urls_publiques(chemins):
+    import bot
+    urls = []
+    for c in chemins:
+        u = bot.heberger_image(c, "Carrousel (hébergement)")
+        if not u:
+            raise RuntimeError(f"image non hébergée : {c}")
+        urls.append(u.replace("/upload/", "/upload/f_jpg/") if "cloudinary.com" in u else u)
+    return urls
+
+
+def attendre_ig(cid, tok):
+    for _ in range(10):
+        time.sleep(6)
+        st = requests.get(f"{GRAPH}/{cid}", params={"fields": "status_code", "access_token": tok},
+                          timeout=30).json().get("status_code", "")
+        if st == "FINISHED":
+            return
+        if st == "ERROR":
+            raise RuntimeError(f"conteneur {cid} en ERROR")
+    raise RuntimeError(f"conteneur {cid} jamais pret")
+
+
+def instagram(urls):
+    import bot
+    tok, ig = bot.FB_PAGE_TOKEN, bot.IG_ACCOUNT_ID
+    enfants = []
+    for u in urls:
+        r = requests.post(f"{GRAPH}/{ig}/media", data={"image_url": u, "is_carousel_item": "true",
+                                                       "access_token": tok}, timeout=60)
+        r.raise_for_status()
+        enfants.append(r.json()["id"])
+    for c in enfants:
+        attendre_ig(c, tok)
+    r = requests.post(f"{GRAPH}/{ig}/media", data={"media_type": "CAROUSEL", "children": ",".join(enfants),
+                                                   "caption": legende("ig"), "access_token": tok}, timeout=60)
+    r.raise_for_status()
+    cid = r.json()["id"]
+    attendre_ig(cid, tok)
+    r = requests.post(f"{GRAPH}/{ig}/media_publish", data={"creation_id": cid, "access_token": tok}, timeout=60)
+    r.raise_for_status()
+    print(f"✅ Instagram carrousel publié — {r.json().get('id')}")
+    return r.json().get("id")
+
+
+def facebook(chemins):
+    import bot
+    tok, page = bot.FB_PAGE_TOKEN, bot.FB_PAGE_ID
+    ids = []
+    for c in chemins:
+        with open(c, "rb") as f:
+            r = requests.post(f"{GRAPH}/{page}/photos", data={"published": "false", "access_token": tok},
+                              files={"source": f}, timeout=60)
+        r.raise_for_status()
+        ids.append(r.json()["id"])
+    data = {"message": legende("fb"), "access_token": tok}
+    for i, pid in enumerate(ids):
+        data[f"attached_media[{i}]"] = json.dumps({"media_fbid": pid})
+    r = requests.post(f"{GRAPH}/{page}/feed", data=data, timeout=60)
+    r.raise_for_status()
+    print(f"✅ Facebook album publié — {r.json().get('id')}")
+    return r.json().get("id")
+
+
+def threads(urls):
+    import bot
+    tok = bot.THREADS_ACCESS_TOKEN
+    base = "https://graph.threads.net/v1.0/me/threads"
+    enfants = []
+    for u in urls[:20]:
+        r = requests.post(base, data={"media_type": "IMAGE", "image_url": u, "is_carousel_item": "true",
+                                      "access_token": tok}, timeout=60)
+        r.raise_for_status()
+        enfants.append(r.json()["id"])
+    time.sleep(20)
+    r = requests.post(base, data={"media_type": "CAROUSEL", "children": ",".join(enfants),
+                                  "text": legende("threads"), "access_token": tok}, timeout=60)
+    r.raise_for_status()
+    cid = r.json()["id"]
+    time.sleep(20)
+    r = requests.post("https://graph.threads.net/v1.0/me/threads_publish",
+                      data={"creation_id": cid, "access_token": tok}, timeout=60)
+    r.raise_for_status()
+    print(f"✅ Threads carrousel publié — {r.json().get('id')}")
+    return r.json().get("id")
+
+
+def telegram(chemins):
+    import bot
+    for lot in (chemins[:10], chemins[10:]):
+        if not lot:
+            continue
+        media, files = [], {}
+        for i, c in enumerate(lot):
+            cle = f"p{i}"
+            m = {"type": "photo", "media": f"attach://{cle}"}
+            if i == 0 and lot[0] == chemins[0]:          # legende sur la 1re image seulement
+                m.update({"caption": legende("telegram"), "parse_mode": "HTML"})
+            media.append(m)
+            files[cle] = open(c, "rb")
+        r = requests.post(f"https://api.telegram.org/bot{bot.TOKEN}/sendMediaGroup",
+                          data={"chat_id": bot.CHANNEL, "media": json.dumps(media)}, files=files, timeout=120)
+        for f in files.values():
+            f.close()
+        r.raise_for_status()
+    print("✅ Telegram album publié")
+
+
+def publier_tout():
+    import bot
+    if os.path.exists(REGISTRE) and json.load(open(REGISTRE)).get("publie"):
+        print("✅ Déjà publié")
+        return
+    chemins = faire()
+    urls = urls_publiques(chemins)
+    res = {
+        "instagram": bot.publier("Instagram carrousel", instagram, urls),
+        "facebook": bot.publier("Facebook album", facebook, chemins),
+        "threads": bot.publier("Threads carrousel", threads, urls),
+        "telegram": bot.publier("Telegram album", telegram, chemins) or "ok",
+    }
+    res["publie"] = True
+    json.dump(res, open(REGISTRE, "w"), ensure_ascii=False, indent=1)
+    bot.finaliser("carrousel prieres")
+
+
 if __name__ == "__main__":
-    for c in faire():
-        print(c)
+    if "--publier" in sys.argv:
+        publier_tout()
+    else:
+        for c in faire():
+            print(c)
     sys.exit(0)
