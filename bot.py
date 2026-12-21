@@ -3526,6 +3526,24 @@ def main_parabole():
 # ---------------------------------------------------
 # MAIN
 # ---------------------------------------------------
+def envoyer_dailymotion_verset(video, ref, text, cat, cat_name, hour_utc):
+    """Verset du matin seulement sur Dailymotion (BC, 21 dec. 2026)."""
+    if os.environ.get("CRENEAU") != "matin":
+        return
+    import dailymotion
+    if not dailymotion.actif():
+        return
+    chapter_url = parse_ref_to_chapter_url(ref)
+    description = (f"« {text} »\n{ref}, Bible Louis Segond 1910.\n\n"
+                   f"📖 Lire le chapitre entier, gratuitement et sans compte : {chapter_url}\n"
+                   f"📱 La Bible gratuite, sans publicité : {APP_URL}")
+    import yt_playlists
+    nom = yt_playlists.PLAYLISTS.get(yt_playlists.cle_pour_categorie(cat_name, hour_utc))
+    publier("Dailymotion", dailymotion.envoyer, video, build_yt_title(cat_name, cat, ref, hour_utc, text),
+            description, ["Bible", "verset du jour", "Parole de Dieu", "Louis Segond", "LSG1910",
+                          cat["tag"].lstrip("#")], nom)
+
+
 def main():
     progress = load_json(PROGRESS_FILE)
     text, ref, cat, cat_name, hour_utc = pick_verse(progress)
@@ -3557,6 +3575,7 @@ def main():
         __import__("tiktok_court").envoyer(text, ref, cat_name)
         publier("Instagram reel", post_reel_to_instagram, video_ig, ref, text, cat, cat_name)
         publier("YouTube", post_to_youtube, video_ig, ref, text, cat, cat_name, hour_utc)
+        envoyer_dailymotion_verset(video_ig, ref, text, cat, cat_name, hour_utc)
     publier("Pinterest", post_to_pinterest, img, ref, text, cat, cat_name)
     publier("Threads", post_to_threads, img, ref, text, cat, cat_name)
     # La progression avance des lors que le verset est sorti quelque part.
@@ -3590,6 +3609,7 @@ def main_reel():
     publier("Facebook reel", post_reel_to_facebook, video, ref, text, cat, cat_name)
     publier("Instagram reel", post_reel_to_instagram, video, ref, text, cat, cat_name)
     publier("YouTube", post_to_youtube, video, ref, text, cat, cat_name, hour_utc)
+    envoyer_dailymotion_verset(video, ref, text, cat, cat_name, hour_utc)
     publier("Threads reel", post_reel_to_threads, video, ref, text, cat, cat_name)
     save_json(PROGRESS_FILE, progress)
     noter_publication(cat_name, ref)

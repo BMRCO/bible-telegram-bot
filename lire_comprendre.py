@@ -562,6 +562,9 @@ def publier_episode(ep, video):
         yt_playlists.ranger(yt, vid, ep.get("playlist", "lire_comprendre"))
         return vid
 
+    if os.environ.get("SEULEMENT_DAILYMOTION") == "1":
+        # reprise sur Dailymotion seul (essai ou envoi rate)
+        return envoyer_dailymotion(ep, video)
     if os.environ.get("SEULEMENT_TELEGRAM") == "1":
         # envoi Telegram seul (BC, 11 dec. 2026 : priere deja publiee ailleurs)
         publier("Telegram", bot.send_video, video, legende(ep, "telegram"), ref)
@@ -583,11 +586,27 @@ def publier_episode(ep, video):
     publier("Threads reel", bot.post_reel_to_threads, video, ref, "", cat, "lire", lien)
     if ep.get("telegram", True):      # certaines series ne vont pas sur Telegram
         publier("Telegram", bot.send_video, video, legende(ep, "telegram"), ref)
+    envoyer_dailymotion(ep, video)
     registre = ep.get("registre", "lire_publies.json")
     publies = json.load(open(registre)) if os.path.exists(registre) else {}
     publies[ep["id"]] = {"youtube": vid}
     json.dump(publies, open(registre, "w"), ensure_ascii=False, indent=1)
     return vid
+
+
+def envoyer_dailymotion(ep, video):
+    """Copie du Short sur Dailymotion (BC, 21 dec. 2026 : prieres, Comment prier,
+    series). Sautee sans cle ; un echec n'empeche rien d'autre."""
+    import dailymotion
+    from bot import publier
+    if not dailymotion.actif():
+        return None
+    pub = ep["publication"]
+    import yt_playlists
+    nom = yt_playlists.PLAYLISTS.get(ep.get("playlist", "lire_comprendre"))
+    return publier(f"Dailymotion {ep.get('nom_serie', 'Lire et comprendre')}", dailymotion.envoyer,
+                   video, pub["titre_youtube"], legende(ep, "dailymotion"),
+                   pub.get("tags", []) + ["Bible", "Louis Segond", "LSG1910"], nom)
 
 
 def main():
