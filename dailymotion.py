@@ -12,7 +12,7 @@ Limites d'un compte Creator Standard : 2 h et 4 Go par fichier. Une video
 plus longue n'est pas envoyee (message dans le journal, pas d'echec).
 
 Usage :
-  python dailymotion.py --essai   envoie une video de 5 s en prive puis la supprime
+  python dailymotion.py --essai   envoie une video de 20 s en prive puis la supprime
 """
 import os
 import subprocess
@@ -54,7 +54,7 @@ def _h(tok):
 
 def _ok(r, quoi):
     if r.status_code >= 400:
-        raise RuntimeError(f"{quoi} : HTTP {r.status_code} {r.text[:200]}")
+        raise RuntimeError(f"{quoi} : HTTP {r.status_code} {r.text[:400]}")
     return r.json() if r.content else {}
 
 
@@ -179,7 +179,7 @@ def supprimer(vid):
 
 
 def essai():
-    """Video de 5 s en prive, puis suppression : verifie la cle et toute la chaine d'envoi."""
+    """Video de 20 s en prive, puis suppression : verifie la cle et toute la chaine d'envoi."""
     if not actif():
         sys.exit("DAILYMOTION_CLIENT_ID / DAILYMOTION_CLIENT_SECRET absents")
     tok = jeton()
@@ -188,9 +188,10 @@ def essai():
     with tempfile.TemporaryDirectory() as tmp:
         mp4 = os.path.join(tmp, "essai.mp4")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i",
-                        "color=c=0x101820:s=1280x720:d=5", "-f", "lavfi", "-i",
-                        "anullsrc=r=44100:cl=stereo", "-t", "5", "-c:v", "libx264",
-                        "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", mp4], check=True)
+                        "testsrc2=s=1280x720:r=30:d=20", "-f", "lavfi", "-i",
+                        "sine=frequency=440:sample_rate=48000:duration=20", "-c:v", "libx264",
+                        "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
+                        "-movflags", "+faststart", "-shortest", mp4], check=True)
         vid = envoyer(mp4, "Essai technique LaBible.app", "Essai d'envoi, supprime aussitot.",
                       ["essai"], prive=True)
     if not vid:
