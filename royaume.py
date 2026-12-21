@@ -52,6 +52,47 @@ LISTE = [
 ]
 
 
+# Titre YouTube revelateur (BC, 21 dec. 2026) : les paroles memes de Jesus,
+# extrait exact du passage (verifie a chaque episode), puis la reference.
+CITATIONS = {
+    "Marc 1:14-15": "Le temps est accompli, et le royaume de Dieu est proche",
+    "Luc 4:42-43": "C’est pour cela que j’ai été envoyé",
+    "Luc 17:20-21": "Le royaume de Dieu est au milieu de vous",
+    "Jean 18:36": "Mon royaume n’est pas de ce monde",
+    "Jean 3:3-5": "Si un homme ne naît de nouveau, il ne peut voir le royaume de Dieu",
+    "Matthieu 6:31-33": "Cherchez premièrement le royaume et la justice de Dieu",
+    "Matthieu 5:3-10": "Heureux les pauvres en esprit, car le royaume des cieux est à eux",
+    "Matthieu 18:1-4": "Si vous ne devenez comme les petits enfants",
+    "Marc 10:13-15": "Comme un petit enfant",
+    "Marc 10:23-25": "Il est plus facile à un chameau de passer par le trou d’une aiguille",
+    "Matthieu 7:21": "Celui-là seul qui fait la volonté de mon Père",
+    "Matthieu 5:19-20": "Si votre justice ne surpasse celle des scribes et des pharisiens",
+    "Luc 9:59-62": "Quiconque met la main à la charrue, et regarde en arrière",
+    "Marc 12:32-34": "Tu n’es pas loin du royaume de Dieu",
+    "Matthieu 13:31-33": "Le royaume des cieux est semblable à un grain de sénevé",
+    "Marc 4:26-29": "La terre produit d’elle-même",
+    "Matthieu 13:44-46": "Une perle de grand prix",
+    "Luc 12:31-32": "Ne crains point, petit troupeau",
+    "Matthieu 11:11": "Le plus petit dans le royaume des cieux est plus grand que lui",
+    "Luc 13:29-30": "Il en viendra de l’orient et de l’occident",
+    "Luc 22:15-18": "Jusqu’à ce que le royaume de Dieu soit venu",
+    "Matthieu 24:14": "Cette bonne nouvelle du royaume sera prêchée dans le monde entier",
+    "Matthieu 25:34": "Venez, vous qui êtes bénis de mon Père",
+    "Jean 18:37": "Tu le dis, je suis roi",
+}
+
+
+def titre_youtube(ref, texte, question):
+    cit = CITATIONS.get(ref, "")
+    if cit and cit.lower() in texte.lower():
+        for t in (f"« {cit} » 👑 Le royaume de Dieu | {ref} | Bible LSG 1910",
+                  f"« {cit} » 👑 | {ref} | Bible LSG 1910",
+                  f"« {cit} » | {ref} | LSG"):
+            if len(t) <= 100:
+                return t
+    return f"{question} 👑 | {ref} | Bible LSG 1910"
+
+
 def moment(question):
     m = dict(ps.moment_theme("confiance"))
     m.update({
@@ -71,7 +112,7 @@ def episode(rang, question, ref, texte):
         "nom_serie": "Le royaume de Dieu", "reference_finale": ref,
         "playlist": "royaume", "registre": REGISTRE, "telegram": False,
         "publication": {
-            "titre_youtube": f"{q} 👑 | {ref} | Bible LSG 1910",
+            "titre_youtube": titre_youtube(ref, texte, q),
             "texte": f"« {texte} »\n\n{ref}, Bible Louis Segond 1910.",
             "hashtags": "#RoyaumeDeDieu #Jésus #Bible #LouisSegond #ParoleDeDieu",
             "tags": ["royaume de Dieu", "royaume des cieux", "paroles de Jésus", "Bible", "Louis Segond"],
