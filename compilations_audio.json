@@ -2558,5 +2558,73 @@
    "image": "assets/capas_dormir/fin-des-temps.jpg",
    "surtitre": "LECTURE BIBLIQUE"
   }
+ },
+ {
+  "id": "royaume-de-dieu",
+  "titre": "Le royaume de Dieu",
+  "sous_titre": "Ce que Jésus dit du royaume",
+  "passages": [
+   "plage:Le royaume de Dieu est-il proche ?|Marc 1:14-15",
+   "plage:Pourquoi Jésus a-t-il été envoyé ?|Luc 4:42-43",
+   "plage:Où est le royaume de Dieu ?|Luc 17:20-21",
+   "plage:Le royaume de Jésus est-il de ce monde ?|Jean 18:36",
+   "plage:Comment voir le royaume de Dieu ?|Jean 3:3-5",
+   "plage:Que faut-il chercher premièrement ?|Matthieu 6:31-33",
+   "plage:À qui est le royaume des cieux ?|Matthieu 5:3-10",
+   "plage:Qui est le plus grand dans le royaume ?|Matthieu 18:1-4",
+   "plage:Comment recevoir le royaume de Dieu ?|Marc 10:13-15",
+   "plage:Est-il difficile aux riches d'entrer ?|Marc 10:23-25",
+   "plage:Qui entrera dans le royaume des cieux ?|Matthieu 7:21",
+   "plage:Quelle justice pour entrer dans le royaume ?|Matthieu 5:19-20",
+   "plage:Peut-on regarder en arrière ?|Luc 9:59-62",
+   "plage:Qui n'est pas loin du royaume de Dieu ?|Marc 12:32-34",
+   "plage:Comment grandit le royaume des cieux ?|Matthieu 13:31-33",
+   "plage:Qui fait pousser la semence ?|Marc 4:26-29",
+   "plage:Que vaut le royaume des cieux ?|Matthieu 13:44-46",
+   "plage:Le Père veut-il nous donner le royaume ?|Luc 12:31-32",
+   "plage:Qui est plus grand que Jean-Baptiste ?|Matthieu 11:11",
+   "plage:D'où viendront ceux du royaume ?|Luc 13:29-30",
+   "plage:Quand Jésus boira-t-il de nouveau ?|Luc 22:15-18",
+   "plage:La bonne nouvelle du royaume sera-t-elle prêchée partout ?|Matthieu 24:14",
+   "plage:Qui héritera du royaume ?|Matthieu 25:34",
+   "plage:Jésus est-il roi ?|Jean 18:37"
+  ],
+  "nature": [
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "voix": "heygen",
+  "titre_youtube": "Le royaume de Dieu pour dormir 🌧️ | Ce que Jésus dit du royaume | Bible LSG 1910",
+  "miniature_lignes": [
+   "Le royaume de Dieu",
+   "Paroles de Jésus",
+   "Pluie douce · {duree}"
+  ],
+  "description_intro": "Les paroles de Jésus sur le royaume de Dieu, dans Matthieu, Marc, Luc et Jean, lues telles qu'elles sont écrites au son d'une pluie douce.",
+  "description_verset": "Luc 17:21",
+  "tags": [
+   "royaume de Dieu",
+   "royaume des cieux",
+   "paroles de Jésus",
+   "bible pour dormir",
+   "pluie",
+   "Louis Segond"
+  ],
+  "hashtags": "#RoyaumeDeDieu #Jésus #Bible #Dormir #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Le royaume de Dieu",
+   "citation": "Voici, le royaume de Dieu est au milieu de vous",
+   "ref": "Luc 17:21",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/royaume-de-dieu.jpg",
+   "surtitre": "PAROLES DE JÉSUS POUR DORMIR"
+  }
  }
 ]
