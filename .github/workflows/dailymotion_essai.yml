@@ -4,6 +4,11 @@ name: "Dailymotion : essai d'envoi"
 # Verifie la cle API (DAILYMOTION_CLIENT_ID / DAILYMOTION_CLIENT_SECRET).
 on:
   workflow_dispatch:
+    inputs:
+      supprimer:
+        description: 'Ids de videos a supprimer (au lieu de l essai)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -25,4 +30,6 @@ jobs:
         env:
           DAILYMOTION_CLIENT_ID: ${{ secrets.DAILYMOTION_CLIENT_ID }}
           DAILYMOTION_CLIENT_SECRET: ${{ secrets.DAILYMOTION_CLIENT_SECRET }}
-        run: python dailymotion.py --essai
+          IN_SUPPR: ${{ inputs.supprimer }}
+        run: |
+          if [ -n "$IN_SUPPR" ]; then python dailymotion.py --supprimer "$IN_SUPPR"; else python dailymotion.py --essai; fi

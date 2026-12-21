@@ -12,6 +12,7 @@ Limites d'un compte Creator Standard : 2 h et 4 Go par fichier. Une video
 plus longue n'est pas envoyee (message dans le journal, pas d'echec).
 
 Usage :
+  python dailymotion.py --supprimer "x1 x2"   supprime ces videos
   python dailymotion.py --essai   envoie une video de 20 s en prive puis la supprime
 """
 import os
@@ -176,7 +177,7 @@ def envoyer(video, titre, description, tags=None, playlist_nom=None, vignette=No
 def supprimer(vid):
     tok = jeton()
     _ok(requests.delete(f"{API}/rest/video/{vid}", headers=_h(tok), timeout=30), "suppression")
-    print(f"🗑️  Dailymotion : video d'essai {vid} supprimee")
+    print(f"🗑️  Dailymotion : video {vid} supprimee")
 
 
 def essai():
@@ -204,5 +205,8 @@ def essai():
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--essai":
         essai()
+    elif len(sys.argv) > 2 and sys.argv[1] == "--supprimer":
+        for v in sys.argv[2].replace(",", " ").split():
+            supprimer(v)
     else:
         sys.exit("usage : python dailymotion.py --essai")
