@@ -70,9 +70,20 @@ THEMES = {
     "paix": ("PRIÈRE POUR LA PAIX", "Prière pour la paix", "🕊️", "#PrièrePourLaPaix"),
     "louange": ("PRIÈRE DE LOUANGE", "Prière de louange", "🙌", "#Louange"),
     "confiance": ("PRIÈRE DE CONFIANCE", "Prière de confiance", "🙏", "#Confiance"),
+    # BC, 21 dec. 2026 : « separa sempre os temas de prière » ; l'intercession
+    # (prier pour d'autres) et la benediction ont leur propre theme.
+    "intercession": ("PRIÈRE D'INTERCESSION", "Prière d'intercession", "🙏", "#Intercession"),
+    "benediction": ("BÉNÉDICTION", "Bénédiction", "✨", "#Bénédiction"),
 }
 ORDRE_THEMES = ["protection", "delivrance", "paix", "louange", "confiance"]
 ANCRE_PROTECTION = 6        # progress_prieres_courtes.json["theme"] le 11 dec. 2026
+# Rang a partir duquel intercession et benediction s'intercalent (une apres deux
+# prieres des autres themes) ; les rangs deja publies ne bougent pas.
+ANCRE_NOUVEAUX = 17
+NOUVEAUX_THEMES = ["intercession", "benediction"]
+# Rang deja publie dont le theme a ete corrige (Jean 17:11-13, publie le 21 dec.
+# comme « protection », supprime et republie comme intercession a la demande de BC).
+THEME_CORRIGE = {16: "intercession"}
 
 
 def moment_theme(theme):
@@ -390,6 +401,21 @@ def main():
                 if reste[t]:
                     suite.append((t, reste[t].pop(0)))
                     break
+        for i, t in THEME_CORRIGE.items():
+            if i < len(suite):
+                suite[i] = (t, suite[i][1])
+        nouveaux, n = [], 0
+        while any(n < len(listes["themes"].get(t, [])) for t in NOUVEAUX_THEMES):
+            nouveaux += [(t, listes["themes"][t][n]) for t in NOUVEAUX_THEMES
+                         if n < len(listes["themes"].get(t, []))]
+            n += 1
+        apres, fusion = suite[ANCRE_NOUVEAUX:], []
+        while apres or nouveaux:
+            fusion += apres[:2]
+            apres = apres[2:]
+            if nouveaux:
+                fusion.append(nouveaux.pop(0))
+        suite = suite[:ANCRE_NOUVEAUX] + fusion
     else:
         suite = [(None, r) for r in listes[moment]]
     # Aucune priere ne se repete (BC, 4 dec. 2026) : une liste finie ne recommence pas.
