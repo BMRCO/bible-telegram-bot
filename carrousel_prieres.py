@@ -142,6 +142,87 @@ def faire():
     return chemins
 
 
+# Version Short (BC, 21 dec. 2026 : « vai como short então e em todas
+# platforms ») : les 12 cartes en 9:16, 5 s chacune, fondu, musique CC0.
+MUSIQUE = os.path.join(ICI, "music_meditation", "cynicmusic-calm-ambient-1.mp3")
+VW, VH, PAR_CARTE, FONDU = 1080, 1920, 5.0, 0.6
+
+
+def cadre_vertical(carte_jpg, sortie):
+    fd = Image.open(FOND).convert("RGB")
+    r = max(VW / fd.width, VH / fd.height)
+    fd = fd.resize((round(fd.width * r), round(fd.height * r)), Image.LANCZOS)
+    x, y = (fd.width - VW) // 2, (fd.height - VH) // 2
+    fd = fd.crop((x, y, x + VW, y + VH)).filter(ImageFilter.GaussianBlur(18))
+    fd = Image.blend(fd, Image.new("RGB", (VW, VH), (6, 8, 12)), 0.45)
+    fd.paste(Image.open(carte_jpg).convert("RGB"), (0, 240))
+    fd.save(sortie, quality=93)
+
+
+def video():
+    import subprocess
+    cartes = faire()
+    d = os.path.join(SORTIE, "video")
+    os.makedirs(d, exist_ok=True)
+    plans = []
+    for i, c in enumerate(cartes):
+        v = os.path.join(d, f"v{i:02d}.jpg")
+        cadre_vertical(c, v)
+        plans.append(v)
+    n = len(plans)
+    total = n * PAR_CARTE - (n - 1) * FONDU
+    cmd = ["ffmpeg", "-loglevel", "error", "-y"]
+    for p in plans:
+        cmd += ["-loop", "1", "-t", str(PAR_CARTE), "-framerate", "30", "-i", p]
+    cmd += ["-stream_loop", "-1", "-i", MUSIQUE]
+    filt, prec, off = [], "0:v", 0.0
+    for i in range(1, n):
+        off += PAR_CARTE - FONDU
+        filt.append(f"[{prec}][{i}:v]xfade=transition=fade:duration={FONDU}:offset={off:.2f}[x{i}]")
+        prec = f"x{i}"
+    filt.append(f"[{prec}]format=yuv420p,fade=t=in:d=0.6,fade=t=out:st={total - 1:.2f}:d=1[v]")
+    filt.append(f"[{n}:a]atrim=0:{total:.2f},asetpts=PTS-STARTPTS,volume=0.6,"
+                f"afade=t=in:d=1.5,afade=t=out:st={total - 2.5:.2f}:d=2.5[a]")
+    sortie = os.path.join(SORTIE, "prieres_bible.mp4")
+    cmd += ["-filter_complex", ";".join(filt), "-map", "[v]", "-map", "[a]", "-c:v", "libx264",
+            "-preset", "veryfast", "-crf", "20", "-r", "30", "-c:a", "aac", "-b:a", "160k",
+            "-t", f"{total:.2f}", "-movflags", "+faststart", sortie + ".tmp.mp4"]
+    subprocess.run(cmd, check=True)
+    os.replace(sortie + ".tmp.mp4", sortie)
+    return sortie
+
+
+def publier_video():
+    import bot
+    if os.path.exists(REGISTRE) and json.load(open(REGISTRE)).get("publie"):
+        print("✅ Déjà publié")
+        return
+    v = video()
+    texte = lc.verset(INTRO)
+    ep = {
+        "id": "prieres-de-la-bible", "nom_serie": "Comment prier ?", "reference_finale": INTRO,
+        "playlist": "prieres", "registre": REGISTRE, "telegram": True,
+        "publication": {
+            "titre_youtube": "Les différentes prières dans la Bible 🙏 | 1 Timothée 2:1 | Bible LSG 1910",
+            "texte": f"{TITRE}\n\n« {texte} »\n{INTRO}, Bible Louis Segond 1910.",
+            "hashtags": "#Prière #Bible #LouisSegond #CommentPrier #ParoleDeDieu",
+            "tags": ["types de prière", "comment prier", "prière biblique", "intercession",
+                     "action de grâces", "adoration", "Bible", "Louis Segond"],
+        },
+    }
+    lc.publier_episode(ep, v)
+    try:
+        import tiktok_court
+        tiktok_court.envoyer_fichier(v, f"{TITRE}\n\n{INTRO}, Bible Louis Segond 1910.\n\n"
+                                        "#Prière #Bible #CommentPrier #LouisSegond #Jésus")
+    except Exception as e:
+        print(f"⚠️  TikTok : {e}")
+    reg = json.load(open(REGISTRE)) if os.path.exists(REGISTRE) else {}
+    reg["publie"] = True
+    json.dump(reg, open(REGISTRE, "w"), ensure_ascii=False, indent=1)
+    bot.finaliser("Short des prieres")
+
+
 REGISTRE = "carrousel_prieres_publie.json"
 GRAPH = "https://graph.facebook.com/v25.0"
 
@@ -287,7 +368,11 @@ def publier_tout():
 
 
 if __name__ == "__main__":
-    if "--publier" in sys.argv:
+    if "--publier-video" in sys.argv:
+        publier_video()
+    elif "--video" in sys.argv:
+        print(video())
+    elif "--publier" in sys.argv:
         publier_tout()
     else:
         for c in faire():
