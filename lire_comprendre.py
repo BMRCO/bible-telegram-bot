@@ -581,7 +581,13 @@ def publier_episode(ep, video):
     bot.social_caption = lambda r, t, c, cn, url=None, reseau="fb": legende(ep, reseau)
     cat = {"emoji": "📖", "tag": "#Bible"}
     lien = lien_passage(ep)
-    publier("Facebook reel", bot.post_reel_to_facebook, video, ref, "", cat, "lire", lien)
+    # Reel Facebook : 90 s au plus (API Reels). Plus long (Zacharie, Anne...) :
+    # pas de Facebook, sans echec (BC, 21 dec. 2026).
+    import dailymotion
+    if dailymotion.duree(video) > 90:
+        print("ℹ️  Facebook reel saute : video de plus de 90 s")
+    else:
+        publier("Facebook reel", bot.post_reel_to_facebook, video, ref, "", cat, "lire", lien)
     publier("Instagram reel", bot.post_reel_to_instagram, video, ref, "", cat, "lire", lien)
     publier("Threads reel", bot.post_reel_to_threads, video, ref, "", cat, "lire", lien)
     if ep.get("telegram", True):      # certaines series ne vont pas sur Telegram
