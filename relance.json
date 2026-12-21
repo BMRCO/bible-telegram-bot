@@ -1,2 +1,1 @@
-[{"workflow": "supprimer_publication.yml", "inputs": {"yt": "tsDhI6ajGmU", "fb": "2203300947060457", "ig": "18114185671911988", "ig_story": "18148098856525297", "threads": "18089783009710856"}},
- {"workflow": "priere_short.yml", "inputs": {"moment": "theme"}}]
+[{"workflow": "dailymotion_essai.yml"}]
