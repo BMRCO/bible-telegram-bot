@@ -2746,5 +2746,51 @@
    "image": "assets/capas_dormir/royaume-de-dieu.jpg",
    "surtitre": "PAROLES DE JÉSUS POUR DORMIR"
   }
+ },
+ {
+  "id": "actes-malte",
+  "attente": true,
+  "feu": true,
+  "titre": "Le naufrage de Paul pour dormir",
+  "sous_titre": "Actes 27 et 28",
+  "nature": [
+   "feu-braises",
+   "feu-buches",
+   "feu-foyer",
+   "feu-flammes"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "voix": "heygen",
+  "titre_youtube": "Le naufrage de Paul et l'île de Malte | Histoire biblique au coin du feu 🔥 | Actes 27 et 28",
+  "miniature_lignes": [
+   "Le naufrage de Paul",
+   "au coin du feu",
+   "Actes 27 et 28 · {duree}"
+  ],
+  "passages": [
+   "Actes 27:1-44",
+   "Actes 28:1-10"
+  ],
+  "description_intro": "Le voyage de Paul vers Rome, la tempête, le naufrage et l'île de Malte, lus au coin du feu",
+  "tags": [
+   "naufrage de Paul",
+   "apôtre Paul",
+   "Actes des apôtres",
+   "Malte",
+   "histoires de la Bible"
+  ],
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #AuCoinDuFeu #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Le naufrage de Paul",
+   "citation": "C’est pourquoi, ô hommes, rassurez-vous, car j’ai cette confiance en Dieu qu’il en sera comme il m’a été dit.",
+   "ref": "Actes 27:25",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/actes-malte.jpg",
+   "surtitre": "HISTOIRE BIBLIQUE AU COIN DU FEU"
+  }
  }
 ]

@@ -171,6 +171,12 @@ NATURE_VIDEOS = {
     "aube-montagnes": "https://cdn.pixabay.com/video/2017/01/07/7127-336300875_large.mp4",
     "aube-foret": "https://cdn.pixabay.com/video/2023/11/19/189813-887078786_large.mp4",
     "aube-brouillard": "https://cdn.pixabay.com/video/2025/02/23/260397_large.mp4",
+    # Feu de bois pour les lectures « au coin du feu » (BC, 22 dec. 2026 : « modelo
+    # tipo lareira acesa ») : braises et buches, sans personne ni decor de fete
+    "feu-braises": "https://cdn.pixabay.com/video/2025/02/10/257593_large.mp4",
+    "feu-buches": "https://cdn.pixabay.com/video/2021/09/05/87634-601467001_large.mp4",
+    "feu-foyer": "https://cdn.pixabay.com/video/2021/09/11/88187-602915532_large.mp4",
+    "feu-flammes": "https://cdn.pixabay.com/video/2016/02/29/2336-157269911_large.mp4",
     # Soir et nuit pour les prieres du soir (choisis par BC le 4 dec. 2026 ; grillons gardes)
     "soir-ciel": "https://cdn.pixabay.com/video/2024/01/29/198475-907576412_large.mp4",
     "nuit-lac-lune": "https://cdn.pixabay.com/video/2025/08/07/295982_large.mp4",
@@ -237,6 +243,31 @@ PLUIE_ZIP = "https://opengameart.org/sites/default/files/Rain%20OGG.zip"
 # pluie legere (BC, 28 nov. 2026) ; plus douce encore (BC, 16 dec. 2026 : « suavizar a
 # chuva, ta muito forte ») : environ -5 dB et aigus plus adoucis
 PLUIE_FILTRE = "lowpass=f=3000,volume=0.12"
+
+
+# Feu de bois enregistre : « Fireplace Sound loop » de PagDev, OpenGameArt, licence CC0
+# (sans attribution). Une lecture avec "feu": true garde tout le reste des lectures
+# « pour dormir » ("pluie": true) ; seul le son et les mots changent.
+FEU_WAV = "https://opengameart.org/sites/default/files/fire.wav"
+FEU_FILTRE = "lowpass=f=6000,volume=0.16"
+
+
+def feu_enregistre(dossier):
+    """Telecharge la boucle de feu de bois (wav). None si indisponible."""
+    import requests
+    try:
+        r = requests.get(FEU_WAV, timeout=180, headers={"User-Agent": "Mozilla/5.0"})
+        r.raise_for_status()
+        brut = os.path.join(dossier, "feu_brut.wav")
+        open(brut, "wb").write(r.content)
+        sortie = os.path.join(dossier, "feu.wav")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin", "-i", brut,
+                        "-ar", "48000", "-ac", "2", sortie], check=True)
+        print("🔥 Feu de bois enregistré")
+        return sortie
+    except Exception as e:
+        print(f"⚠️  Feu de bois indisponible ({str(e)[:120]})")
+        return None
 
 
 def pluie_enregistree(dossier):
@@ -469,7 +500,7 @@ def miniature_illustree(comp, minutes, chemin):
         d.text((x0, y), l, font=fc, fill=(236, 226, 206, 240))
         y += 48
     d.text((x0, y + 8), c["ref"], font=_f(POPPINS, 20), fill=(200, 190, 170, 230))
-    pied = "PLUIE DOUCE  ·  " if comp.get("pluie") else ""
+    pied = ("AU COIN DU FEU  ·  " if comp.get("feu") else "PLUIE DOUCE  ·  ") if comp.get("pluie") else ""
     pied += (duree_lisible(minutes) + "  ·  " if minutes >= 60 else "") + "LABIBLE.APP"   # pas de minutes (BC, 24 nov.)
     _espace(d, (x0, h - 70), pied, _f(POPPINS, 19), (214, 200, 176, 220), 2)
     ombre = Image.new("RGBA", (w, h), (0, 0, 0, 200))
@@ -958,7 +989,8 @@ def fabriquer(comp):
               f"[v][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[a]")
     else:
         fc = f"[{1 + o}:a]aformat=sample_rates=48000:channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11[a]"
-    pluie = pluie_enregistree(dossier) if comp.get("pluie") else None
+    pluie = ((feu_enregistre(dossier) if comp.get("feu") else pluie_enregistree(dossier))
+             if comp.get("pluie") else None)
     if comp.get("pluie") and musique:
         fc = fc.replace("loudnorm=I=-16:TP=-1.5:LRA=11[a]", "loudnorm=I=-16:TP=-1.5:LRA=11[a0]")
         if pluie:
@@ -968,7 +1000,7 @@ def fabriquer(comp):
             # BC, 28 nov. 2026 : « chuva mais ligeira » : plus bas, aigus adoucis,
             # entree progressive sur 8 s (la voix, elle, commence tout de suite)
             fc += (f";[{ip}:a]aformat=sample_rates=48000:channel_layouts=stereo,"
-                   f"{PLUIE_FILTRE},"
+                   f"{FEU_FILTRE if comp.get('feu') else PLUIE_FILTRE},"
                    f"afade=t=in:d=8,afade=t=out:st={max(0, total - 6):.2f}:d=6[pl];"
                    f"[a0][pl]amix=inputs=2:duration=first:normalize=0[a]")
         else:
@@ -1174,8 +1206,10 @@ TAGS_DORMIR = ["bible pour dormir", "dormir avec la Bible", "versets pour dormir
 def description(comp, chapitres):
     if comp.get("pluie"):
         intro = comp.get("description_intro") or comp["titre"]
-        lignes = ["Endormez-vous avec la Parole de Dieu 🌧️",
-                  f"{intro}, au son d'une pluie douce, sur des paysages de nature.", "",
+        son = ("🔥", "au coin du feu, au son d'un feu de bois") if comp.get("feu") else \
+              ("🌧️", "au son d'une pluie douce, sur des paysages de nature")
+        lignes = [f"Endormez-vous avec la Parole de Dieu {son[0]}",
+                  f"{intro}, {son[1]}.", "",
                   f"« {verset_psaume(4, 8)} » Psaumes 4:8", ""]
     elif comp.get("description_intro"):
         lignes = [comp["description_intro"], ""]
@@ -1201,7 +1235,10 @@ def tags_video(comp):
                    else ["proverbes pour dormir", "proverbes"] if "proverbe" in comp["id"] else [])
         # histoires de la Bible (BC, 12 dec. 2026) : les mots que l'on cherche (« histoire de Joseph »)
         propres = comp.get("tags", []) + ["histoires de la Bible"] + propres if comp.get("tags") else propres
-        return propres + TAGS_DORMIR + [comp["titre"]]
+        base = TAGS_DORMIR
+        if comp.get("feu"):
+            base = [t for t in TAGS_DORMIR if "pluie" not in t] + ["feu de cheminée", "feu de bois", "au coin du feu"]
+        return propres + base + [comp["titre"]]
     if comp.get("tags"):
         return comp["tags"] + ["Bible", "Louis Segond", "LSG1910", "Parole de Dieu"]
     return ["Bible", "Bible audio", "lecture de la Bible", "Louis Segond", "LSG1910",
@@ -1431,7 +1468,8 @@ def main():
         if not comp:
             sys.exit(f"compilation inconnue : {sys.argv[1]}")
     else:
-        comp = next((c for c in comps if c["id"] not in faites), None)
+        # "attente": true : lecture preparee mais pas encore approuvee par BC (essai seulement)
+        comp = next((c for c in comps if c["id"] not in faites and not c.get("attente")), None)
         if not comp:
             print("🏁 Toutes les compilations ont été publiées : ajouter des entrées à compilations_audio.json.")
             return
