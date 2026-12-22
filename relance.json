@@ -1,1 +1,1 @@
-[{"workflow": "dailymotion_essai.yml", "inputs": {"supprimer": "xc7bazm xc7bb0q"}}]
+[{"workflow": "compilation_audio.yml", "inputs": {"compilation": "actes-malte", "essai": "true", "limite": "8"}}]
