@@ -36,28 +36,29 @@ LISTE = [
     ("COMMENT PRIER QUAND LES MOTS MANQUENT ?", "Romains 8:26-27"),
     ("POURQUOI PRIER À PLUSIEURS ?", "Matthieu 18:19-20"),
     ("JÉSUS PRIAIT-IL LONGTEMPS ?", "Luc 6:12"),
-    ("AU NOM DE QUI PRIER ?", "Jean 16:23-24"),
+    # A partir du n.o 12 (BC, 22 dec. 2026) : questions de la vie, peu de mots
+    # religieux ; le passage repond tel qu'il est ecrit, sans inventer de pratique.
+    # Une priere vecue dans la Bible est montree comme un exemple (foi, confiance,
+    # perseverance dans un moment difficile), pas comme une regle.
+    ("AVANT UN CHOIX IMPORTANT, QUE FAIT JÉSUS ?", "Luc 6:12-13"),
     ("QUE FAIRE QUAND ON SE LASSE DE PRIER ?", "Luc 18:1"),
-    ("COMMENT PRIER FACE À LA TENTATION ?", "Matthieu 26:41"),
-    ("COMMENT PRIER QUAND ON EST INQUIET ?", "Philippiens 4:6-7"),
-    ("PEUT-ON PRIER SANS CESSE ?", "1 Thessaloniciens 5:16-18"),
-    ("POUR QUI FAUT-IL PRIER ?", "1 Timothée 2:1-2"),
-    ("FAUT-IL PRIER POUR SES ENNEMIS ?", "Matthieu 5:44"),
-    ("PEUT-ON PRIER AVEC DE LA COLÈRE ?", "1 Timothée 2:8"),
-    ("POURQUOI CERTAINES PRIÈRES RESTENT SANS RÉPONSE ?", "Jacques 4:2-3"),
-    ("COMMENT PRIER QUAND ON NE SAIT PAS QUOI DÉCIDER ?", "Jacques 1:5-6"),
-    ("COMMENT PRIER QUAND ON SOUFFRE ?", "Jacques 5:13-16"),
-    ("PEUT-ON S'APPROCHER DE DIEU AVEC ASSURANCE ?", "Hébreux 4:16"),
-    ("COMMENT SAVOIR QUE DIEU NOUS ÉCOUTE ?", "1 Jean 5:14-15"),
+    ("QUE DIT DIEU À JÉRÉMIE EN PRISON ?", "Jérémie 33:1-3"),
+    ("QUE FAIRE FACE À LA TENTATION ?", "Matthieu 26:41"),
+    ("QUE FAIRE QUAND ON EST INQUIET ?", "Philippiens 4:6-7"),
+    ("QUE DIT DIEU AUX EXILÉS DE BABYLONE ?", "Jérémie 29:10-13"),
+    ("COMMENT GARDER LA JOIE ?", "1 Thessaloniciens 5:16-18"),
+    ("POUR QUI PRIER ?", "1 Timothée 2:1-2"),
+    ("QUE FAIRE DE SES ENNEMIS ?", "Matthieu 5:44"),
+    ("QUE RÉPOND DIEU À LA PRIÈRE DE SALOMON ?", "2 Chroniques 7:11-14"),
+    ("PEUT-ON PRIER EN COLÈRE ?", "1 Timothée 2:8"),
+    ("DEMANDE-T-ON PARFOIS MAL ?", "Jacques 4:2-3"),
+    ("QUE FAIRE QUAND ON MANQUE DE SAGESSE ?", "Jacques 1:5-6"),
+    ("QUE FAIRE QUAND ON SOUFFRE ?", "Jacques 5:13-16"),
+    ("QUE PROMET JÉSUS À CELUI QUI DEMANDE ?", "Jean 16:23-24"),
+    ("QUAND DIEU NOUS ÉCOUTE-T-IL ?", "1 Jean 5:14-15"),
     ("DIEU EST-IL PROCHE QUAND ON PRIE ?", "Psaumes 145:18"),
-    ("DIEU RÉPOND-IL QUAND ON L'INVOQUE ?", "Jérémie 33:3"),
-    ("COMMENT CHERCHER DIEU DANS LA PRIÈRE ?", "Jérémie 29:12-13"),
-    ("DIEU ENTEND-IL AVANT QU'ON PARLE ?", "Ésaïe 65:24"),
     ("DIEU ÉCOUTE-T-IL TOUTES LES PRIÈRES ?", "Proverbes 15:29"),
-    ("VERS QUI ÉLEVER SON CŒUR ?", "Lamentations 3:41"),
-    ("COMMENT PRIER POUR SON PAYS ?", "2 Chroniques 7:13-14"),
-    ("COMMENT PERSÉVÉRER DANS LA PRIÈRE ?", "Colossiens 4:2"),
-    ("FAUT-IL PRIER EN TOUT TEMPS ?", "Éphésiens 6:18"),
+    ("COMMENT PERSÉVÉRER ?", "Colossiens 4:2"),
 ]
 
 
@@ -73,7 +74,7 @@ def moment(question):
 
 def episode(rang, question, ref, texte):
     q = question[:1] + question[1:].lower()
-    for nom in ("Dieu", "Jésus", "Éternel"):      # noms propres apres .lower()
+    for nom in ("Dieu", "Jésus", "Éternel", "Jérémie", "Babylone", "Salomon"):  # noms propres apres .lower()
         q = q.replace(" " + nom.lower(), " " + nom)
     return {
         "id": f"comment-prier-{rang:03d}-" + "".join(c if c.isalnum() else "-" for c in ref.lower()),
