@@ -1,1 +1,1 @@
-[{"workflow": "compilation_audio.yml", "inputs": {"compilation": "actes-malte", "essai": "true", "limite": "8"}}]
+[{"workflow": "supprimer_publication.yml", "inputs": {"yt": "ZLInScfas-w", "fb": "1684922246715287", "threads": "18027236618953533", "ig": "17974317608962969", "ig_story": "18121605203038221"}}, {"workflow": "dailymotion_essai.yml", "inputs": {"supprimer": "xc7i28i"}}]
