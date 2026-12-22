@@ -1401,6 +1401,54 @@
   }
  },
  {
+  "id": "actes-eglise",
+  "feu": true,
+  "titre": "La naissance de l'Église pour dormir",
+  "sous_titre": "Actes 1 à 4",
+  "nature": [
+   "feu-braises",
+   "feu-buches",
+   "feu-foyer",
+   "feu-flammes"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "voix": "heygen",
+  "titre_youtube": "La naissance de l'Église | Histoire biblique au coin du feu 🔥 | Actes 1 à 4",
+  "miniature_lignes": [
+   "La naissance de l'Église",
+   "au coin du feu",
+   "Actes 1 à 4 · {duree}"
+  ],
+  "passages": [
+   "plage:L'ascension|Actes 1:1-11",
+   "plage:Matthias choisi|Actes 1:12-26",
+   "plage:La Pentecôte|Actes 2:1-47",
+   "plage:Le boiteux guéri au temple|Actes 3:1-26",
+   "plage:Pierre et Jean devant le sanhédrin|Actes 4:1-22"
+  ],
+  "description_intro": "L'ascension, la Pentecôte et les premiers jours de l'Église, lus au coin du feu",
+  "tags": [
+   "Pentecôte",
+   "naissance de l'Église",
+   "apôtre Pierre",
+   "Actes des apôtres",
+   "histoires de la Bible"
+  ],
+  "hashtags": "#ActesDesApôtres #HistoiresDeLaBible #Bible #Dormir #AuCoinDuFeu #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "La naissance de l'Église",
+   "citation": "Alors quiconque invoquera le nom du Seigneur sera sauvé.",
+   "ref": "Actes 2:21",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/actes-eglise.jpg",
+   "surtitre": "HISTOIRE BIBLIQUE AU COIN DU FEU"
+  }
+ },
+ {
   "id": "saul",
   "titre": "L'histoire du roi Saül pour dormir",
   "sous_titre": "1 Samuel 8 à 15",
@@ -1545,6 +1593,54 @@
    "ref": "2 Samuel 7:16",
    "cote": "droite",
    "image": "assets/capas_dormir/david-roi.jpg"
+  }
+ },
+ {
+  "id": "actes-chemin",
+  "feu": true,
+  "titre": "Philippe, Saul et Corneille pour dormir",
+  "sous_titre": "Actes 8 à 11",
+  "nature": [
+   "feu-braises",
+   "feu-buches",
+   "feu-foyer",
+   "feu-flammes"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "voix": "heygen",
+  "titre_youtube": "Philippe, Saul et Corneille | Histoire biblique au coin du feu 🔥 | Actes 8 à 11",
+  "miniature_lignes": [
+   "Philippe, Saul et Corneille",
+   "au coin du feu",
+   "Actes 8 à 11 · {duree}"
+  ],
+  "passages": [
+   "plage:Philippe en Samarie|Actes 8:4-25",
+   "plage:Philippe et l'eunuque éthiopien|Actes 8:26-40",
+   "plage:La conversion de Saul|Actes 9:1-31",
+   "plage:Pierre chez Corneille|Actes 10:1-48",
+   "plage:Pierre rend compte à Jérusalem|Actes 11:1-18"
+  ],
+  "description_intro": "Philippe et l'eunuque éthiopien, la conversion de Saul et Pierre chez Corneille, lus au coin du feu",
+  "tags": [
+   "conversion de Paul",
+   "chemin de Damas",
+   "Corneille",
+   "Actes des apôtres",
+   "histoires de la Bible"
+  ],
+  "hashtags": "#ActesDesApôtres #HistoiresDeLaBible #Bible #Dormir #AuCoinDuFeu #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Philippe, Saul et Corneille",
+   "citation": "Tous les prophètes rendent de lui le témoignage que quiconque croit en lui reçoit par son nom le pardon des péchés.",
+   "ref": "Actes 10:43",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/actes-chemin.jpg",
+   "surtitre": "HISTOIRE BIBLIQUE AU COIN DU FEU"
   }
  },
  {
@@ -1862,6 +1958,52 @@
   }
  },
  {
+  "id": "actes-prison",
+  "feu": true,
+  "titre": "Pierre délivré, Paul en Grèce pour dormir",
+  "sous_titre": "Actes 12, 16 et 17",
+  "nature": [
+   "feu-braises",
+   "feu-buches",
+   "feu-foyer",
+   "feu-flammes"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "voix": "heygen",
+  "titre_youtube": "Pierre délivré, Paul en Grèce | Histoire biblique au coin du feu 🔥 | Actes 12, 16 et 17",
+  "miniature_lignes": [
+   "Pierre délivré, Paul en Grèce",
+   "au coin du feu",
+   "Actes 12, 16 et 17 · {duree}"
+  ],
+  "passages": [
+   "plage:Pierre délivré de la prison|Actes 12:5-17",
+   "plage:Paul et Silas à Philippes|Actes 16:6-40",
+   "plage:Paul à Athènes|Actes 17:16-34"
+  ],
+  "description_intro": "Pierre délivré de la prison, Paul et Silas à Philippes, et Paul à Athènes, lus au coin du feu",
+  "tags": [
+   "Pierre délivré",
+   "Paul et Silas",
+   "Paul à Athènes",
+   "Actes des apôtres",
+   "histoires de la Bible"
+  ],
+  "hashtags": "#ActesDesApôtres #HistoiresDeLaBible #Bible #Dormir #AuCoinDuFeu #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Pierre délivré, Paul en Grèce",
+   "citation": "Crois au Seigneur Jésus, et tu seras sauvé, toi et ta famille.",
+   "ref": "Actes 16:31",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/actes-prison.jpg",
+   "surtitre": "HISTOIRE BIBLIQUE AU COIN DU FEU"
+  }
+ },
+ {
   "id": "esaie-gloire",
   "titre": "Le prophète Ésaïe pour dormir",
   "sous_titre": "Ésaïe 56 à 66",
@@ -1959,6 +2101,51 @@
    "cote": "gauche",
    "image": "assets/capas_dormir/jeremie.jpg",
    "surtitre": "LECTURE BIBLIQUE POUR DORMIR"
+  }
+ },
+ {
+  "id": "actes-temoignage",
+  "feu": true,
+  "titre": "Le témoignage de Paul pour dormir",
+  "sous_titre": "Actes 20 et 26",
+  "nature": [
+   "feu-braises",
+   "feu-buches",
+   "feu-foyer",
+   "feu-flammes"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "voix": "heygen",
+  "titre_youtube": "Le témoignage de Paul | Histoire biblique au coin du feu 🔥 | Actes 20 et 26",
+  "miniature_lignes": [
+   "Le témoignage de Paul",
+   "au coin du feu",
+   "Actes 20 et 26 · {duree}"
+  ],
+  "passages": [
+   "plage:Les adieux de Paul aux anciens d'Éphèse|Actes 20:17-38",
+   "plage:Paul devant le roi Agrippa|Actes 26:1-32"
+  ],
+  "description_intro": "Les adieux de Paul aux anciens d'Éphèse et son témoignage devant le roi Agrippa, lus au coin du feu",
+  "tags": [
+   "apôtre Paul",
+   "roi Agrippa",
+   "Éphèse",
+   "Actes des apôtres",
+   "histoires de la Bible"
+  ],
+  "hashtags": "#ActesDesApôtres #HistoiresDeLaBible #Bible #Dormir #AuCoinDuFeu #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Le témoignage de Paul",
+   "citation": "Et maintenant je vous recommande à Dieu et à la parole de sa grâce, à celui qui peut édifier et donner l’héritage avec tous les sanctifiés.",
+   "ref": "Actes 20:32",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/actes-temoignage.jpg",
+   "surtitre": "HISTOIRE BIBLIQUE AU COIN DU FEU"
   }
  },
  {
