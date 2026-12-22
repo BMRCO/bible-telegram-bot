@@ -49,5 +49,42 @@
   "Psaumes 22:20-22",
   "Psaumes 119:153-154",
   "2 Timothée 4:18"
- ]
+ ],
+ "grandes_prieres": [
+  "Genèse 18:22-33",
+  "Exode 33:12-23",
+  "1 Rois 8:22-53",
+  "1 Rois 18:36-37",
+  "2 Rois 19:15-19",
+  "Psaumes 51:1-19",
+  "Jonas 2:1-10",
+  "Daniel 9:3-19",
+  "Néhémie 1:4-11",
+  "Matthieu 6:9-13",
+  "Luc 11:1-4",
+  "Jean 17:1-26",
+  "Matthieu 26:36-44",
+  "Actes 4:24-31",
+  "Éphésiens 1:15-23",
+  "Éphésiens 3:14-21",
+  "Philippiens 1:9-11"
+ ],
+ "cantiques": [
+  "Exode 15:1-21",
+  "Juges 5:1-31",
+  "1 Samuel 2:1-10",
+  "2 Samuel 22:1-51",
+  "Ésaïe 12:1-6",
+  "Ésaïe 26:1-21",
+  "Habacuc 3:1-19",
+  "Luc 1:46-55",
+  "Luc 1:68-79",
+  "Luc 2:13-14",
+  "Luc 2:22-38",
+  "Philippiens 2:6-11",
+  "Apocalypse 4:8-11",
+  "Apocalypse 5:9-14",
+  "Apocalypse 15:3-4"
+ ],
+ "_regle_series": "grandes_prieres et cantiques : textes entiers, format a decider avec BC (lecture longue ou videos de 2 a 6 min). A revoir avant publication : Juges 5:24-27 (mort de Sisera) et la mort en croix (Luc 23:34, 46 ; Matthieu 27:46), regle « jamais dans un recit de mort ou de violence »."
 }
