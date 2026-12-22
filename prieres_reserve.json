@@ -1,0 +1,53 @@
+{
+ "_regle": "Reserve de prieres de la Bible (BC, 22 dec. 2026 : « vamos criando material »). Pas encore publiees : le bot ne lit pas ce fichier. Avant publication : passer dans prieres_courtes.json (themes) et ajouter les legendes dans prieres_contexte.json, avec l'accord de BC. Aucune reference deja utilisee ailleurs.",
+ "repentance": [
+  "Psaumes 51:15-17",
+  "2 Samuel 24:10",
+  "Psaumes 41:4",
+  "Psaumes 25:11",
+  "Psaumes 79:8-9",
+  "Esdras 9:6-9",
+  "Daniel 9:4-10",
+  "Jérémie 14:7-9",
+  "Psaumes 139:23-24"
+ ],
+ "esprit": [
+  "Psaumes 51:10-11",
+  "Nombres 11:29",
+  "Ésaïe 64:1-2",
+  "2 Corinthiens 13:14",
+  "Psaumes 104:30"
+ ],
+ "famille": [
+  "2 Samuel 7:25-29",
+  "Ruth 1:8-9",
+  "Psaumes 115:12-15",
+  "Psaumes 128:5-6",
+  "Genèse 24:60",
+  "Psaumes 144:11-15"
+ ],
+ "enfants": [
+  "1 Chroniques 29:19",
+  "Genèse 48:15-16",
+  "Genèse 17:18",
+  "1 Samuel 1:27-28",
+  "Jean 4:49-50",
+  "Matthieu 15:22-28"
+ ],
+ "malades": [
+  "Jérémie 17:14",
+  "Nombres 12:13",
+  "Matthieu 8:2-3",
+  "Luc 17:12-14",
+  "Psaumes 41:1-3",
+  "Ésaïe 38:16-20"
+ ],
+ "liberation": [
+  "Psaumes 7:1-2",
+  "Psaumes 109:21-27",
+  "2 Rois 19:15-19",
+  "Psaumes 22:20-22",
+  "Psaumes 119:153-154",
+  "2 Timothée 4:18"
+ ]
+}
