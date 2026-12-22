@@ -1263,6 +1263,51 @@
   }
  },
  {
+  "id": "actes-malte",
+  "feu": true,
+  "titre": "Le naufrage de Paul pour dormir",
+  "sous_titre": "Actes 27 et 28",
+  "nature": [
+   "feu-braises",
+   "feu-buches",
+   "feu-foyer",
+   "feu-flammes"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "voix": "heygen",
+  "titre_youtube": "Le naufrage de Paul et l'île de Malte | Histoire biblique au coin du feu 🔥 | Actes 27 et 28",
+  "miniature_lignes": [
+   "Le naufrage de Paul",
+   "au coin du feu",
+   "Actes 27 et 28 · {duree}"
+  ],
+  "passages": [
+   "Actes 27",
+   "plage:L'île de Malte|Actes 28:1-10"
+  ],
+  "description_intro": "Le voyage de Paul vers Rome, la tempête, le naufrage et l'île de Malte, lus au coin du feu",
+  "tags": [
+   "naufrage de Paul",
+   "apôtre Paul",
+   "Actes des apôtres",
+   "Malte",
+   "histoires de la Bible"
+  ],
+  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #AuCoinDuFeu #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Le naufrage de Paul",
+   "citation": "C’est pourquoi, ô hommes, rassurez-vous, car j’ai cette confiance en Dieu qu’il en sera comme il m’a été dit.",
+   "ref": "Actes 27:25",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/actes-malte.jpg",
+   "surtitre": "HISTOIRE BIBLIQUE AU COIN DU FEU"
+  }
+ },
+ {
   "id": "ruth",
   "titre": "L'histoire de Ruth pour dormir",
   "sous_titre": "Le livre de Ruth",
@@ -1599,6 +1644,67 @@
    "cote": "droite",
    "image": "assets/capas_dormir/elie-elisee.jpg",
    "surtitre": "ÉLIE ET ÉLISÉE · POUR DORMIR"
+  }
+ },
+ {
+  "id": "prieres-cantiques",
+  "feu": true,
+  "titre": "Les prières et les cantiques de la Bible pour dormir",
+  "sous_titre": "Prières et cantiques",
+  "nature": [
+   "feu-braises",
+   "feu-buches",
+   "feu-foyer",
+   "feu-flammes"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "voix": "heygen",
+  "titre_youtube": "Les prières et les cantiques de la Bible | Lecture biblique au coin du feu 🔥 | Moïse, David, Marie, Paul",
+  "miniature_lignes": [
+   "Prières et cantiques",
+   "au coin du feu",
+   "Bible LSG 1910 · {duree}"
+  ],
+  "passages": [
+   "plage:Moïse demande la présence de Dieu|Exode 33:12-23",
+   "plage:Le cantique de David|2 Samuel 22:1-20",
+   "plage:Le cantique de David, la louange|2 Samuel 22:47-51",
+   "plage:Le cantique d'Ésaïe|Ésaïe 12:1-6",
+   "plage:Le cantique du pays de Juda|Ésaïe 26:1-19",
+   "plage:La prière de Daniel|Daniel 9:3-19",
+   "plage:La prière d'Habakuk|Habacuc 3:1-19",
+   "plage:Le cantique de Marie|Luc 1:46-55",
+   "plage:Le cantique de Zacharie|Luc 1:67-79",
+   "plage:Jésus prie à Gethsémané|Matthieu 26:36-44",
+   "plage:La prière de l'Église|Actes 4:23-31",
+   "plage:Paul prie pour les Éphésiens|Éphésiens 1:15-23",
+   "plage:Paul fléchit les genoux|Éphésiens 3:14-21",
+   "plage:Paul prie pour les Philippiens|Philippiens 1:9-11",
+   "plage:L'abaissement et la gloire du Christ|Philippiens 2:5-11",
+   "plage:Le cantique devant le trône|Apocalypse 4:8-11",
+   "plage:Le cantique nouveau|Apocalypse 5:8-14",
+   "plage:Le cantique de Moïse et de l'Agneau|Apocalypse 15:2-4"
+  ],
+  "description_intro": "Les grandes prières et les cantiques de la Bible, de Moïse à l'Apocalypse, lus au coin du feu",
+  "tags": [
+   "prières de la Bible",
+   "cantiques de la Bible",
+   "Magnificat",
+   "prière de Daniel",
+   "cantique de Moïse"
+  ],
+  "hashtags": "#PrièresDeLaBible #Cantiques #Bible #Dormir #AuCoinDuFeu #BiblePourDormir #LouisSegond #LaBibleApp",
+  "capa": {
+   "nom": "Prières et cantiques",
+   "citation": "Mon âme exalte le Seigneur, Et mon esprit se réjouit en Dieu, mon Sauveur.",
+   "ref": "Luc 1:46-47",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/prieres-cantiques.jpg",
+   "surtitre": "LECTURE BIBLIQUE AU COIN DU FEU"
   }
  },
  {
@@ -2745,52 +2851,6 @@
    "cote": "gauche",
    "image": "assets/capas_dormir/royaume-de-dieu.jpg",
    "surtitre": "PAROLES DE JÉSUS POUR DORMIR"
-  }
- },
- {
-  "id": "actes-malte",
-  "attente": true,
-  "feu": true,
-  "titre": "Le naufrage de Paul pour dormir",
-  "sous_titre": "Actes 27 et 28",
-  "nature": [
-   "feu-braises",
-   "feu-buches",
-   "feu-foyer",
-   "feu-flammes"
-  ],
-  "debit": "-14%",
-  "avant": 0.9,
-  "apres": 2.8,
-  "lecture_posee": true,
-  "pluie": true,
-  "voix": "heygen",
-  "titre_youtube": "Le naufrage de Paul et l'île de Malte | Histoire biblique au coin du feu 🔥 | Actes 27 et 28",
-  "miniature_lignes": [
-   "Le naufrage de Paul",
-   "au coin du feu",
-   "Actes 27 et 28 · {duree}"
-  ],
-  "passages": [
-   "Actes 27",
-   "plage:L'île de Malte|Actes 28:1-10"
-  ],
-  "description_intro": "Le voyage de Paul vers Rome, la tempête, le naufrage et l'île de Malte, lus au coin du feu",
-  "tags": [
-   "naufrage de Paul",
-   "apôtre Paul",
-   "Actes des apôtres",
-   "Malte",
-   "histoires de la Bible"
-  ],
-  "hashtags": "#HistoiresDeLaBible #Bible #Dormir #AuCoinDuFeu #BiblePourDormir #LouisSegond #LaBibleApp",
-  "capa": {
-   "nom": "Le naufrage de Paul",
-   "citation": "C’est pourquoi, ô hommes, rassurez-vous, car j’ai cette confiance en Dieu qu’il en sera comme il m’a été dit.",
-   "ref": "Actes 27:25",
-   "cote": "gauche",
-   "image": "assets/capas_dormir/actes-malte.jpg",
-   "surtitre": "HISTOIRE BIBLIQUE AU COIN DU FEU"
   }
  }
 ]
