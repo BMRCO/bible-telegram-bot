@@ -527,7 +527,8 @@ def legende(ep, reseau):
     if reseau == "youtube":
         return (f"{texte}\n\n📖 Lire le passage : {url}\n"
                 f"📱 La Bible complète, gratuite et sans publicité : https://labible.app\n\n"
-                f"{ep.get('nom_serie', 'Lire et comprendre la Bible')} · Louis Segond 1910\n#Shorts {tags}")
+                f"{ep.get('nom_serie', 'Lire et comprendre la Bible')} · Louis Segond 1910\n"
+                f"{'' if ep.get('longue') else '#Shorts '}{tags}")
     return (f"{texte}\n\n📖 Lire le passage : {url}\n"
             f"📱 La Bible gratuite, sans publicité : https://labible.app\n\n{tags}")
 
@@ -552,7 +553,7 @@ def publier_episode(ep, video):
         yt = build("youtube", "v3", credentials=creds)
         verifier_chaine(yt)
         body = {"snippet": {"title": pub["titre_youtube"][:100], "description": legende(ep, "youtube"),
-                            "tags": pub.get("tags", []) + ["Bible", "Louis Segond", "LSG1910", "Shorts"],
+                            "tags": pub.get("tags", []) + ["Bible", "Louis Segond", "LSG1910"] + ([] if ep.get("longue") else ["Shorts"]),
                             "categoryId": "22", "defaultLanguage": "fr"},
                 "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
         vid = yt.videos().insert(part="snippet,status", body=__import__("youtube_garde").hashtags_youtube(body), media_body=MediaFileUpload(
