@@ -1,0 +1,99 @@
+name: "La naissance de Jesus (video longue et Short)"
+
+# BC, 24 dec. 2026 : publication le vendredi 25 dec. 2026 a 10:00 (Paris), a la
+# place du quiz. Lance par le Worker labible-horloge (plan.json, 10:00) ; ne fait
+# rien un autre jour. Videos sur la branche videos-approuvees : le Short
+# (naissance_jesus_short.mp4) et la video longue en deux parties a recoller.
+# Registre naissance_video_publie.json : jamais publie deux fois.
+
+on:
+  workflow_dispatch:
+    inputs:
+      forcer:
+        description: "Publier meme si ce n'est pas le 25 dec. (true/false)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: naissance-video
+  cancel-in-progress: false
+
+jobs:
+  naissance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Jour de publication
+        id: jour
+        run: |
+          if [ "$(TZ=Europe/Paris date +%F)" = "2026-12-25" ] || [ "${{ inputs.forcer }}" = "true" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Pas aujourd'hui."; echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.jour.outputs.ok == 'true'
+      - uses: actions/setup-python@v5
+        if: steps.jour.outputs.ok == 'true'
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        if: steps.jour.outputs.ok == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Install ffmpeg
+        if: steps.jour.outputs.ok == 'true'
+        run: |
+          APT="sudo timeout 150 apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=1"
+          if command -v ffmpeg >/dev/null || { $APT update -qq && $APT install -y -qq ffmpeg; }; then
+            ffmpeg -version | head -1; exit 0
+          fi
+          python3 -m pip install -q imageio-ffmpeg
+          mkdir -p "$HOME/bin" && ln -sf "$(python3 -c 'import imageio_ffmpeg as i; print(i.get_ffmpeg_exe())')" "$HOME/bin/ffmpeg"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+      - name: Videos
+        if: steps.jour.outputs.ok == 'true'
+        run: |
+          git fetch -q origin videos-approuvees
+          git show origin/videos-approuvees:naissance_jesus_short.mp4 > /tmp/naissance_short.mp4
+          git show origin/videos-approuvees:naissance_jesus.mp4.part00 > /tmp/naissance_longue.mp4
+          git show origin/videos-approuvees:naissance_jesus.mp4.part01 >> /tmp/naissance_longue.mp4
+          ls -la /tmp/naissance_*.mp4
+      - name: Publier
+        if: steps.jour.outputs.ok == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          DAILYMOTION_CLIENT_ID: ${{ secrets.DAILYMOTION_CLIENT_ID }}
+          DAILYMOTION_CLIENT_SECRET: ${{ secrets.DAILYMOTION_CLIENT_SECRET }}
+          IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
+          IMGBB_API_KEY: ${{ secrets.IMGBB_API_KEY }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
+          PINTEREST_BOARD_ID: ${{ secrets.PINTEREST_BOARD_ID }}
+          TELEGRAM_SAUVEGARDE: ${{ secrets.TELEGRAM_SAUVEGARDE }}
+        run: |
+          python naissance_video.py --short /tmp/naissance_short.mp4
+          python naissance_video.py --longue /tmp/naissance_longue.mp4
+      - name: Commit registre
+        if: ${{ !cancelled() && steps.jour.outputs.ok == 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -- naissance_video_publie.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Naissance de Jesus : publie"
+          for n in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1

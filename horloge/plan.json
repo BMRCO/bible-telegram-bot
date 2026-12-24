@@ -66,6 +66,9 @@
  "10:00": [
   {
    "workflow": "quiz_du_jour.yml"
+  },
+  {
+   "workflow": "naissance_video.yml"
   }
  ],
  "10:45": [

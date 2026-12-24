@@ -897,7 +897,16 @@ def captions(theme, q, seed=0):
 # ---------------------------------------------------------------
 #  Main
 # ---------------------------------------------------------------
+# Jours sans quiz (heure de Paris) : le creneau de 10:00 sert a autre chose.
+# BC, 24 dec. 2026 : le 25 dec., la video de la naissance de Jesus a la place.
+JOURS_SANS_QUIZ = {"2026-12-25"}
+
 if __name__ == "__main__":
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    if datetime.now(ZoneInfo("Europe/Paris")).strftime("%Y-%m-%d") in JOURS_SANS_QUIZ:
+        print("Pas de quiz aujourd'hui (JOURS_SANS_QUIZ).")
+        sys.exit(0)
     args = [a for a in sys.argv[1:]]
     annonce = "--annonce" in args
     args = [a for a in args if not a.startswith("--")]
