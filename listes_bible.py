@@ -33,7 +33,20 @@ EAU = [(0, 776), (756, 776), (756, 1200), (650, 1165), (560, 1150), (600, 1090),
 
 
 def config(cle):
-    return json.load(open(os.path.join(ICI, "listes_bible.json")))[cle]
+    c = json.load(open(os.path.join(ICI, "listes_bible.json")))[cle]
+    if c.get("lecture"):          # versets seuls, sans liste : voix et instants de voix_listes.py
+        base = f"assets/listes/{cle}"
+        v = json.load(open(os.path.join(ICI, base + ".json")))
+        c.update(voix=base + ".mp3", voix_coupe=round(v["duree"], 2), debut_liste=1e6,
+                 recit=[[t, ref, ""] for t, ref in zip(v["instants"], c["lecture"])])
+    return c
+
+
+def texte_ref(ref):
+    """Texte LSG d'un verset ou d'une suite (« Nombres 6:24-26 »)."""
+    livre, _, v = ref.rpartition(":")
+    a, _, z = v.partition("-")
+    return " ".join(lc.verset(f"{livre}:{n}") for n in range(int(a), int(z or a) + 1))
 
 
 def duree(f):
@@ -62,7 +75,10 @@ def lueur(im, force=1.0, rayon=16):
 
 def calque_entete(c):
     im, d = vide()
-    centre(d, 270, c["titre"], lc.police(lc.SANS_GRAS, 50), lc.OR, 3)
+    t = 50
+    while d.textlength(c["titre"], font=lc.police(lc.SANS_GRAS, t)) > W - 150:
+        t -= 1
+    centre(d, 270 + (50 - t) // 2, c["titre"], lc.police(lc.SANS_GRAS, t), lc.OR, 3)
     centre(d, 342, c["reference"], lc.police(lc.SERIF_IT, 44), lc.BLANC)
     d.line([(W / 2 - 60, 416), (W / 2 + 60, 416)], fill=lc.OR, width=3)
     logo = Image.open(os.path.join(ICI, "assets", "logo-labible.png")).convert("RGBA")
@@ -75,7 +91,7 @@ def calque_entete(c):
 def calque_verset(ref, nom="", montrer_ref=False):
     """Un verset entier ; le nom de la personne en or, la reference dessous."""
     im, d = vide()
-    texte = lc.verset(ref).replace("\u202f", "\u00a0")
+    texte = texte_ref(ref).replace("\u202f", "\u00a0")
     mots = f"«\u00a0{texte}\u00a0»".split(" ")
     for taille in range(66, 40, -2):
         f = lc.police(lc.SERIF, taille)
@@ -129,7 +145,8 @@ def calque_question(c):
 
 def calque_signature(c):
     im, d = vide()
-    y = 446 + len(c["liste"]) * min(61, 860 // len(c["liste"])) + 26
+    n = len(c["liste"])
+    y = 446 + n * min(61, 860 // n) + 26 if n else c.get("y_signature", 1180)
     d.line([(W / 2 - 60, y), (W / 2 + 60, y)], fill=lc.OR, width=3)
     centre(d, y + 18, SIGNATURE, lc.police(lc.SANS_GRAS, 33), lc.BLANC, 3)
     return im
@@ -255,6 +272,8 @@ def composer(fond, k, t):
     poser(f, k["entete"], rampe(t, k["t0"] - 0.1))
     for v, tv in enumerate(k["t_versets"]):
         fin = k["t_versets"][v + 1] if v + 1 < len(k["t_versets"]) else k["t_liste"] - 0.05
+        if t < tv or t > fin:
+            continue
         poser(f, k["versets"][v], rampe(t, tv, 0.35) * (1 - rampe(t, fin - 0.3, 0.3)))
     for r, tn in enumerate(k["t_noms"]):
         entree = rampe(t, tn)
@@ -311,12 +330,12 @@ def rendre(cle, instants=None):
 
 
 def couverture(cle):
-    """Couverture Instagram : la liste entiere, tiree de la video."""
+    """Couverture Instagram : la liste entiere, ou le titre s'il n'y a pas de liste."""
     import cv2
     c = config(cle)
     k = preparer(c)
     chemin = f"/tmp/couverture_{cle}.jpg"
-    cv2.imwrite(chemin, composer(Fond(c, 60), k, k["t_fin"] + 0.1))
+    cv2.imwrite(chemin, composer(Fond(c, 60), k, k["t_fin"] + 0.1 if c["liste"] else 1.0))
     return chemin
 
 
