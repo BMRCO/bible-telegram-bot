@@ -137,6 +137,16 @@ def publier(video):
     from zoneinfo import ZoneInfo
     reg = json.load(open(REGISTRE)) if os.path.exists(REGISTRE) else {}
     deja = reg.get("genealogie-matthieu-1")
+    if deja and os.environ.get("REPRISE_AUTRES") == "1" and deja.get("autres") and not deja.get("pinterest"):
+        import bot                         # 25 dec. : Pinterest seul (premier essai refuse)
+        ep = episode()
+        pid = bot.publier("Pinterest vidéo", bot.post_video_to_pinterest, video,
+                          ep["publication"]["titre_youtube"], lc.legende(ep, "pinterest"), lc.lien_passage(ep))
+        if pid:
+            deja["pinterest"] = pid
+            json.dump(reg, open(REGISTRE, "w"), ensure_ascii=False, indent=1)
+        bot.finaliser("genealogie")
+        return
     if deja and os.environ.get("REPRISE_AUTRES") == "1" and not deja.get("autres"):
         # BC, 25 dec. 2026 : publiee le 24 sur YouTube, Instagram, Threads et
         # Dailymotion ; le reste (Facebook avec le lien, Telegram, Pinterest, TikTok).

@@ -2319,10 +2319,22 @@ def post_video_to_pinterest(video_path, titre, description, lien):
     if etat != "succeeded":
         signaler_echec("Pinterest vidéo", f"traitement : {etat or 'sans réponse'}")
         return None
-    r = requests.post("https://api.pinterest.com/v5/pins", headers=h, json={
-        "board_id": PINTEREST_BOARD_ID, "title": titre[:100], "description": description[:800],
-        "link": lien, "media_source": {"source_type": "video_id", "media_id": m["media_id"],
-                                       "cover_image_key_frame_time": 2}}, timeout=60)
+    pin = {"board_id": PINTEREST_BOARD_ID, "title": titre[:100], "description": description[:800],
+           "link": lien, "media_source": {"source_type": "video_id", "media_id": m["media_id"],
+                                          "cover_image_key_frame_time": 2}}
+    r = requests.post("https://api.pinterest.com/v5/pins", headers=h, json=pin, timeout=60)
+    if r.status_code == 400 and "save Pins" in r.text:
+        # 25 dec. 2026 : « This site doesn't allow you to save Pins » avec le lien
+        # du chapitre ; nouvel essai avec la page d'accueil, puis sans lien.
+        for autre in ("https://labible.app", None):
+            if autre:
+                pin["link"] = autre
+            else:
+                pin.pop("link", None)
+            print(f"ℹ️  Pinterest vidéo : nouvel essai, lien {autre}")
+            r = requests.post("https://api.pinterest.com/v5/pins", headers=h, json=pin, timeout=60)
+            if r.status_code in (200, 201) or "save Pins" not in r.text:
+                break
     if r.status_code in (200, 201):
         print(f"✅ Pinterest vidéo publiée — {r.json().get('id')}")
         return r.json().get("id")
