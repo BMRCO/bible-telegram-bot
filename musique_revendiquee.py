@@ -33,8 +33,12 @@ import re
 # revendiquee le 7 dec. dans « Psaume 53 », « Psaume 9 » et « L'amour de Dieu ».
 # music/...249459-LENOVOBC.mp3 est une copie octet pour octet de 249458 (meme
 # md5) et tournait encore dans la rotation de bot.py : elle sort aussi.
+# 25 dec. 2026 : freemusicforvideo-soft-background-music-409193 revendiquee sous
+# « Emerald Forest (Ambient Guitar) » (DELOSound) dans le Short « Jean 1:14 »
+# (v-5TSBAkUes) ; audiodollar-worship-is-worship-451096 (« Worship is worship »,
+# Short « 1 Jean 1:5 » du 11 dec.) sort aussi. Aucun effet sur ces videos.
 MOTS = ("harmonyofheaven", "heavenswhisper", "flutemeditationmusic", "onetent", "249458",
-        "249459")
+        "249459", "409193", "451096")
 
 
 def _norme(chemin):
