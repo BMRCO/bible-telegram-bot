@@ -2,7 +2,8 @@
 
 Consigne de BC (25 dec. 2026) : fond de Galilee cinematographique en mouvement
 lent, noms qui apparaissent un a un en or, narration uniquement biblique (LSG
-1910), musique douce, 9:16. Le carton de fin est le texte donne par BC.
+1910), musique douce, 9:16. La question d'ouverture est le texte donne par BC
+(exception a la regle « pas de question au debut »). Fin : la liste entiere reste.
 Titre et noms dans la zone 3:4 de la grille Instagram (y de 240 a 1680).
 
   python listes_bible.py --essai douze-apotres [--images 1,12,30]
@@ -89,27 +90,31 @@ def calque_verset(ref):
 
 def calque_nom(c, r, vif):
     im, d = vide()
-    pas = min(66, 860 // len(c["liste"]))
-    f = lc.police(lc.SERIF, 58)
+    pas = min(61, 860 // len(c["liste"]))
+    f = lc.police(lc.SERIF, 56)
     centre(d, 446 + r * pas, c["liste"][r][1], f, OR_VIF if vif else OR_DOUX)
     return lueur(im, 1.5) if vif else im
 
 
-def calque_fin(c):
+def calque_question(c):
     im, d = vide()
-    t = 104
-    while max(d.textlength(l, font=lc.police(SERIF_TITRE, t)) for l in c["fin"]) > W - 150:
+    t = 112
+    while max(d.textlength(l, font=lc.police(SERIF_TITRE, t)) for l in c["question"]) > W - 130:
         t -= 2
     f = lc.police(SERIF_TITRE, t)
-    for k, l in enumerate(c["fin"]):
-        centre(d, 500 + k * int(t * 1.25), l, f, OR_VIF, 3)
-    y = 500 + len(c["fin"]) * int(t * 1.25) + 36
+    for k, l in enumerate(c["question"]):
+        centre(d, 560 + k * int(t * 1.25), l, f, OR_VIF, 3)
+    y = 560 + len(c["question"]) * int(t * 1.25) + 40
     d.line([(W / 2 - 70, y), (W / 2 + 70, y)], fill=lc.OR, width=3)
-    centre(d, y + 34, SIGNATURE, lc.police(lc.SANS, 34), lc.BLANC)
-    logo = Image.open(os.path.join(ICI, "assets", "logo-labible.png")).convert("RGBA")
-    logo.thumbnail((110, 110))
-    im.paste(logo, ((W - logo.width) // 2, y + 110), logo)
     return lueur(im, 0.7, 22)
+
+
+def calque_signature(c):
+    im, d = vide()
+    y = 446 + len(c["liste"]) * min(61, 860 // len(c["liste"])) + 26
+    d.line([(W / 2 - 60, y), (W / 2 + 60, y)], fill=lc.OR, width=3)
+    centre(d, y + 18, SIGNATURE, lc.police(lc.SANS_GRAS, 33), lc.BLANC, 3)
+    return im
 
 
 # ---------------------------------------------------------------- fond anime
@@ -194,24 +199,24 @@ def preparer(c):
     return {"entete": premul(calque_entete(c)), "verset": premul(calque_verset(c["ouverture"])),
             "vifs": [premul(calque_nom(c, r, True)) for r in range(len(c["liste"]))],
             "doux": [premul(calque_nom(c, r, False)) for r in range(len(c["liste"]))],
-            "fin": premul(calque_fin(c)), "t_liste": t0 + c["debut_liste"],
-            "t_noms": [t0 + x[0] - 0.12 for x in c["liste"]], "t_fin": t0 + c["voix_coupe"] + 0.4}
+            "question": premul(calque_question(c)), "signature": premul(calque_signature(c)), "t0": t0, "t_liste": t0 + c["debut_liste"],
+            "t_noms": [t0 + x[0] - 0.12 for x in c["liste"]], "t_fin": t0 + c["voix_coupe"]}
 
 
 def composer(fond, k, t):
     f = fond.image(t)
-    sortie = 1 - rampe(t, k["t_fin"], 0.7)
-    poser(f, k["entete"], sortie)
-    poser(f, k["verset"], 1 - rampe(t, k["t_liste"] - 0.35, 0.4))
+    poser(f, k["question"], 1 - rampe(t, k["t0"] - 0.5, 0.4))
+    poser(f, k["entete"], rampe(t, k["t0"] - 0.1))
+    poser(f, k["verset"], rampe(t, k["t0"] - 0.1) * (1 - rampe(t, k["t_liste"] - 0.35, 0.4)))
     for r, tn in enumerate(k["t_noms"]):
         entree = rampe(t, tn)
         if not entree:
             break
         suivant = k["t_noms"][r + 1] if r + 1 < len(k["t_noms"]) else k["t_fin"]
         eteint = rampe(t, suivant, 0.6)
-        poser(f, k["vifs"][r], entree * (1 - eteint) * sortie)
-        poser(f, k["doux"][r], eteint * sortie)
-    poser(f, k["fin"], rampe(t, k["t_fin"] + 0.5, 0.8))
+        poser(f, k["vifs"][r], entree * (1 - eteint))
+        poser(f, k["doux"][r], eteint)
+    poser(f, k["signature"], rampe(t, k["t_fin"] + 0.3, 0.8))
     return np.clip(f, 0, 255).astype(np.uint8)
 
 
@@ -260,7 +265,7 @@ def couverture(cle):
     c = config(cle)
     k = preparer(c)
     chemin = f"/tmp/couverture_{cle}.jpg"
-    cv2.imwrite(chemin, composer(Fond(os.path.join(ICI, c["image"]), 60), k, k["t_fin"] - 0.1))
+    cv2.imwrite(chemin, composer(Fond(os.path.join(ICI, c["image"]), 60), k, k["t_fin"] + 0.1))
     return chemin
 
 

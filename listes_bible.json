@@ -6,31 +6,80 @@
   "voix": "assets/listes/douze-apotres.mp3",
   "voix_coupe": 31.0,
   "musique": "music_meditation/cynicmusic-calm-ambient-3.mp3",
-  "debut_voix": 0.9,
+  "debut_voix": 3.0,
   "ouverture": "Matthieu 10:1",
   "debut_liste": 9.35,
   "liste": [
-   [12.37, "Simon appelé Pierre"],
-   [14.21, "André"],
-   [15.47, "Jacques, fils de Zébédée"],
-   [17.51, "Jean"],
-   [18.97, "Philippe"],
-   [19.84, "Barthélemy"],
-   [20.90, "Thomas"],
-   [21.87, "Matthieu, le publicain"],
-   [23.52, "Jacques, fils d’Alphée"],
-   [25.41, "Thaddée"],
-   [26.09, "Simon le Cananite"],
-   [27.94, "Judas l’Iscariot"]
+   [
+    12.37,
+    "Simon appelé Pierre"
+   ],
+   [
+    14.21,
+    "André"
+   ],
+   [
+    15.47,
+    "Jacques, fils de Zébédée"
+   ],
+   [
+    17.51,
+    "Jean"
+   ],
+   [
+    18.97,
+    "Philippe"
+   ],
+   [
+    19.84,
+    "Barthélemy"
+   ],
+   [
+    20.9,
+    "Thomas"
+   ],
+   [
+    21.87,
+    "Matthieu, le publicain"
+   ],
+   [
+    23.52,
+    "Jacques, fils d’Alphée"
+   ],
+   [
+    25.41,
+    "Thaddée"
+   ],
+   [
+    26.09,
+    "Simon le Cananite"
+   ],
+   [
+    27.94,
+    "Judas l’Iscariot"
+   ]
   ],
-  "fin": ["CONNAISSEZ-VOUS", "LES DOUZE APÔTRES ?"],
-  "fin_tenue": 5.5,
+  "fin_tenue": 5.0,
   "publication": {
    "titre_youtube": "Les douze apôtres | Matthieu 10:1-4 | Bible LSG 1910",
-   "versets": ["Matthieu 10:2", "Matthieu 10:3", "Matthieu 10:4"],
+   "versets": [
+    "Matthieu 10:2",
+    "Matthieu 10:3",
+    "Matthieu 10:4"
+   ],
    "reference": "Matthieu 10:2-4",
    "hashtags": "#Apôtres #Jésus #Matthieu #Bible #LouisSegond #ParoleDeDieu",
-   "tags": ["les douze apôtres", "Matthieu 10", "Pierre", "disciples de Jésus", "noms des apôtres"]
-  }
+   "tags": [
+    "les douze apôtres",
+    "Matthieu 10",
+    "Pierre",
+    "disciples de Jésus",
+    "noms des apôtres"
+   ]
+  },
+  "question": [
+   "CONNAISSEZ-VOUS",
+   "LES DOUZE APÔTRES ?"
+  ]
  }
 }
