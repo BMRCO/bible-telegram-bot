@@ -1,140 +1,36 @@
 {
  "douze-apotres": {
   "titre": "LES DOUZE APÔTRES",
-  "reference": "Matthieu 10:2-4",
-  "image": "assets/listes/douze-apotres.jpg",
-  "voix": "assets/listes/douze-apotres-3.mp3",
+  "reference": "Matthieu 10:1-4",
+  "image": "assets/listes/galilee-aube.jpg",
+  "voix": "assets/listes/douze-apotres.mp3",
+  "voix_coupe": 31.0,
   "musique": "music_meditation/cynicmusic-calm-ambient-3.mp3",
-  "debut_voix": 0.7,
-  "ouverture": [
-   [
-    0.28,
-    "Matthieu 4:18",
-    [
-     "Simon",
-     "appelé",
-     "Pierre",
-     "André"
-    ]
-   ],
-   [
-    11.21,
-    "Matthieu 4:19",
-    []
-   ],
-   [
-    15.57,
-    "Matthieu 4:20",
-    []
-   ],
-   [
-    19.4,
-    "Matthieu 4:21",
-    [
-     "Jacques",
-     "Jean"
-    ]
-   ],
-   [
-    31.82,
-    "Matthieu 4:22",
-    []
-   ],
-   [
-    36.0,
-    "Matthieu 9:9",
-    [
-     "Matthieu"
-    ]
-   ]
-  ],
+  "debut_voix": 0.9,
+  "ouverture": "Matthieu 10:1",
+  "debut_liste": 9.35,
   "liste": [
-   [
-    "",
-    49.46,
-    "Simon appelé Pierre"
-   ],
-   [
-    "",
-    51.31,
-    "André"
-   ],
-   [
-    "",
-    52.8,
-    "Jacques, fils de Zébédée"
-   ],
-   [
-    "",
-    54.88,
-    "Jean"
-   ],
-   [
-    "",
-    56.32,
-    "Philippe"
-   ],
-   [
-    "",
-    57.16,
-    "Barthélemy"
-   ],
-   [
-    "",
-    58.18,
-    "Thomas"
-   ],
-   [
-    "",
-    59.24,
-    "Matthieu, le publicain"
-   ],
-   [
-    "",
-    60.86,
-    "Jacques, fils d’Alphée"
-   ],
-   [
-    "",
-    62.86,
-    "Thaddée"
-   ],
-   [
-    "",
-    63.55,
-    "Simon le Cananite"
-   ],
-   [
-    "",
-    65.41,
-    "Judas l’Iscariot"
-   ]
+   [12.37, "Simon appelé Pierre"],
+   [14.21, "André"],
+   [15.47, "Jacques, fils de Zébédée"],
+   [17.51, "Jean"],
+   [18.97, "Philippe"],
+   [19.84, "Barthélemy"],
+   [20.90, "Thomas"],
+   [21.87, "Matthieu, le publicain"],
+   [23.52, "Jacques, fils d’Alphée"],
+   [25.41, "Thaddée"],
+   [26.09, "Simon le Cananite"],
+   [27.94, "Judas l’Iscariot"]
   ],
-  "fin": [
-   "Matthieu 10:7"
-  ],
-  "fin_tenue": 2.8,
+  "fin": ["CONNAISSEZ-VOUS", "LES DOUZE APÔTRES ?"],
+  "fin_tenue": 5.5,
   "publication": {
-   "titre_youtube": "Qui étaient les douze apôtres ? | Matthieu 4, 9 et 10 | Bible LSG 1910",
-   "versets": [
-    "Matthieu 10:2",
-    "Matthieu 10:3",
-    "Matthieu 10:4"
-   ],
+   "titre_youtube": "Les douze apôtres | Matthieu 10:1-4 | Bible LSG 1910",
+   "versets": ["Matthieu 10:2", "Matthieu 10:3", "Matthieu 10:4"],
    "reference": "Matthieu 10:2-4",
    "hashtags": "#Apôtres #Jésus #Matthieu #Bible #LouisSegond #ParoleDeDieu",
-   "tags": [
-    "les douze apôtres",
-    "Matthieu 10",
-    "Pierre",
-    "disciples de Jésus",
-    "noms des apôtres"
-   ]
-  },
-  "debut_liste": 46.3,
-  "voix_fin": [
-   "assets/listes/douze-apotres.mp3",
-   31.35
-  ]
+   "tags": ["les douze apôtres", "Matthieu 10", "Pierre", "disciples de Jésus", "noms des apôtres"]
+  }
  }
 }
