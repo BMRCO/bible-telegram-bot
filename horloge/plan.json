@@ -66,6 +66,12 @@
  "10:00": [
   {
    "workflow": "quiz_du_jour.yml"
+  },
+  {
+   "workflow": "listes_bible.yml",
+   "jours": [
+    5
+   ]
   }
  ],
  "10:45": [

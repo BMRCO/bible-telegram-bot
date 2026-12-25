@@ -344,7 +344,7 @@ def episode(cle):
     p = c["publication"]
     texte = " ".join(lc.verset(v) for v in p["versets"])
     return {"id": f"liste-{cle}", "nom_serie": "Lire et comprendre la Bible",
-            "reference_finale": c["reference"], "playlist": "lire_comprendre",
+            "reference_finale": c["reference"] if ":" in c["reference"] else p["reference"], "playlist": "lire_comprendre",
             "registre": REGISTRE, "telegram": False,
             "publication": {"titre_youtube": p["titre_youtube"],
                             "texte": f"« {texte} »\n{p['reference']}, Bible Louis Segond 1910.",
@@ -355,11 +355,13 @@ def du_jour():
     """Cle et video approuvees pour aujourd'hui (heure de Paris), non publiees."""
     import datetime
     from zoneinfo import ZoneInfo
-    jour = datetime.datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
-    jour = os.environ.get("JOUR") or jour
+    la = datetime.datetime.now(ZoneInfo("Europe/Paris"))
+    jour = os.environ.get("JOUR") or la.date().isoformat()
+    # « heure » (21:30 par defaut) : pas avant, avec 10 minutes de marge
+    maintenant = os.environ.get("HEURE") or (la + datetime.timedelta(minutes=10)).strftime("%H:%M")
     faits = json.load(open(REGISTRE)) if os.path.exists(REGISTRE) else {}
     for cle, c in json.load(open(os.path.join(ICI, "listes_bible.json"))).items():
-        if c.get("date") == jour and f"liste-{cle}" not in faits:
+        if c.get("date") == jour and maintenant >= c.get("heure", "21:30") and f"liste-{cle}" not in faits:
             print(f"{cle} {c['video']}")
             return
 

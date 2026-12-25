@@ -279,8 +279,8 @@
   }
  },
  "benedictions-fin-annee": {
-  "date": "",
-  "video": "",
+  "date": "2026-12-31",
+  "video": "liste_benedictions-fin-annee.mp4",
   "titre": "BÉNÉDICTIONS POUR LA FIN DE L’ANNÉE",
   "reference": "Bible Louis Segond 1910",
   "image": "assets/listes/canaan-crepuscule.jpg",
@@ -324,11 +324,12 @@
     "2 Thessaloniciens 3"
    ]
   },
-  "y_signature": 1345
+  "y_signature": 1345,
+  "heure": "21:30"
  },
  "benedictions-debut-annee": {
-  "date": "",
-  "video": "",
+  "date": "2027-01-01",
+  "video": "liste_benedictions-debut-annee.mp4",
   "titre": "BÉNÉDICTIONS POUR LE DÉBUT DE L’ANNÉE",
   "reference": "Bible Louis Segond 1910",
   "image": "assets/listes/galilee-aube.jpg",
@@ -364,6 +365,7 @@
     "Nombres 6",
     "bénédiction biblique"
    ]
-  }
+  },
+  "heure": "10:00"
  }
 }
