@@ -72,27 +72,44 @@ def calque_entete(c):
     return im
 
 
-def calque_verset(ref):
+def calque_verset(ref, nom="", montrer_ref=False):
+    """Un verset entier ; le nom de la personne en or, la reference dessous."""
     im, d = vide()
-    mots = f"«\u00a0{lc.verset(ref)}\u00a0»".split(" ")
-    f = lc.police(lc.SERIF, 66)
-    lignes, cur = [], ""
-    for m in mots:
-        if cur and d.textlength(f"{cur} {m}", font=f) > W - 200:
-            lignes.append(cur)
-            cur = m
-        else:
-            cur = f"{cur} {m}".strip(" ")
-    lignes.append(cur)
-    for k, l in enumerate(lignes):
-        centre(d, 480 + k * 88, l, f, lc.BLANC)
+    texte = lc.verset(ref).replace("\u202f", "\u00a0")
+    mots = f"«\u00a0{texte}\u00a0»".split(" ")
+    for taille in range(66, 40, -2):
+        f = lc.police(lc.SERIF, taille)
+        lignes, cur = [], []
+        for m in mots:
+            if cur and d.textlength(" ".join(cur + [m]), font=f) > W - 200:
+                lignes.append(cur)
+                cur = []
+            cur.append(m)
+        lignes.append(cur)
+        if len(lignes) * taille * 1.33 <= 800:
+            break
+    y, esp = 480, d.textlength(" ", font=f)
+    vu = False
+    for l in lignes:
+        x = W / 2 - d.textlength(" ".join(l), font=f) / 2
+        for m in l:
+            avant, trouve, apres = m.partition(nom) if nom and not vu else (m, "", "")
+            for bout, coul in ((avant, lc.BLANC), (trouve, OR_VIF), (apres, lc.BLANC)):
+                if bout:
+                    lc.ombre(d, (x, y), bout, f, coul, 2)
+                    x += d.textlength(bout, font=f)
+            vu = vu or bool(trouve)
+            x += esp
+        y += int(taille * 1.33)
+    if montrer_ref:
+        centre(d, y + 24, ref, lc.police(lc.SANS_GRAS, 36), lc.OR, 3)
     return im
 
 
 def calque_nom(c, r, vif):
     im, d = vide()
     pas = min(61, 860 // len(c["liste"]))
-    f = lc.police(lc.SERIF, 56)
+    f = lc.police(lc.SERIF, min(56, pas - 3))
     centre(d, 446 + r * pas, c["liste"][r][1], f, OR_VIF if vif else OR_DOUX)
     return lueur(im, 1.5) if vif else im
 
@@ -123,19 +140,22 @@ class Fond:
     """La photo prend vie : eau qui ondule, nuages et brume qui glissent,
     reflet qui scintille, avancee tres lente."""
 
-    def __init__(self, chemin, total):
+    def __init__(self, c, total):
         import cv2
         self.cv2, self.total = cv2, total
-        im = cv2.imread(chemin)
+        im = cv2.imread(os.path.join(ICI, c["image"]))
+        self.zoom, self.force_brume = c.get("zoom", 0.07), c.get("brume", 0.26)
         self.ech = W / 756
         self.im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4)
         m = np.zeros((H, W), np.uint8)
-        cv2.fillPoly(m, [np.int32(np.array(EAU) * self.ech)], 255)
+        eau = c.get("eau", EAU)
+        if eau:
+            cv2.fillPoly(m, [np.int32(np.array(eau) * self.ech)], 255)
         self.eau = cv2.GaussianBlur(m, (0, 0), 9).astype(np.float32) / 255
         self.gy, self.gx = np.mgrid[0:H, 0:W].astype(np.float32)
-        horizon = 774 * self.ech
+        horizon = self.horizon = c.get("horizon", 774) * self.ech
         self.prof = np.clip((self.gy - horizon) / 450, 0, 1)            # l'eau proche bouge plus
-        self.ciel = np.clip((690 * self.ech - self.gy) / 260, 0, 1)     # les collines ne bougent pas
+        self.ciel = np.clip((horizon - 90 - self.gy) / 260, 0, 1)     # les collines ne bougent pas
         g = np.random.default_rng(7)
         b = cv2.resize(g.random((40, 60), np.float32), (W * 2, H // 4), interpolation=cv2.INTER_CUBIC)
         b = cv2.GaussianBlur(b, (0, 0), 30)
@@ -143,11 +163,23 @@ class Fond:
         y = np.arange(H, dtype=np.float32)[:, None]
         self.bande = np.exp(-((y - horizon - 10) / 70) ** 2)
         grille = np.clip((y - 200) / 200, 0, 1) * np.clip((1400 - y) / 250, 0, 1)
+        # etoiles : chaque point brillant du ciel scintille a son rythme
+        self.derive = 0.5 if c.get("etoiles") else 1.9
+        self.etoiles = None
+        if c.get("etoiles"):
+            gris = cv2.cvtColor(self.im, cv2.COLOR_BGR2GRAY).astype(np.float32)
+            pts = np.clip((gris - cv2.GaussianBlur(gris, (0, 0), 6) - 10) / 40, 0, 1) * self.ciel
+            self.etoiles = cv2.GaussianBlur(pts, (0, 0), 1.2)
+            self.phase = cv2.resize(g.random((96, 54), np.float32) * 6.28, (W, H), interpolation=cv2.INTER_NEAREST)
+        self.halo = None
+        if c.get("lampe"):
+            lx, ly = [v * self.ech for v in c["lampe"]]
+            self.halo = np.exp(-(((self.gx - lx) / 150) ** 2 + ((self.gy - ly) / 130) ** 2))[..., None]
         self.voile = 1 - 0.36 * grille                                  # texte lisible
 
     def image(self, t):
         cv2 = self.cv2
-        z = 1 + 0.07 * t / self.total
+        z = 1 + self.zoom * t / self.total
         sx = W / 2 + (self.gx - W / 2) / z
         sy = H * 0.6 + (self.gy - H * 0.6) / z
         amp = self.eau * (0.8 + 5.0 * self.prof)
@@ -155,17 +187,24 @@ class Fond:
         dy = amp * (np.sin(self.gy * freq - t * 1.7 + self.gx * 0.006) * 0.6
                     + np.sin(self.gy * freq * 0.6 + t * 1.1 - self.gx * 0.011) * 0.4)
         dx = amp * 0.7 * np.sin(self.gy * freq * 0.8 + t * 0.9)
-        dx = dx - self.ciel * 1.9 * t                                   # nuages : environ 2 px par seconde
-        f = cv2.remap(self.im, sx + dx, sy + dy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        dx = dx - self.ciel * self.derive * t                                   # nuages : environ 2 px par seconde
+        src = self.im
+        if self.etoiles is not None:
+            sc = self.etoiles * (0.5 + 0.5 * np.sin(self.phase * 3 + t * (1.2 + self.phase * 0.35)))
+            src = np.clip(src * (1 - 0.55 * self.etoiles)[..., None] + (sc * 190)[..., None], 0, 255).astype(np.float32)
+        if self.halo is not None:                                       # la flamme vacille
+            v = 0.55 + 0.22 * np.sin(t * 7.3) * np.sin(t * 3.1) + 0.12 * np.sin(t * 12.7 + 1)
+            src = src + self.halo * v * np.array([12, 38, 70], np.float32)
+        f = cv2.remap(src, sx + dx, sy + dy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         f = f.astype(np.float32)
         scint = 1 + 0.10 * self.eau * np.sin(self.gy * 0.09 + self.gx * 0.013 - t * 2.1) \
             * np.sin(self.gx * 0.021 + t * 0.8)
         f *= (scint * self.voile)[..., None]
         d = int(t * 14) % W
         br = np.zeros((H, W), np.float32)
-        h0 = int(774 * self.ech) - self.brume.shape[0] // 2
+        h0 = int(self.horizon) - self.brume.shape[0] // 2
         br[h0:h0 + self.brume.shape[0]] = self.brume[:, d:d + W]
-        a = (br * self.bande * 0.26)[..., None]
+        a = (br * self.bande * self.force_brume)[..., None]
         f = f * (1 - a) + np.array([150, 175, 200], np.float32) * a     # brume tiede (BGR)
         return np.clip(f, 0, 255)
 
@@ -190,29 +229,40 @@ def poser(f, calque, force):
 
 
 def verifier(c):
-    source = " ".join(lc.verset(v) for v in c["publication"]["versets"])
+    source = " ".join(lc.verset(v) for v in c["publication"].get("source", c["publication"]["versets"]))
     for _, nom in c["liste"]:
         assert nom in source, nom
 
 
 def preparer(c):
     t0 = c["debut_voix"]
-    return {"entete": premul(calque_entete(c)), "verset": premul(calque_verset(c["ouverture"])),
+    recit = c.get("recit") or [[0, c["ouverture"], ""]]
+    # les noms deja lus dans le recit (instant nul) sont dans la liste des le debut
+    return {"entete": premul(calque_entete(c)),
+            "versets": [premul(calque_verset(ref, nom, bool(c.get("recit")))) for _, ref, nom in recit],
+            "t_versets": [t0 - 0.1] + [t0 + x[0] - 0.3 for x in recit[1:]],
             "vifs": [premul(calque_nom(c, r, True)) for r in range(len(c["liste"]))],
             "doux": [premul(calque_nom(c, r, False)) for r in range(len(c["liste"]))],
-            "question": premul(calque_question(c)), "signature": premul(calque_signature(c)), "t0": t0, "t_liste": t0 + c["debut_liste"],
-            "t_noms": [t0 + x[0] - 0.12 for x in c["liste"]], "t_fin": t0 + c["voix_coupe"]}
+            "question": premul(calque_question(c)), "signature": premul(calque_signature(c)), "t0": t0,
+            "t_liste": t0 + c["debut_liste"],
+            "t_noms": [t0 + (c["debut_liste"] if x[0] is None else x[0]) - 0.12 for x in c["liste"]],
+            "lus": [x[0] is None for x in c["liste"]], "t_fin": t0 + c["voix_coupe"]}
 
 
 def composer(fond, k, t):
     f = fond.image(t)
     poser(f, k["question"], 1 - rampe(t, k["t0"] - 0.5, 0.4))
     poser(f, k["entete"], rampe(t, k["t0"] - 0.1))
-    poser(f, k["verset"], rampe(t, k["t0"] - 0.1) * (1 - rampe(t, k["t_liste"] - 0.35, 0.4)))
+    for v, tv in enumerate(k["t_versets"]):
+        fin = k["t_versets"][v + 1] if v + 1 < len(k["t_versets"]) else k["t_liste"] - 0.05
+        poser(f, k["versets"][v], rampe(t, tv, 0.35) * (1 - rampe(t, fin - 0.3, 0.3)))
     for r, tn in enumerate(k["t_noms"]):
         entree = rampe(t, tn)
         if not entree:
             break
+        if k["lus"][r]:
+            poser(f, k["doux"][r], entree)
+            continue
         suivant = k["t_noms"][r + 1] if r + 1 < len(k["t_noms"]) else k["t_fin"]
         eteint = rampe(t, suivant, 0.6)
         poser(f, k["vifs"][r], entree * (1 - eteint))
@@ -227,7 +277,7 @@ def rendre(cle, instants=None):
     verifier(c)
     k = preparer(c)
     total = k["t_fin"] + c["fin_tenue"]
-    fond = Fond(os.path.join(ICI, c["image"]), total)
+    fond = Fond(c, total)
     if instants:
         vues = [cv2.resize(composer(fond, k, t), (360, 640), interpolation=cv2.INTER_AREA) for t in instants]
         cv2.imwrite("/tmp/planche.jpg", np.hstack(vues))
@@ -266,7 +316,7 @@ def couverture(cle):
     c = config(cle)
     k = preparer(c)
     chemin = f"/tmp/couverture_{cle}.jpg"
-    cv2.imwrite(chemin, composer(Fond(os.path.join(ICI, c["image"]), 60), k, k["t_fin"] + 0.1))
+    cv2.imwrite(chemin, composer(Fond(c, 60), k, k["t_fin"] + 0.1))
     return chemin
 
 

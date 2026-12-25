@@ -83,5 +83,197 @@
    "CONNAISSEZ-VOUS",
    "LES DOUZE APÔTRES ?"
   ]
+ },
+ "heros-de-la-foi": {
+  "titre": "LES HÉROS DE LA FOI",
+  "reference": "Hébreux 11",
+  "image": "assets/listes/canaan-crepuscule.jpg",
+  "horizon": 700,
+  "eau": [],
+  "etoiles": true,
+  "lampe": [
+   532,
+   945
+  ],
+  "brume": 0.12,
+  "zoom": 0.12,
+  "voix": "assets/listes/heros-de-la-foi.mp3",
+  "voix_coupe": 120.88,
+  "musique": "music_meditation/cynicmusic-calm-ambient-1.mp3",
+  "debut_voix": 3.0,
+  "recit": [
+   [
+    0.32,
+    "Hébreux 11:1",
+    ""
+   ],
+   [
+    6.32,
+    "Hébreux 11:4",
+    "Abel"
+   ],
+   [
+    18.29,
+    "Hébreux 11:5",
+    "Enoch"
+   ],
+   [
+    30.0,
+    "Hébreux 11:7",
+    "Noé"
+   ],
+   [
+    45.79,
+    "Hébreux 11:8",
+    "Abraham"
+   ],
+   [
+    54.93,
+    "Hébreux 11:11",
+    "Sara"
+   ],
+   [
+    65.16,
+    "Hébreux 11:20",
+    "Isaac"
+   ],
+   [
+    69.79,
+    "Hébreux 11:21",
+    "Jacob"
+   ],
+   [
+    77.09,
+    "Hébreux 11:22",
+    "Joseph"
+   ],
+   [
+    84.06,
+    "Hébreux 11:24",
+    "Moïse"
+   ],
+   [
+    89.9,
+    "Hébreux 11:27",
+    ""
+   ],
+   [
+    98.28,
+    "Hébreux 11:30",
+    ""
+   ],
+   [
+    103.93,
+    "Hébreux 11:31",
+    "Rahab"
+   ],
+   [
+    110.86,
+    "Hébreux 11:32",
+    ""
+   ]
+  ],
+  "debut_liste": 113.8,
+  "liste": [
+   [
+    null,
+    "Abel"
+   ],
+   [
+    null,
+    "Enoch"
+   ],
+   [
+    null,
+    "Noé"
+   ],
+   [
+    null,
+    "Abraham"
+   ],
+   [
+    null,
+    "Sara"
+   ],
+   [
+    null,
+    "Isaac"
+   ],
+   [
+    null,
+    "Jacob"
+   ],
+   [
+    null,
+    "Joseph"
+   ],
+   [
+    null,
+    "Moïse"
+   ],
+   [
+    null,
+    "Rahab"
+   ],
+   [
+    114.0,
+    "Gédéon"
+   ],
+   [
+    114.92,
+    "Barak"
+   ],
+   [
+    115.84,
+    "Samson"
+   ],
+   [
+    116.76,
+    "Jephthé"
+   ],
+   [
+    117.72,
+    "David"
+   ],
+   [
+    118.64,
+    "Samuel"
+   ]
+  ],
+  "question": [
+   "CONNAISSEZ-VOUS",
+   "LES HÉROS DE LA FOI ?"
+  ],
+  "fin_tenue": 5.5,
+  "publication": {
+   "titre_youtube": "Les héros de la foi | Hébreux 11 | Bible LSG 1910",
+   "source": [
+    "Hébreux 11:4",
+    "Hébreux 11:5",
+    "Hébreux 11:7",
+    "Hébreux 11:8",
+    "Hébreux 11:11",
+    "Hébreux 11:20",
+    "Hébreux 11:21",
+    "Hébreux 11:22",
+    "Hébreux 11:24",
+    "Hébreux 11:31",
+    "Hébreux 11:32"
+   ],
+   "versets": [
+    "Hébreux 11:1",
+    "Hébreux 11:2"
+   ],
+   "reference": "Hébreux 11:1-2",
+   "hashtags": "#Foi #Hébreux11 #Abraham #Bible #LouisSegond #ParoleDeDieu",
+   "tags": [
+    "les héros de la foi",
+    "Hébreux 11",
+    "Abraham",
+    "Moïse",
+    "Noé",
+    "la foi dans la Bible"
+   ]
+  }
  }
 }
