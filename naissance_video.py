@@ -45,7 +45,26 @@ def deja(cle):
     return os.path.exists(REGISTRE) and json.load(open(REGISTRE)).get(cle)
 
 
+def reprise(video):
+    """25 dec. 2026 : la video longue refusee par Pinterest et Dailymotion a 10:15."""
+    import bot
+    reg = json.load(open(REGISTRE))
+    fait = reg["naissance-longue"]
+    ep = episode("naissance-longue")
+    if not fait.get("pinterest"):
+        fait["pinterest"] = bot.publier("Pinterest vidéo", bot.post_video_to_pinterest, video,
+                                        ep["publication"]["titre_youtube"],
+                                        lc.legende(ep, "pinterest"), lc.lien_passage(ep))
+    if not fait.get("dailymotion"):
+        n = len(bot.ECHECS)
+        lc.envoyer_dailymotion(ep, video)
+        fait["dailymotion"] = len(bot.ECHECS) == n
+    json.dump(reg, open(REGISTRE, "w"), ensure_ascii=False, indent=1)
+
+
 def main():
+    if len(sys.argv) == 3 and sys.argv[1] == "--reprise":
+        return reprise(sys.argv[2])
     if len(sys.argv) < 3 or sys.argv[1] not in ("--longue", "--short"):
         sys.exit("usage : python naissance_video.py --longue|--short video.mp4")
     cle = "naissance-longue" if sys.argv[1] == "--longue" else "naissance-short"

@@ -14,6 +14,11 @@ on:
         required: false
         default: "false"
 
+      reprise:
+        description: "Video longue : seulement Pinterest et Dailymotion (true/false)"
+        required: false
+        default: "false"
+
 permissions:
   contents: write
 
@@ -85,6 +90,9 @@ jobs:
           PINTEREST_BOARD_ID: ${{ secrets.PINTEREST_BOARD_ID }}
           TELEGRAM_SAUVEGARDE: ${{ secrets.TELEGRAM_SAUVEGARDE }}
         run: |
+          if [ "${{ inputs.reprise }}" = "true" ]; then
+            python naissance_video.py --reprise /tmp/naissance_longue.mp4; exit 0
+          fi
           python naissance_video.py --short /tmp/naissance_short.mp4
           python naissance_video.py --longue /tmp/naissance_longue.mp4
       - name: Commit registre

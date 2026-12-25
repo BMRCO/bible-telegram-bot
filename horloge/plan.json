@@ -66,9 +66,6 @@
  "10:00": [
   {
    "workflow": "quiz_du_jour.yml"
-  },
-  {
-   "workflow": "naissance_video.yml"
   }
  ],
  "10:45": [
@@ -96,6 +93,17 @@
    "inputs": {
     "moment": "theme"
    }
+  }
+ ],
+ "12:45": [
+  {
+   "workflow": "naissance_video.yml",
+   "inputs": {
+    "reprise": "true"
+   },
+   "jours": [
+    5
+   ]
   }
  ],
  "13:00": [
