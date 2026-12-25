@@ -595,9 +595,16 @@ def publier_episode(ep, video):
             print("ℹ️  Facebook saute : video de plus de 90 s et pas de lien YouTube")
     else:
         publier("Facebook reel", bot.post_reel_to_facebook, video, ref, "", cat, "lire", lien)
-    publier("Instagram reel", bot.post_reel_to_instagram, video, ref, "", cat, "lire", lien)
-    publier("Threads reel", bot.post_reel_to_threads, video, ref, "", cat, "lire", lien)
-    envoyer_autres(ep, video, vid)
+    # Video longue : copie allegee pour Instagram (hebergement limite a 100 Mo)
+    # et TikTok (50 Mo par l'API Telegram) ; Threads refuse plus de 5 minutes.
+    leger = version_legere(video) if os.path.getsize(video) > 90 * 1024 * 1024 else video
+    publier("Instagram reel", bot.post_reel_to_instagram, leger, ref, "", cat, "lire", lien)
+    if dailymotion.duree(video) > 295:
+        if yt_url:
+            publier("Threads lien", bot.post_lien_threads, legende(ep, "threads"), yt_url)
+    else:
+        publier("Threads reel", bot.post_reel_to_threads, video, ref, "", cat, "lire", lien)
+    envoyer_autres(ep, leger, vid)
     envoyer_dailymotion(ep, video)
     registre = ep.get("registre", "lire_publies.json")
     publies = json.load(open(registre)) if os.path.exists(registre) else {}
@@ -606,9 +613,24 @@ def publier_episode(ep, video):
     return vid
 
 
+def version_legere(video):
+    """Copie 720p de moins de 48 Mo ; l'original si ffmpeg echoue."""
+    import subprocess
+    import dailymotion
+    sortie = "/tmp/version_legere.mp4"
+    debit = int(45 * 8 * 1024 * 1024 / dailymotion.duree(video) / 1000) - 96
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin", "-i", video,
+                        "-vf", "scale=-2:720", "-c:v", "libx264", "-preset", "fast",
+                        "-b:v", f"{debit}k", "-maxrate", f"{debit}k", "-bufsize", f"{debit * 2}k",
+                        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k",
+                        "-movflags", "+faststart", sortie])
+    return sortie if r.returncode == 0 else video
+
+
 def envoyer_autres(ep, video, vid):
-    """Telegram, Pinterest et TikTok : chaque video va sur toutes les plateformes
-    (BC, 25 dec. 2026 : « manda sempre para todas »).
+    """Pinterest et TikTok : chaque video va sur toutes les plateformes (BC,
+    25 dec. 2026 : « manda sempre para todas ») ; Telegram seulement si la serie
+    y est prevue (ep["telegram"]).
 
     Telegram : l'API des bots refuse les fichiers de plus de 50 Mo ; au-dela,
     le message porte le lien YouTube. TikTok : version deposee sur le canal
@@ -618,7 +640,11 @@ def envoyer_autres(ep, video, vid):
     from bot import publier
     ref = ep["reference_finale"]
     yt_url = f"https://youtu.be/{vid}" if vid else None
-    if os.path.getsize(video) < 49 * 1024 * 1024:
+    if not ep.get("telegram", True):
+        # Telegram allege (4 envois par jour) : BC l'a rappele le 25 dec. 2026,
+        # « toutes les plateformes » ne vaut pas pour Telegram.
+        print("ℹ️  Telegram : pas pour cette serie")
+    elif os.path.getsize(video) < 49 * 1024 * 1024:
         publier("Telegram", bot.send_video, video, legende(ep, "telegram"), ref)
     elif yt_url:
         publier("Telegram", bot.send_message, legende(ep, "telegram") + f"\n\n▶️ {yt_url}")

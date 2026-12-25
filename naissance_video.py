@@ -27,7 +27,7 @@ def episode(cle):
     longue = cle == "naissance-longue"
     return {
         "id": cle, "nom_serie": "Lire et comprendre la Bible", "longue": longue,
-        "playlist": "lire_comprendre", "registre": REGISTRE, "telegram": not longue,
+        "playlist": "lire_comprendre", "registre": REGISTRE, "telegram": False,
         "reference_finale": "Luc 2:1-20",
         "publication": {
             "titre_youtube": ("La naissance de Jésus selon les Évangiles | Matthieu 1 et 2, Luc 1 et 2 | Bible LSG 1910"
@@ -53,12 +53,6 @@ def main():
         print("✅ Deja publie")
         return
     ep = episode(cle)
-    if cle == "naissance-longue":
-        os.environ["SEULEMENT_YOUTUBE"] = "1"      # video longue : YouTube et Dailymotion
-        lc.publier_episode(ep, sys.argv[2])
-        os.environ.pop("SEULEMENT_YOUTUBE")
-        lc.envoyer_dailymotion(ep, sys.argv[2])
-        return
     lc.publier_episode(ep, sys.argv[2])
 
 

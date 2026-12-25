@@ -2151,7 +2151,7 @@ def post_reel_to_instagram(video_path, ref, text, cat, cat_name, link_override=N
     print(f"✅ Container reel : {container_id}")
     import time
     pret = False
-    for attempt in range(10):
+    for attempt in range(40):          # une video longue demande plus de temps
         time.sleep(15)
         rs = requests.get(f"https://graph.facebook.com/v25.0/{container_id}",
             params={"fields": "status_code", "access_token": FB_PAGE_TOKEN}, timeout=30)
@@ -2375,6 +2375,21 @@ def post_to_threads(image_path, ref, text, cat, cat_name, link_override=None):
     if r.status_code != 200:
         signaler_echec("Threads", f"container — HTTP {r.status_code} — {r.text[:200]}")
         return
+    _threads_publish(r.json().get("id"))
+
+
+def post_lien_threads(message, lien):
+    """Threads : texte avec apercu du lien (video de plus de 5 minutes)."""
+    if not should_post("threads"):
+        print("⏭️  Threads skip (filtro)")
+        return
+    r = requests.post("https://graph.threads.net/v1.0/me/threads",
+        data={"media_type": "TEXT", "text": message, "link_attachment": lien,
+              "access_token": THREADS_ACCESS_TOKEN}, timeout=60)
+    if r.status_code != 200:
+        signaler_echec("Threads lien", f"container — HTTP {r.status_code} — {r.text[:200]}")
+        return
+    time.sleep(5)
     _threads_publish(r.json().get("id"))
 
 
