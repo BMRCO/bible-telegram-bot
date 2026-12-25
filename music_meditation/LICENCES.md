@@ -1,0 +1,5 @@
+- `cynicmusic-another-august.mp3` : « Another August », cynicmusic, CC0, https://opengameart.org/content/another-august
+- `cynicmusic-calm-relax-1.mp3` : « Calm Relax 1 (Synthwave 421k) », cynicmusic, CC0, https://opengameart.org/node/97110
+- `cynicmusic-calm-ambient-1.mp3` : « Calm Ambient 1 (Synthwave 4k) », cynicmusic, CC0, https://opengameart.org/content/calm-ambient-1-synthwave-4k
+- `cynicmusic-calm-ambient-3.mp3` : « Calm Ambient 3 (Lifewave 2k) », cynicmusic, CC0, https://opengameart.org/content/calm-ambient-3-lifewave-2k
+- `yoiyami-the-budding-of-consciousness.mp3` : « The Budding of Consciousness », Yoiyami, CC0, https://opengameart.org/content/the-budding-of-consciousness-%E2%80%93-cc0-ambient-minimalist-theme-yoiyami-blue-series-%E2%80%93-no4
