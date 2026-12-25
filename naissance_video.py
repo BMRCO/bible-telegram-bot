@@ -28,6 +28,7 @@ def episode(cle):
     return {
         "id": cle, "nom_serie": "Lire et comprendre la Bible", "longue": longue,
         "playlist": "lire_comprendre", "registre": REGISTRE, "telegram": False,
+        "couverture_image": "assets/naissance/n28.jpg",
         "reference_finale": "Luc 2:1-20",
         "publication": {
             "titre_youtube": ("La naissance de Jésus selon les Évangiles | Matthieu 1 et 2, Luc 1 et 2 | Bible LSG 1910"

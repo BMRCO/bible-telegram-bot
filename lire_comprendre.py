@@ -598,7 +598,14 @@ def publier_episode(ep, video):
     # Video longue : copie allegee pour Instagram (hebergement limite a 100 Mo)
     # et TikTok (50 Mo par l'API Telegram) ; Threads refuse plus de 5 minutes.
     leger = version_legere(video) if os.path.getsize(video) > 90 * 1024 * 1024 else video
-    publier("Instagram reel", bot.post_reel_to_instagram, leger, ref, "", cat, "lire", lien)
+    couverture = None                  # video 16:9 : couverture verticale (BC, 25 dec. 2026)
+    try:
+        import couverture_ig
+        couverture = couverture_ig.pour_episode(ep, video)
+    except Exception as e:  # noqa: BLE001
+        print(f"⚠️  Couverture Instagram : {type(e).__name__} : {e}")
+    publier("Instagram reel", bot.post_reel_to_instagram, leger, ref, "", cat, "lire", lien,
+            couverture=couverture)
     if dailymotion.duree(video) > 295:
         if yt_url:
             publier("Threads lien", bot.post_lien_threads, legende(ep, "threads"), yt_url)

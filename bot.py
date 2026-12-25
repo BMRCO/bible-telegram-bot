@@ -2129,7 +2129,7 @@ def post_to_instagram(image_path, ref, text, cat, cat_name, link_override=None):
         signaler_echec("Instagram", f"publication — HTTP {r2.status_code} — {r2.text[:200]}")
 
 
-def post_reel_to_instagram(video_path, ref, text, cat, cat_name, link_override=None):
+def post_reel_to_instagram(video_path, ref, text, cat, cat_name, link_override=None, couverture=None):
     if not should_post("instagram"):
         print("⏭️  Instagram reel skip (filtro)")
         return
@@ -2142,8 +2142,12 @@ def post_reel_to_instagram(video_path, ref, text, cat, cat_name, link_override=N
         return
     chapter_url = link_override or parse_ref_to_chapter_url(ref)
     caption = social_caption(ref, text, cat, cat_name, chapter_url, "ig")
-    r = requests.post(f"https://graph.facebook.com/v25.0/{IG_ACCOUNT_ID}/media",
-        data={"media_type": "REELS", "video_url": video_url, "caption": __import__("youtube_garde").hashtags_reseau(caption, "ig"), "access_token": FB_PAGE_TOKEN, "thumb_offset": "7500"}, timeout=60)
+    donnees = {"media_type": "REELS", "video_url": video_url, "caption": __import__("youtube_garde").hashtags_reseau(caption, "ig"), "access_token": FB_PAGE_TOKEN, "thumb_offset": "7500"}
+    if couverture:                     # couverture verticale d'une video 16:9
+        url_couverture = upload_to_cloudinary(couverture)
+        if url_couverture:
+            donnees["cover_url"] = url_couverture      # prioritaire sur thumb_offset
+    r = requests.post(f"https://graph.facebook.com/v25.0/{IG_ACCOUNT_ID}/media", data=donnees, timeout=60)
     if r.status_code != 200:
         signaler_echec("Instagram reel", f"container — HTTP {r.status_code} — {r.text[:200]}")
         return
