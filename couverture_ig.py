@@ -80,6 +80,8 @@ def faire(image, titre, reference, sortie="/tmp/couverture_ig.jpg", flou=False):
 
 def pour_episode(ep, video):
     """Chemin de la couverture, ou None si la video est deja verticale."""
+    if ep.get("couverture_fichier"):       # couverture deja faite par la serie
+        return ep["couverture_fichier"]
     if not horizontale(video):
         return None
     titre, *reste = [x.strip() for x in ep["publication"]["titre_youtube"].split("|")]

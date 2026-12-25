@@ -1,0 +1,35 @@
+{
+ "douze-apotres": {
+  "titre": "LES DOUZE APÔTRES",
+  "reference": "Matthieu 10:1-4",
+  "image": "assets/listes/douze-apotres.jpg",
+  "voix": "assets/listes/douze-apotres.mp3",
+  "musique": "music_meditation/cynicmusic-calm-ambient-3.mp3",
+  "debut_voix": 0.9,
+  "ouverture": [[0, "Matthieu 10:1"]],
+  "liste": [
+   ["Matthieu 10:2", 9.35, ""],
+   ["Matthieu 10:2", 12.37, "Simon appelé Pierre"],
+   ["Matthieu 10:2", 14.21, "André"],
+   ["Matthieu 10:2", 15.47, "Jacques, fils de Zébédée"],
+   ["Matthieu 10:2", 17.51, "Jean"],
+   ["Matthieu 10:3", 18.97, "Philippe"],
+   ["Matthieu 10:3", 19.84, "Barthélemy"],
+   ["Matthieu 10:3", 20.90, "Thomas"],
+   ["Matthieu 10:3", 21.87, "Matthieu, le publicain"],
+   ["Matthieu 10:3", 23.52, "Jacques, fils d’Alphée"],
+   ["Matthieu 10:3", 25.41, "Thaddée"],
+   ["Matthieu 10:4", 26.09, "Simon le Cananite"],
+   ["Matthieu 10:4", 27.94, "Judas l’Iscariot"]
+  ],
+  "fin": [31.20, "Matthieu 10:7"],
+  "fin_tenue": 5.0,
+  "publication": {
+   "titre_youtube": "Les douze apôtres | Matthieu 10:1-4 | Bible LSG 1910",
+   "versets": ["Matthieu 10:2", "Matthieu 10:3", "Matthieu 10:4"],
+   "reference": "Matthieu 10:2-4",
+   "hashtags": "#Apôtres #Jésus #Matthieu #Bible #LouisSegond #ParoleDeDieu",
+   "tags": ["les douze apôtres", "Matthieu 10", "Pierre", "disciples de Jésus", "noms des apôtres"]
+  }
+ }
+}
