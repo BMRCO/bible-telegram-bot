@@ -31,18 +31,30 @@ def centre(d, y, texte, police, couleur, ombre=2):
     lc.ombre(d, (W / 2 - d.textlength(texte, font=police) / 2, y), texte, police, couleur, ombre)
 
 
-def bloc(d, texte, taille, haut, hauteur, marge=130):
+def bloc(d, texte, taille, haut, hauteur, marge=130, noms=()):
+    """Verset centre ; les mots de noms (les apotres) en or."""
+    mots = f"« {texte} »".replace("\u202f", "\u00a0").replace("« ", "«\u00a0").replace(" »", "\u00a0»")
+    for p in ";:!?":
+        mots = mots.replace(f" {p}", f"\u00a0{p}")
+    mots = mots.split(" ")
     for t in range(taille, 28, -2):
         f = lc.police(lc.SERIF, t)
-        lignes = lc.lignes_simples(d, f"« {texte} »", f, W - 2 * marge)
-        if len(lignes[-1].strip()) <= 2:       # guillemet seul a la derniere ligne
-            mot = lignes[-2].rsplit(" ", 1)
-            lignes[-2:] = [mot[0], f"{mot[1]} {lignes[-1]}"]
+        lignes, cur = [], []
+        for m in mots:
+            if cur and d.textlength(" ".join(cur + [m]), font=f) > W - 2 * marge:
+                lignes.append(cur)
+                cur = []
+            cur.append(m)
+        lignes.append(cur)
         if len(lignes) * int(t * 1.32) <= hauteur:
             break
-    y = haut
+    y, esp = haut, d.textlength(" ", font=f)
     for l in lignes:
-        centre(d, y, l, f, lc.BLANC)
+        x = W / 2 - d.textlength(" ".join(l), font=f) / 2
+        for m in l:
+            nu = m.strip("«»\u00a0,.;:")
+            lc.ombre(d, (x, y), m, f, lc.OR if nu in noms else lc.BLANC, 2)
+            x += d.textlength(m, font=f) + esp
         y += int(t * 1.32)
     return y
 
@@ -63,31 +75,25 @@ def entete(c, d):
     d.line([(W / 2 - 60, 424), (W / 2 + 60, 424)], fill=lc.OR, width=3)
 
 
-def page_liste(c, n, extrait=True):
-    """n : nombre de noms deja lus (le dernier en or) ; dessous, ce que le texte
-    dit de lui (extrait LSG, reference en or)."""
+def page_verset(c, ref, noms):
+    """Un verset entier, sa reference en or."""
+    im, d = base(c, 85)
+    y = bloc(d, lc.verset(ref), 70, 400, 800, 110, noms)
+    centre(d, y + 34, ref, lc.police(lc.SANS_GRAS, 40), lc.OR, 3)
+    return im
+
+
+def page_liste(c, n):
+    """Les noms seuls, en grand ; n deja lus, le dernier en or."""
     im, d = base(c, 95)
-    ombre_bas = Image.new("L", (1, H), 0)          # le bas plus sombre, sous l'extrait
-    for y in range(1100, H):
-        ombre_bas.putpixel((0, y), min(120, (y - 1100) // 2))
-    noir = Image.new("RGBA", (W, H), (0, 0, 0, 255))
-    noir.putalpha(ombre_bas.resize((W, H)))
-    fond = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    fond.alpha_composite(noir)
-    fond.alpha_composite(im)
-    im, d = fond, ImageDraw.Draw(fond)
     entete(c, d)
-    pas = min(76, 790 // len(c["liste"]))
+    pas = min(90, 1060 // len(c["liste"]))
     for r, x in enumerate(c["liste"]):
-        y = 456 + r * pas
+        y = 470 + r * pas
         if r == n - 1:
-            centre(d, y - 5, x[2], lc.police(lc.SERIF, 56), lc.OR, 3)
+            centre(d, y - 6, x[2], lc.police(lc.SERIF, 66), lc.OR, 3)
         else:
-            centre(d, y, x[2], lc.police(lc.SERIF, 46), lc.BLANC if r < n else GRIS)
-    if n and extrait:
-        _, _, _, texte, ref, _ = c["liste"][n - 1]
-        y = bloc(d, texte, 54, 1285, 230, 110)
-        centre(d, y + 14, ref, lc.police(lc.SANS_GRAS, 32), lc.OR, 2)
+            centre(d, y, x[2], lc.police(lc.SERIF, 54), lc.BLANC if r < n else GRIS)
     return im
 
 
@@ -98,22 +104,26 @@ def page_fin(c, ref):
     return im
 
 
-def plans(c, duree_voix):
+def plans(c, debut_fin, duree_voix):
     t0 = c["debut_voix"]
-    out = [(0.0, page_liste(c, 0))]
-    for k, x in enumerate(c["liste"], 1):
-        out.append((t0 + x[1] - 0.08, page_liste(c, k, extrait=False)))
-        out.append((t0 + x[5] - 0.12, page_liste(c, k)))
-    out.append((t0 + c["fin"][0], page_fin(c, c["fin"][1])))
+    out = [(0.0 if k == 0 else t0 + t - 0.15, page_verset(c, ref, noms))
+           for k, (t, ref, noms) in enumerate(c["ouverture"])]
+    out.append((t0 + c["debut_liste"] - 0.15, page_liste(c, 0)))
+    out += [(t0 + x[1] - 0.08, page_liste(c, k)) for k, x in enumerate(c["liste"], 1)]
+    out.append((t0 + debut_fin - 0.1, page_fin(c, c["fin"][0])))
     return out, t0 + duree_voix + c["fin_tenue"]
 
 
 def verifier(c):
-    """Chaque extrait est tel quel dans son verset, chaque nom dans la liste LSG."""
+    """Les noms de la liste sont tels quels dans le texte LSG."""
     source = " ".join(lc.verset(v) for v in c["publication"]["versets"])
-    for _, _, nom, texte, ref, _ in c["liste"]:
-        assert nom in source, nom
-        assert texte in lc.verset(ref), (ref, texte)
+    for x in c["liste"]:
+        assert x[2] in source, x
+
+
+def duree(f):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                                 "csv=p=0", f], capture_output=True, text=True, check=True).stdout)
 
 
 def rendre(cle, planche=False):
@@ -122,10 +132,14 @@ def rendre(cle, planche=False):
     dossier = f"/tmp/liste_{cle}"
     os.makedirs(dossier, exist_ok=True)
     os.makedirs("echantillons", exist_ok=True)
-    voix = os.path.join(ICI, c["voix"])
-    dv = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
-                               "csv=p=0", voix], capture_output=True, text=True, check=True).stdout)
-    pl, total = plans(c, dv)
+    premiere = os.path.join(ICI, c["voix"])
+    fin, coupe = c["voix_fin"]                 # dernier verset, meme voix, autre fichier
+    voix = f"{dossier}/voix.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin", "-i", premiere, "-ss", str(coupe),
+                    "-i", os.path.join(ICI, fin), "-filter_complex",
+                    "[0:a]aresample=48000[a];[1:a]aresample=48000,afade=t=in:d=0.05[b];[a][b]concat=n=2:v=0:a=1[o]",
+                    "-map", "[o]", voix], check=True)
+    pl, total = plans(c, duree(premiere), duree(voix))
     lignes = []
     for i, (t, im) in enumerate(pl):
         p = f"{dossier}/p{i:02d}.png"
@@ -135,7 +149,7 @@ def rendre(cle, planche=False):
     open(f"{dossier}/plans.txt", "w").write("".join(lignes) + f"file '{p}'\n")
     fond = Image.open(os.path.join(ICI, c["image"])).convert("RGB")
     if planche:
-        choix = [0, 1, 2, len(pl) // 2, len(pl) - 2, len(pl) - 1]
+        choix = [0, 1, 3, 5, 6, 10, len(pl) - 2, len(pl) - 1]
         o = Image.new("RGB", (360 * len(choix), 640))
         for k, i in enumerate(choix):
             a = fond.resize((W, H)).convert("RGBA")
@@ -166,7 +180,7 @@ def couverture(cle):
     """Couverture Instagram : la liste entiere, le dernier nom en or."""
     c = config(cle)
     a = Image.open(os.path.join(ICI, c["image"])).convert("RGB").resize((W, H), Image.LANCZOS).convert("RGBA")
-    a.alpha_composite(page_liste(c, len(c["liste"]), extrait=False))
+    a.alpha_composite(page_liste(c, len(c["liste"])))
     chemin = f"/tmp/couverture_{cle}.jpg"
     a.convert("RGB").save(chemin, quality=92)
     return chemin
