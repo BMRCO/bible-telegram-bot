@@ -277,5 +277,92 @@
     "la foi dans la Bible"
    ]
   }
+ },
+ "benedictions-fin-annee": {
+  "date": "",
+  "video": "",
+  "titre": "BÉNÉDICTIONS POUR LA FIN DE L’ANNÉE",
+  "reference": "Bible Louis Segond 1910",
+  "image": "assets/listes/canaan-crepuscule.jpg",
+  "horizon": 700,
+  "eau": [],
+  "etoiles": true,
+  "lampe": [
+   532,
+   945
+  ],
+  "brume": 0.12,
+  "zoom": 0.1,
+  "musique": "music_meditation/cynicmusic-calm-ambient-1.mp3",
+  "debut_voix": 3.0,
+  "lecture": [
+   "Psaumes 68:19",
+   "1 Rois 8:56",
+   "1 Rois 8:57",
+   "Éphésiens 1:3",
+   "2 Thessaloniciens 3:16",
+   "Jude 1:24-25"
+  ],
+  "liste": [],
+  "question": [
+   "BÉNÉDICTIONS",
+   "POUR LA FIN DE L’ANNÉE"
+  ],
+  "fin_tenue": 5.0,
+  "publication": {
+   "titre_youtube": "Bénédictions pour la fin de l’année | Bible LSG 1910",
+   "versets": [
+    "1 Rois 8:57"
+   ],
+   "reference": "1 Rois 8:57",
+   "hashtags": "#Bénédiction #FinDAnnée #Bible #LouisSegond #ParoleDeDieu",
+   "tags": [
+    "bénédictions",
+    "fin de l'année",
+    "bénédiction biblique",
+    "1 Rois 8",
+    "2 Thessaloniciens 3"
+   ]
+  }
+ },
+ "benedictions-debut-annee": {
+  "date": "",
+  "video": "",
+  "titre": "BÉNÉDICTIONS POUR LE DÉBUT DE L’ANNÉE",
+  "reference": "Bible Louis Segond 1910",
+  "image": "assets/listes/galilee-aube.jpg",
+  "musique": "music_meditation/cynicmusic-calm-ambient-3.mp3",
+  "debut_voix": 3.0,
+  "lecture": [
+   "Psaumes 20:1-2",
+   "Psaumes 20:4",
+   "Psaumes 115:14-15",
+   "Romains 15:13",
+   "Philippiens 4:19",
+   "Nombres 6:24-26"
+  ],
+  "liste": [],
+  "question": [
+   "BÉNÉDICTIONS",
+   "POUR LE DÉBUT DE L’ANNÉE"
+  ],
+  "fin_tenue": 5.0,
+  "publication": {
+   "titre_youtube": "Bénédictions pour le début de l’année | Nombres 6:24-26 | Bible LSG 1910",
+   "versets": [
+    "Nombres 6:24",
+    "Nombres 6:25",
+    "Nombres 6:26"
+   ],
+   "reference": "Nombres 6:24-26",
+   "hashtags": "#Bénédiction #NouvelleAnnée #Bible #LouisSegond #ParoleDeDieu",
+   "tags": [
+    "bénédictions",
+    "début de l'année",
+    "nouvelle année",
+    "Nombres 6",
+    "bénédiction biblique"
+   ]
+  }
  }
 }
