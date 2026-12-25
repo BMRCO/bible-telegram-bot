@@ -1,0 +1,201 @@
+name: Meditation Psaume YouTube
+
+on:
+  # Reprise le 2 novembre 2026 : deuxieme cycle des 150 Psaumes, NARRES
+  # (voix Henri). Pause du 29 octobre au 2 novembre (premier cycle termine).
+  # Plus de « schedule » GitHub depuis le 9 novembre 2026 : il arrivait 4 a 8 h
+  # en retard. Le Worker Cloudflare labible-horloge (horloge/worker.js) lance
+  # ce workflow a l'heure exacte par workflow_dispatch. Horaires : voir PLAN.
+  workflow_dispatch:
+    inputs:
+      psaume:
+        description: 'Numero du Psaume (vide = automatique)'
+        required: false
+        type: string
+        default: ''
+      verses:
+        description: 'Versets (ex: 1-22, vide = tout le psaume)'
+        required: false
+        type: string
+        default: ''
+      essai:
+        description: 'Essai : genere la video sans rien publier (branche echantillons-voix)'
+        required: false
+        type: boolean
+        default: false
+      voix:
+        description: 'Voix Google pour un essai (ex: Charon), vide = Algieba'
+        required: false
+        default: ''
+      debit:
+        description: 'Vitesse de la voix Google pour un essai (ex: 0.85), vide = 0.92'
+        required: false
+        default: ''
+      pause:
+        description: 'Pause apres chaque verset en secondes pour un essai (ex: 2), vide = 1.4'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  actions: write   # lance la Semaine Sainte (holy_week.yml) les huit jours venus
+
+# Grupo proprio e unico por run - nunca cancela nem e cancelado por outra run.
+concurrency:
+  group: meditation-post-${{ github.event.schedule || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  meditation:
+    if: github.event_name != 'schedule'
+    # Epingle le 9 octobre 2026. ubuntu-latest passe a Ubuntu 26 entre le
+    # 19 octobre et le 19 novembre 2026, progressivement : la bascule peut
+    # arriver SANS AUCUN COMMIT et casser ffmpeg, Pillow ou les polices.
+    # Ne pas remettre ubuntu-latest sans avoir teste l'image 26.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Current UTC time
+        run: date -u
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pillow requests numpy edge-tts==7.3.1 google-api-python-client google-auth-httplib2 google-auth-oauthlib
+
+      - name: Install ffmpeg
+        # 11 novembre 2026 : apt-get est reste bloque 1 h 19 (miroirs Ubuntu muets) et
+        # le job a ete tue sans rien publier. apt-get est donc borne (un essai), et
+        # s'il echoue on prend le ffmpeg statique du paquet PyPI imageio-ffmpeg
+        # (libx264 + aac, tout ce que les scripts utilisent ; pas de ffprobe, inutilise).
+        timeout-minutes: 12
+        run: |
+          APT="sudo timeout 150 apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=1"
+          if command -v ffmpeg >/dev/null || { $APT update -qq && $APT install -y -qq ffmpeg; }; then
+            ffmpeg -version | head -1; exit 0
+          fi
+          echo "::warning::apt-get indisponible : ffmpeg statique (imageio-ffmpeg) utilise a la place"
+          python3 -m pip install -q imageio-ffmpeg
+          sudo ln -sf "$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          ffmpeg -version | head -1
+
+      - name: Run meditation bot
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+          # Voix Google Chirp 3 HD (Enceladus). Absente ou en panne : Henri.
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+          # Conversation privee pour les alertes de panne. Vide = pas d'alerte
+          # privee, mais la run sort quand meme en erreur (e-mail GitHub).
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          # Par l'environnement : une entree libre ne doit jamais etre interpolee dans un script.
+          IN_PSAUME: ${{ inputs.psaume }}
+          # Par l'environnement : une entree libre ne doit jamais etre interpolee dans un script.
+          IN_VERSES: ${{ inputs.verses }}
+          ESSAI: ${{ inputs.essai && '1' || '' }}
+          VOIX_GOOGLE_NOM: ${{ inputs.voix }}
+          VOIX_DEBIT: ${{ inputs.debit }}
+          PAUSE_VERSET: ${{ inputs.pause }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          TELEGRAM_SAUVEGARDE: ${{ secrets.TELEGRAM_SAUVEGARDE }}
+        run: |
+          PSAUME="${IN_PSAUME}"
+          VERSES="${IN_VERSES}"
+          if [ -n "$PSAUME" ] && [ -n "$VERSES" ]; then
+            python psaume_meditation.py "$PSAUME" "$VERSES"
+          elif [ -n "$PSAUME" ]; then
+            python psaume_meditation.py "$PSAUME"
+          else
+            python psaume_meditation.py
+          fi
+
+      - name: Publish test video on the echantillons-voix branch
+        if: ${{ inputs.essai }}
+        run: |
+          mkdir -p /tmp/ech && cp echantillons/* /tmp/ech/
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan echantillons-voix
+          git rm -rq --cached . || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp /tmp/ech/* .
+          git add -A
+          git commit -q -m "Essai meditation narree"
+          git push -f origin echantillons-voix
+
+      - name: Commit progress
+        # Ajoute le 10 octobre 2026. SANS CE `if:`, GitHub saute ce pas des
+        # que le pas precedent echoue. Depuis que finaliser() sort en code 1
+        # sur une panne partielle, la progression n'etait plus commitee et le
+        # contenu ressortait le lendemain sur les plateformes qui l'avaient
+        # deja recu. Republier est pire que rater. !cancelled() = on commite
+        # en succes ET en echec, mais pas si le job a ete tue (timeout) :
+        # dans ce cas on ne sait pas ou le script s'est arrete.
+        if: ${{ !cancelled() && !inputs.essai }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add progress_meditation.json
+          if [ -f videos_psaumes_audio.json ]; then git add videos_psaumes_audio.json; fi
+          if [ -f videos_proverbes_audio.json ]; then git add videos_proverbes_audio.json; fi
+          if git diff --staged --quiet; then
+            echo "Aucun changement de progression."
+            exit 0
+          fi
+          git commit -m "Update meditation progress [skip ci]"
+          # Un commit peut arriver pendant l'execution du workflow : sans rebase
+          # prealable le push est rejete (« fetch first »). On reessaie 3 fois.
+          for i in 1 2 3; do
+            if git push; then
+              echo "Progression enregistree."
+              exit 0
+            fi
+            echo "Push refuse (tentative $i) — rebase puis nouvel essai."
+            git pull --rebase origin main || true
+            sleep 5
+          done
+          # Echec silencieux interdit : sans progression enregistree, le meme
+          # Psaume serait republie demain. Sortie en erreur -> e-mail GitHub.
+          echo "::error::Progression NON enregistree apres 3 tentatives."
+          exit 1
+
+      # Semaine Sainte (21 nov. 2026) : ses 8 crons GitHub arrivaient 4 a 8 h en
+      # retard. Elle part d'ici, juste apres le Psaume narre (05h30 UTC, Worker
+      # labible-horloge), du dimanche des Rameaux au dimanche de Paques, Paques
+      # etant calculee pour l'annee en cours (meme calcul que holy_week.py).
+      - name: Lancer la Semaine Sainte
+        if: ${{ !cancelled() && inputs.psaume == '' && !inputs.essai }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Worker v2 actif (temoin horloge_v2.yml dans les 26 h) : c'est l'horloge qui lance.
+          v2=$(gh api "repos/${{ github.repository }}/actions/workflows/horloge_v2.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at // ""' 2>/dev/null || true)
+          if [ -n "$v2" ] && [ $(( $(date -u +%s) - $(date -u -d "$v2" +%s) )) -lt 93600 ]; then
+            echo "Horloge v2 active : lancement par le Worker labible-horloge"; exit 0
+          fi
+          if python3 -c "
+          import datetime
+          t = datetime.datetime.utcnow().date(); y = t.year
+          a, b, c = y % 19, y // 100, y % 100
+          h = (19*a + b - b//4 - (b - (b+8)//25 + 1)//3 + 15) % 30
+          l = (32 + 2*(b % 4) + 2*(c//4) - h - c % 4) % 7
+          m = (a + 11*h + 22*l) // 451
+          p = datetime.date(y, (h+l-7*m+114)//31, (h+l-7*m+114) % 31 + 1)
+          raise SystemExit(0 if 0 <= (p - t).days <= 7 else 1)
+          "; then
+            gh workflow run holy_week.yml -R "${{ github.repository }}" && echo "Semaine Sainte lancee"
+          else
+            echo "Hors Semaine Sainte"
+          fi
