@@ -1,1 +1,1 @@
-[{"workflow": "carte_jesus.yml"}]
+[{"workflow": "genealogie.yml", "inputs": {"mode": "reprise"}}]
