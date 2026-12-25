@@ -890,7 +890,7 @@ def envoyer_dailymotion(video, livre, ch, tl, rang):
         print(f"⚠️  Vignette Dailymotion : {str(e)[:160]}")
         vignette = None
     publier("Dailymotion Bible audio", dailymotion.envoyer, video, titre_video(livre, ch),
-            description(livre, ch, tl), tags(livre, ch), PLAYLIST_COMPLETE, vignette)
+            description(livre, ch, tl), tags(livre, ch), PLAYLIST_COMPLETE, vignette, reserve=3)
 
 
 def main():

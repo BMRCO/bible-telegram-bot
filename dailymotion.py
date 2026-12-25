@@ -122,7 +122,26 @@ def playlist(tok, xid, nom):
     return pid
 
 
-def envoyer(video, titre, description, tags=None, playlist_nom=None, vignette=None, prive=False):
+# 25 dec. 2026 : le compte (Creator Standard) accepte 15 envois sur 24 h glissantes ;
+# au-dela l'API repond 403 upload_limit_exceeded et peut fermer l'envoi 24 h.
+# On s'arrete donc a 14, et la Bible audio (6 par jour) laisse des places aux autres.
+MAX_24H = 14
+PAUSE_JUSQU_A = 1798276800      # 26 dec. 2026, 10:20 (Paris) : fin du blocage du 25
+
+
+def places(tok, xid):
+    """Nombre d'envois encore possibles ; MAX_24H si le compte ne repond pas."""
+    try:
+        j = _ok(requests.get(f"{API}/rest/user/{xid}/videos", headers=_h(tok), timeout=30,
+                             params={"fields": "id,created_time", "limit": 50, "sort": "recent"}), "liste")
+        limite = time.time() - 24 * 3600
+        return MAX_24H - sum(1 for v in j.get("list", []) if v.get("created_time", 0) > limite)
+    except Exception as e:
+        print(f"⚠️  Dailymotion, comptage : {str(e)[:120]}")
+        return MAX_24H
+
+
+def envoyer(video, titre, description, tags=None, playlist_nom=None, vignette=None, prive=False, reserve=0):
     """Publie une video sur Dailymotion. Renvoie son id, ou None si l'envoi est saute."""
     if not actif():
         print("ℹ️  Dailymotion : cle absente, envoi saute.")
@@ -131,8 +150,15 @@ def envoyer(video, titre, description, tags=None, playlist_nom=None, vignette=No
     if d > DUREE_MAX or os.path.getsize(video) > TAILLE_MAX:
         print(f"ℹ️  Dailymotion : video trop longue ou trop lourde ({d / 60:.0f} min), envoi saute.")
         return None
+    if time.time() < PAUSE_JUSQU_A:
+        print("ℹ️  Dailymotion : limite du jour atteinte, envoi saute.")
+        return None
     tok = jeton()
     xid = chaine(tok)
+    libres = places(tok, xid)
+    if libres <= reserve:
+        print(f"ℹ️  Dailymotion : {libres} place(s) sur 24 h, {reserve} reservee(s), envoi saute.")
+        return None
     url = televerser(tok, video)
     champs = {
         "url": url,
@@ -152,6 +178,9 @@ def envoyer(video, titre, description, tags=None, playlist_nom=None, vignette=No
                 propres.append(t[:50])
         champs["tags"] = ",".join(propres[:30])
     r = requests.post(f"{API}/rest/user/{xid}/videos", headers=_h(tok), data=champs, timeout=120)
+    if r.status_code == 403 and "upload_limit_exceeded" in r.text:
+        print("::warning::Dailymotion : limite d'envois atteinte, video non publiee.")
+        return None
     vid = _ok(r, "creation de la video")["id"]
     print(f"✅ Dailymotion : https://www.dailymotion.com/video/{vid}")
     # Vignette et playlist : un echec ici ne remet pas la video en cause.

@@ -57,9 +57,7 @@ def reprise(video):
                                         ep["publication"]["titre_youtube"],
                                         lc.legende(ep, "pinterest"), lc.lien_passage(ep))
     if not fait.get("dailymotion"):
-        n = len(bot.ECHECS)
-        lc.envoyer_dailymotion(ep, video)
-        fait["dailymotion"] = len(bot.ECHECS) == n
+        fait["dailymotion"] = lc.envoyer_dailymotion(ep, video)
     json.dump(reg, open(REGISTRE, "w"), ensure_ascii=False, indent=1)
 
 
