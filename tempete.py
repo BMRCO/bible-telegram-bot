@@ -41,12 +41,6 @@ def main():
         return
     ep = episode()
     lc.publier_episode(ep, sys.argv[2])
-    try:                                    # version TikTok : canal d'archives, « tk »
-        import tiktok_court
-        tiktok_court.envoyer_fichier(sys.argv[2], lc.legende(ep, "ig").replace(
-            "📖 Lire le passage sur LaBible.app : lien en bio\n\n", ""))
-    except Exception as e:
-        print(f"⚠️  TikTok : {e}")
 
 
 if __name__ == "__main__":

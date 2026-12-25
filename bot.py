@@ -4,6 +4,7 @@ import random
 import re
 import unicodedata
 import datetime
+import time
 import math
 import hashlib
 import subprocess
@@ -1882,6 +1883,17 @@ def send_photo(path, caption, ref=None):
     print("✅ Telegram publié")
 
 
+def send_message(texte):
+    """Message texte HTML sur le canal (video trop lourde pour l'API : le lien)."""
+    if not should_post("telegram"):
+        print("⏭️  Telegram skip (filtro)")
+        return
+    r = requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage",
+        data={"chat_id": CHANNEL, "text": texte, "parse_mode": "HTML"}, timeout=60)
+    r.raise_for_status()
+    print("✅ Telegram message publié")
+
+
 def send_video(path, caption, ref=None):
     """`ref` ('Jean 3:16') fait pointer le bouton sur ce passage precis."""
     if not should_post("telegram"):
@@ -2269,6 +2281,53 @@ def post_to_pinterest(image_path, ref, text, cat, cat_name):
         print(f"✅ Pinterest publié — {r.json().get('id')}")
     else:
         signaler_echec("Pinterest", f"HTTP {r.status_code} — {r.text[:200]}")
+
+
+def post_video_to_pinterest(video_path, titre, description, lien):
+    """Epingle video (BC, 25 dec. 2026 : « manda sempre para todas »).
+
+    API v5 en trois temps : POST /media (enregistrement), envoi du fichier sur
+    l'URL fournie, attente du traitement, puis POST /pins avec source video_id.
+    La couverture est prise dans la video (cover_image_key_frame_time).
+    """
+    if not should_post("pinterest"):
+        print("⏭️  Pinterest skip (filtro)")
+        return None
+    if not (PINTEREST_ACCESS_TOKEN and PINTEREST_BOARD_ID):
+        signaler_echec("Pinterest vidéo", "PINTEREST_ACCESS_TOKEN ou PINTEREST_BOARD_ID vide")
+        return None
+    h = {"Authorization": f"Bearer {PINTEREST_ACCESS_TOKEN}"}
+    r = requests.post("https://api.pinterest.com/v5/media", headers=h,
+                      json={"media_type": "video"}, timeout=60)
+    if r.status_code not in (200, 201):
+        signaler_echec("Pinterest vidéo", f"media HTTP {r.status_code} — {r.text[:200]}")
+        return None
+    m = r.json()
+    with open(video_path, "rb") as f:
+        up = requests.post(m["upload_url"], data=m.get("upload_parameters", {}),
+                           files={"file": f}, timeout=600)
+    if up.status_code not in (200, 201, 204):
+        signaler_echec("Pinterest vidéo", f"envoi HTTP {up.status_code} — {up.text[:200]}")
+        return None
+    etat = ""
+    for _ in range(60):
+        time.sleep(10)
+        etat = requests.get(f"https://api.pinterest.com/v5/media/{m['media_id']}",
+                            headers=h, timeout=30).json().get("status", "")
+        if etat in ("succeeded", "failed"):
+            break
+    if etat != "succeeded":
+        signaler_echec("Pinterest vidéo", f"traitement : {etat or 'sans réponse'}")
+        return None
+    r = requests.post("https://api.pinterest.com/v5/pins", headers=h, json={
+        "board_id": PINTEREST_BOARD_ID, "title": titre[:100], "description": description[:800],
+        "link": lien, "media_source": {"source_type": "video_id", "media_id": m["media_id"],
+                                       "cover_image_key_frame_time": 2}}, timeout=60)
+    if r.status_code in (200, 201):
+        print(f"✅ Pinterest vidéo publiée — {r.json().get('id')}")
+        return r.json().get("id")
+    signaler_echec("Pinterest vidéo", f"HTTP {r.status_code} — {r.text[:200]}")
+    return None
 
 
 # ---------------------------------------------------

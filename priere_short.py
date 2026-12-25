@@ -357,6 +357,7 @@ def episode(moment, rang, ref, texte, m=None):
         # BC, 11 dec. 2026 : la priere de protection aussi, pour la reprendre a la
         # main sur TikTok
         "telegram": moment in ("matin", "soir", "theme-protection"),
+        "tiktok": moment not in ("matin", "soir", "theme-protection"),   # version TikTok propre
         "publication": {
             "titre_youtube": f"{m['nom']} {m['emoji']} | {ref} | Bible LSG 1910",
             "texte": tete_legende(ref) + f"« {texte} »\n\n{ref}, Bible Louis Segond 1910.",

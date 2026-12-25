@@ -110,7 +110,7 @@ def episode(rang, question, ref, texte):
     return {
         "id": f"royaume-{rang:03d}-" + "".join(c if c.isalnum() else "-" for c in ref.lower()),
         "nom_serie": "Le royaume de Dieu", "reference_finale": ref,
-        "playlist": "royaume", "registre": REGISTRE, "telegram": False,
+        "playlist": "royaume", "registre": REGISTRE, "telegram": False, "tiktok": False,
         "publication": {
             "titre_youtube": titre_youtube(ref, texte, q),
             "texte": f"« {texte} »\n\n{ref}, Bible Louis Segond 1910.",

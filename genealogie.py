@@ -135,7 +135,21 @@ def publier(video):
     import datetime
     import json
     from zoneinfo import ZoneInfo
-    if os.path.exists(REGISTRE) and json.load(open(REGISTRE)).get("genealogie-matthieu-1"):
+    reg = json.load(open(REGISTRE)) if os.path.exists(REGISTRE) else {}
+    deja = reg.get("genealogie-matthieu-1")
+    if deja and os.environ.get("REPRISE_AUTRES") == "1" and not deja.get("autres"):
+        # BC, 25 dec. 2026 : publiee le 24 sur YouTube, Instagram, Threads et
+        # Dailymotion ; le reste (Facebook avec le lien, Telegram, Pinterest, TikTok).
+        import bot
+        ep, vid = episode(), deja["youtube"]
+        bot.publier("Facebook lien", bot.post_lien_facebook, lc.legende(ep, "fb"),
+                    f"https://youtu.be/{vid}")
+        lc.envoyer_autres(ep, video, vid)
+        deja["autres"] = True
+        json.dump(reg, open(REGISTRE, "w"), ensure_ascii=False, indent=1)
+        bot.finaliser("genealogie")
+        return
+    if deja:
         print("Déjà publiée : rien à faire")
         return
     jour = datetime.datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()

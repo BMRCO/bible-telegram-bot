@@ -15,7 +15,7 @@ on:
         required: true
         default: 'essai'
         type: choice
-        options: [essai, publier]
+        options: [essai, publier, reprise]
 
 permissions:
   contents: write
@@ -65,15 +65,17 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           TELEGRAM_SAUVEGARDE: ${{ secrets.TELEGRAM_SAUVEGARDE }}
+          PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
+          PINTEREST_BOARD_ID: ${{ secrets.PINTEREST_BOARD_ID }}
           HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
-          ONLY_PLATFORM: youtube,instagram,threads
         run: |
           if [ "$MODE" = "essai" ]; then
             python genealogie.py --essai
           else
             git fetch -q origin videos-approuvees
             git show origin/videos-approuvees:genealogie_matthieu.mp4 > /tmp/genealogie.mp4
+            if [ "$MODE" = "reprise" ]; then export REPRISE_AUTRES=1; fi
             python genealogie.py --publier /tmp/genealogie.mp4
           fi
       - name: Echantillon

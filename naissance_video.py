@@ -60,12 +60,6 @@ def main():
         lc.envoyer_dailymotion(ep, sys.argv[2])
         return
     lc.publier_episode(ep, sys.argv[2])
-    try:                                    # version TikTok : canal d'archives
-        import tiktok_court
-        tiktok_court.envoyer_fichier(sys.argv[2], lc.legende(ep, "ig").replace(
-            "📖 Lire le passage sur LaBible.app : lien en bio\n\n", ""))
-    except Exception as e:  # noqa: BLE001
-        print(f"⚠️  TikTok : {e}")
 
 
 if __name__ == "__main__":

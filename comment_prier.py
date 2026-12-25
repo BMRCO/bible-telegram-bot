@@ -79,7 +79,7 @@ def episode(rang, question, ref, texte):
     return {
         "id": f"comment-prier-{rang:03d}-" + "".join(c if c.isalnum() else "-" for c in ref.lower()),
         "nom_serie": "Comment prier ?", "reference_finale": ref,
-        "playlist": "prieres", "registre": REGISTRE, "telegram": False,
+        "playlist": "prieres", "registre": REGISTRE, "telegram": False, "tiktok": False,
         "publication": {
             # une question complete fait le titre seule ; sinon « Comment prier ? »
             "titre_youtube": (f"{q} 🙏 | {ref} | Bible LSG 1910" if q.endswith("?") and len(q) > 22

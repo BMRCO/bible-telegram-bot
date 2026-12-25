@@ -201,7 +201,7 @@ def publier_video():
     texte = lc.verset(INTRO)
     ep = {
         "id": "prieres-de-la-bible", "nom_serie": "Comment prier ?", "reference_finale": INTRO,
-        "playlist": "prieres", "registre": REGISTRE, "telegram": True,
+        "playlist": "prieres", "registre": REGISTRE, "telegram": True, "tiktok": False,
         "publication": {
             "titre_youtube": "Les différentes prières dans la Bible 🙏 | 1 Timothée 2:1 | Bible LSG 1910",
             "texte": f"{TITRE}\n\n« {texte} »\n{INTRO}, Bible Louis Segond 1910.",

@@ -585,20 +585,53 @@ def publier_episode(ep, video):
     # Reel Facebook : 90 s au plus (API Reels). Plus long (Zacharie, Anne...) :
     # pas de Facebook, sans echec (BC, 21 dec. 2026).
     import dailymotion
+    yt_url = f"https://youtu.be/{vid}" if vid else None
     if dailymotion.duree(video) > 90:
-        print("ℹ️  Facebook reel saute : video de plus de 90 s")
+        # Reel Facebook : 90 s au plus. Plus long : publication avec le lien
+        # YouTube (BC, 25 dec. 2026 : « manda sempre para todas »).
+        if yt_url:
+            publier("Facebook lien", bot.post_lien_facebook, legende(ep, "fb"), yt_url)
+        else:
+            print("ℹ️  Facebook saute : video de plus de 90 s et pas de lien YouTube")
     else:
         publier("Facebook reel", bot.post_reel_to_facebook, video, ref, "", cat, "lire", lien)
     publier("Instagram reel", bot.post_reel_to_instagram, video, ref, "", cat, "lire", lien)
     publier("Threads reel", bot.post_reel_to_threads, video, ref, "", cat, "lire", lien)
-    if ep.get("telegram", True):      # certaines series ne vont pas sur Telegram
-        publier("Telegram", bot.send_video, video, legende(ep, "telegram"), ref)
+    envoyer_autres(ep, video, vid)
     envoyer_dailymotion(ep, video)
     registre = ep.get("registre", "lire_publies.json")
     publies = json.load(open(registre)) if os.path.exists(registre) else {}
     publies[ep["id"]] = {"youtube": vid}
     json.dump(publies, open(registre, "w"), ensure_ascii=False, indent=1)
     return vid
+
+
+def envoyer_autres(ep, video, vid):
+    """Telegram, Pinterest et TikTok : chaque video va sur toutes les plateformes
+    (BC, 25 dec. 2026 : « manda sempre para todas »).
+
+    Telegram : l'API des bots refuse les fichiers de plus de 50 Mo ; au-dela,
+    le message porte le lien YouTube. TikTok : version deposee sur le canal
+    prive d'archives (« tk »), BC la publie a la main.
+    """
+    import bot
+    from bot import publier
+    ref = ep["reference_finale"]
+    yt_url = f"https://youtu.be/{vid}" if vid else None
+    if os.path.getsize(video) < 49 * 1024 * 1024:
+        publier("Telegram", bot.send_video, video, legende(ep, "telegram"), ref)
+    elif yt_url:
+        publier("Telegram", bot.send_message, legende(ep, "telegram") + f"\n\n▶️ {yt_url}")
+    publier("Pinterest vidéo", bot.post_video_to_pinterest, video,
+            ep["publication"]["titre_youtube"], legende(ep, "pinterest"), lien_passage(ep))
+    if ep.get("tiktok") is False:     # la serie depose sa propre version TikTok
+        return
+    try:
+        import tiktok_court
+        tiktok_court.envoyer_fichier(video, legende(ep, "ig").replace(
+            "📖 Lire le passage sur LaBible.app : lien en bio\n\n", ""))
+    except Exception as e:  # noqa: BLE001
+        print(f"⚠️  TikTok : {e}")
 
 
 def envoyer_dailymotion(ep, video):
