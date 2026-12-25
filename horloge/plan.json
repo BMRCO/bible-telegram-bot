@@ -206,6 +206,11 @@
    "workflow": "horloge_v2.yml"
   }
  ],
+ "21:30": [
+  {
+   "workflow": "listes_bible.yml"
+  }
+ ],
  "22:00": [
   {
    "workflow": "horloge_v2.yml"

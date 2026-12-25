@@ -7,6 +7,7 @@ lent, noms qui apparaissent un a un en or, narration uniquement biblique (LSG
 Titre et noms dans la zone 3:4 de la grille Instagram (y de 240 a 1680).
 
   python listes_bible.py --essai douze-apotres [--images 1,12,30]
+  python listes_bible.py --du-jour                          -> « cle video » ou rien
   python listes_bible.py --publier douze-apotres video.mp4   -> video approuvee
 """
 import json
@@ -281,7 +282,22 @@ def episode(cle):
                             "hashtags": p["hashtags"], "tags": p["tags"]}}
 
 
+def du_jour():
+    """Cle et video approuvees pour aujourd'hui (heure de Paris), non publiees."""
+    import datetime
+    from zoneinfo import ZoneInfo
+    jour = datetime.datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
+    jour = os.environ.get("JOUR") or jour
+    faits = json.load(open(REGISTRE)) if os.path.exists(REGISTRE) else {}
+    for cle, c in json.load(open(os.path.join(ICI, "listes_bible.json"))).items():
+        if c.get("date") == jour and f"liste-{cle}" not in faits:
+            print(f"{cle} {c['video']}")
+            return
+
+
 def main():
+    if sys.argv[1:] == ["--du-jour"]:
+        return du_jour()
     if len(sys.argv) < 3 or sys.argv[1] not in ("--essai", "--publier"):
         sys.exit("usage : listes_bible.py --essai CLE [--images t1,t2] | --publier CLE video.mp4")
     cle = sys.argv[2]
