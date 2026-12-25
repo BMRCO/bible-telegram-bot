@@ -95,17 +95,6 @@
    }
   }
  ],
- "12:45": [
-  {
-   "workflow": "naissance_video.yml",
-   "inputs": {
-    "reprise": "true"
-   },
-   "jours": [
-    5
-   ]
-  }
- ],
  "13:00": [
   {
    "workflow": "apprendre.yml",
@@ -214,6 +203,17 @@
  "22:00": [
   {
    "workflow": "horloge_v2.yml"
+  }
+ ],
+ "22:30": [
+  {
+   "workflow": "naissance_video.yml",
+   "inputs": {
+    "reprise": "true"
+   },
+   "jours": [
+    5
+   ]
   }
  ]
 }
