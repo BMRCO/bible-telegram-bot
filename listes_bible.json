@@ -1,35 +1,131 @@
 {
  "douze-apotres": {
   "titre": "LES DOUZE APÔTRES",
-  "reference": "Matthieu 10:1-4",
+  "reference": "Matthieu 10:2-4",
   "image": "assets/listes/douze-apotres.jpg",
-  "voix": "assets/listes/douze-apotres.mp3",
+  "voix": "assets/listes/douze-apotres-2.mp3",
   "musique": "music_meditation/cynicmusic-calm-ambient-3.mp3",
-  "debut_voix": 0.9,
-  "ouverture": [[0, "Matthieu 10:1"]],
+  "debut_voix": 0.7,
+  "ouverture": [],
   "liste": [
-   ["Matthieu 10:2", 9.35, ""],
-   ["Matthieu 10:2", 12.37, "Simon appelé Pierre"],
-   ["Matthieu 10:2", 14.21, "André"],
-   ["Matthieu 10:2", 15.47, "Jacques, fils de Zébédée"],
-   ["Matthieu 10:2", 17.51, "Jean"],
-   ["Matthieu 10:3", 18.97, "Philippe"],
-   ["Matthieu 10:3", 19.84, "Barthélemy"],
-   ["Matthieu 10:3", 20.90, "Thomas"],
-   ["Matthieu 10:3", 21.87, "Matthieu, le publicain"],
-   ["Matthieu 10:3", 23.52, "Jacques, fils d’Alphée"],
-   ["Matthieu 10:3", 25.41, "Thaddée"],
-   ["Matthieu 10:4", 26.09, "Simon le Cananite"],
-   ["Matthieu 10:4", 27.94, "Judas l’Iscariot"]
+   [
+    null,
+    2.13,
+    "Simon appelé Pierre",
+    "Tu es le Christ, le Fils du Dieu vivant.",
+    "Matthieu 16:16",
+    4.08
+   ],
+   [
+    null,
+    6.59,
+    "André",
+    "Nous avons trouvé le Messie",
+    "Jean 1:41",
+    7.49
+   ],
+   [
+    null,
+    9.24,
+    "Jacques, fils de Zébédée",
+    "Boanergès, qui signifie fils du tonnerre.",
+    "Marc 3:17",
+    11.28
+   ],
+   [
+    null,
+    14.13,
+    "Jean",
+    "aussitôt ils laissèrent la barque et leur père, et le suivirent.",
+    "Matthieu 4:22",
+    14.74
+   ],
+   [
+    null,
+    18.53,
+    "Philippe",
+    "Viens, et vois.",
+    "Jean 1:46",
+    19.48
+   ],
+   [
+    null,
+    20.85,
+    "Barthélemy",
+    "Tous d’un commun accord persévéraient dans la prière",
+    "Actes 1:14",
+    21.99
+   ],
+   [
+    null,
+    24.98,
+    "Thomas",
+    "Mon Seigneur et mon Dieu !",
+    "Jean 20:28",
+    25.93
+   ],
+   [
+    null,
+    27.35,
+    "Matthieu, le publicain",
+    "Cet homme se leva, et le suivit.",
+    "Matthieu 9:9",
+    29.3
+   ],
+   [
+    null,
+    31.81,
+    "Jacques, fils d’Alphée",
+    "ils ne cessaient d’enseigner, et d’annoncer la bonne nouvelle de Jésus-Christ.",
+    "Actes 5:42",
+    33.71
+   ],
+   [
+    null,
+    37.65,
+    "Thaddée",
+    "ils allèrent de village en village, annonçant la bonne nouvelle",
+    "Luc 9:6",
+    38.45
+   ],
+   [
+    null,
+    42.28,
+    "Simon le Cananite",
+    "appelé le zélote.",
+    "Luc 6:15",
+    43.8
+   ],
+   [
+    null,
+    45.08,
+    "Judas l’Iscariot",
+    "celui qui livra Jésus.",
+    "Matthieu 10:4",
+    46.5
+   ]
   ],
-  "fin": [31.20, "Matthieu 10:7"],
+  "fin": [
+   47.86,
+   "Matthieu 10:7"
+  ],
   "fin_tenue": 5.0,
   "publication": {
-   "titre_youtube": "Les douze apôtres | Matthieu 10:1-4 | Bible LSG 1910",
-   "versets": ["Matthieu 10:2", "Matthieu 10:3", "Matthieu 10:4"],
+   "titre_youtube": "Qui étaient les douze apôtres ? | Matthieu 10:2-4 | Bible LSG 1910",
+   "versets": [
+    "Matthieu 10:2",
+    "Matthieu 10:3",
+    "Matthieu 10:4"
+   ],
    "reference": "Matthieu 10:2-4",
    "hashtags": "#Apôtres #Jésus #Matthieu #Bible #LouisSegond #ParoleDeDieu",
-   "tags": ["les douze apôtres", "Matthieu 10", "Pierre", "disciples de Jésus", "noms des apôtres"]
+   "tags": [
+    "les douze apôtres",
+    "Matthieu 10",
+    "Pierre",
+    "disciples de Jésus",
+    "noms des apôtres"
+   ]
   }
  }
 }

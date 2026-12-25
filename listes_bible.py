@@ -63,27 +63,31 @@ def entete(c, d):
     d.line([(W / 2 - 60, 424), (W / 2 + 60, 424)], fill=lc.OR, width=3)
 
 
-def page_texte(c, ref):
-    im, d = base(c, 80)
-    entete(c, d)
-    bloc(d, lc.verset(ref), 62, 510, 760, 110)
-    return im
-
-
-def page_liste(c, n):
-    """n : nombre de noms deja lus (le dernier en or)."""
+def page_liste(c, n, extrait=True):
+    """n : nombre de noms deja lus (le dernier en or) ; dessous, ce que le texte
+    dit de lui (extrait LSG, reference en or)."""
     im, d = base(c, 95)
+    ombre_bas = Image.new("L", (1, H), 0)          # le bas plus sombre, sous l'extrait
+    for y in range(1100, H):
+        ombre_bas.putpixel((0, y), min(120, (y - 1100) // 2))
+    noir = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    noir.putalpha(ombre_bas.resize((W, H)))
+    fond = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    fond.alpha_composite(noir)
+    fond.alpha_composite(im)
+    im, d = fond, ImageDraw.Draw(fond)
     entete(c, d)
-    noms = [x[2] for x in c["liste"] if x[2]]
-    pas = min(76, 860 // len(noms))
-    for r, nom in enumerate(noms):
-        y = 462 + r * pas
+    pas = min(76, 790 // len(c["liste"]))
+    for r, x in enumerate(c["liste"]):
+        y = 456 + r * pas
         if r == n - 1:
-            centre(d, y - 5, nom, lc.police(lc.SERIF, 58), lc.OR, 3)
+            centre(d, y - 5, x[2], lc.police(lc.SERIF, 56), lc.OR, 3)
         else:
-            centre(d, y, nom, lc.police(lc.SERIF, 48), lc.BLANC if r < n else GRIS)
-    ref = c["liste"][n][0]
-    bloc(d, lc.verset(ref), 36, 462 + len(noms) * pas + 40, 190)
+            centre(d, y, x[2], lc.police(lc.SERIF, 46), lc.BLANC if r < n else GRIS)
+    if n and extrait:
+        _, _, _, texte, ref, _ = c["liste"][n - 1]
+        y = bloc(d, texte, 54, 1285, 230, 110)
+        centre(d, y + 14, ref, lc.police(lc.SANS_GRAS, 32), lc.OR, 2)
     return im
 
 
@@ -96,20 +100,20 @@ def page_fin(c, ref):
 
 def plans(c, duree_voix):
     t0 = c["debut_voix"]
-    out = [(0.0 if t == 0 else t0 + t, page_texte(c, r)) for t, r in c["ouverture"]]
-    out += [(t0 + t - 0.08, page_liste(c, k)) for k, (_, t, _n) in enumerate(c["liste"])]
+    out = [(0.0, page_liste(c, 0))]
+    for k, x in enumerate(c["liste"], 1):
+        out.append((t0 + x[1] - 0.08, page_liste(c, k, extrait=False)))
+        out.append((t0 + x[5] - 0.12, page_liste(c, k)))
     out.append((t0 + c["fin"][0], page_fin(c, c["fin"][1])))
     return out, t0 + duree_voix + c["fin_tenue"]
 
 
 def verifier(c):
-    """Chaque nom de la liste est tel quel dans son verset (texte LSG)."""
-    pos = {}
-    for ref, _, nom in c["liste"]:
-        if nom:
-            i = lc.verset(ref).find(nom, pos.get(ref, 0))
-            assert i >= 0, (ref, nom)
-            pos[ref] = i + len(nom)
+    """Chaque extrait est tel quel dans son verset, chaque nom dans la liste LSG."""
+    source = " ".join(lc.verset(v) for v in c["publication"]["versets"])
+    for _, _, nom, texte, ref, _ in c["liste"]:
+        assert nom in source, nom
+        assert texte in lc.verset(ref), (ref, texte)
 
 
 def rendre(cle, planche=False):
@@ -162,7 +166,7 @@ def couverture(cle):
     """Couverture Instagram : la liste entiere, le dernier nom en or."""
     c = config(cle)
     a = Image.open(os.path.join(ICI, c["image"])).convert("RGB").resize((W, H), Image.LANCZOS).convert("RGBA")
-    a.alpha_composite(page_liste(c, len([x for x in c["liste"] if x[2]])))
+    a.alpha_composite(page_liste(c, len(c["liste"]), extrait=False))
     chemin = f"/tmp/couverture_{cle}.jpg"
     a.convert("RGB").save(chemin, quality=92)
     return chemin
