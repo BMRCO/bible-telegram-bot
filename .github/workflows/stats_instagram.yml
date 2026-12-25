@@ -1,0 +1,29 @@
+name: "Stats Instagram (lecture seule)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      maxi:
+        description: "Nombre de publications a lire"
+        required: false
+        default: "150"
+
+permissions:
+  contents: read
+
+jobs:
+  stats:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests
+      - name: Lire
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
+          MAXI: ${{ inputs.maxi }}
+        run: python stats_instagram.py
