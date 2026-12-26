@@ -3,6 +3,7 @@
 quota »). La video est deja publiee ; on ne renvoie rien d'autre.
 
   PSAUME="videoId:118"   vignette, playlist et commentaire d'une meditation de Psaume
+  VIGNETTE="videoId:assets/x.jpg" pose une miniature deja faite (image du depot)
   PLAYLIST="videoId:cle" range un Short dans sa playlist (cle de yt_playlists ou categorie de bot.py)
 """
 import os
@@ -35,3 +36,12 @@ if os.environ.get("PLAYLIST"):
         cle = yt_playlists.cle_pour_categorie(cle, 7)
     yt_playlists.ranger(yt, vid, cle)
     print(f"✅ {vid} range dans « {cle} »")
+
+if os.environ.get("VIGNETTE"):
+    from googleapiclient.http import MediaFileUpload
+    vid, image = os.environ["VIGNETTE"].split(":", 1)
+    if not image.startswith("assets/") or ".." in image or not os.path.exists(image):
+        sys.exit(f"Image introuvable dans assets/ : {image}")
+    yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(image, mimetype="image/jpeg")).execute()
+    v = yt.videos().list(part="contentDetails", id=vid).execute()["items"][0]
+    print(f"✅ Vignette {vid} ; personnalisee : {v['contentDetails'].get('hasCustomThumbnail')}")

@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       psaume: {description: 'Meditation de Psaume : videoId:numero', required: false, default: ''}
+      vignette: {description: 'Miniature deja faite : videoId:assets/chemin.jpg', required: false, default: ''}
       playlist: {description: 'Short a ranger : videoId:cle ou categorie', required: false, default: ''}
 
 permissions:
@@ -28,5 +29,6 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           TELEGRAM_SAUVEGARDE: ${{ secrets.TELEGRAM_SAUVEGARDE }}
           PSAUME: ${{ inputs.psaume }}
+          VIGNETTE: ${{ inputs.vignette }}
           PLAYLIST: ${{ inputs.playlist }}
         run: python scripts/reparer_youtube.py
