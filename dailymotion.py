@@ -153,6 +153,9 @@ def envoyer(video, titre, description, tags=None, playlist_nom=None, vignette=No
     if time.time() < PAUSE_JUSQU_A:
         print("ℹ️  Dailymotion : limite du jour atteinte, envoi saute.")
         return None
+    if duree(video) > 7190 or os.path.getsize(video) > 4 * 1024 ** 3:
+        print("ℹ️  Dailymotion : video de plus de 2 h ou 4 Go (limite du compte), envoi saute.")
+        return None
     tok = jeton()
     xid = chaine(tok)
     libres = places(tok, xid)

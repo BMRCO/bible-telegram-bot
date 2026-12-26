@@ -1436,6 +1436,23 @@ def envoyer_dailymotion(video, vignette, comp, minutes, chapitres):
             description(comp, chapitres), tags_video(comp), nom, vignette)
 
 
+def attendre_heure():
+    """ATTENDRE=19:30 : les longues lectures (3 h de rendu) partent dans l'apres-midi
+    et ne sont publiees qu'a cette heure de Paris. Heure passee : tout de suite."""
+    import datetime
+    import time
+    from zoneinfo import ZoneInfo
+    cible = os.environ.get("ATTENDRE", "").strip()
+    if not cible:
+        return
+    la = datetime.datetime.now(ZoneInfo("Europe/Paris"))
+    h, m = (int(x) for x in cible.split(":"))
+    reste = (la.replace(hour=h, minute=m, second=0, microsecond=0) - la).total_seconds()
+    if reste > 0:
+        print(f"⏳ Rendu fini, publication à {cible} (dans {reste / 60:.0f} min)", flush=True)
+        time.sleep(reste)
+
+
 def main():
     comps = load_json(COMPILATIONS)
     progress = load_json(PROGRESS_FILE) if os.path.exists(PROGRESS_FILE) else {}
@@ -1488,6 +1505,7 @@ def main():
             f.write(titre_video(comp, minutes) + "\n\n" + description(comp, chapitres))
         print("🧪 ESSAI : rien n'est publié.")
         return
+    attendre_heure()
     vid = publier("YouTube compilation", upload, video, vignette, comp, minutes, chapitres, progress)
     if vid:
         faites.append(comp["id"])
