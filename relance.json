@@ -1,1 +1,1 @@
-[{"workflow": "voix_listes.yml"}]
+[{"workflow": "priere_short.yml", "inputs": {"moment": "matin"}}]
