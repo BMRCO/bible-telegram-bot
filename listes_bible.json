@@ -1,7 +1,8 @@
 {
  "douze-apotres": {
-  "date": "",
-  "video": "",
+  "date": "2027-01-02",
+  "video": "liste_douze-apotres_instagram.mp4",
+  "video_youtube": "liste_douze-apotres_youtube.mp4",
   "titre": "LES 12 APÔTRES DE JÉSUS",
   "reference": "Matthieu 10:1-4",
   "image": "assets/listes/galilee-aube.jpg",
@@ -182,8 +183,9 @@
   }
  },
  "heros-de-la-foi": {
-  "date": "",
-  "video": "",
+  "date": "2027-01-05",
+  "video": "liste_heros-de-la-foi_instagram.mp4",
+  "video_youtube": "liste_heros-de-la-foi_youtube.mp4",
   "titre": "LES HÉROS DE LA FOI",
   "reference": "Hébreux 11",
   "image": "assets/listes/canaan-crepuscule.jpg",
