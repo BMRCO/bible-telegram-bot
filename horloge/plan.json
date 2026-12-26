@@ -132,17 +132,6 @@
    }
   }
  ],
- "12:45": [
-  {
-   "workflow": "naissance_video.yml",
-   "inputs": {
-    "reprise": "true"
-   },
-   "jours": [
-    6
-   ]
-  }
- ],
  "13:00": [
   {
    "workflow": "apprendre.yml",
