@@ -167,6 +167,12 @@
     4,
     5
    ]
+  },
+  {
+   "workflow": "carrousel_prieres.yml",
+   "jours": [
+    6
+   ]
   }
  ],
  "16:45": [

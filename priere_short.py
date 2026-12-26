@@ -248,7 +248,9 @@ def produire(moment, rang, ref, m=None, tiktok=False):
     wav = os.path.join(dossier, "voix_tiktok.wav" if tiktok else "voix.wav")
     lc.ecrire_wav(voix, wav)
     total = avant + len(voix) / lc.pm.SR + apres
-    if total > 88:                               # Facebook refuse les reels de plus de 90 s
+    # Au-dela de 90 s, Facebook recoit le lien YouTube (publier_episode, 25 dec.
+    # 2026) ; un Short YouTube dure 3 minutes au plus.
+    if total > 175:
         raise ValueError(f"{ref} : {total:.0f} s, trop long pour un Short (video longue)")
 
     cle = m["fonds"][rang % len(m["fonds"])]

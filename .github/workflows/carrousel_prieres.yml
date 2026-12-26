@@ -7,8 +7,6 @@ name: "Short : les differentes prieres"
 # Une seule fois (carrousel_prieres_publie.json).
 
 on:
-  schedule:
-    - cron: '0 15 26 12 *'
   workflow_dispatch:
 
 permissions:
