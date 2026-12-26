@@ -1,1 +1,1 @@
-[ {"workflow": "verifier_miniatures.yml", "inputs": {}} ]
+[{"workflow": "compilation_audio.yml", "inputs": {"compilation": "psaumes-91-23-121"}}]
