@@ -1208,8 +1208,11 @@ def description(comp, chapitres):
         intro = comp.get("description_intro") or comp["titre"]
         son = ("🔥", "au coin du feu, au son d'un feu de bois") if comp.get("feu") else \
               ("🌧️", "au son d'une pluie douce, sur des paysages de nature")
+        if comp.get("feu") and "au coin du feu" in intro:      # deja dit dans l'intro
+            son = (son[0], "au son d'un feu de bois")
         lignes = [f"Endormez-vous avec la Parole de Dieu {son[0]}",
-                  f"{intro}, {son[1]}.", "",
+                  # intro deja complete (phrase finie) : ne pas redire la pluie ou le feu
+                  intro if intro.rstrip().endswith((".", "!", "?")) else f"{intro}, {son[1]}.", "",
                   f"« {verset_psaume(4, 8)} » Psaumes 4:8", ""]
     elif comp.get("description_intro"):
         lignes = [comp["description_intro"], ""]
