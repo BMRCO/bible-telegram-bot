@@ -1366,10 +1366,10 @@
   "lecture_posee": true,
   "pluie": true,
   "voix": "heygen",
-  "titre_youtube": "Psaume 91, Psaume 23 et Psaume 121 pour dormir 🌧️ | Au son de la pluie | Bible LSG 1910",
+  "titre_youtube": "Psaumes pour dormir 🌧️ | 91, 23, 121, 4, 27… au son de la pluie | {duree} | Bible LSG 1910",
   "miniature_lignes": [
-   "Psaumes 91 · 23 · 121",
-   "pour dormir",
+   "Psaumes pour dormir",
+   "91 · 23 · 121 · 4 · 27 · 46",
    "Pluie douce · {duree}"
   ],
   "description_intro": "Le Psaume 91, le Psaume 23, le Psaume 121 et 37 autres psaumes, lus en entier au son d'une pluie douce, pour s'endormir avec la Parole de Dieu.",
@@ -1384,7 +1384,7 @@
    "Louis Segond"
   ],
   "hashtags": "#Psaume91 #Psaume23 #Psaume121 #Psaumes #Dormir #BiblePourDormir #LouisSegond #LaBibleApp",
-  "capa": {
+  "capa_illustree": {
    "nom": "Psaumes 91, 23 et 121",
    "citation": "Voici, il ne sommeille ni ne dort, Celui qui garde Israël",
    "ref": "Psaumes 121:4",
@@ -1579,11 +1579,11 @@
   "lecture_posee": true,
   "pluie": true,
   "voix": "heygen",
-  "titre_youtube": "Psaumes 1 à 75 pour dormir 🌧️ | « L'Éternel est mon berger » | Bible LSG 1910",
+  "titre_youtube": "Psaumes pour dormir 🌧️ | Psaumes 1 à 75 (23, 27, 46…) au son de la pluie | {duree} | Bible LSG 1910",
   "miniature_lignes": [
-   "Psaumes 1 à 75",
-   "pour dormir",
-   "Pluie douce · {duree}"
+   "Psaumes pour dormir",
+   "23 · 27 · 34 · 46 · 62",
+   "Psaumes 1 à 75 · {duree}"
   ],
   "description_intro": "Les Psaumes 1 à 75 lus en entier au son d'une pluie douce, pour s'endormir avec la Parole de Dieu.",
   "description_verset": "Psaumes 23:1",
@@ -1597,7 +1597,7 @@
    "Louis Segond"
   ],
   "hashtags": "#Psaumes #Psaume23 #Bible #Dormir #BiblePourDormir #LouisSegond #LaBibleApp",
-  "capa": {
+  "capa_illustree": {
    "nom": "Psaumes 1 à 75",
    "citation": "L’Éternel est mon berger: je ne manquerai de rien",
    "ref": "Psaumes 23:1",
@@ -1781,10 +1781,10 @@
   "lecture_posee": true,
   "pluie": true,
   "voix": "heygen",
-  "titre_youtube": "Psaumes pour dormir 🌧️ | Psaumes 4, 23 et 91 au son de la pluie",
+  "titre_youtube": "Psaumes pour dormir 🌧️ | 4, 23, 91, 121, 139… au son de la pluie | {duree} | Bible LSG 1910",
   "miniature_lignes": [
    "Psaumes pour dormir",
-   "4 · 23 · 91",
+   "4 · 23 · 91 · 121 · 139",
    "Pluie douce · {duree}"
   ],
   "description_intro": "Le Psaume 4, le Psaume 23, le Psaume 91 et d'autres psaumes de paix, lus en entier au son d'une pluie douce, pour s'endormir avec la Parole de Dieu.",
@@ -1800,7 +1800,7 @@
    "Louis Segond"
   ],
   "hashtags": "#Psaumes #Psaume23 #Psaume91 #Bible #Dormir #BiblePourDormir #LouisSegond #LaBibleApp",
-  "capa": {
+  "capa_illustree": {
    "nom": "Psaumes 4, 23 et 91",
    "citation": "Je me couche et je m’endors en paix",
    "ref": "Psaumes 4:8",
@@ -2013,11 +2013,11 @@
   "lecture_posee": true,
   "pluie": true,
   "voix": "heygen",
-  "titre_youtube": "Psaumes 76 à 150 pour dormir 🌧️ | « Le secours me vient de l'Éternel » | Bible LSG 1910",
+  "titre_youtube": "Psaumes pour dormir 🌧️ | Psaumes 76 à 150 (91, 121…) au son de la pluie | {duree} | Bible LSG 1910",
   "miniature_lignes": [
-   "Psaumes 76 à 150",
-   "pour dormir",
-   "Pluie douce · {duree}"
+   "Psaumes pour dormir",
+   "91 · 103 · 121 · 139 · 145",
+   "Psaumes 76 à 150 · {duree}"
   ],
   "description_intro": "Les Psaumes 76 à 150 lus en entier au son d'une pluie douce, pour s'endormir avec la Parole de Dieu.",
   "description_verset": "Psaumes 121:1-2",
@@ -2031,7 +2031,7 @@
    "Louis Segond"
   ],
   "hashtags": "#Psaumes #Psaume91 #Psaume121 #Bible #Dormir #BiblePourDormir #LouisSegond #LaBibleApp",
-  "capa": {
+  "capa_illustree": {
    "nom": "Psaumes 76 à 150",
    "citation": "Le secours me vient de l’Éternel, Qui a fait les cieux et la terre",
    "ref": "Psaumes 121:2",
