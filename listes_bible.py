@@ -6,9 +6,9 @@ lent, noms qui apparaissent un a un en or, narration uniquement biblique (LSG
 (exception a la regle « pas de question au debut »). Fin : la liste entiere reste.
 Titre et noms dans la zone 3:4 de la grille Instagram (y de 240 a 1680).
 
-  python listes_bible.py --essai douze-apotres [--images 1,12,30]
+  python listes_bible.py --essai douze-apotres [instagram|youtube] [--images 1,12,30 | --son]
   python listes_bible.py --du-jour                          -> « cle video » ou rien
-  python listes_bible.py --publier douze-apotres video.mp4   -> video approuvee
+  python listes_bible.py --publier douze-apotres instagram.mp4 [youtube.mp4]   -> video approuvee
 """
 import json
 import os
@@ -32,8 +32,12 @@ EAU = [(0, 776), (756, 776), (756, 1200), (650, 1165), (560, 1150), (600, 1090),
        (130, 968), (60, 962), (0, 950)]
 
 
-def config(cle):
+def config(cle, version=None):
+    """version : « instagram » (liste visible des la premiere image, court) ou
+    « youtube » (question, recit complet) ; regle de BC du 26 dec. 2026."""
     c = json.load(open(os.path.join(ICI, "listes_bible.json")))[cle]
+    if version:
+        c.update(c["versions"][version])
     if c.get("lecture"):          # versets seuls, sans liste : voix et instants de voix_listes.py
         base = f"assets/listes/{cle}"
         v = json.load(open(os.path.join(ICI, base + ".json")))
@@ -105,16 +109,18 @@ def calque_verset(ref, nom="", montrer_ref=False):
         if len(lignes) * taille * 1.33 <= 800:
             break
     y, esp = 480, d.textlength(" ", font=f)
-    vu = False
+    noms = [x for x in nom.split("|") if x]          # chacun en or une seule fois
     for l in lignes:
         x = W / 2 - d.textlength(" ".join(l), font=f) / 2
         for m in l:
-            avant, trouve, apres = m.partition(nom) if nom and not vu else (m, "", "")
+            n = next((x for x in noms if x in m), "")
+            avant, trouve, apres = m.partition(n) if n else (m, "", "")
+            if n:
+                noms.remove(n)
             for bout, coul in ((avant, lc.BLANC), (trouve, OR_VIF), (apres, lc.BLANC)):
                 if bout:
                     lc.ombre(d, (x, y), bout, f, coul, 2)
                     x += d.textlength(bout, font=f)
-            vu = vu or bool(trouve)
             x += esp
         y += int(taille * 1.33)
     if montrer_ref:
@@ -122,11 +128,11 @@ def calque_verset(ref, nom="", montrer_ref=False):
     return im
 
 
-def calque_nom(c, r, vif):
+def calque_nom(c, r, vif, gris=False):
     im, d = vide()
     pas = min(61, 860 // len(c["liste"]))
     f = lc.police(lc.SERIF, min(56, pas - 3))
-    centre(d, 446 + r * pas, c["liste"][r][1], f, OR_VIF if vif else OR_DOUX)
+    centre(d, 446 + r * pas, c["liste"][r][1], f, OR_VIF if vif else (196, 192, 182, 215) if gris else OR_DOUX)
     return lueur(im, 1.5) if vif else im
 
 
@@ -252,24 +258,30 @@ def verifier(c):
 
 
 def preparer(c):
-    t0 = c["debut_voix"]
-    recit = c.get("recit") or [[0, c["ouverture"], ""]]
+    t0 = c["debut_voix"] - c.get("voix_debut", 0)           # origine des instants de la voix
+    visible = bool(c.get("liste_visible"))                  # tous les noms en gris des le debut
+    recit = c["recit"] if "recit" in c else [] if visible else [[0, c["ouverture"], ""]]
+    n = range(len(c["liste"]))
     # les noms deja lus dans le recit (instant nul) sont dans la liste des le debut
-    return {"entete": premul(calque_entete(c)),
+    return {"entete": premul(calque_entete(c)), "debut": 0 if visible else c["debut_voix"],
             "versets": [premul(calque_verset(ref, nom, bool(c.get("recit")))) for _, ref, nom in recit],
-            "t_versets": [t0 - 0.1] + [t0 + x[0] - 0.3 for x in recit[1:]],
-            "vifs": [premul(calque_nom(c, r, True)) for r in range(len(c["liste"]))],
-            "doux": [premul(calque_nom(c, r, False)) for r in range(len(c["liste"]))],
-            "question": premul(calque_question(c)), "signature": premul(calque_signature(c)), "t0": t0,
-            "t_liste": t0 + c["debut_liste"],
+            "t_versets": [t0 - 0.1 if k == 0 else t0 + x[0] - 0.3 for k, x in enumerate(recit)],
+            "vifs": [premul(calque_nom(c, r, True)) for r in n],
+            "doux": [premul(calque_nom(c, r, False)) for r in n],
+            "gris": [premul(calque_nom(c, r, False, True)) for r in n] if visible else [],
+            "question": premul(calque_question(c)) if c.get("question") else None,
+            "signature": premul(calque_signature(c)), "t_liste": t0 + c["debut_liste"],
             "t_noms": [t0 + (c["debut_liste"] if x[0] is None else x[0]) - 0.12 for x in c["liste"]],
             "lus": [x[0] is None for x in c["liste"]], "t_fin": t0 + c["voix_coupe"]}
 
 
 def composer(fond, k, t):
     f = fond.image(t)
-    poser(f, k["question"], 1 - rampe(t, k["t0"] - 0.5, 0.4))
-    poser(f, k["entete"], rampe(t, k["t0"] - 0.1))
+    if k["question"]:
+        poser(f, k["question"], 1 - rampe(t, k["debut"] - 0.5, 0.4))
+    poser(f, k["entete"], rampe(t, k["debut"] - 0.1) if k["debut"] else 1)
+    for r, g in enumerate(k["gris"]):
+        poser(f, g, 1 - rampe(t, k["t_noms"][r]))
     for v, tv in enumerate(k["t_versets"]):
         fin = k["t_versets"][v + 1] if v + 1 < len(k["t_versets"]) else k["t_liste"] - 0.05
         if t < tv or t > fin:
@@ -290,9 +302,9 @@ def composer(fond, k, t):
     return np.clip(f, 0, 255).astype(np.uint8)
 
 
-def rendre(cle, instants=None):
+def rendre(cle, version=None, instants=None, son_seul=False):
     import cv2
-    c = config(cle)
+    c = config(cle, version)
     verifier(c)
     k = preparer(c)
     total = k["t_fin"] + c["fin_tenue"]
@@ -302,15 +314,29 @@ def rendre(cle, instants=None):
         cv2.imwrite("/tmp/planche.jpg", np.hstack(vues))
         return "/tmp/planche.jpg"
     os.makedirs("echantillons", exist_ok=True)
-    sortie = f"echantillons/liste_{cle}.mp4"
-    fc = (f"[1:a]atrim=0:{c['voix_coupe']},afade=t=out:st={c['voix_coupe'] - 0.3}:d=0.3,aresample=48000,"
+    sortie = f"echantillons/liste_{cle}{'_' + version if version else ''}.mp4"
+    # Le son d'abord, dans un fichier : melange dans la meme commande que l'image
+    # envoyee par un tube, il sortait muet quand la voix etait coupee au debut.
+    vd = c.get("voix_debut", 0)
+    son = sortie[:-4] + ".wav"
+    fc = (f"[0:a]aresample=48000,atrim={vd}:{c['voix_coupe']},asetpts=PTS-STARTPTS,"
+          f"afade=t=out:st={c['voix_coupe'] - vd - 0.3:.2f}:d=0.3,"
           f"adelay={int(c['debut_voix'] * 1000)}:all=1,apad[a1];"
-          f"[2:a]aresample=48000,volume=0.13,afade=t=in:d=1.5,afade=t=out:st={total - 2.5:.2f}:d=2.5[a2];"
+          f"[1:a]aresample=48000,volume=0.13,afade=t=in:d=1.5,afade=t=out:st={total - 2.5:.2f}:d=2.5[a2];"
           f"[a1][a2]amix=inputs=2:duration=longest:normalize=0[a]")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin", "-i", os.path.join(ICI, c["voix"]),
+                    "-stream_loop", "-1", "-i", os.path.join(ICI, c["musique"]), "-filter_complex", fc,
+                    "-map", "[a]", "-t", f"{total:.3f}", son], check=True)
+    if son_seul:                  # l'image existe deja : seul le son est refait
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin", "-i", sortie, "-i", son,
+                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+                        "-movflags", "+faststart", sortie + ".tmp.mp4"], check=True)
+        os.replace(sortie + ".tmp.mp4", sortie)
+        os.remove(son)
+        return sortie
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24",
-                          "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", os.path.join(ICI, c["voix"]),
-                          "-stream_loop", "-1", "-i", os.path.join(ICI, c["musique"]),
-                          "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-t", f"{total:.3f}",
+                          "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", son,
+                          "-map", "0:v", "-map", "1:a", "-t", f"{total:.3f}",
                           "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "8M",
                           "-bufsize", "16M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
                           "-movflags", "+faststart", sortie], stdin=subprocess.PIPE)
@@ -325,14 +351,15 @@ def rendre(cle, instants=None):
     p.stdin.close()
     if p.wait():
         raise RuntimeError("ffmpeg")
+    os.remove(son)
     print(f"✅ {sortie} ({total:.1f} s)")
     return sortie
 
 
-def couverture(cle):
+def couverture(cle, version=None):
     """Couverture Instagram : la liste entiere, ou le titre s'il n'y a pas de liste."""
     import cv2
-    c = config(cle)
+    c = config(cle, version)
     k = preparer(c)
     chemin = f"/tmp/couverture_{cle}.jpg"
     cv2.imwrite(chemin, composer(Fond(c, 60), k, k["t_fin"] + 0.1 if c["liste"] else 1.0))
@@ -362,7 +389,7 @@ def du_jour():
     faits = json.load(open(REGISTRE)) if os.path.exists(REGISTRE) else {}
     for cle, c in json.load(open(os.path.join(ICI, "listes_bible.json"))).items():
         if c.get("date") == jour and maintenant >= c.get("heure", "21:30") and f"liste-{cle}" not in faits:
-            print(f"{cle} {c['video']}")
+            print(f"{cle} {c['video']} {c.get('video_youtube', '')}".strip())
             return
 
 
@@ -373,15 +400,21 @@ def main():
         sys.exit("usage : listes_bible.py --essai CLE [--images t1,t2] | --publier CLE video.mp4")
     cle = sys.argv[2]
     if sys.argv[1] == "--essai":
-        t = [float(x) for x in sys.argv[4].split(",")] if "--images" in sys.argv else None
-        print(rendre(cle, t))
+        t = [float(x) for x in sys.argv[sys.argv.index("--images") + 1].split(",")] if "--images" in sys.argv else None
+        version = sys.argv[3] if len(sys.argv) > 3 and not sys.argv[3].startswith("--") else None
+        print(rendre(cle, version, t, "--son" in sys.argv))
         return
     if os.path.exists(REGISTRE) and json.load(open(REGISTRE)).get(f"liste-{cle}"):
         print("✅ Deja publie")
         return
     ep = episode(cle)
+    # deux versions (regle de BC, 26 dec. 2026) : la premiere video va sur Instagram,
+    # Facebook, Threads, Pinterest et TikTok ; la seconde sur YouTube et Dailymotion
+    double = len(sys.argv) > 4
+    if double:
+        ep["video_youtube"] = sys.argv[4]
     try:
-        ep["couverture_fichier"] = couverture(cle)
+        ep["couverture_fichier"] = couverture(cle, "instagram" if double else None)
     except Exception as e:  # noqa: BLE001
         print(f"⚠️  Couverture : {type(e).__name__} : {e}")
     lc.publier_episode(ep, sys.argv[3])

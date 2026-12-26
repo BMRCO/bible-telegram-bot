@@ -1,8 +1,8 @@
 {
  "douze-apotres": {
   "date": "",
-  "video": "liste_douze-apotres.mp4",
-  "titre": "LES DOUZE APÔTRES",
+  "video": "",
+  "titre": "LES 12 APÔTRES DE JÉSUS",
   "reference": "Matthieu 10:1-4",
   "image": "assets/listes/galilee-aube.jpg",
   "voix": "assets/listes/douze-apotres.mp3",
@@ -63,7 +63,7 @@
   ],
   "fin_tenue": 5.0,
   "publication": {
-   "titre_youtube": "Les douze apôtres | Matthieu 10:1-4 | Bible LSG 1910",
+   "titre_youtube": "Qui étaient les 12 apôtres de Jésus ? | Matthieu 4, 9 et 10 | Bible LSG 1910",
    "versets": [
     "Matthieu 10:2",
     "Matthieu 10:3",
@@ -79,14 +79,111 @@
     "noms des apôtres"
    ]
   },
-  "question": [
-   "CONNAISSEZ-VOUS",
-   "LES DOUZE APÔTRES ?"
-  ]
+  "versions": {
+   "instagram": {
+    "liste_visible": true,
+    "debut_voix": 1.3,
+    "voix_debut": 9.3,
+    "fin_tenue": 5.0,
+    "reference": "Matthieu 10:2-4"
+   },
+   "youtube": {
+    "question": [
+     "QUI ÉTAIENT",
+     "LES 12 APÔTRES DE JÉSUS ?"
+    ],
+    "reference": "Matthieu 4, 9 et 10",
+    "voix": "assets/listes/douze-apotres-3.mp3",
+    "voix_coupe": 68.4,
+    "recit": [
+     [
+      0.28,
+      "Matthieu 4:18",
+      "Simon|Pierre|André"
+     ],
+     [
+      11.21,
+      "Matthieu 4:19",
+      ""
+     ],
+     [
+      15.57,
+      "Matthieu 4:20",
+      ""
+     ],
+     [
+      19.4,
+      "Matthieu 4:21",
+      "Jacques|Jean"
+     ],
+     [
+      31.82,
+      "Matthieu 4:22",
+      ""
+     ],
+     [
+      36.0,
+      "Matthieu 9:9",
+      "Matthieu"
+     ]
+    ],
+    "debut_liste": 46.3,
+    "liste": [
+     [
+      49.46,
+      "Simon appelé Pierre"
+     ],
+     [
+      51.31,
+      "André"
+     ],
+     [
+      52.8,
+      "Jacques, fils de Zébédée"
+     ],
+     [
+      54.88,
+      "Jean"
+     ],
+     [
+      56.32,
+      "Philippe"
+     ],
+     [
+      57.16,
+      "Barthélemy"
+     ],
+     [
+      58.18,
+      "Thomas"
+     ],
+     [
+      59.24,
+      "Matthieu, le publicain"
+     ],
+     [
+      60.86,
+      "Jacques, fils d’Alphée"
+     ],
+     [
+      62.86,
+      "Thaddée"
+     ],
+     [
+      63.55,
+      "Simon le Cananite"
+     ],
+     [
+      65.41,
+      "Judas l’Iscariot"
+     ]
+    ]
+   }
+  }
  },
  "heros-de-la-foi": {
   "date": "",
-  "video": "liste_heros-de-la-foi.mp4",
+  "video": "",
   "titre": "LES HÉROS DE LA FOI",
   "reference": "Hébreux 11",
   "image": "assets/listes/canaan-crepuscule.jpg",
@@ -242,13 +339,9 @@
     "Samuel"
    ]
   ],
-  "question": [
-   "CONNAISSEZ-VOUS",
-   "LES HÉROS DE LA FOI ?"
-  ],
   "fin_tenue": 5.5,
   "publication": {
-   "titre_youtube": "Les héros de la foi | Hébreux 11 | Bible LSG 1910",
+   "titre_youtube": "Qui sont les héros de la foi ? | Hébreux 11 | Bible LSG 1910",
    "source": [
     "Hébreux 11:4",
     "Hébreux 11:5",
@@ -276,6 +369,74 @@
     "Noé",
     "la foi dans la Bible"
    ]
+  },
+  "versions": {
+   "instagram": {
+    "liste_visible": true,
+    "debut_voix": 1.3,
+    "voix_debut": 6.3,
+    "voix": "assets/listes/heros-de-la-foi-court.mp3",
+    "voix_coupe": 62.22,
+    "recit": [],
+    "liste": [
+     [
+      7.21,
+      "Abel"
+     ],
+     [
+      11.87,
+      "Enoch"
+     ],
+     [
+      15.99,
+      "Noé"
+     ],
+     [
+      25.88,
+      "Abraham"
+     ],
+     [
+      35.15,
+      "Sara"
+     ],
+     [
+      45.23,
+      "Moïse"
+     ],
+     [
+      54.45,
+      "Gédéon"
+     ],
+     [
+      55.58,
+      "Barak"
+     ],
+     [
+      56.67,
+      "Samson"
+     ],
+     [
+      57.76,
+      "Jephthé"
+     ],
+     [
+      58.9,
+      "David"
+     ],
+     [
+      59.9,
+      "Samuel"
+     ]
+    ],
+    "debut_liste": 0,
+    "fin_tenue": 5.0
+   },
+   "youtube": {
+    "question": [
+     "QUI SONT",
+     "LES HÉROS DE LA FOI ?"
+    ]
+   }
   }
  },
  "benedictions-fin-annee": {

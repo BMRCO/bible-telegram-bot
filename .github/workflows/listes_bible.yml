@@ -62,9 +62,14 @@ jobs:
           git fetch -q origin videos-approuvees
           LIGNE=$(python listes_bible.py --du-jour | tail -1)
           [ -z "$LIGNE" ] && { echo "Rien aujourd'hui."; exit 0; }
-          read -r CLE VIDEO <<< "$LIGNE"
+          read -r CLE VIDEO VIDEO_YT <<< "$LIGNE"
           git show "origin/videos-approuvees:$VIDEO" > /tmp/liste.mp4
-          python listes_bible.py --publier "$CLE" /tmp/liste.mp4
+          FICHIERS=(/tmp/liste.mp4)
+          if [ -n "$VIDEO_YT" ]; then
+            git show "origin/videos-approuvees:$VIDEO_YT" > /tmp/liste_youtube.mp4
+            FICHIERS+=(/tmp/liste_youtube.mp4)
+          fi
+          python listes_bible.py --publier "$CLE" "${FICHIERS[@]}"
       - name: Commit registre
         if: ${{ !cancelled() }}
         run: |

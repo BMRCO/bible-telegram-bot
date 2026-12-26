@@ -557,7 +557,7 @@ def publier_episode(ep, video):
                             "categoryId": "22", "defaultLanguage": "fr"},
                 "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
         vid = yt.videos().insert(part="snippet,status", body=__import__("youtube_garde").hashtags_youtube(body), media_body=MediaFileUpload(
-            video, mimetype="video/mp4", resumable=True)).execute()["id"]
+            ep.get("video_youtube", video), mimetype="video/mp4", resumable=True)).execute()["id"]
         print(f"✅ YouTube : https://youtube.com/shorts/{vid}")
         import yt_playlists
         yt_playlists.ranger(yt, vid, ep.get("playlist", "lire_comprendre"))
@@ -612,7 +612,7 @@ def publier_episode(ep, video):
     else:
         publier("Threads reel", bot.post_reel_to_threads, video, ref, "", cat, "lire", lien)
     envoyer_autres(ep, leger, vid)
-    envoyer_dailymotion(ep, video)
+    envoyer_dailymotion(ep, ep.get("video_youtube", video))
     registre = ep.get("registre", "lire_publies.json")
     publies = json.load(open(registre)) if os.path.exists(registre) else {}
     publies[ep["id"]] = {"youtube": vid}
