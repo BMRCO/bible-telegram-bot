@@ -1,1 +1,1 @@
-[{"workflow": "compilation_audio.yml", "inputs": {"compilation": "psaumes-91-23-121"}}]
+[{"workflow": "compilation_audio.yml", "inputs": {"compilation": "--metadonnees psaumes-91-23-121"}}]
