@@ -25,7 +25,7 @@ ne rien y ajouter ni retirer sans accord explicite.
 - Workflows épinglés en `ubuntu-24.04` : ne pas remettre `ubuntu-latest` sans test.
 - **Aucun message technique sur un canal public.** Les échecs : e-mail GitHub et annotations du run.
 - **Une vidéo publiée ne se modifie plus** (titre, description, hashtags, miniature), ni à la main
-  ni par un passage automatique, sauf demande explicite de BC (26 déc. 2026). On corrige avant l'envoi.
+  ni par un passage automatique, sauf demande explicite de BC ou pour corriger une vraie erreur, juste après l'envoi (26 déc. 2026).
 - Le dépôt est **public** : aucun `chat_id`, secret, adresse e-mail ou nom personnel dans un fichier.
 - Musique : uniquement des pistes libres de Content ID.
 - Commits avec l'adresse `noreply` de BMRCO. Après chaque push, vérifier sur le dépôt distant.
