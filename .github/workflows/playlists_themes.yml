@@ -4,8 +4,6 @@ name: Playlists des themes (site /versets)
 # vers labible.app/versets/<theme>) et couverture. Chaque jour : finit ce qui
 # reste (quota) et range les videos dont le verset est dans la liste d'un theme.
 on:
-  schedule:
-    - cron: '13 9 * * *'
   workflow_dispatch:
     inputs:
       mode:

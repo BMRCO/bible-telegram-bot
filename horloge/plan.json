@@ -1,8 +1,22 @@
 {
- "_note": "Plan du Worker labible-horloge (heures de Paris, heure d'ete comprise, multiples de 15 min ; depuis le 5 dec. 2026, avant : UTC). Lu par le Worker a chaque passage : modifier ce fichier suffit, sans redeployer. jours : 0 = dimanche ... 6 = samedi. condition semaine_sainte : du dimanche des Rameaux a Paques. si_actif : saute un workflow desactive (serie terminee). horloge_v2.yml : temoin du Worker v2 (les lancements en chaine des workflows se coupent quand il tourne). BC, 9 dec. 2026 : publications etalees de 7:00 a 22:00, une a la fois, environ toutes les 45 min. BC, 12 dec. 2026 : une lecture longue pour dormir chaque soir (19:00, la video sort vers 19:30). | 17 dec. 2026 (BC : « equilibra ») : hashtags le lundi seulement, ordre Bible audio 12 deplacements, commentaires de lien 15/jour, playlists des themes 10/jour : quota YouTube epuise deux jours de suite.",
+ "_note": "Plan du Worker labible-horloge (heures de Paris, heure d'ete comprise, multiples de 15 min ; depuis le 5 dec. 2026, avant : UTC). Lu par le Worker a chaque passage : modifier ce fichier suffit, sans redeployer. jours : 0 = dimanche ... 6 = samedi. condition semaine_sainte : du dimanche des Rameaux a Paques. si_actif : saute un workflow desactive (serie terminee). horloge_v2.yml : temoin du Worker v2 (les lancements en chaine des workflows se coupent quand il tourne). BC, 9 dec. 2026 : publications etalees de 7:00 a 22:00, une a la fois, environ toutes les 45 min. BC, 12 dec. 2026 : une lecture longue pour dormir chaque soir (19:00, la video sort vers 19:30). | 17 dec. 2026 (BC : « equilibra ») : hashtags le lundi seulement, ordre Bible audio 12 deplacements, commentaires de lien 15/jour, playlists des themes 10/jour : quota YouTube epuise deux jours de suite. | 26 dec. 2026 (BC : « Faz tudo no Cloudflare ») : plus aucun cron GitHub, sauf verifier_horloge.yml, qui surveille ce Worker.",
  "04:45": [
   {
    "workflow": "horloge_v2.yml"
+  }
+ ],
+ "05:15": [
+  {
+   "workflow": "pinterest_refresh.yml",
+   "jours": [
+    1
+   ]
+  },
+  {
+   "workflow": "threads_refresh.yml",
+   "jours": [
+    2
+   ]
   }
  ],
  "05:45": [
@@ -74,6 +88,15 @@
    ]
   }
  ],
+ "10:15": [
+  {
+   "workflow": "playlists_themes.yml",
+   "inputs": {
+    "mode": "tout",
+    "max": "10"
+   }
+  }
+ ],
  "10:45": [
   {
    "workflow": "bible_audio.yml",
@@ -91,6 +114,14 @@
  "11:45": [
   {
    "workflow": "horloge_v2.yml"
+  }
+ ],
+ "12:00": [
+  {
+   "workflow": "commentaires_anciens.yml",
+   "inputs": {
+    "max": "15"
+   }
   }
  ],
  "12:15": [

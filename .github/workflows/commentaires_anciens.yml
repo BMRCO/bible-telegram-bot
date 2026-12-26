@@ -4,8 +4,6 @@ name: Commentaires de lien sous les anciennes videos
 # 9 novembre 2026. 60 par jour, 15 s entre deux. Quand le journal affiche
 # « 0 vidéo(s) sans commentaire de lien », ce cron peut etre retire.
 on:
-  schedule:
-    - cron: '41 10 * * *'
   workflow_dispatch:
     inputs:
       max:

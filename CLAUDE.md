@@ -19,6 +19,9 @@ ne rien y ajouter ni retirer sans accord explicite.
 - Chaque plateforme passe par `publier()` ; tout échec passe par `signaler_echec()`.
   Pour désactiver une plateforme : `ONLY_PLATFORM`, jamais effacer un secret.
 - Chaque secret lu par un script doit être passé dans le `env:` de son workflow.
+- **Tout lancement programmé passe par `horloge/plan.json` (Worker Cloudflare), même pour un seul jour.**
+  Jamais de `schedule`/`cron` GitHub (des heures de retard). Seule exception : `verifier_horloge.yml`,
+  qui surveille le Worker par un chemin indépendant.
 - Workflows épinglés en `ubuntu-24.04` : ne pas remettre `ubuntu-latest` sans test.
 - **Aucun message technique sur un canal public.** Les échecs : e-mail GitHub et annotations du run.
 - Le dépôt est **public** : aucun `chat_id`, secret, adresse e-mail ou nom personnel dans un fichier.

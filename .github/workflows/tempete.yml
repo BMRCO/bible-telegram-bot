@@ -5,8 +5,6 @@ name: "La tempete (Marc 4)"
 # (tempete_marc4.mp4). Pas sur Telegram.
 
 on:
-  schedule:
-    - cron: '0 16 23 12 *'
   workflow_dispatch:
 
 permissions:

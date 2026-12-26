@@ -6,8 +6,6 @@ name: "Genealogie de Jesus"
 # Threads (Facebook refuse les reels de plus de 90 s). Jamais « Noël ».
 
 on:
-  schedule:
-    - cron: '0 17 24 12 *'
   workflow_dispatch:
     inputs:
       mode:

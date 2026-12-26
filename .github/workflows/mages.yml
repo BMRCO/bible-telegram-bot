@@ -5,8 +5,6 @@ name: "Les mages (Matthieu 2)"
 # branche videos-approuvees (mages_matthieu2.mp4). Pas sur Telegram.
 
 on:
-  schedule:
-    - cron: '0 16 25 12 *'
   workflow_dispatch:
 
 permissions:

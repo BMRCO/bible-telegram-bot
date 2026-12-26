@@ -5,8 +5,6 @@ name: Pinterest — renouvellement du jeton
 # En cas d'echec le job sort en erreur : GitHub notifie par e-mail.
 
 on:
-  schedule:
-    - cron: '23 4 * * 1'   # lundi, 04h23 UTC
   workflow_dispatch:
 
 permissions:
