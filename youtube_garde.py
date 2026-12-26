@@ -149,6 +149,8 @@ def hashtags_youtube(body):
         anciens = _TAG.findall(lignes.pop()) + anciens
     if not anciens:
         return limiter_octets(body)                    # rien a reordonner
+    if len(anciens) <= 5 and anciens[0].lower() in ("#psaumespourdormir", "#biblepourdormir"):
+        return limiter_octets(body)    # videos pour dormir : 5 hashtags choisis a la main (BC, 26 dec. 2026)
     nouveaux, vus = [], set()
 
     def ajouter(t):
