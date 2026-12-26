@@ -1394,99 +1394,6 @@
   }
  },
  {
-  "id": "ruth",
-  "titre": "L'histoire de Ruth pour dormir",
-  "sous_titre": "Le livre de Ruth",
-  "nature": [
-   "pluie-feuilles",
-   "foret-brume",
-   "foret-rayons",
-   "brume-matin"
-  ],
-  "debit": "-14%",
-  "avant": 0.9,
-  "apres": 2.8,
-  "lecture_posee": true,
-  "pluie": true,
-  "titre_youtube": "Ruth, « ton peuple sera mon peuple » | Histoire biblique pour dormir 🌧️ | Le livre de Ruth",
-  "miniature_lignes": [
-   "Ruth",
-   "pour dormir",
-   "Le livre de Ruth · {duree}"
-  ],
-  "passages": [
-   "Ruth 1",
-   "Ruth 2",
-   "Ruth 3",
-   "Ruth 4"
-  ],
-  "description_intro": "Le livre de Ruth, lu en entier",
-  "tags": [
-   "histoire de Ruth",
-   "Ruth et Naomi",
-   "livre de Ruth",
-   "Booz",
-   "héros de la foi"
-  ],
-  "voix": "heygen",
-  "hashtags": "#BiblePourDormir #Ruth #HistoiresDeLaBible #Dormir #Bible",
-  "capa": {
-   "nom": "Ruth",
-   "citation": "Où tu iras j’irai, où tu demeureras je demeurerai ; ton peuple sera mon peuple",
-   "ref": "Ruth 1:16",
-   "cote": "gauche",
-   "image": "assets/capas_dormir/ruth.jpg"
-  }
- },
- {
-  "id": "actes-eglise",
-  "feu": true,
-  "titre": "La naissance de l'Église pour dormir",
-  "sous_titre": "Actes 1 à 4",
-  "nature": [
-   "feu-braises",
-   "feu-buches",
-   "feu-foyer",
-   "feu-flammes"
-  ],
-  "debit": "-14%",
-  "avant": 0.9,
-  "apres": 2.8,
-  "lecture_posee": true,
-  "pluie": true,
-  "voix": "heygen",
-  "titre_youtube": "La naissance de l'Église | Histoire biblique au coin du feu 🔥 | Actes 1 à 4",
-  "miniature_lignes": [
-   "La naissance de l'Église",
-   "au coin du feu",
-   "Actes 1 à 4 · {duree}"
-  ],
-  "passages": [
-   "plage:L'ascension|Actes 1:1-11",
-   "plage:Matthias choisi|Actes 1:12-26",
-   "plage:La Pentecôte|Actes 2:1-47",
-   "plage:Le boiteux guéri au temple|Actes 3:1-26",
-   "plage:Pierre et Jean devant le sanhédrin|Actes 4:1-22"
-  ],
-  "description_intro": "L'ascension, la Pentecôte et les premiers jours de l'Église, lus au coin du feu",
-  "tags": [
-   "Pentecôte",
-   "naissance de l'Église",
-   "apôtre Pierre",
-   "Actes des apôtres",
-   "histoires de la Bible"
-  ],
-  "hashtags": "#BiblePourDormir #Pentecôte #AuCoinDuFeu #ActesDesApôtres #Bible",
-  "capa": {
-   "nom": "La naissance de l’Église",
-   "citation": "Alors quiconque invoquera le nom du Seigneur sera sauvé.",
-   "ref": "Actes 2:21",
-   "cote": "gauche",
-   "image": "assets/capas_dormir/actes-eglise.jpg",
-   "surtitre": "HISTOIRE BIBLIQUE AU COIN DU FEU"
-  }
- },
- {
   "id": "psaumes-1-75",
   "titre": "Psaumes pour dormir",
   "sous_titre": "Psaumes 1 à 75",
@@ -1603,6 +1510,157 @@
    "ref": "Psaumes 23:1",
    "cote": "gauche",
    "image": "assets/capas_dormir/psaumes-1-75.jpg",
+   "surtitre": "PSAUMES POUR DORMIR"
+  }
+ },
+ {
+  "id": "ruth",
+  "titre": "L'histoire de Ruth pour dormir",
+  "sous_titre": "Le livre de Ruth",
+  "nature": [
+   "pluie-feuilles",
+   "foret-brume",
+   "foret-rayons",
+   "brume-matin"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "Ruth, « ton peuple sera mon peuple » | Histoire biblique pour dormir 🌧️ | Le livre de Ruth",
+  "miniature_lignes": [
+   "Ruth",
+   "pour dormir",
+   "Le livre de Ruth · {duree}"
+  ],
+  "passages": [
+   "Ruth 1",
+   "Ruth 2",
+   "Ruth 3",
+   "Ruth 4"
+  ],
+  "description_intro": "Le livre de Ruth, lu en entier",
+  "tags": [
+   "histoire de Ruth",
+   "Ruth et Naomi",
+   "livre de Ruth",
+   "Booz",
+   "héros de la foi"
+  ],
+  "voix": "heygen",
+  "hashtags": "#BiblePourDormir #Ruth #HistoiresDeLaBible #Dormir #Bible",
+  "capa": {
+   "nom": "Ruth",
+   "citation": "Où tu iras j’irai, où tu demeureras je demeurerai ; ton peuple sera mon peuple",
+   "ref": "Ruth 1:16",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/ruth.jpg"
+  }
+ },
+ {
+  "id": "actes-eglise",
+  "feu": true,
+  "titre": "La naissance de l'Église pour dormir",
+  "sous_titre": "Actes 1 à 4",
+  "nature": [
+   "feu-braises",
+   "feu-buches",
+   "feu-foyer",
+   "feu-flammes"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "voix": "heygen",
+  "titre_youtube": "La naissance de l'Église | Histoire biblique au coin du feu 🔥 | Actes 1 à 4",
+  "miniature_lignes": [
+   "La naissance de l'Église",
+   "au coin du feu",
+   "Actes 1 à 4 · {duree}"
+  ],
+  "passages": [
+   "plage:L'ascension|Actes 1:1-11",
+   "plage:Matthias choisi|Actes 1:12-26",
+   "plage:La Pentecôte|Actes 2:1-47",
+   "plage:Le boiteux guéri au temple|Actes 3:1-26",
+   "plage:Pierre et Jean devant le sanhédrin|Actes 4:1-22"
+  ],
+  "description_intro": "L'ascension, la Pentecôte et les premiers jours de l'Église, lus au coin du feu",
+  "tags": [
+   "Pentecôte",
+   "naissance de l'Église",
+   "apôtre Pierre",
+   "Actes des apôtres",
+   "histoires de la Bible"
+  ],
+  "hashtags": "#BiblePourDormir #Pentecôte #AuCoinDuFeu #ActesDesApôtres #Bible",
+  "capa": {
+   "nom": "La naissance de l’Église",
+   "citation": "Alors quiconque invoquera le nom du Seigneur sera sauvé.",
+   "ref": "Actes 2:21",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/actes-eglise.jpg",
+   "surtitre": "HISTOIRE BIBLIQUE AU COIN DU FEU"
+  }
+ },
+ {
+  "id": "psaumes-nuit-pluie",
+  "titre": "Psaumes pour dormir",
+  "sous_titre": "Psaumes 4, 23, 91 et d'autres psaumes de paix",
+  "passages": [
+   "Psaumes 4",
+   "Psaumes 23",
+   "Psaumes 91",
+   "Psaumes 121",
+   "Psaumes 131",
+   "Psaumes 134",
+   "Psaumes 139",
+   "Psaumes 16",
+   "Psaumes 62",
+   "Psaumes 63",
+   "Psaumes 3",
+   "Psaumes 127"
+  ],
+  "nature": [
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "voix": "heygen",
+  "titre_youtube": "Psaumes pour dormir 🌧️ | 4, 23, 91, 121, 139… au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Psaumes pour dormir",
+   "4 · 23 · 91 · 121 · 139",
+   "Pluie douce · {duree}"
+  ],
+  "description_intro": "Le Psaume 4, le Psaume 23, le Psaume 91 et d'autres psaumes de paix, lus en entier au son d'une pluie douce, pour s'endormir avec la Parole de Dieu.",
+  "description_verset": "Psaumes 4:8",
+  "tags": [
+   "psaumes pour dormir",
+   "psaume 4",
+   "psaume 23",
+   "psaume 91",
+   "pluie",
+   "bible pour dormir",
+   "lecture de la Bible",
+   "Louis Segond"
+  ],
+  "hashtags": "#PsaumesPourDormir #Psaume91 #Psaume23 #Psaumes #Bible",
+  "capa_illustree": {
+   "nom": "Psaumes 4, 23 et 91",
+   "citation": "Je me couche et je m’endors en paix",
+   "ref": "Psaumes 4:8",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/psaumes-nuit-pluie.jpg",
    "surtitre": "PSAUMES POUR DORMIR"
   }
  },
@@ -1752,175 +1810,6 @@
   }
  },
  {
-  "id": "psaumes-nuit-pluie",
-  "titre": "Psaumes pour dormir",
-  "sous_titre": "Psaumes 4, 23, 91 et d'autres psaumes de paix",
-  "passages": [
-   "Psaumes 4",
-   "Psaumes 23",
-   "Psaumes 91",
-   "Psaumes 121",
-   "Psaumes 131",
-   "Psaumes 134",
-   "Psaumes 139",
-   "Psaumes 16",
-   "Psaumes 62",
-   "Psaumes 63",
-   "Psaumes 3",
-   "Psaumes 127"
-  ],
-  "nature": [
-   "foret-rayons",
-   "brume-matin",
-   "pluie-feuilles",
-   "foret-brume"
-  ],
-  "debit": "-14%",
-  "avant": 0.9,
-  "apres": 2.8,
-  "lecture_posee": true,
-  "pluie": true,
-  "voix": "heygen",
-  "titre_youtube": "Psaumes pour dormir 🌧️ | 4, 23, 91, 121, 139… au son de la pluie | {duree} | Bible LSG 1910",
-  "miniature_lignes": [
-   "Psaumes pour dormir",
-   "4 · 23 · 91 · 121 · 139",
-   "Pluie douce · {duree}"
-  ],
-  "description_intro": "Le Psaume 4, le Psaume 23, le Psaume 91 et d'autres psaumes de paix, lus en entier au son d'une pluie douce, pour s'endormir avec la Parole de Dieu.",
-  "description_verset": "Psaumes 4:8",
-  "tags": [
-   "psaumes pour dormir",
-   "psaume 4",
-   "psaume 23",
-   "psaume 91",
-   "pluie",
-   "bible pour dormir",
-   "lecture de la Bible",
-   "Louis Segond"
-  ],
-  "hashtags": "#PsaumesPourDormir #Psaume91 #Psaume23 #Psaumes #Bible",
-  "capa_illustree": {
-   "nom": "Psaumes 4, 23 et 91",
-   "citation": "Je me couche et je m’endors en paix",
-   "ref": "Psaumes 4:8",
-   "cote": "gauche",
-   "image": "assets/capas_dormir/psaumes-nuit-pluie.jpg",
-   "surtitre": "PSAUMES POUR DORMIR"
-  }
- },
- {
-  "id": "david-berger",
-  "titre": "L'histoire de David pour dormir",
-  "sous_titre": "1 Samuel 16 à 24",
-  "nature": [
-   "brume-matin",
-   "pluie-feuilles",
-   "foret-brume",
-   "foret-rayons"
-  ],
-  "debit": "-14%",
-  "avant": 0.9,
-  "apres": 2.8,
-  "lecture_posee": true,
-  "pluie": true,
-  "titre_youtube": "David, le berger choisi par Dieu | Histoire biblique pour dormir 🌧️ | 1 Samuel 16 à 24",
-  "miniature_lignes": [
-   "David",
-   "pour dormir",
-   "1 Samuel 16 à 24 · {duree}"
-  ],
-  "passages": [
-   "1 Samuel 16",
-   "1 Samuel 17",
-   "1 Samuel 18",
-   "1 Samuel 19",
-   "1 Samuel 20",
-   "1 Samuel 21",
-   "1 Samuel 22",
-   "1 Samuel 23",
-   "1 Samuel 24"
-  ],
-  "description_intro": "L'histoire de David, du berger au fugitif, lue dans le premier livre de Samuel, chapitres 16 à 24",
-  "tags": [
-   "histoire de David",
-   "David et Goliath",
-   "roi David",
-   "rois d'Israël",
-   "1 Samuel"
-  ],
-  "voix": "heygen",
-  "hashtags": "#BiblePourDormir #David #HistoiresDeLaBible #Dormir #Bible",
-  "capa": {
-   "nom": "David",
-   "citation": "l’homme regarde à ce qui frappe les yeux, mais l’Éternel regarde au cœur",
-   "ref": "1 Samuel 16:7",
-   "cote": "droite",
-   "image": "assets/capas_dormir/david-berger.jpg"
-  }
- },
- {
-  "id": "prieres-cantiques",
-  "feu": true,
-  "titre": "Les prières et les cantiques de la Bible pour dormir",
-  "sous_titre": "Prières et cantiques",
-  "nature": [
-   "feu-braises",
-   "feu-buches",
-   "feu-foyer",
-   "feu-flammes"
-  ],
-  "debit": "-14%",
-  "avant": 0.9,
-  "apres": 2.8,
-  "lecture_posee": true,
-  "pluie": true,
-  "voix": "heygen",
-  "titre_youtube": "Les prières et les cantiques de la Bible | Lecture biblique au coin du feu 🔥 | Moïse, David, Marie, Paul",
-  "miniature_lignes": [
-   "Prières et cantiques",
-   "au coin du feu",
-   "Bible LSG 1910 · {duree}"
-  ],
-  "passages": [
-   "plage:Moïse demande la présence de Dieu|Exode 33:12-23",
-   "plage:Le cantique de David|2 Samuel 22:1-20",
-   "plage:Le cantique de David, la louange|2 Samuel 22:47-51",
-   "plage:Le cantique d'Ésaïe|Ésaïe 12:1-6",
-   "plage:Le cantique du pays de Juda|Ésaïe 26:1-19",
-   "plage:La prière de Daniel|Daniel 9:3-19",
-   "plage:La prière d'Habakuk|Habacuc 3:1-19",
-   "plage:Le cantique de Marie|Luc 1:46-55",
-   "plage:Le cantique de Zacharie|Luc 1:67-79",
-   "plage:Jésus prie à Gethsémané|Matthieu 26:36-44",
-   "plage:La prière de l'Église|Actes 4:23-31",
-   "plage:Paul prie pour les Éphésiens|Éphésiens 1:15-23",
-   "plage:Paul fléchit les genoux|Éphésiens 3:14-21",
-   "plage:Paul prie pour les Philippiens|Philippiens 1:9-11",
-   "plage:L'abaissement et la gloire du Christ|Philippiens 2:5-11",
-   "plage:Le cantique devant le trône|Apocalypse 4:8-11",
-   "plage:Le cantique nouveau|Apocalypse 5:8-14",
-   "plage:Le cantique de Moïse et de l'Agneau|Apocalypse 15:2-4"
-  ],
-  "description_intro": "Les grandes prières et les cantiques de la Bible, de Moïse à l'Apocalypse, lus au coin du feu",
-  "tags": [
-   "prières de la Bible",
-   "cantiques de la Bible",
-   "Magnificat",
-   "prière de Daniel",
-   "cantique de Moïse"
-  ],
-  "hashtags": "#BiblePourDormir #PrièresDeLaBible #AuCoinDuFeu #Prière #Bible",
-  "capa": {
-   "nom": "Prières et cantiques",
-   "citation": "Mon âme exalte le Seigneur, Et mon esprit se réjouit en Dieu, mon Sauveur.",
-   "ref": "Luc 1:46-47",
-   "cote": "gauche",
-   "image": "assets/capas_dormir/prieres-cantiques.jpg",
-   "surtitre": "LECTURE BIBLIQUE AU COIN DU FEU"
-  }
- },
- {
   "id": "psaumes-76-150",
   "titre": "Psaumes pour dormir",
   "sous_titre": "Psaumes 76 à 150",
@@ -2038,6 +1927,117 @@
    "cote": "gauche",
    "image": "assets/capas_dormir/psaumes-76-150.jpg",
    "surtitre": "PSAUMES POUR DORMIR"
+  }
+ },
+ {
+  "id": "david-berger",
+  "titre": "L'histoire de David pour dormir",
+  "sous_titre": "1 Samuel 16 à 24",
+  "nature": [
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume",
+   "foret-rayons"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "David, le berger choisi par Dieu | Histoire biblique pour dormir 🌧️ | 1 Samuel 16 à 24",
+  "miniature_lignes": [
+   "David",
+   "pour dormir",
+   "1 Samuel 16 à 24 · {duree}"
+  ],
+  "passages": [
+   "1 Samuel 16",
+   "1 Samuel 17",
+   "1 Samuel 18",
+   "1 Samuel 19",
+   "1 Samuel 20",
+   "1 Samuel 21",
+   "1 Samuel 22",
+   "1 Samuel 23",
+   "1 Samuel 24"
+  ],
+  "description_intro": "L'histoire de David, du berger au fugitif, lue dans le premier livre de Samuel, chapitres 16 à 24",
+  "tags": [
+   "histoire de David",
+   "David et Goliath",
+   "roi David",
+   "rois d'Israël",
+   "1 Samuel"
+  ],
+  "voix": "heygen",
+  "hashtags": "#BiblePourDormir #David #HistoiresDeLaBible #Dormir #Bible",
+  "capa": {
+   "nom": "David",
+   "citation": "l’homme regarde à ce qui frappe les yeux, mais l’Éternel regarde au cœur",
+   "ref": "1 Samuel 16:7",
+   "cote": "droite",
+   "image": "assets/capas_dormir/david-berger.jpg"
+  }
+ },
+ {
+  "id": "prieres-cantiques",
+  "feu": true,
+  "titre": "Les prières et les cantiques de la Bible pour dormir",
+  "sous_titre": "Prières et cantiques",
+  "nature": [
+   "feu-braises",
+   "feu-buches",
+   "feu-foyer",
+   "feu-flammes"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "voix": "heygen",
+  "titre_youtube": "Les prières et les cantiques de la Bible | Lecture biblique au coin du feu 🔥 | Moïse, David, Marie, Paul",
+  "miniature_lignes": [
+   "Prières et cantiques",
+   "au coin du feu",
+   "Bible LSG 1910 · {duree}"
+  ],
+  "passages": [
+   "plage:Moïse demande la présence de Dieu|Exode 33:12-23",
+   "plage:Le cantique de David|2 Samuel 22:1-20",
+   "plage:Le cantique de David, la louange|2 Samuel 22:47-51",
+   "plage:Le cantique d'Ésaïe|Ésaïe 12:1-6",
+   "plage:Le cantique du pays de Juda|Ésaïe 26:1-19",
+   "plage:La prière de Daniel|Daniel 9:3-19",
+   "plage:La prière d'Habakuk|Habacuc 3:1-19",
+   "plage:Le cantique de Marie|Luc 1:46-55",
+   "plage:Le cantique de Zacharie|Luc 1:67-79",
+   "plage:Jésus prie à Gethsémané|Matthieu 26:36-44",
+   "plage:La prière de l'Église|Actes 4:23-31",
+   "plage:Paul prie pour les Éphésiens|Éphésiens 1:15-23",
+   "plage:Paul fléchit les genoux|Éphésiens 3:14-21",
+   "plage:Paul prie pour les Philippiens|Philippiens 1:9-11",
+   "plage:L'abaissement et la gloire du Christ|Philippiens 2:5-11",
+   "plage:Le cantique devant le trône|Apocalypse 4:8-11",
+   "plage:Le cantique nouveau|Apocalypse 5:8-14",
+   "plage:Le cantique de Moïse et de l'Agneau|Apocalypse 15:2-4"
+  ],
+  "description_intro": "Les grandes prières et les cantiques de la Bible, de Moïse à l'Apocalypse, lus au coin du feu",
+  "tags": [
+   "prières de la Bible",
+   "cantiques de la Bible",
+   "Magnificat",
+   "prière de Daniel",
+   "cantique de Moïse"
+  ],
+  "hashtags": "#BiblePourDormir #PrièresDeLaBible #AuCoinDuFeu #Prière #Bible",
+  "capa": {
+   "nom": "Prières et cantiques",
+   "citation": "Mon âme exalte le Seigneur, Et mon esprit se réjouit en Dieu, mon Sauveur.",
+   "ref": "Luc 1:46-47",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/prieres-cantiques.jpg",
+   "surtitre": "LECTURE BIBLIQUE AU COIN DU FEU"
   }
  },
  {
@@ -3039,5 +3039,331 @@
    "image": "assets/capas_dormir/royaume-de-dieu.jpg",
    "surtitre": "PAROLES DE JÉSUS POUR DORMIR"
   }
+ },
+ {
+  "id": "psaumes-protection",
+  "titre": "Psaumes de protection pour dormir",
+  "sous_titre": "Psaumes 91, 23, 121 et 37 autres psaumes",
+  "passages": [
+   "Psaumes 91",
+   "Psaumes 121",
+   "Psaumes 27",
+   "Psaumes 46",
+   "Psaumes 3",
+   "Psaumes 4",
+   "Psaumes 11",
+   "Psaumes 16",
+   "Psaumes 18",
+   "Psaumes 20",
+   "Psaumes 23",
+   "Psaumes 25",
+   "Psaumes 31",
+   "Psaumes 32",
+   "Psaumes 33",
+   "Psaumes 34",
+   "Psaumes 36",
+   "Psaumes 37",
+   "Psaumes 40",
+   "Psaumes 56",
+   "Psaumes 57",
+   "Psaumes 61",
+   "Psaumes 62",
+   "Psaumes 63",
+   "Psaumes 66",
+   "Psaumes 71",
+   "Psaumes 84",
+   "Psaumes 86",
+   "Psaumes 90",
+   "Psaumes 103",
+   "Psaumes 107",
+   "Psaumes 116",
+   "Psaumes 118",
+   "Psaumes 124",
+   "Psaumes 125",
+   "Psaumes 127",
+   "Psaumes 138",
+   "Psaumes 142",
+   "Psaumes 143",
+   "Psaumes 144",
+   "Psaumes 145",
+   "Psaumes 146"
+  ],
+  "nature": [
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "voix": "heygen",
+  "titre_youtube": "Psaumes de protection pour dormir 🌧️ | 91, 121, 27, 46… au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Psaumes pour dormir",
+   "91 · 121 · 27 · 46 · 3",
+   "protection · {duree}"
+  ],
+  "description_intro": "Le Psaume 91, le Psaume 121, le Psaume 27 et 39 autres psaumes, lus en entier au son d'une pluie douce, pour s'endormir avec la Parole de Dieu.",
+  "description_verset": "Psaumes 91:1",
+  "tags": [
+   "psaumes de protection",
+   "psaume 91",
+   "psaume 121",
+   "psaume 27",
+   "psaume 46",
+   "psaumes pour dormir",
+   "bible pour dormir",
+   "pluie",
+   "Louis Segond"
+  ],
+  "hashtags": "#PsaumesPourDormir #Psaume91 #Protection #Psaumes #Bible",
+  "attente": true
+ },
+ {
+  "id": "psaumes-paix",
+  "titre": "Psaumes de paix pour dormir",
+  "sous_titre": "Psaumes 91, 23, 121 et 37 autres psaumes",
+  "passages": [
+   "Psaumes 4",
+   "Psaumes 23",
+   "Psaumes 131",
+   "Psaumes 29",
+   "Psaumes 37",
+   "Psaumes 62",
+   "Psaumes 63",
+   "Psaumes 16",
+   "Psaumes 34",
+   "Psaumes 42",
+   "Psaumes 43",
+   "Psaumes 46",
+   "Psaumes 65",
+   "Psaumes 67",
+   "Psaumes 72",
+   "Psaumes 84",
+   "Psaumes 85",
+   "Psaumes 90",
+   "Psaumes 91",
+   "Psaumes 92",
+   "Psaumes 103",
+   "Psaumes 104",
+   "Psaumes 111",
+   "Psaumes 112",
+   "Psaumes 113",
+   "Psaumes 116",
+   "Psaumes 119",
+   "Psaumes 120",
+   "Psaumes 121",
+   "Psaumes 122",
+   "Psaumes 125",
+   "Psaumes 126",
+   "Psaumes 127",
+   "Psaumes 128",
+   "Psaumes 130",
+   "Psaumes 133",
+   "Psaumes 134",
+   "Psaumes 139",
+   "Psaumes 145",
+   "Psaumes 147"
+  ],
+  "nature": [
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "voix": "heygen",
+  "titre_youtube": "Psaumes de paix pour dormir 🌧️ | 4, 23, 131, 29… au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Psaumes pour dormir",
+   "4 · 23 · 131 · 29 · 37",
+   "paix · {duree}"
+  ],
+  "description_intro": "Le Psaume 4, le Psaume 23, le Psaume 131 et 37 autres psaumes, lus en entier au son d'une pluie douce, pour s'endormir avec la Parole de Dieu.",
+  "description_verset": "Psaumes 4:8",
+  "tags": [
+   "psaumes de paix",
+   "psaume 4",
+   "psaume 23",
+   "psaume 131",
+   "psaume 29",
+   "psaumes pour dormir",
+   "bible pour dormir",
+   "pluie",
+   "Louis Segond"
+  ],
+  "hashtags": "#PsaumesPourDormir #Psaume4 #Paix #Psaumes #Bible",
+  "attente": true
+ },
+ {
+  "id": "psaumes-confiance",
+  "titre": "Psaumes de confiance pour dormir",
+  "sous_titre": "Psaumes 91, 23, 121 et 37 autres psaumes",
+  "passages": [
+   "Psaumes 27",
+   "Psaumes 23",
+   "Psaumes 37",
+   "Psaumes 62",
+   "Psaumes 16",
+   "Psaumes 3",
+   "Psaumes 4",
+   "Psaumes 11",
+   "Psaumes 13",
+   "Psaumes 20",
+   "Psaumes 25",
+   "Psaumes 28",
+   "Psaumes 30",
+   "Psaumes 31",
+   "Psaumes 33",
+   "Psaumes 34",
+   "Psaumes 36",
+   "Psaumes 40",
+   "Psaumes 42",
+   "Psaumes 43",
+   "Psaumes 46",
+   "Psaumes 52",
+   "Psaumes 56",
+   "Psaumes 57",
+   "Psaumes 61",
+   "Psaumes 63",
+   "Psaumes 71",
+   "Psaumes 73",
+   "Psaumes 77",
+   "Psaumes 84",
+   "Psaumes 86",
+   "Psaumes 91",
+   "Psaumes 112",
+   "Psaumes 115",
+   "Psaumes 116",
+   "Psaumes 121",
+   "Psaumes 125",
+   "Psaumes 130",
+   "Psaumes 131",
+   "Psaumes 138",
+   "Psaumes 143",
+   "Psaumes 146"
+  ],
+  "nature": [
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "voix": "heygen",
+  "titre_youtube": "Psaumes de confiance pour dormir 🌧️ | 27, 23, 37, 62… au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Psaumes pour dormir",
+   "27 · 23 · 37 · 62 · 16",
+   "confiance · {duree}"
+  ],
+  "description_intro": "Le Psaume 27, le Psaume 23, le Psaume 37 et 39 autres psaumes, lus en entier au son d'une pluie douce, pour s'endormir avec la Parole de Dieu.",
+  "description_verset": "Psaumes 56:3",
+  "tags": [
+   "psaumes de confiance",
+   "psaume 27",
+   "psaume 23",
+   "psaume 37",
+   "psaume 62",
+   "psaumes pour dormir",
+   "bible pour dormir",
+   "pluie",
+   "Louis Segond"
+  ],
+  "hashtags": "#PsaumesPourDormir #Psaume27 #Confiance #Psaumes #Bible",
+  "attente": true
+ },
+ {
+  "id": "psaumes-louange",
+  "titre": "Psaumes de louange pour dormir",
+  "sous_titre": "Psaumes 91, 23, 121 et 37 autres psaumes",
+  "passages": [
+   "Psaumes 103",
+   "Psaumes 145",
+   "Psaumes 150",
+   "Psaumes 8",
+   "Psaumes 100",
+   "Psaumes 19",
+   "Psaumes 23",
+   "Psaumes 29",
+   "Psaumes 30",
+   "Psaumes 33",
+   "Psaumes 34",
+   "Psaumes 47",
+   "Psaumes 48",
+   "Psaumes 63",
+   "Psaumes 65",
+   "Psaumes 66",
+   "Psaumes 67",
+   "Psaumes 84",
+   "Psaumes 89",
+   "Psaumes 92",
+   "Psaumes 93",
+   "Psaumes 95",
+   "Psaumes 96",
+   "Psaumes 97",
+   "Psaumes 98",
+   "Psaumes 99",
+   "Psaumes 104",
+   "Psaumes 105",
+   "Psaumes 107",
+   "Psaumes 111",
+   "Psaumes 113",
+   "Psaumes 117",
+   "Psaumes 118",
+   "Psaumes 134",
+   "Psaumes 135",
+   "Psaumes 136",
+   "Psaumes 138",
+   "Psaumes 139",
+   "Psaumes 146",
+   "Psaumes 147",
+   "Psaumes 148",
+   "Psaumes 149"
+  ],
+  "nature": [
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "voix": "heygen",
+  "titre_youtube": "Psaumes de louange pour dormir 🌧️ | 103, 145, 150, 8… au son de la pluie | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "Psaumes pour dormir",
+   "103 · 145 · 150 · 8 · 100",
+   "louange · {duree}"
+  ],
+  "description_intro": "Le Psaume 103, le Psaume 145, le Psaume 150 et 39 autres psaumes, lus en entier au son d'une pluie douce, pour s'endormir avec la Parole de Dieu.",
+  "description_verset": "Psaumes 103:1",
+  "tags": [
+   "psaumes de louange",
+   "psaume 103",
+   "psaume 145",
+   "psaume 150",
+   "psaume 8",
+   "psaumes pour dormir",
+   "bible pour dormir",
+   "pluie",
+   "Louis Segond"
+  ],
+  "hashtags": "#PsaumesPourDormir #Psaume103 #Louange #Psaumes #Bible",
+  "attente": true
  }
 ]
