@@ -1,1 +1,1 @@
-[{"workflow": "priere_short.yml", "inputs": {"moment": "matin"}}]
+[{"workflow": "stats_instagram.yml", "inputs": {"maxi": "40"}}]
