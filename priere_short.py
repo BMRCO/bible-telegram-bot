@@ -80,6 +80,7 @@ ANCRE_PROTECTION = 6        # progress_prieres_courtes.json["theme"] le 11 dec. 
 # Rang a partir duquel intercession et benediction s'intercalent (une apres deux
 # prieres des autres themes) ; les rangs deja publies ne bougent pas.
 ANCRE_NOUVEAUX = 17
+ANCRE_QUOTIDIEN = 22        # rang du 27 dec. 2026 : la protection chaque jour
 NOUVEAUX_THEMES = ["intercession", "benediction"]
 # Rang deja publie dont le theme a ete corrige (Jean 17:11-13, publie le 21 dec.
 # comme « protection », supprime et republie comme intercession a la demande de BC).
@@ -420,6 +421,11 @@ def main():
             if nouveaux:
                 fusion.append(nouveaux.pop(0))
         suite = suite[:ANCRE_NOUVEAUX] + fusion
+        # BC, 26 dec. 2026 (« Sim ») : protection tous les jours (mediane YouTube 808
+        # contre 330), jusqu'a la fin de la liste ; les autres themes reprennent apres.
+        apres = suite[ANCRE_QUOTIDIEN:]
+        suite = (suite[:ANCRE_QUOTIDIEN] + [x for x in apres if x[0] == "protection"]
+                 + [x for x in apres if x[0] != "protection"])
     else:
         suite = [(None, r) for r in listes[moment]]
     # Aucune priere ne se repete (BC, 4 dec. 2026) : une liste finie ne recommence pas.
