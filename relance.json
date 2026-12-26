@@ -1,1 +1,1 @@
-[{"workflow": "stats_youtube.yml"}]
+[{"workflow": "naissance_video.yml", "inputs": {"reprise": "true", "forcer": "true"}}]
