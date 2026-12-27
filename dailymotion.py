@@ -212,6 +212,24 @@ def supprimer(vid):
     print(f"🗑️  Dailymotion : video {vid} supprimee")
 
 
+def corriger_repetition(vid):
+    """Retire de la description la pluie dite deux fois (erreur du 26 dec. 2026).
+    Ne touche a rien d'autre."""
+    import html
+    import re
+    r = _ok(requests.get(f"{PUBLIC_API}/video/{vid}", params={"fields": "title,description"}, timeout=30),
+            "lecture de la video")
+    avant = html.unescape(re.sub(r"<br\s*/?>\n?", "\n", r["description"]))
+    apres = avant.replace("., au son d'une pluie douce, sur des paysages de nature.", ".")
+    if apres == avant:
+        print(f"ℹ️  Dailymotion {vid} : pas de repetition, rien a corriger.")
+        return
+    _ok(requests.post(f"{API}/rest/video/{vid}", headers=_h(jeton()),
+                      data={"description": apres[:3000]}, timeout=60), "description")
+    print(f"✅ Dailymotion {vid} : description corrigee ({len(avant)} -> {len(apres)} caracteres)")
+    print("\n".join(apres.splitlines()[:4]))
+
+
 def essai():
     """Video de 20 s en prive, puis suppression : verifie la cle et toute la chaine d'envoi."""
     if not actif():
@@ -237,6 +255,8 @@ def essai():
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--essai":
         essai()
+    elif len(sys.argv) > 2 and sys.argv[1] == "--corriger":
+        corriger_repetition(sys.argv[2].strip())
     elif len(sys.argv) > 2 and sys.argv[1] == "--supprimer":
         for v in sys.argv[2].replace(",", " ").split():
             supprimer(v)
