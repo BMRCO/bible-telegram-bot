@@ -28,9 +28,17 @@ from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 30
 DUREE = 15.0
-# Reels de versets (faire_reel_doux) : 21 s. Le verset entier reste ~9 s a l'ecran
-# avant le carton (BC, 25 nov. 2026 : « deixa o versiculo inteiro mais tempo »).
-DUREE_DOUX = 21.0
+# Reels de versets (faire_reel_doux) : BC, 28 dec. 2026 (« Sim, muda o esquema »).
+# Psaumes 23:6 sur Instagram : 40 % de departs a la 1re seconde devant un ecran
+# encore vide, presque personne apres 10 s. Le verset est donc entier des la
+# premiere image, le temps de le lire, puis un ecran de fin court (avant : 21 s).
+FIN_DOUX = 2.7
+
+
+def duree_verset(texte):
+    """Secondes a l'ecran pour le verset : lecture tranquille, 9 a 16 s."""
+    return min(16.0, max(9.0, 2.0 + len(texte) / 15))
+
 FONT = "fonts/EBGaramond-Regular.ttf"
 FONT_IT = "fonts/EBGaramond-Italic.ttf"
 CREME = (244, 236, 218)
@@ -307,8 +315,7 @@ def faire_reel_doux(texte, ref, cat_name, sortie, musique=None, ligne_fin="Lisez
                         outline=tuple(int(c * 0.7) for c in ACC), width=2)
     fond = np.asarray(fond, dtype=np.float32)
 
-    # verset : une bande par ligne, qui apparait l'une apres l'autre au fil de la
-    # video (22 nov. 2026, BC : le texte apparaissait trop vite, d'un bloc).
+    # verset : une bande par ligne, toutes visibles des la premiere image
     mesure = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
     fv, lignes, lh = tm.autosize_font(mesure, f"« {texte.rstrip('.')} »", W - 2 * (BORD + 120),
                                       int((H - 2 * BORD) * 0.55))
@@ -342,12 +349,8 @@ def faire_reel_doux(texte, ref, cat_name, sortie, musique=None, ligne_fin="Lisez
     d.text((cx, H - BORD - 56), "LaBible.app", font=ImageFont.truetype(FONT_SANS, 28), fill=ACC + (255,), anchor="ms")
     pied = _bande(vers, oy - 20, H - BORD - 20)
 
-    # rythme : le verset entier est lisible en ~1,5 s (BC, 27 nov. 2026 : les Shorts
-    # baissaient depuis l'apparition lente, ligne a ligne, sur ~6,5 s)
-    n_l = len(bandes)
-    pas = min(0.25, 0.9 / max(1, n_l - 1))
-    debuts = [0.1 + i * pas for i in range(n_l)]
-    debut_pied = debuts[-1] + 0.3
+    t_verset = duree_verset(texte)
+    duree = t_verset + FIN_DOUX
 
     fin = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(fin)
@@ -378,12 +381,12 @@ def faire_reel_doux(texte, ref, cat_name, sortie, musique=None, ligne_fin="Lisez
            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
     if musique:
         cmd += ["-ss", "2", "-i", musique, "-filter_complex",
-                f"[1:a]volume=0.6,afade=t=in:d=1,afade=t=out:st={DUREE_DOUX - 2}:d=2[a]",
+                f"[1:a]volume=0.6,afade=t=in:d=0.3,afade=t=out:st={duree - 1.5}:d=1.5[a]",
                 "-map", "0:v", "-map", "[a]", "-c:a", "aac", "-b:a", "160k"]
     cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-            "-t", str(DUREE_DOUX), "-movflags", "+faststart", sortie]
+            "-t", f"{duree:.2f}", "-movflags", "+faststart", sortie]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    for i in range(int(DUREE_DOUX * FPS)):
+    for i in range(int(duree * FPS)):
         t = i / FPS
         cadre = fond.copy()
         yy = (py - vit * t - BORD) % (H - 2 * BORD - 20) + BORD + 10
@@ -392,13 +395,13 @@ def faire_reel_doux(texte, ref, cat_name, sortie, musique=None, ligne_fin="Lisez
             x0, y0, s = int(px[k]), int(yy[k]), int(tai[k])
             zone = cadre[y0:y0 + s + 1, x0:x0 + s + 1]
             zone += (coul - zone) * (ecl[k] * 0.85)
-        sortie_v = 1.0 if t < 15.5 else ease((16.0 - t) / 0.5)
-        for bd, t0 in zip(bandes, debuts):
-            _composer_bande(cadre, bd, ease((t - t0) / 0.5) * sortie_v)
-        _composer_bande(cadre, pied, ease((t - debut_pied) / 0.5) * sortie_v)
-        _composer(cadre, fin, ease((t - 16.5) / 0.5))
-        if t > DUREE_DOUX - 0.45:
-            cadre *= max(0.0, (DUREE_DOUX - t) / 0.45)
+        sortie_v = 1.0 if t < t_verset - 0.4 else ease((t_verset - t) / 0.4)
+        for bd in bandes:
+            _composer_bande(cadre, bd, sortie_v)
+        _composer_bande(cadre, pied, sortie_v)
+        _composer(cadre, fin, ease((t - t_verset) / 0.4))
+        if t > duree - 0.3:
+            cadre *= max(0.0, (duree - t) / 0.3)
         p.stdin.write(np.clip(cadre, 0, 255).astype(np.uint8).tobytes())
     p.stdin.close()
     if p.wait() != 0:
