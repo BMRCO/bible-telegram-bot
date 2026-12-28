@@ -204,7 +204,7 @@ def pages(texte, maxi=230):
 # quel moment, puis quand la prier. Le texte LSG n'est pas change : on lit la
 # meme priere, a partir de ses premiers mots.
 CONTEXTE = "prieres_contexte.json"
-_INTRO = re.compile(r"\b(dit|dirent|disant|disait|disaient|répondit|pria|devez prier)\b[^:]{0,60}:\s*")
+_INTRO = re.compile(r"\b(dit|dirent|disant|disait|disaient|répondit|pria|devez prier|fit cette prière)\b[^:]{0,60}:\s*")
 
 
 def contexte(ref):
@@ -328,7 +328,7 @@ def produire(moment, rang, ref, m=None, tiktok=False):
 def tete_legende(ref):
     """Les deux lignes de contexte en tete de legende, ou ""."""
     c = contexte(ref)
-    return f"{c[0]}\n{c[1]}\n\n" if c else ""
+    return "\n".join(x for x in c if x) + "\n\n" if c else ""
 
 
 def envoyer_tiktok(moment, rang, ref, m=None, envoyer=True, hashtags=None):
