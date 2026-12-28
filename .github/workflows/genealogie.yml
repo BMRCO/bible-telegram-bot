@@ -4,6 +4,8 @@ name: "Genealogie de Jesus"
 # l'ecran. Essai approuve le 6 dec. ; publication le 24 dec. 2026 a 18:00 (Paris)
 # de la video approuvee (branche videos-approuvees), sur YouTube, Instagram et
 # Threads (Facebook refuse les reels de plus de 90 s). Jamais « Noël ».
+# 28 dec. 2026 : texte=luc fait l'essai de Luc 3:23-38 (genealogie_luc.py),
+# demande de BC ; pas de publication avant son accord.
 
 on:
   workflow_dispatch:
@@ -14,6 +16,12 @@ on:
         default: 'essai'
         type: choice
         options: [essai, publier, reprise]
+      texte:
+        description: 'matthieu (Matthieu 1) ou luc (Luc 3:23-38, essai seulement)'
+        required: false
+        default: 'matthieu'
+        type: choice
+        options: [matthieu, luc]
 
 permissions:
   contents: write
@@ -28,6 +36,7 @@ jobs:
     timeout-minutes: 30
     env:
       MODE: ${{ inputs.mode || 'publier' }}
+      TEXTE: ${{ inputs.texte || 'matthieu' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -68,8 +77,12 @@ jobs:
           HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
         run: |
-          if [ "$MODE" = "essai" ]; then
+          if [ "$MODE" = "essai" ] && [ "$TEXTE" = "luc" ]; then
+            python genealogie_luc.py --essai
+          elif [ "$MODE" = "essai" ]; then
             python genealogie.py --essai
+          elif [ "$TEXTE" = "luc" ]; then
+            echo "::error::Luc 3 : publication pas encore prevue (approbation de BC d'abord)"; exit 1
           else
             git fetch -q origin videos-approuvees
             git show origin/videos-approuvees:genealogie_matthieu.mp4 > /tmp/genealogie.mp4
