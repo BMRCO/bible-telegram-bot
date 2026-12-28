@@ -1,1 +1,1 @@
-[{"workflow": "stats_instagram.yml", "inputs": {}}]
+[{"workflow": "genealogie.yml", "inputs": {"mode": "essai", "texte": "luc"}}]
