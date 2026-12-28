@@ -9,8 +9,10 @@ Meme forme que Matthieu 1 : chaque nom s'allume au moment ou il est lu
 dessous. 78 noms : quatre tableaux de deux colonnes. Aucune explication ajoutee.
 
 Usage :
-  python genealogie_luc.py --essai      -> rendu seul dans echantillons/
-Publication : seulement apres l'approbation de BC (titre, texte, date).
+  python genealogie_luc.py --essai              -> rendu seul dans echantillons/
+  python genealogie_luc.py --publier video.mp4  -> publie la video approuvee
+Essai approuve par BC le 28 dec. 2026 ; publication le 30 dec. 2026 a 21:30
+(horloge/plan.json, le mercredi ; le script ne publie que ce jour-la).
 """
 import os
 import re
@@ -108,7 +110,49 @@ def lignes_texte(d, texte, taille, haut, hauteur):
         y += int(t * 1.3)
 
 
+REGISTRE = "genealogie_publiee.json"
+CLE = "genealogie-luc-3"
+DATE = "2026-12-30"        # BC, 28 dec. 2026 : video et titre approuves (« Ok »)
+
+
+def episode():
+    v23, v38 = lc.verset("Luc 3:23"), lc.verset("Luc 3:38")
+    return {
+        "id": CLE, "nom_serie": "Lire et comprendre la Bible",
+        "reference_finale": REF, "playlist": "lire_comprendre",
+        "registre": REGISTRE, "telegram": False,
+        "publication": {
+            "titre_youtube": "La généalogie de Jésus jusqu'à Adam 📜 | Luc 3:23-38 | Bible LSG 1910",
+            "texte": f"« {v23} » Luc 3:23\n\n« {v38} » Luc 3:38",
+            "hashtags": "#Généalogie #Jésus #Luc #Bible #LouisSegond #ParoleDeDieu",
+            "tags": ["généalogie de Jésus", "Luc 3", "Adam", "David", "Abraham", "Jésus-Christ"],
+        },
+    }
+
+
+def publier(video):
+    """Publie la video approuvee le jour prevu (Facebook avec le lien YouTube :
+    plus de 90 s ; pas de Telegram). Une seule fois : registre genealogie_publiee.json."""
+    import datetime
+    import json
+    from zoneinfo import ZoneInfo
+    reg = json.load(open(REGISTRE)) if os.path.exists(REGISTRE) else {}
+    if reg.get(CLE):
+        print("Déjà publiée : rien à faire")
+        return
+    jour = datetime.datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
+    if jour != DATE and os.environ.get("FORCER") != "1":
+        print(f"Pas aujourd'hui ({jour}) : publication prévue le {DATE}")
+        return
+    lc.publier_episode(episode(), video)
+    from bot import finaliser
+    finaliser("genealogie")
+
+
 def main():
+    if "--publier" in sys.argv:
+        publier(sys.argv[sys.argv.index("--publier") + 1])
+        return
     essai = "--essai" in sys.argv
     os.makedirs(DOSSIER, exist_ok=True)
     versets = [lc.verset(f"Luc 3:{v}") for v in range(PREMIER, DERNIER + 1)]   # LSG 1910

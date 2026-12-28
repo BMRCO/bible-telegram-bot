@@ -4,8 +4,8 @@ name: "Genealogie de Jesus"
 # l'ecran. Essai approuve le 6 dec. ; publication le 24 dec. 2026 a 18:00 (Paris)
 # de la video approuvee (branche videos-approuvees), sur YouTube, Instagram et
 # Threads (Facebook refuse les reels de plus de 90 s). Jamais « Noël ».
-# 28 dec. 2026 : texte=luc fait l'essai de Luc 3:23-38 (genealogie_luc.py),
-# demande de BC ; pas de publication avant son accord.
+# 28 dec. 2026 : texte=luc pour Luc 3:23-38 (genealogie_luc.py). Essai approuve
+# par BC le 28 dec. ; publication le 30 dec. 2026 a 21:30 (horloge/plan.json).
 
 on:
   workflow_dispatch:
@@ -17,7 +17,7 @@ on:
         type: choice
         options: [essai, publier, reprise]
       texte:
-        description: 'matthieu (Matthieu 1) ou luc (Luc 3:23-38, essai seulement)'
+        description: 'matthieu (Matthieu 1) ou luc (Luc 3:23-38)'
         required: false
         default: 'matthieu'
         type: choice
@@ -82,7 +82,10 @@ jobs:
           elif [ "$MODE" = "essai" ]; then
             python genealogie.py --essai
           elif [ "$TEXTE" = "luc" ]; then
-            echo "::error::Luc 3 : publication pas encore prevue (approbation de BC d'abord)"; exit 1
+            # Luc 3 approuve par BC le 28 dec. 2026 ; le script ne publie que le 30 dec.
+            git fetch -q origin videos-approuvees
+            git show origin/videos-approuvees:genealogie_luc.mp4 > /tmp/genealogie_luc.mp4
+            python genealogie_luc.py --publier /tmp/genealogie_luc.mp4
           else
             git fetch -q origin videos-approuvees
             git show origin/videos-approuvees:genealogie_matthieu.mp4 > /tmp/genealogie.mp4
