@@ -378,8 +378,9 @@ def main():
     if reprise:                                  # envoi YouTube rate : YouTube seul
         rang = int(reprise)
         reseau = os.environ.get("REPRISE_RESEAU", "youtube").strip() or "youtube"
-        os.environ[{"telegram": "SEULEMENT_TELEGRAM", "dailymotion": "SEULEMENT_DAILYMOTION"}
-                   .get(reseau, "SEULEMENT_YOUTUBE")] = "1"
+        if reseau != "tiktok":
+            os.environ[{"telegram": "SEULEMENT_TELEGRAM", "dailymotion": "SEULEMENT_DAILYMOTION",
+                        "youtube": "SEULEMENT_YOUTUBE"}[reseau]] = "1"
     m = None
     listes = charger(LISTE, {})
     if moment == "theme":
@@ -444,6 +445,15 @@ def main():
     else:
         cle = moment
     print(f"🙏 {(m or MOMENTS[moment])['nom']} n.º {rang + 1} : {ref}")
+    if reprise and reseau == "tiktok":           # version TikTok seule, canal prive
+        envoyer_tiktok(cle, rang, ref, m)
+        return
+    if not reprise and not essai and episode(cle, rang, ref, "", m)["id"] in charger(REGISTRE, {}):
+        # publiee lors d'un run coupe avant la progression : on passe a la suivante
+        print("ℹ️  Deja publiee : priere suivante")
+        progres[moment] = rang + 1
+        json.dump(progres, open(PROGRES, "w"), ensure_ascii=False, indent=1)
+        return main()
     video, texte = produire(cle, rang, ref, m)
     tiktok = cle in ("matin", "soir", "theme-protection")
     if essai:

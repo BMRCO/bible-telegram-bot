@@ -1869,16 +1869,34 @@ def load_verse(book_name, chapter, verse):
 # ---------------------------------------------------
 # TELEGRAM
 # ---------------------------------------------------
+def telegram_envoi(methode, donnees, champ, chemin, jeton=None, essais=2):
+    """Envoi d'un fichier par l'API des bots. L'ecriture trop lente (« write
+    operation timed out », 25, 27 et 28 dec. 2026) est retentee : le fichier
+    n'est pas arrive en entier, donc rien n'a ete publie. Une reponse perdue
+    apres l'envoi complet n'est PAS retentee, pour ne jamais publier deux fois."""
+    for essai in range(1, essais + 1):
+        try:
+            with open(chemin, "rb") as f:
+                return requests.post(f"https://api.telegram.org/bot{jeton or TOKEN}/{methode}",
+                                     data=donnees, files={champ: f}, timeout=240)
+        except requests.RequestException as e:
+            incomplet = ("write operation timed out" in str(e)
+                         or isinstance(e, requests.exceptions.ConnectTimeout))
+            if essai == essais or not incomplet:
+                raise
+            print(f"ℹ️  Telegram lent, nouvel essai dans 30 s ({essai}/{essais})")
+            time.sleep(30)
+
+
 def send_photo(path, caption, ref=None):
     """`ref` ('Jean 3:16') fait pointer le bouton sur ce passage precis."""
     if not should_post("telegram"):
         print("⏭️  Telegram skip (filtro)")
         return
     reply_markup = telegram_markup(ref)
-    with open(path, "rb") as f:
-        r = requests.post(f"https://api.telegram.org/bot{TOKEN}/sendPhoto",
-            data={"chat_id": CHANNEL, "caption": caption, "parse_mode": "HTML", "disable_web_page_preview": True, "reply_markup": reply_markup},
-            files={"photo": f}, timeout=30)
+    r = telegram_envoi("sendPhoto", {"chat_id": CHANNEL, "caption": caption, "parse_mode": "HTML",
+                                     "disable_web_page_preview": True, "reply_markup": reply_markup},
+                       "photo", path)
     r.raise_for_status()
     print("✅ Telegram publié")
 
@@ -1900,10 +1918,9 @@ def send_video(path, caption, ref=None):
         print("⏭️  Telegram skip (filtro)")
         return
     reply_markup = telegram_markup(ref)
-    with open(path, "rb") as f:
-        r = requests.post(f"https://api.telegram.org/bot{TOKEN}/sendVideo",
-            data={"chat_id": CHANNEL, "caption": caption, "parse_mode": "HTML", "disable_web_page_preview": True, "reply_markup": reply_markup},
-            files={"video": f}, timeout=60)
+    r = telegram_envoi("sendVideo", {"chat_id": CHANNEL, "caption": caption, "parse_mode": "HTML",
+                                     "disable_web_page_preview": True, "reply_markup": reply_markup},
+                       "video", path)
     r.raise_for_status()
     print("✅ Telegram vidéo publié")
 

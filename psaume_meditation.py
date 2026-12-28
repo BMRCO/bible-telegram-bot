@@ -41,7 +41,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 from bot import (
     load_json, save_json, load_verse, clean_text, strip_rubric, is_rubric,
     make_thumbnail,
-    telegram_markup, _rotate, TG_CLOSERS, _strip_share_clause,
+    telegram_markup, telegram_envoi, _rotate, TG_CLOSERS, _strip_share_clause,
     BIBLE_FILE, APP_URL, WATERMARK,
     FONT_SERIF, FONT_SERIF_BOLD, FONT_SANS,
     # Alertes de panne : importees de bot.py, pas redefinies ici.
@@ -1028,14 +1028,10 @@ def post_to_telegram(video_path, num, part_label=None):
     # Le bouton ouvre la Mini App directement sur le Psaume publie.
     reply_markup = telegram_markup(LIVRE["tg"].format(n=num))
     try:
-        with open(video_path, "rb") as f:
-            r = requests.post(
-                f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendVideo",
-                data={"chat_id": TELEGRAM_CHANNEL, "caption": caption,
-                      "parse_mode": "HTML", "disable_web_page_preview": True,
-                      "reply_markup": reply_markup},
-                files={"video": f}, timeout=180,
-            )
+        r = telegram_envoi("sendVideo", {"chat_id": TELEGRAM_CHANNEL, "caption": caption,
+                                         "parse_mode": "HTML", "disable_web_page_preview": True,
+                                         "reply_markup": reply_markup},
+                           "video", video_path, jeton=TELEGRAM_TOKEN)
         if r.status_code == 200:
             print("✅ Telegram publié")
         else:
@@ -1433,6 +1429,12 @@ def main():
         with open(os.path.join("echantillons", f"{LIVRE['fichier']}_{num}_chapitres.txt"), "w", encoding="utf-8") as f:
             f.write(_video_title(num, part_label) + "\n\n" + chapitres_youtube() + "\n")
         print("🧪 ESSAI : vidéo dans echantillons/, rien n'est publié.")
+        return
+
+    if os.environ.get("REPRISE_RESEAU", "").strip() == "telegram":
+        # Telegram seul : le Psaume est deja publie ailleurs (28 dec. 2026)
+        publier("Telegram méditation", post_to_telegram, video_path, num, part_label)
+        finaliser("méditation psaume (reprise Telegram)")
         return
 
     # ─── Upload YouTube ───

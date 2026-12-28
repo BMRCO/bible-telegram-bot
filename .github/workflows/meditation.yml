@@ -35,6 +35,10 @@ on:
         description: 'Pause apres chaque verset en secondes pour un essai (ex: 2), vide = 1.4'
         required: false
         default: ''
+      reprise_reseau:
+        description: 'telegram : ce Psaume sur Telegram seul (deja publie ailleurs)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -101,6 +105,8 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           # Par l'environnement : une entree libre ne doit jamais etre interpolee dans un script.
           IN_PSAUME: ${{ inputs.psaume }}
+          REPRISE_RESEAU: ${{ inputs.reprise_reseau }}
+          PYTHONUNBUFFERED: "1"
           # Par l'environnement : une entree libre ne doit jamais etre interpolee dans un script.
           IN_VERSES: ${{ inputs.verses }}
           ESSAI: ${{ inputs.essai && '1' || '' }}

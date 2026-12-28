@@ -132,7 +132,7 @@ def envoyer_fichier(chemin, legende_):
         print("⏭️  TikTok : pas de canal de sauvegarde")
         return False
     import time
-    for essai in range(1, 4):                    # l'envoi coupe parfois en route (25 dec. 2026)
+    for essai in range(1, 3):                    # l'envoi coupe parfois en route (25 dec. 2026)
         try:
             with open(chemin, "rb") as f:
                 r = requests.post(f"https://api.telegram.org/bot{jeton}/sendVideo",
@@ -142,7 +142,7 @@ def envoyer_fichier(chemin, legende_):
             break
         except requests.RequestException as e:
             print(f"⚠️  TikTok, essai {essai} : {type(e).__name__}")
-            if essai == 3:
+            if essai == 2:
                 raise
             time.sleep(20 * essai)
     if r.status_code == 200:

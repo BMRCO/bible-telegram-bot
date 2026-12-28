@@ -578,6 +578,13 @@ def publier_episode(ep, video):
         publies[ep["id"]] = {"youtube": vid}
         json.dump(publies, open(registre, "w"), ensure_ascii=False, indent=1)
         return vid
+    if vid:
+        # Note tout de suite : si un reseau suivant bloque le run, la video n'est
+        # pas republiee le lendemain (27 dec. 2026, Telegram fige).
+        registre = ep.get("registre", "lire_publies.json")
+        publies = json.load(open(registre)) if os.path.exists(registre) else {}
+        publies[ep["id"]] = {"youtube": vid}
+        json.dump(publies, open(registre, "w"), ensure_ascii=False, indent=1)
     # les fonctions Reel de bot.py prennent leur legende dans social_caption
     bot.social_caption = lambda r, t, c, cn, url=None, reseau="fb": legende(ep, reseau)
     cat = {"emoji": "📖", "tag": "#Bible"}
