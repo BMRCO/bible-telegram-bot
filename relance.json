@@ -1,2 +1,1 @@
-[{"workflow": "meditation.yml", "inputs": {"psaume": "26", "reprise_reseau": "telegram"}},
- {"workflow": "priere_short.yml", "inputs": {"moment": "soir", "reprise_rang": "23", "reprise_reseau": "tiktok"}}]
+[{"workflow": "stats_instagram.yml", "inputs": {}}]
