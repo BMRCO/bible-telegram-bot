@@ -1535,6 +1535,10 @@ def main():
         comp = next((c for c in comps if c["id"] == sys.argv[1].strip()), None)
         if not comp:
             sys.exit(f"compilation inconnue : {sys.argv[1]}")
+        # lancement par l'horloge (ATTENDRE) : ne jamais republier une lecture deja sortie
+        if os.environ.get("ATTENDRE", "").strip() and comp["id"] in faites and not ESSAI:
+            print(f"= {comp['id']} déjà publiée : rien à faire.")
+            return
     else:
         # "attente": true : lecture preparee mais pas encore approuvee par BC (essai seulement)
         comp = next((c for c in comps if c["id"] not in faites and not c.get("attente")), None)
