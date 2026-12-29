@@ -1109,10 +1109,12 @@ def remettre_miniatures():
             print(f"🖼️  {cle}")
 
 
-def remettre_metadonnees(cle):
+def remettre_metadonnees(cle, seulement_duree=False):
     """compilation = « --metadonnees <id> » : titre, description, mots-cles et
     miniature actuels pour une lecture deja publiee. Les chapitres de l'ancienne
-    description sont gardes. Ne republie pas la video."""
+    description sont gardes. Ne republie pas la video.
+    « --duree <id> » (BC, 29 dec. 2026, video raccourcie dans Studio) : titre et
+    miniature seulement ; description et mots-cles restent tels quels."""
     global FOND, NATURE
     FOND = fond()
     comp = next(c for c in load_json(COMPILATIONS) if c["id"] == cle)
@@ -1132,6 +1134,9 @@ def remettre_metadonnees(cle):
                                     "description": description(comp, chapitres),
                                     "categoryId": sn["categoryId"], "tags": tags_video(comp),
                                     "defaultLanguage": "fr", "defaultAudioLanguage": "fr"}}
+    if seulement_duree:
+        corps["snippet"]["description"] = sn.get("description", "")
+        corps["snippet"]["tags"] = sn.get("tags", [])
     yt.videos().update(part="snippet", body=corps).execute()
     print(f"✅ {cle} : {sn['title']} -> {corps['snippet']['title']} ({len(chapitres)} chapitres)")
     if comp.get("nature"):
@@ -1468,6 +1473,9 @@ def main():
         return
     if len(sys.argv) > 1 and sys.argv[1].strip() == "--playlist":
         rattraper_playlist()
+        return
+    if len(sys.argv) > 1 and sys.argv[1].strip().startswith("--duree "):
+        remettre_metadonnees(sys.argv[1].split()[-1], seulement_duree=True)
         return
     if len(sys.argv) > 1 and sys.argv[1].strip().startswith("--metadonnees"):
         remettre_metadonnees(sys.argv[1].split()[-1])
