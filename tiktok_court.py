@@ -131,20 +131,10 @@ def envoyer_fichier(chemin, legende_):
     if not (canal and jeton):
         print("⏭️  TikTok : pas de canal de sauvegarde")
         return False
-    import time
-    for essai in range(1, 3):                    # l'envoi coupe parfois en route (25 dec. 2026)
-        try:
-            with open(chemin, "rb") as f:
-                r = requests.post(f"https://api.telegram.org/bot{jeton}/sendVideo",
-                                  data={"chat_id": canal, "caption": ("tk\n\n" + legende_)[:1024],   # « tk » : reperer les envois TikTok (BC, 18 dec.)
-                                        "supports_streaming": True},
-                                  files={"video": f}, timeout=300)
-            break
-        except requests.RequestException as e:
-            print(f"⚠️  TikTok, essai {essai} : {type(e).__name__}")
-            if essai == 2:
-                raise
-            time.sleep(20 * essai)
+    from bot import telegram_envoi               # nouvel essai et copie legere si Telegram est lent
+    r = telegram_envoi("sendVideo", {"chat_id": canal, "supports_streaming": True,
+                                     "caption": ("tk\n\n" + legende_)[:1024]},   # « tk » : reperer les envois TikTok (BC, 18 dec.)
+                       "video", chemin, jeton=jeton)
     if r.status_code == 200:
         print(f"✅ Version TikTok envoyee au canal prive : {chemin}")
         return True

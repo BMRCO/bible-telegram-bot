@@ -1869,22 +1869,41 @@ def load_verse(book_name, chapter, verse):
 # ---------------------------------------------------
 # TELEGRAM
 # ---------------------------------------------------
-def telegram_envoi(methode, donnees, champ, chemin, jeton=None, essais=2):
+def copie_legere(chemin):
+    """Copie 720p de quelques Mo pour un Telegram lent ; l'original si ffmpeg echoue."""
+    import subprocess
+    sortie = os.path.join(__import__("tempfile").gettempdir(), "telegram_leger.mp4")
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin", "-i", chemin,
+                        "-vf", "scale='if(gt(iw,ih),-2,720)':'if(gt(iw,ih),720,-2)'",
+                        "-c:v", "libx264", "-preset", "fast", "-crf", "27",
+                        "-maxrate", "700k", "-bufsize", "1400k", "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", sortie])
+    if r.returncode != 0 or os.path.getsize(sortie) >= os.path.getsize(chemin):
+        return chemin
+    print(f"🪶 Copie legere : {os.path.getsize(chemin) / 1e6:.1f} Mo -> {os.path.getsize(sortie) / 1e6:.1f} Mo")
+    return sortie
+
+
+def telegram_envoi(methode, donnees, champ, chemin, jeton=None, essais=3):
     """Envoi d'un fichier par l'API des bots. L'ecriture trop lente (« write
     operation timed out », 25, 27 et 28 dec. 2026) est retentee : le fichier
     n'est pas arrive en entier, donc rien n'a ete publie. Une reponse perdue
-    apres l'envoi complet n'est PAS retentee, pour ne jamais publier deux fois."""
+    apres l'envoi complet n'est PAS retentee, pour ne jamais publier deux fois.
+    Des le 2e essai, une video part en copie 720p legere (28 dec. 2026 : deux
+    essais de 240 s avec le fichier entier n'ont pas suffi)."""
     for essai in range(1, essais + 1):
         try:
             with open(chemin, "rb") as f:
                 return requests.post(f"https://api.telegram.org/bot{jeton or TOKEN}/{methode}",
-                                     data=donnees, files={champ: f}, timeout=240)
+                                     data=donnees, files={champ: f}, timeout=150 if essai == 1 else 240)
         except requests.RequestException as e:
             incomplet = ("write operation timed out" in str(e)
                          or isinstance(e, requests.exceptions.ConnectTimeout))
             if essai == essais or not incomplet:
                 raise
             print(f"ℹ️  Telegram lent, nouvel essai dans 30 s ({essai}/{essais})")
+            if champ == "video" and essai == 1:
+                chemin = copie_legere(chemin)
             time.sleep(30)
 
 

@@ -181,6 +181,13 @@ def envoyer(video, titre, description, tags=None, playlist_nom=None, vignette=No
                 propres.append(t[:50])
         champs["tags"] = ",".join(propres[:30])
     r = requests.post(f"{API}/rest/user/{xid}/videos", headers=_h(tok), data=champs, timeout=120)
+    if r.status_code == 403 and "video_duration_exceeded" in r.text:
+        # Refus errone (29 dec. 2026 : un verset de quelques secondes « trop long »),
+        # l'envoi suivant est passe. Rien n'est cree lors d'un refus : on renvoie le fichier.
+        print("ℹ️  Dailymotion : refus de duree errone, nouvel essai dans 90 s")
+        time.sleep(90)
+        champs["url"] = televerser(tok, video)
+        r = requests.post(f"{API}/rest/user/{xid}/videos", headers=_h(tok), data=champs, timeout=120)
     if r.status_code == 403 and "upload_limit_exceeded" in r.text:
         print("::warning::Dailymotion : limite d'envois atteinte, video non publiee.")
         return None
