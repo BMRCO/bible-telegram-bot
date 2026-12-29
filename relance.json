@@ -1,1 +1,1 @@
-[{"workflow": "compilation_audio.yml", "inputs": {"compilation": "--duree psaumes-dormir"}}]
+[{"workflow": "compilation_audio.yml", "inputs": {"compilation": "paix-pensees", "essai": "true", "limite": "7"}}]
