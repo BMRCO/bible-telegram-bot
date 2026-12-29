@@ -1131,7 +1131,7 @@ def remettre_metadonnees(cle, seulement_duree=False):
             t = int(m.group(1) or 0) * 3600 + int(m.group(2)) * 60 + int(m.group(3))
             chapitres.append((t, m.group(4)))
     corps = {"id": vid, "snippet": {"title": titre_video(comp, minutes),
-                                    "description": description(comp, chapitres),
+                                    "description": description(comp, chapitres, liens="À écouter ensuite" in sn.get("description", "")),
                                     "categoryId": sn["categoryId"], "tags": tags_video(comp),
                                     "defaultLanguage": "fr", "defaultAudioLanguage": "fr"}}
     if seulement_duree:
@@ -1208,7 +1208,45 @@ TAGS_DORMIR = ["bible pour dormir", "dormir avec la Bible", "versets pour dormir
                "bruit de pluie", "Louis Segond", "Bible", "Parole de Dieu", "LSG1910"]
 
 
-def description(comp, chapitres):
+def famille(comp):
+    """Groupe de lectures voisines, pour « A ecouter ensuite »."""
+    if "psaume" in comp["id"]:
+        return "psaumes"
+    if "Histoire biblique" in comp.get("titre_youtube", ""):
+        return "histoires"
+    return "lectures"
+
+
+def lecture_suivante(comp):
+    """(titre, videoId) d'une autre lecture « pour dormir » deja publiee : la plus
+    recente de la meme famille, sinon la plus recente. « suite » dans la compilation
+    impose un choix. None s'il n'y en a pas."""
+    videos = load_json(VIDEOS_FILE) if os.path.exists(VIDEOS_FILE) else {}
+    comps = {c["id"]: c for c in load_json(COMPILATIONS)}
+    dispo = [k for k in videos if k in comps and k != comp["id"] and comps[k].get("pluie")]
+    if not dispo:
+        return None
+    voisines = [k for k in dispo if famille(comps[k]) == famille(comp)]
+    cle = comp["suite"] if comp.get("suite") in dispo else (voisines or dispo)[-1]
+    return comps[cle]["titre"], videos[cle]
+
+
+def liens_dormir(comp):
+    """Liens entre les videos « pour dormir » (BC, 29 dec. 2026) : la lecture suivante,
+    ouverte dans la playlist pour que l'ecoute continue seule. YouTube seulement,
+    videos nouvelles seulement."""
+    progress = load_json(PROGRESS_FILE) if os.path.exists(PROGRESS_FILE) else {}
+    pid, suite = progress.get("playlist_dormir"), lecture_suivante(comp)
+    lignes = []
+    if suite:
+        lignes.append(f"▶️ À écouter ensuite : {suite[0]}\nhttps://youtu.be/{suite[1]}"
+                      + (f"?list={pid}" if pid else ""))
+    if pid:
+        lignes.append(f"🌙 Toutes les lectures pour dormir :\nhttps://www.youtube.com/playlist?list={pid}")
+    return lignes
+
+
+def description(comp, chapitres, liens=False):
     if comp.get("pluie"):
         intro = comp.get("description_intro") or comp["titre"]
         son = ("🔥", "au coin du feu, au son d'un feu de bois") if comp.get("feu") else \
@@ -1231,8 +1269,10 @@ def description(comp, chapitres):
         chapitres = [(0, comp["titre"])] + list(chapitres)
     if len(chapitres) >= 3:
         lignes += [f"{hms(t)} {nom}" for t, nom in chapitres] + [""]
-    lignes += [f"📖 Lire la Bible : {APP_URL}",
-               f"🎧 Toutes les lectures : la playlist « {PLAYLIST} »", "",
+    suite = liens_dormir(comp) if liens and comp.get("pluie") else []
+    lignes += suite + [""] if suite else []
+    lignes += [f"📖 Lire la Bible : {APP_URL}"]
+    lignes += ([] if suite else [f"🎧 Toutes les lectures : la playlist « {PLAYLIST} »"]) + ["",
                hashtags_dormir(comp) if comp.get("pluie") else comp.get("hashtags", HASHTAGS)]
     return "\n".join(lignes)[:4900]
 
@@ -1373,7 +1413,7 @@ def upload(video, vignette, comp, minutes, chapitres, progress):
     from googleapiclient.http import MediaFileUpload
     import yt_commentaire
     yt = youtube()
-    body = {"snippet": {"title": titre_video(comp, minutes), "description": description(comp, chapitres),
+    body = {"snippet": {"title": titre_video(comp, minutes), "description": description(comp, chapitres, liens=True),
                         "tags": tags_video(comp),
                         "categoryId": "22", "defaultLanguage": "fr", "defaultAudioLanguage": "fr"},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
@@ -1513,7 +1553,7 @@ def main():
             if os.path.exists(f):
                 shutil.copy(f, "echantillons/")
         with open("echantillons/compilation.txt", "w", encoding="utf-8") as f:
-            f.write(titre_video(comp, minutes) + "\n\n" + description(comp, chapitres))
+            f.write(titre_video(comp, minutes) + "\n\n" + description(comp, chapitres, liens=True))
         print("🧪 ESSAI : rien n'est publié.")
         return
     attendre_heure()

@@ -1989,6 +1989,56 @@
   }
  },
  {
+  "id": "paroles-de-jesus",
+  "titre": "Paroles de Jésus pour dormir",
+  "sous_titre": "Jean 14 à 17",
+  "passages": [
+   "Jean 14",
+   "Jean 15",
+   "Jean 16",
+   "Jean 17"
+  ],
+  "nature": [
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "voix": "heygen",
+  "titre_youtube": "Paroles de Jésus pour dormir 🌧️ | « Que votre cœur ne se trouble point » | Jean 14 à 17 | Bible LSG",
+  "miniature_lignes": [
+   "Paroles de Jésus",
+   "Jean 14 à 17",
+   "Pluie douce · {duree}"
+  ],
+  "description_intro": "Les paroles de Jésus à ses disciples, Jean 14 à 17, lues en entier au son d'une pluie douce, pour s'endormir avec la Parole de Dieu.",
+  "description_verset": "Jean 14:1",
+  "tags": [
+   "paroles de Jésus pour dormir",
+   "Jean 14",
+   "Jean 15",
+   "Jean 16",
+   "Jean 17",
+   "bible pour dormir",
+   "pluie",
+   "Louis Segond"
+  ],
+  "hashtags": "#BiblePourDormir #Jésus #Jean14 #Dormir #Bible",
+  "capa": {
+   "nom": "Paroles de Jésus",
+   "citation": "Que votre cœur ne se trouble point",
+   "ref": "Jean 14:1",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/paroles-de-jesus.jpg",
+   "surtitre": "LECTURE BIBLIQUE POUR DORMIR"
+  }
+ },
+ {
   "id": "samuel",
   "titre": "L'histoire de Samuel pour dormir",
   "sous_titre": "1 Samuel 1 à 7",
@@ -2118,6 +2168,53 @@
   "hashtags": "#PsaumesPourDormir #Psaume27 #Confiance #Psaumes #Bible"
  },
  {
+  "id": "promesses-dormir",
+  "titre": "Promesses de Dieu pour dormir",
+  "sous_titre": "Promesses, encouragement et bénédiction",
+  "passages": [
+   "theme:promesses",
+   "theme:encouragement",
+   "theme:benediction"
+  ],
+  "nature": [
+   "foret-rayons",
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "voix": "heygen",
+  "titre_youtube": "Promesses de Dieu pour dormir 🌧️ | « Mon Dieu pourvoira à tous vos besoins » | Bible LSG 1910",
+  "miniature_lignes": [
+   "Promesses de Dieu",
+   "pour dormir",
+   "Pluie douce · {duree}"
+  ],
+  "description_intro": "Les promesses de Dieu dans la Bible, avec des versets d'encouragement et de bénédiction, lues au son d'une pluie douce, pour s'endormir en paix.",
+  "description_verset": "Philippiens 4:19",
+  "tags": [
+   "promesses de Dieu",
+   "versets pour dormir",
+   "promesses de la Bible",
+   "bible pour dormir",
+   "pluie",
+   "Louis Segond"
+  ],
+  "hashtags": "#BiblePourDormir #PromessesDeDieu #Dormir #ParoleDeDieu #Bible",
+  "capa": {
+   "nom": "Promesses de Dieu",
+   "citation": "Mon Dieu pourvoira à tous vos besoins",
+   "ref": "Philippiens 4:19",
+   "cote": "gauche",
+   "image": "assets/capas_dormir/promesses-dormir.jpg",
+   "surtitre": "VERSETS POUR DORMIR"
+  }
+ },
+ {
   "id": "saul",
   "titre": "L'histoire du roi Saül pour dormir",
   "sous_titre": "1 Samuel 8 à 15",
@@ -2164,56 +2261,6 @@
    "ref": "1 Samuel 15:22",
    "cote": "gauche",
    "image": "assets/capas_dormir/saul.jpg"
-  }
- },
- {
-  "id": "david-berger",
-  "titre": "L'histoire de David pour dormir",
-  "sous_titre": "1 Samuel 16 à 24",
-  "nature": [
-   "brume-matin",
-   "pluie-feuilles",
-   "foret-brume",
-   "foret-rayons"
-  ],
-  "debit": "-14%",
-  "avant": 0.9,
-  "apres": 2.8,
-  "lecture_posee": true,
-  "pluie": true,
-  "titre_youtube": "David, le berger choisi par Dieu | Histoire biblique pour dormir 🌧️ | 1 Samuel 16 à 24",
-  "miniature_lignes": [
-   "David",
-   "pour dormir",
-   "1 Samuel 16 à 24 · {duree}"
-  ],
-  "passages": [
-   "1 Samuel 16",
-   "1 Samuel 17",
-   "1 Samuel 18",
-   "1 Samuel 19",
-   "1 Samuel 20",
-   "1 Samuel 21",
-   "1 Samuel 22",
-   "1 Samuel 23",
-   "1 Samuel 24"
-  ],
-  "description_intro": "L'histoire de David, du berger au fugitif, lue dans le premier livre de Samuel, chapitres 16 à 24",
-  "tags": [
-   "histoire de David",
-   "David et Goliath",
-   "roi David",
-   "rois d'Israël",
-   "1 Samuel"
-  ],
-  "voix": "heygen",
-  "hashtags": "#BiblePourDormir #David #HistoiresDeLaBible #Dormir #Bible",
-  "capa": {
-   "nom": "David",
-   "citation": "l’homme regarde à ce qui frappe les yeux, mais l’Éternel regarde au cœur",
-   "ref": "1 Samuel 16:7",
-   "cote": "droite",
-   "image": "assets/capas_dormir/david-berger.jpg"
   }
  },
  {
@@ -2297,6 +2344,56 @@
   "hashtags": "#PsaumesPourDormir #Psaume103 #Louange #Psaumes #Bible"
  },
  {
+  "id": "david-berger",
+  "titre": "L'histoire de David pour dormir",
+  "sous_titre": "1 Samuel 16 à 24",
+  "nature": [
+   "brume-matin",
+   "pluie-feuilles",
+   "foret-brume",
+   "foret-rayons"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "titre_youtube": "David, le berger choisi par Dieu | Histoire biblique pour dormir 🌧️ | 1 Samuel 16 à 24",
+  "miniature_lignes": [
+   "David",
+   "pour dormir",
+   "1 Samuel 16 à 24 · {duree}"
+  ],
+  "passages": [
+   "1 Samuel 16",
+   "1 Samuel 17",
+   "1 Samuel 18",
+   "1 Samuel 19",
+   "1 Samuel 20",
+   "1 Samuel 21",
+   "1 Samuel 22",
+   "1 Samuel 23",
+   "1 Samuel 24"
+  ],
+  "description_intro": "L'histoire de David, du berger au fugitif, lue dans le premier livre de Samuel, chapitres 16 à 24",
+  "tags": [
+   "histoire de David",
+   "David et Goliath",
+   "roi David",
+   "rois d'Israël",
+   "1 Samuel"
+  ],
+  "voix": "heygen",
+  "hashtags": "#BiblePourDormir #David #HistoiresDeLaBible #Dormir #Bible",
+  "capa": {
+   "nom": "David",
+   "citation": "l’homme regarde à ce qui frappe les yeux, mais l’Éternel regarde au cœur",
+   "ref": "1 Samuel 16:7",
+   "cote": "droite",
+   "image": "assets/capas_dormir/david-berger.jpg"
+  }
+ },
+ {
   "id": "prieres-cantiques",
   "feu": true,
   "titre": "Les prières et les cantiques de la Bible pour dormir",
@@ -2356,6 +2453,68 @@
    "image": "assets/capas_dormir/prieres-cantiques.jpg",
    "surtitre": "LECTURE BIBLIQUE AU COIN DU FEU"
   }
+ },
+ {
+  "id": "paix-pensees",
+  "attente": true,
+  "titre": "La paix de Dieu pour dormir",
+  "sous_titre": "« gardera vos cœurs et vos pensées »",
+  "passages": [
+   "plage:Philippiens 4|Philippiens 4:4-9",
+   "plage:Matthieu 6|Matthieu 6:25-34",
+   "plage:Psaume 94|Psaumes 94:17-19",
+   "plage:Ésaïe 26|Ésaïe 26:3-4",
+   "plage:Psaume 139|Psaumes 139:1-18",
+   "plage:Psaume 139, « Sonde-moi »|Psaumes 139:23-24",
+   "plage:Matthieu 11|Matthieu 11:25-30",
+   "plage:Lamentations 3|Lamentations 3:21-26",
+   "Psaumes 77",
+   "plage:Ésaïe 55|Ésaïe 55:6-13",
+   "plage:1 Pierre 5|1 Pierre 5:6-11",
+   "plage:Ésaïe 40|Ésaïe 40:25-31",
+   "Psaumes 131",
+   "plage:Jérémie 29|Jérémie 29:11-14",
+   "plage:2 Corinthiens 1|2 Corinthiens 1:3-7",
+   "plage:2 Corinthiens 4|2 Corinthiens 4:16-18",
+   "plage:Colossiens 3|Colossiens 3:12-17",
+   "Psaumes 62",
+   "plage:Éphésiens 3|Éphésiens 3:14-21",
+   "plage:Proverbes 3|Proverbes 3:1-8",
+   "plage:Proverbes 3, « ton sommeil sera doux »|Proverbes 3:21-26",
+   "Psaumes 16",
+   "plage:Hébreux 4|Hébreux 4:14-16",
+   "Psaumes 23",
+   "Psaumes 4",
+   "plage:Nombres 6|Nombres 6:24-26"
+  ],
+  "nature": [
+   "pluie-feuilles",
+   "foret-brume",
+   "foret-rayons",
+   "brume-matin"
+  ],
+  "debit": "-14%",
+  "avant": 0.9,
+  "apres": 2.8,
+  "lecture_posee": true,
+  "pluie": true,
+  "voix": "heygen",
+  "titre_youtube": "La paix de Dieu pour dormir 🌧️ | « gardera vos cœurs et vos pensées » | {duree} | Bible LSG 1910",
+  "miniature_lignes": [
+   "La paix de Dieu",
+   "pour dormir",
+   "gardera vos cœurs et vos pensées"
+  ],
+  "description_intro": "Des passages de la Bible sur la paix de Dieu, l'inquiétude et les pensées, lus au son d'une pluie douce.",
+  "tags": [
+   "paix de Dieu",
+   "Philippiens 4",
+   "ne vous inquiétez de rien",
+   "Matthieu 6",
+   "versets contre l'inquiétude",
+   "versets pour dormir"
+  ],
+  "hashtags": "#BiblePourDormir #PaixDeDieu #Philippiens4 #Dormir #Bible"
  },
  {
   "id": "david-roi",
@@ -3086,103 +3245,6 @@
    "cote": "droite",
    "image": "assets/capas_dormir/romains-paix.jpg",
    "surtitre": "LECTURE BIBLIQUE POUR DORMIR"
-  }
- },
- {
-  "id": "paroles-de-jesus",
-  "titre": "Paroles de Jésus pour dormir",
-  "sous_titre": "Jean 14 à 17",
-  "passages": [
-   "Jean 14",
-   "Jean 15",
-   "Jean 16",
-   "Jean 17"
-  ],
-  "nature": [
-   "foret-rayons",
-   "brume-matin",
-   "pluie-feuilles",
-   "foret-brume"
-  ],
-  "debit": "-14%",
-  "avant": 0.9,
-  "apres": 2.8,
-  "lecture_posee": true,
-  "pluie": true,
-  "voix": "heygen",
-  "titre_youtube": "Paroles de Jésus pour dormir 🌧️ | « Que votre cœur ne se trouble point » | Jean 14 à 17 | Bible LSG",
-  "miniature_lignes": [
-   "Paroles de Jésus",
-   "Jean 14 à 17",
-   "Pluie douce · {duree}"
-  ],
-  "description_intro": "Les paroles de Jésus à ses disciples, Jean 14 à 17, lues en entier au son d'une pluie douce, pour s'endormir avec la Parole de Dieu.",
-  "description_verset": "Jean 14:1",
-  "tags": [
-   "paroles de Jésus pour dormir",
-   "Jean 14",
-   "Jean 15",
-   "Jean 16",
-   "Jean 17",
-   "bible pour dormir",
-   "pluie",
-   "Louis Segond"
-  ],
-  "hashtags": "#BiblePourDormir #Jésus #Jean14 #Dormir #Bible",
-  "capa": {
-   "nom": "Paroles de Jésus",
-   "citation": "Que votre cœur ne se trouble point",
-   "ref": "Jean 14:1",
-   "cote": "gauche",
-   "image": "assets/capas_dormir/paroles-de-jesus.jpg",
-   "surtitre": "LECTURE BIBLIQUE POUR DORMIR"
-  }
- },
- {
-  "id": "promesses-dormir",
-  "titre": "Promesses de Dieu pour dormir",
-  "sous_titre": "Promesses, encouragement et bénédiction",
-  "passages": [
-   "theme:promesses",
-   "theme:encouragement",
-   "theme:benediction"
-  ],
-  "nature": [
-   "foret-rayons",
-   "brume-matin",
-   "pluie-feuilles",
-   "foret-brume"
-  ],
-  "debit": "-14%",
-  "avant": 0.9,
-  "apres": 2.8,
-  "lecture_posee": true,
-  "pluie": true,
-  "voix": "heygen",
-  "titre_youtube": "Promesses de Dieu pour dormir 🌧️ | « Mon Dieu pourvoira à tous vos besoins » | Bible LSG 1910",
-  "miniature_lignes": [
-   "Promesses de Dieu",
-   "pour dormir",
-   "Pluie douce · {duree}"
-  ],
-  "description_intro": "Les promesses de Dieu dans la Bible, avec des versets d'encouragement et de bénédiction, lues au son d'une pluie douce, pour s'endormir en paix.",
-  "description_verset": "Philippiens 4:19",
-  "tags": [
-   "promesses de Dieu",
-   "versets pour dormir",
-   "promesses de la Bible",
-   "bible pour dormir",
-   "pluie",
-   "Louis Segond"
-  ],
-  "hashtags": "#BiblePourDormir #PromessesDeDieu #Dormir #ParoleDeDieu #Bible",
-  "capa": {
-   "nom": "Promesses de Dieu",
-   "citation": "Mon Dieu pourvoira à tous vos besoins",
-   "ref": "Philippiens 4:19",
-   "cote": "gauche",
-   "image": "assets/capas_dormir/promesses-dormir.jpg",
-   "surtitre": "VERSETS POUR DORMIR"
   }
  },
  {
