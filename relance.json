@@ -1,1 +1,1 @@
-[{"workflow": "priere_short.yml", "inputs": {"moment": "soir", "reprise_rang": "24", "reprise_reseau": "tiktok"}}]
+[{"workflow": "compilation_audio.yml", "inputs": {"compilation": "--duree psaumes-dormir"}}]
