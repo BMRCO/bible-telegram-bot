@@ -155,6 +155,7 @@ def fond():
 
 FOND = None
 NATURE = None      # chemin de la boucle video de nature (series « pour dormir »)
+ZONE = None        # comp["zone_texte"] = [x0, y0, x1, y1] : le texte dans une partie de l'image
 VOILE = 150        # voile sombre sur le fond de nature (comp["voile"] : plus clair le matin)
 
 # Fonds de nature (Pixabay, licence Pixabay, sans Content ID), choisis par BC le
@@ -178,6 +179,7 @@ NATURE_VIDEOS = {
     "feu-foyer": "https://cdn.pixabay.com/video/2021/09/11/88187-602915532_large.mp4",
     "feu-flammes": "https://cdn.pixabay.com/video/2016/02/29/2336-157269911_large.mp4",
     # Images fournies par BC (30 dec. 2026), feu anime par scripts/animer_feu.py
+    "bible-feu-pluie": "assets/fonds_feu/bible-feu-pluie.mp4",      # video de BC
     "bible-cheminee": "assets/fonds_feu/bible-cheminee.mp4",
     "foyer-pierre": "assets/fonds_feu/foyer-pierre.mp4",
     "feu-lac-etoiles": "assets/fonds_feu/feu-lac-etoiles.mp4",
@@ -272,6 +274,20 @@ def feu_enregistre(dossier):
     except Exception as e:
         print(f"⚠️  Feu de bois indisponible ({str(e)[:120]})")
         return None
+
+
+def feu_et_pluie(dossier):
+    """Le bois qui crepite devant, la pluie sur la vitre derriere (15 min, en boucle)."""
+    feu, pluie = feu_enregistre(dossier), pluie_enregistree(dossier)
+    if not (feu and pluie):
+        return feu or pluie
+    sortie = os.path.join(dossier, "feu_pluie.wav")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin", "-stream_loop", "-1", "-i", feu,
+                    "-stream_loop", "-1", "-i", pluie, "-filter_complex",
+                    "[1:a]aformat=sample_rates=48000:channel_layouts=stereo,lowpass=f=3000,volume=0.45[p];"
+                    "[0:a]aformat=sample_rates=48000:channel_layouts=stereo[f];"
+                    "[f][p]amix=inputs=2:duration=first:normalize=0", "-t", "900", sortie], check=True)
+    return sortie
 
 
 def pluie_enregistree(dossier):
@@ -387,23 +403,41 @@ def _lignes(d, texte, font, largeur):
 
 
 def _centre(d, y, txt, font, fill):
-    x = (W - d.textlength(txt, font=font)) / 2
+    x = ((ZONE[0] + ZONE[2] if ZONE else W) - d.textlength(txt, font=font)) / 2
     if NATURE:
         d.text((x + 3, y + 3), txt, font=font, fill=(0, 0, 0, 170))
     d.text((x, y), txt, font=font, fill=fill)
 
 
+def voile_zone():
+    """Voile leger partout, plus sombre (bords fondus) derriere le texte seulement :
+    le feu et la Bible gardent leur lumiere (BC, 30 dec. 2026)."""
+    from PIL import ImageFilter
+    a = Image.new("L", (W, H), VOILE)
+    ImageDraw.Draw(a).rectangle([ZONE[0], -200, W + 200, ZONE[3]], fill=165)
+    a = a.filter(ImageFilter.GaussianBlur(70))
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    im.putalpha(a)
+    return im
+
+
 def cadre(titre_comp):
     if NATURE:
         # calque transparent pose sur la video : un voile sombre pour la lecture
-        im = Image.new("RGBA", (W, H), (0, 0, 0, VOILE))
+        im = voile_zone() if ZONE else Image.new("RGBA", (W, H), (0, 0, 0, VOILE))
     else:
         im = FOND.copy()
     d = ImageDraw.Draw(im)
     _centre(d, 50, "LaBible.app  ·  Bible Louis Segond 1910", _f(GAR, 40 if NATURE else 34), GRIS)
-    d.line([(W / 2 - 60, 124), (W / 2 + 60, 124)], fill=OR, width=2)
-    _centre(d, H - 96, titre_comp, _f(GAR_IT, 42 if NATURE else 36), GRIS)
+    mil = (ZONE[0] + ZONE[2]) / 2 if ZONE else W / 2
+    d.line([(mil - 60, 124), (mil + 60, 124)], fill=OR, width=2)
+    if not ZONE:
+        _centre(d, H - 96, titre_comp, _f(GAR_IT, 42 if NATURE else 36), GRIS)
     return im, d
+
+
+def decalage():
+    return (ZONE[1] + ZONE[3]) // 2 - H // 2 if ZONE else 0
 
 
 def image_verset(titre_comp, ref, texte, chemin):
@@ -412,14 +446,15 @@ def image_verset(titre_comp, ref, texte, chemin):
     # BC, 29 nov. 2026 : « o tamanho das letras poderia ser um pouco maior »
     # BC, 29 nov. 2026 (soir) : « as letras poderias preencher mais » : le verset
     # occupe presque tout l'ecran, dans les deux formats
-    for taille in range(100, 33, -2):
+    larg, haut = (ZONE[2] - ZONE[0], ZONE[3] - ZONE[1] - 90) if ZONE else (W - 200, 760)
+    for taille in range(76 if ZONE else 100, 33, -2):
         f = _f(GAR, taille)
-        lg = _lignes(d, txt, f, W - 200)
+        lg = _lignes(d, txt, f, larg)
         hl = int(taille * 1.32)
-        if len(lg) * hl <= 760:
+        if len(lg) * hl <= haut:
             break
     bloc = len(lg) * hl + 40 + 50
-    y = (H - bloc) // 2 + 10
+    y = ((ZONE[1] + ZONE[3] if ZONE else H) - bloc) // 2 + 10
     for l in lg:
         _centre(d, y, l, f, CREME)
         y += hl
@@ -429,25 +464,25 @@ def image_verset(titre_comp, ref, texte, chemin):
 
 def image_titre(comp, chemin, minutes=None):
     im, d = cadre("")
-    _centre(d, 380, comp["titre"], _f(GAR, 96), CREME)
-    _centre(d, 520, comp["sous_titre"], _f(GAR_IT, 54), OR_CLAIR)
+    _centre(d, 380 + decalage(), comp["titre"], _f(GAR, 96), CREME)
+    _centre(d, 520 + decalage(), comp["sous_titre"], _f(GAR_IT, 54), OR_CLAIR)
     if minutes and minutes >= 60:
         # sans la duree en dessous d'une heure (comme le titre et la miniature)
         h_, m_ = divmod(minutes, 60)
-        _centre(d, 640, f"{h_} h" + (f" {m_:02d}" if m_ else ""), _f(GAR, 40), GRIS)
+        _centre(d, 640 + decalage(), f"{h_} h" + (f" {m_:02d}" if m_ else ""), _f(GAR, 40), GRIS)
     im.save(chemin, quality=92)
 
 
 def image_segment(titre_comp, titre_seg, chemin):
     im, d = cadre(titre_comp)
-    _centre(d, 470, titre_seg, _f(GAR, 110), OR_CLAIR)
+    _centre(d, 470 + decalage(), titre_seg, _f(GAR, 110), OR_CLAIR)
     im.save(chemin, quality=92)
 
 
 def image_fin(chemin):
     im, d = cadre("")
-    _centre(d, 420, "LaBible.app", _f(GAR, 110), CREME)
-    _centre(d, 570, "La Bible Louis Segond 1910, gratuite et sans publicité", _f(GAR_IT, 48), OR_CLAIR)
+    _centre(d, 420 + decalage(), "LaBible.app", _f(GAR, 110), CREME)
+    _centre(d, 570 + decalage(), "La Bible Louis Segond 1910, gratuite et sans publicité", _f(GAR_IT, 48), OR_CLAIR)
     im.save(chemin, quality=92)
 
 
@@ -521,6 +556,8 @@ def miniature(comp, minutes, chemin):
     w, h = 1280, 720
     if comp.get("capa") and os.path.exists(comp["capa"]["image"]):
         return miniature_illustree(comp, minutes, chemin)
+    if comp.get("miniature_image") and comp.get("miniature_lignes"):
+        return miniature_forte(comp, minutes, Image.open(comp["miniature_image"]).convert("RGB").resize((w, h)), chemin)
     if NATURE:
         image = chemin + ".nature.jpg"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin", "-ss", "3", "-i", NATURE,
@@ -856,7 +893,8 @@ def ecrire_srt(cues, chemin):
 
 
 def fabriquer(comp):
-    global FOND, NATURE, VOILE
+    global FOND, NATURE, VOILE, ZONE
+    ZONE = comp.get("zone_texte")
     FOND = fond()
     VOILE = int(comp.get("voile", 150))
     dossier = "compilation_tmp"
@@ -998,7 +1036,8 @@ def fabriquer(comp):
               f"[v][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[a]")
     else:
         fc = f"[{1 + o}:a]aformat=sample_rates=48000:channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11[a]"
-    pluie = ((feu_enregistre(dossier) if comp.get("feu") else pluie_enregistree(dossier))
+    pluie = ((feu_et_pluie(dossier) if comp.get("feu") == "pluie" else
+              feu_enregistre(dossier) if comp.get("feu") else pluie_enregistree(dossier))
              if comp.get("pluie") else None)
     if comp.get("pluie"):
         fc = fc.replace("loudnorm=I=-16:TP=-1.5:LRA=11[a]", "loudnorm=I=-16:TP=-1.5:LRA=11[a0]")

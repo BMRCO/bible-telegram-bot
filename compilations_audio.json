@@ -1856,9 +1856,9 @@
  {
   "id": "psaumes-coin-du-feu",
   "attente": true,
-  "feu": true,
+  "feu": "pluie",
   "titre": "Psaumes au coin du feu",
-  "sous_titre": "« Je me couche et je m'endors en paix »",
+  "sous_titre": "« Je me couche et je m’endors en paix »",
   "passages": [
    "Psaumes 23",
    "Psaumes 91",
@@ -1889,9 +1889,7 @@
    "Psaumes 37"
   ],
   "nature": [
-   "bible-cheminee",
-   "foyer-pierre",
-   "feu-lac-etoiles"
+   "bible-feu-pluie"
   ],
   "debit": "-14%",
   "avant": 0.9,
@@ -1909,7 +1907,8 @@
   ],
   "miniature_sombre": 0.02,
   "miniature_y": 28,
-  "description_intro": "Le Psaume 23, le Psaume 91, le Psaume 121 et d'autres psaumes lus en entier au coin du feu, avec le bois qui crépite, sans musique.",
+  "miniature_image": "assets/fonds_feu/capa-bible-cheminee.jpg",
+  "description_intro": "Le Psaume 23, le Psaume 91, le Psaume 121 et d'autres psaumes lus en entier au coin du feu : le bois qui crépite, la pluie sur la fenêtre, sans musique.",
   "description_verset": "Psaumes 4:8",
   "tags": [
    "psaumes pour dormir",
@@ -1921,7 +1920,14 @@
    "bible pour dormir",
    "Louis Segond"
   ],
-  "hashtags": "#PsaumesPourDormir #Psaume91 #Psaume23 #AuCoinDuFeu #Bible"
+  "hashtags": "#PsaumesPourDormir #Psaume91 #Psaume23 #AuCoinDuFeu #Bible",
+  "voile": 35,
+  "zone_texte": [
+   640,
+   110,
+   1870,
+   620
+  ]
  },
  {
   "id": "psaumes-76-150",
