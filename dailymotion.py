@@ -95,7 +95,11 @@ def televerser(tok, chemin, essais=3):
                      "url d'upload")["upload_url"]
             with open(chemin, "rb") as f:
                 r = requests.post(up, files={"file": (os.path.basename(chemin), f)}, timeout=3600)
-            return _ok(r, "upload du fichier")["url"]
+            j = _ok(r, "upload du fichier")
+            if chemin.endswith(".mp4"):      # ce que Dailymotion lit dans le fichier (30 dec. 2026)
+                print("ℹ️  Dailymotion, fichier lu : " + ", ".join(
+                    f"{k}={j.get(k)}" for k in ("duration", "dimension", "vcodec", "acodec", "size")))
+            return j["url"]
         except (requests.RequestException, RuntimeError) as e:
             if n == essais:
                 raise
@@ -140,6 +144,20 @@ def places(tok, xid):
     except Exception as e:
         print(f"⚠️  Dailymotion, comptage : {str(e)[:120]}")
         return MAX_24H
+
+
+def reencoder(video):
+    """Copie reencodee, pour un nouvel essai avec un fichier different ; l'original si ffmpeg echoue."""
+    copie = os.path.splitext(video)[0] + "_dm.mp4"
+    try:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin", "-i", video, "-map_metadata", "-1",
+                        "-map_chapters", "-1", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+                        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
+                        "-movflags", "+faststart", copie], check=True, timeout=600)
+        return copie
+    except Exception as e:
+        print(f"⚠️  Dailymotion, reencodage : {str(e)[:120]}")
+        return video
 
 
 def envoyer(video, titre, description, tags=None, playlist_nom=None, vignette=None, prive=False, reserve=0):
@@ -187,7 +205,7 @@ def envoyer(video, titre, description, tags=None, playlist_nom=None, vignette=No
         # l'envoi suivant est passe. Rien n'est cree lors d'un refus : on renvoie le fichier.
         print("ℹ️  Dailymotion : refus de duree errone, nouvel essai dans 90 s")
         time.sleep(90)
-        champs["url"] = televerser(tok, video)
+        champs["url"] = televerser(tok, reencoder(video))
         r = requests.post(f"{API}/rest/user/{xid}/videos", headers=_h(tok), data=champs, timeout=120)
     if r.status_code == 403 and "upload_limit_exceeded" in r.text:
         print("::warning::Dailymotion : limite d'envois atteinte, video non publiee.")

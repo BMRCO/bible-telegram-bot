@@ -17,6 +17,18 @@ on:
         description: 'true : lire les limites du compte et les derniers envois'
         required: false
         default: ''
+      verset:
+        description: 'Renvoyer ce verset du matin, ex. Psaumes 126:3'
+        required: false
+        default: ''
+      categorie:
+        description: 'Categorie du verset (promise, jesus, psaume...)'
+        required: false
+        default: ''
+      musique:
+        description: 'Musique a reprendre : music/x.mp3'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -40,8 +52,17 @@ jobs:
           DAILYMOTION_CLIENT_SECRET: ${{ secrets.DAILYMOTION_CLIENT_SECRET }}
           IN_SUPPR: ${{ inputs.supprimer }}
           IN_CORR: ${{ inputs.corriger }}
+          VERSET: ${{ inputs.verset }}
+          CATEGORIE: ${{ inputs.categorie }}
+          MUSIQUE: ${{ inputs.musique }}
+          TELEGRAM_BOT_TOKEN: "-"
+          TELEGRAM_CHANNEL: "-"
           IN_LIM: ${{ inputs.limites }}
         run: |
+          if [ -n "$VERSET" ]; then
+            pip install -q pillow numpy cloudinary google-api-python-client google-auth-httplib2 google-auth-oauthlib
+            python scripts/dailymotion_verset.py; exit $?
+          fi
           if [ -n "$IN_LIM" ]; then python dailymotion.py --limites; exit 0; fi
           if [ -n "$IN_CORR" ]; then python dailymotion.py --corriger "$IN_CORR"; exit 0; fi
           if [ -n "$IN_SUPPR" ]; then python dailymotion.py --supprimer "$IN_SUPPR"; else python dailymotion.py --essai; fi
