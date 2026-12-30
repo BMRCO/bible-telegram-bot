@@ -3911,10 +3911,10 @@
    "Psaumes 146"
   ],
   "nature": [
-   "foret-rayons",
-   "brume-matin",
    "pluie-feuilles",
-   "foret-brume"
+   "foret-brume",
+   "brume-matin",
+   "foret-rayons"
   ],
   "debit": "-14%",
   "avant": 0.9,

@@ -1090,7 +1090,7 @@ def fabriquer(comp):
         fc += (f";[0:v]{ech}fps=24[fond];[1:v]{ech}format=yuva420p,fps=24[cal];"
                "[fond][cal]overlay=format=yuv420[vid]")
         cmd += ["-filter_complex", fc, "-map", "[vid]", "-map", "[a]",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "27", "-maxrate", "3500k", "-bufsize", "7000k"]
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "25", "-maxrate", "3500k", "-bufsize", "7000k"]
     else:
         cmd += ["-filter_complex", fc, "-map", "0:v", "-map", "[a]",
                 "-vf", "fps=24,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage",
