@@ -177,6 +177,10 @@ NATURE_VIDEOS = {
     "feu-buches": "https://cdn.pixabay.com/video/2021/09/05/87634-601467001_large.mp4",
     "feu-foyer": "https://cdn.pixabay.com/video/2021/09/11/88187-602915532_large.mp4",
     "feu-flammes": "https://cdn.pixabay.com/video/2016/02/29/2336-157269911_large.mp4",
+    # Images fournies par BC (30 dec. 2026), feu anime par scripts/animer_feu.py
+    "bible-cheminee": "assets/fonds_feu/bible-cheminee.mp4",
+    "foyer-pierre": "assets/fonds_feu/foyer-pierre.mp4",
+    "feu-lac-etoiles": "assets/fonds_feu/feu-lac-etoiles.mp4",
     # Soir et nuit pour les prieres du soir (choisis par BC le 4 dec. 2026 ; grillons gardes)
     "soir-ciel": "https://cdn.pixabay.com/video/2024/01/29/198475-907576412_large.mp4",
     "nuit-lac-lune": "https://cdn.pixabay.com/video/2025/08/07/295982_large.mp4",
@@ -315,9 +319,12 @@ def boucle_nature(nom, dossier):
     fond dans le debut (fondu de 1,5 s). 1920x1080, 24 i/s, sans son."""
     import requests
     brut = os.path.join(dossier, f"nature_{nom}.mp4")
-    r = requests.get(NATURE_VIDEOS[nom], timeout=180, headers={"User-Agent": "Mozilla/5.0"})
-    r.raise_for_status()
-    open(brut, "wb").write(r.content)
+    if NATURE_VIDEOS[nom].startswith("assets/"):
+        brut = NATURE_VIDEOS[nom]                  # boucle gardee dans le depot
+    else:
+        r = requests.get(NATURE_VIDEOS[nom], timeout=180, headers={"User-Agent": "Mozilla/5.0"})
+        r.raise_for_status()
+        open(brut, "wb").write(r.content)
     d = min(bot.duree_media(brut) or 20.0, 40.0)
     boucle = os.path.join(dossier, f"boucle_{nom}.mp4")
     f = 1.5
@@ -563,7 +570,7 @@ def miniature_forte(comp, minutes, im, chemin):
     w, h = im.size
     # assombrir, plus fort sur les bords
     y_, x_ = np.ogrid[:h, :w]
-    vign = 0.38 + 0.37 * np.clip(((x_ - w / 2) / (w * 0.6)) ** 2 + ((y_ - h / 2) / (h * 0.6)) ** 2, 0, 1)
+    vign = comp.get("miniature_sombre", 0.38) + 0.37 * np.clip(((x_ - w / 2) / (w * 0.6)) ** 2 + ((y_ - h / 2) / (h * 0.6)) ** 2, 0, 1)
     a = np.asarray(im.convert("RGB"), dtype=np.float32) * (1 - vign[..., None])
     base = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
     lignes = [avec_duree(l, minutes).upper() for l in comp["miniature_lignes"]]
@@ -579,7 +586,7 @@ def miniature_forte(comp, minutes, im, chemin):
     hauteurs = [int(f.size * 1.08) for f in polices]
     if len(hauteurs) > 1:
         hauteurs[-2] += 22          # un peu d'air avant la ligne du bas
-    y = (h - sum(hauteurs) - 40) // 2
+    y = comp.get("miniature_y", (h - sum(hauteurs) - 40) // 2)
     for i, (l, f) in enumerate(zip(lignes, polices)):
         couleur = (247, 205, 92) if i == 0 else (250, 248, 242)
         d.text(((w - d.textlength(l, font=f)) / 2, y), l, font=f, fill=couleur + (255,))
@@ -970,7 +977,9 @@ def fabriquer(comp):
         for img, d in plans:
             f.write(f"file '{os.path.abspath(img)}'\nduration {d:.3f}\n")
         f.write(f"file '{os.path.abspath(plans[-1][0])}'\n")
-    musique = musique_dormir(dossier) if comp.get("pluie") else musique_longue(total, dossier)
+    # "sans_musique" (BC, 30 dec. 2026 : le bois qui crepite, sans musique)
+    musique = (None if comp.get("sans_musique") else
+               musique_dormir(dossier) if comp.get("pluie") else musique_longue(total, dossier))
     musique_boucle = bool(comp.get("pluie") and musique)
     sortie = f"compilation_{comp['id']}.mp4"
     tmp = sortie + ".tmp.mp4"
@@ -991,16 +1000,16 @@ def fabriquer(comp):
         fc = f"[{1 + o}:a]aformat=sample_rates=48000:channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11[a]"
     pluie = ((feu_enregistre(dossier) if comp.get("feu") else pluie_enregistree(dossier))
              if comp.get("pluie") else None)
-    if comp.get("pluie") and musique:
+    if comp.get("pluie"):
         fc = fc.replace("loudnorm=I=-16:TP=-1.5:LRA=11[a]", "loudnorm=I=-16:TP=-1.5:LRA=11[a0]")
         if pluie:
             # vraie pluie en boucle, assez presente pour s'entendre, sous la voix
             cmd += ["-stream_loop", "-1", "-i", pluie]
-            ip = 3 + o
+            ip = (3 if musique else 2) + o
             # BC, 28 nov. 2026 : « chuva mais ligeira » : plus bas, aigus adoucis,
             # entree progressive sur 8 s (la voix, elle, commence tout de suite)
             fc += (f";[{ip}:a]aformat=sample_rates=48000:channel_layouts=stereo,"
-                   f"{FEU_FILTRE if comp.get('feu') else PLUIE_FILTRE},"
+                   f"{comp.get('filtre_son') or (FEU_FILTRE if comp.get('feu') else PLUIE_FILTRE)},"
                    f"afade=t=in:d=8,afade=t=out:st={max(0, total - 6):.2f}:d=6[pl];"
                    f"[a0][pl]amix=inputs=2:duration=first:normalize=0[a]")
         else:
@@ -1332,7 +1341,11 @@ def playlist_dormir(yt, progress):
 
 
 # Playlists propres a une serie, en plus de la generale : (titre, description, cle)
-CIBLES = {"dormir": (PLAYLIST_DORMIR, PLAYLIST_DORMIR_DESC, "playlist_dormir"),
+PLAYLIST_FEU = "🔥 Au coin du feu avec la Parole de Dieu"
+PLAYLIST_FEU_DESC = ("La Bible Louis Segond 1910 lue au coin du feu : les Psaumes et la Parole de Dieu, "
+                     "avec le bois qui crépite.\n\n📖 Lire la Bible : https://labible.app")
+CIBLES = {"feu": (PLAYLIST_FEU, PLAYLIST_FEU_DESC, "playlist_feu"),
+          "dormir": (PLAYLIST_DORMIR, PLAYLIST_DORMIR_DESC, "playlist_dormir"),
           "prieres": (PLAYLIST_PRIERES, PLAYLIST_PRIERES_DESC, "playlist_prieres")}
 
 
@@ -1436,6 +1449,8 @@ def upload(video, vignette, comp, minutes, chapitres, progress):
     ajouter_playlist(yt, vid, progress)
     if cible_serie(comp):
         ajouter_playlist(yt, vid, progress, cible=cible_serie(comp))
+    if comp.get("feu"):
+        ajouter_playlist(yt, vid, progress, cible="feu")
     yt_commentaire.commenter(yt, vid, APP_URL, titre=comp["titre"], audio=True)
     return vid
 
