@@ -1,1 +1,1 @@
-[{"workflow": "compilation_audio.yml", "inputs": {"compilation": "evangile-de-jean", "essai": "true", "limite": "2"}}]
+[{"workflow": "dailymotion_essai.yml", "inputs": {"limites": "true"}}]
