@@ -134,30 +134,21 @@ MAX_24H = 14
 PAUSE_JUSQU_A = 1798276800      # 26 dec. 2026, 10:20 (Paris) : fin du blocage du 25
 
 
+# Envois refuses : absents de la liste des videos mais comptes par Dailymotion.
+REFUS = (1798616090, 1798616190, 1798619100, 1798619200)      # 30 dec. 2026
+
+
 def places(tok, xid):
     """Nombre d'envois encore possibles ; MAX_24H si le compte ne repond pas."""
     try:
         j = _ok(requests.get(f"{API}/rest/user/{xid}/videos", headers=_h(tok), timeout=30,
                              params={"fields": "id,created_time", "limit": 50, "sort": "recent"}), "liste")
         limite = time.time() - 24 * 3600
-        return MAX_24H - sum(1 for v in j.get("list", []) if v.get("created_time", 0) > limite)
+        return (MAX_24H - sum(1 for v in j.get("list", []) if v.get("created_time", 0) > limite)
+                - sum(1 for t in REFUS if t > limite))
     except Exception as e:
         print(f"⚠️  Dailymotion, comptage : {str(e)[:120]}")
         return MAX_24H
-
-
-def reencoder(video):
-    """Copie reencodee, pour un nouvel essai avec un fichier different ; l'original si ffmpeg echoue."""
-    copie = os.path.splitext(video)[0] + "_dm.mp4"
-    try:
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-nostdin", "-i", video, "-map_metadata", "-1",
-                        "-map_chapters", "-1", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
-                        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
-                        "-movflags", "+faststart", copie], check=True, timeout=600)
-        return copie
-    except Exception as e:
-        print(f"⚠️  Dailymotion, reencodage : {str(e)[:120]}")
-        return video
 
 
 def envoyer(video, titre, description, tags=None, playlist_nom=None, vignette=None, prive=False, reserve=0):
@@ -200,13 +191,12 @@ def envoyer(video, titre, description, tags=None, playlist_nom=None, vignette=No
                 propres.append(t[:50])
         champs["tags"] = ",".join(propres[:30])
     r = requests.post(f"{API}/rest/user/{xid}/videos", headers=_h(tok), data=champs, timeout=120)
-    if r.status_code == 403 and "video_duration_exceeded" in r.text:
-        # Refus errone (29 dec. 2026 : un verset de quelques secondes « trop long »),
-        # l'envoi suivant est passe. Rien n'est cree lors d'un refus : on renvoie le fichier.
-        print("ℹ️  Dailymotion : refus de duree errone, nouvel essai dans 90 s")
-        time.sleep(90)
-        champs["url"] = televerser(tok, reencoder(video))
-        r = requests.post(f"{API}/rest/user/{xid}/videos", headers=_h(tok), data=champs, timeout=120)
+    if r.status_code == 403 and "video_duration_exceeded" in r.text and d < 600:
+        # Refus errone de Dailymotion (24, 28, 29 et 30 dec. 2026, verset du matin) : il lit
+        # bien 11,7 s dans le fichier et repond « trop long ». Un nouvel essai, meme avec un
+        # fichier reencode, est refuse aussi et compte dans les 15 envois du jour : on passe.
+        print(f"::warning::Dailymotion : refus de duree errone ({d:.0f} s), video non publiee la seulement.")
+        return None
     if r.status_code == 403 and "upload_limit_exceeded" in r.text:
         print("::warning::Dailymotion : limite d'envois atteinte, video non publiee.")
         return None
