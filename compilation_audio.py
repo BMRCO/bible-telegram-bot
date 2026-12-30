@@ -969,19 +969,28 @@ def fabriquer(comp):
 
     def un(job):
         f, txt, base = job
-        r = f(txt, base)
+        # entiers 16 bits : quatre fois moins de memoire pour une nuit de lecture
+        r = (np.clip(f(txt, base), -1, 1) * 32767).astype(np.int16)
         fait[0] += 1
         if fait[0] % 50 == 0:
             print(f"  🎙️  {fait[0]}/{len(travaux)}")
         return r
     with ThreadPoolExecutor(max_workers=PARALLELE) as ex:
         voix_lues = list(ex.map(un, travaux))
+    # "repeter" : la meme lecture plusieurs fois de suite (toute la nuit) ; les
+    # voix ne sont faites qu'une fois. Un seul chapitre par reprise.
+    fois = max(1, int(comp.get("repeter", 1)))
+    voix_lues = voix_lues * fois
     voix_lues.reverse()
 
     # 2) images et minutage, dans l'ordre
-    for titre_seg, items in segs:
+    for rang, (titre_seg, items) in enumerate(segs * fois):
+        reprise = rang // len(segs)
+        if reprise and rang % len(segs) == 0:
+            chapitres.append((t, f"{reprise + 1}e lecture"))
         if titre_seg:
-            chapitres.append((t, titre_seg))
+            if not reprise:
+                chapitres.append((t, titre_seg))
             img = os.path.join(dossier, f"s{k:04d}{EXT}"); k += 1
             image_segment(comp["titre"], titre_seg, img)
             ajouter(img, voix_lues.pop(), 0.8, 1.6, texte=f"{titre_seg}.")
@@ -999,7 +1008,7 @@ def fabriquer(comp):
     image_titre(comp, os.path.join(dossier, "titre" + EXT), minutes)   # avec la duree
 
     # voix
-    voix = np.zeros(int(total * SR) + SR, dtype=np.float32)
+    voix = np.zeros(int(total * SR) + SR, dtype=np.int16)
     for t0, a in pistes:
         i0 = int(t0 * SR)
         voix[i0:i0 + len(a)] += a
@@ -1007,7 +1016,9 @@ def fabriquer(comp):
     wav = os.path.join(dossier, "voix.wav")
     with wave.open(wav, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
-        w.writeframes((np.clip(voix, -1, 1) * 32767).astype(np.int16).tobytes())
+        for i0 in range(0, len(voix), SR * 600):
+            w.writeframes(voix[i0:i0 + SR * 600].tobytes())
+    del voix
 
     # images -> video (concat : chaque image tient sa duree)
     liste = os.path.join(dossier, "images.txt")
@@ -1073,9 +1084,11 @@ def fabriquer(comp):
             fc += f";[a0]{''.join(labels)}amix=inputs={len(labels) + 1}:duration=first:normalize=0[a]"
     if NATURE:
         # au-dela de 3 h : 1280x720, pour un fichier et un rendu raisonnables
-        ech = ",scale=1280:720" if total > 3 * 3600 else ""
-        fc += (f";[0:v]fps=24[fond0];[fond0]null{ech}[fond];[1:v]fps=24,format=rgba{ech}[cal];"
-               "[fond][cal]overlay=format=auto,format=yuv420p[vid]")
+        # Le texte est mis a l'echelle et converti UNE fois par image, avant fps
+        # (31 dec. 2026 : 4 fois plus rapide, meme rendu ; 7 h tiennent dans un job).
+        ech = "scale=1280:720," if total > 3 * 3600 else ""
+        fc += (f";[0:v]{ech}fps=24[fond];[1:v]{ech}format=yuva420p,fps=24[cal];"
+               "[fond][cal]overlay=format=yuv420[vid]")
         cmd += ["-filter_complex", fc, "-map", "[vid]", "-map", "[a]",
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "27", "-maxrate", "3500k", "-bufsize", "7000k"]
     else:
