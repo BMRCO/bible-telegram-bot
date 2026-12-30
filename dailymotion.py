@@ -13,6 +13,7 @@ plus longue n'est pas envoyee (message dans le journal, pas d'echec).
 
 Usage :
   python dailymotion.py --supprimer "x1 x2"   supprime ces videos
+  python dailymotion.py --limites   limites du compte et derniers envois (lecture seule)
   python dailymotion.py --essai   envoie une video de 20 s en prive puis la supprime
 """
 import os
@@ -237,6 +238,19 @@ def corriger_repetition(vid):
     print("\n".join(apres.splitlines()[:4]))
 
 
+def limites():
+    """Lecture seule : limites du compte et envois des 3 derniers jours."""
+    tok = jeton()
+    xid = chaine(tok)
+    r = requests.get(f"{API}/rest/user/{xid}", headers=_h(tok), params={"fields": "limits"}, timeout=30)
+    print("limites :", r.status_code, r.text[:1500])
+    j = _ok(requests.get(f"{API}/rest/user/{xid}/videos", headers=_h(tok), timeout=30,
+                         params={"fields": "id,created_time,duration,title", "limit": 60, "sort": "recent"}), "liste")
+    for v in j.get("list", []):
+        t = time.strftime("%d/%m %H:%M:%S", time.gmtime(v["created_time"]))
+        print(f"{t} UTC | {v['duration']:>5} s | {v['id']} | {v['title'][:60]}")
+
+
 def essai():
     """Video de 20 s en prive, puis suppression : verifie la cle et toute la chaine d'envoi."""
     if not actif():
@@ -262,6 +276,8 @@ def essai():
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--essai":
         essai()
+    elif len(sys.argv) > 1 and sys.argv[1] == "--limites":
+        limites()
     elif len(sys.argv) > 2 and sys.argv[1] == "--corriger":
         corriger_repetition(sys.argv[2].strip())
     elif len(sys.argv) > 2 and sys.argv[1] == "--supprimer":
