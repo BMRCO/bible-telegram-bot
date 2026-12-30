@@ -1,1 +1,1 @@
-[{"workflow": "dailymotion_essai.yml", "inputs": {"verset": "Psaumes 126:3", "categorie": "promise", "musique": "music/music_for_video-calming-94427.mp3"}}]
+[{"workflow": "stats_youtube.yml", "inputs": {}}]
