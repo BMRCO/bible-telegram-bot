@@ -1897,7 +1897,7 @@
   "lecture_posee": true,
   "pluie": true,
   "sans_musique": true,
-  "filtre_son": "lowpass=f=6500,volume=0.24",
+  "filtre_son": "lowpass=f=6500,volume=0.8,alimiter=limit=0.25:level=false",
   "voix": "heygen",
   "titre_youtube": "Psaumes pour dormir au coin du feu 🔥 | Endormez-vous avec la Parole de Dieu | {duree} | LSG 1910",
   "miniature_lignes": [
