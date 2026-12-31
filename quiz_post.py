@@ -307,8 +307,7 @@ def yt_upload(video_path, theme, q, seed):
 
 def make_quiz_thumb(theme, q):
     """Vignette 1280x720 : annonce le quiz, sans devoiler la reponse."""
-    cat = CAT_MAP[theme]
-    BG, GOLD, REF, TXT, SIL = REEL_PALETTE_BY_CAT[cat]
+    BG, GOLD, REF, TXT, SIL = palette_quiz(theme)
     TW, TH_ = 1280, 720
     img = Image.new("RGB", (TW, TH_))
     d = ImageDraw.Draw(img)
@@ -403,8 +402,65 @@ def gradient(top, bot_):
     return img
 
 
+def typographie(t):
+    """Mise en forme a l'affichage (data/quiz.json ne change pas) : les regles de
+    bot.clean_text, sans toucher au debut ni a la fin, car ce sont des morceaux de
+    verset. « Éternel » avec l'accent, apostrophe courbe, œ, espaces insecables."""
+    # indications musicales des Psaumes, retirees partout ailleurs par clean_text
+    net = re.sub(r"\s*[-\u2014]?\s*(?:Jeu d['\u2019]instruments|Pause|S[ée]lah)\b\.?", "",
+                 t.replace("¶", ""), flags=re.I)
+    if net != t:                                 # la fin du morceau garde un point
+        t = re.sub(r"[,;:]\s*( »)?$", r".\1", net)
+    t = t.replace("Eternel", "Éternel").replace("'", "\u2019")
+    t = re.sub(r"[Oo][Ee]([Uu])", lambda m: ("Œ" if m.group(0)[0].isupper() else "œ") + m.group(1), t)
+    t = re.sub(r"(?<=[^\s\d«…])\s*:(?!\d)", "\u00a0:", t)
+    t = re.sub(r"(?<=[^\s«…!?])\s*([;!?])", "\u202f\\1", t)
+    return t.replace("« ", "«\u00a0").replace(" »", "\u00a0»")
+
+
+def question_affichee(q):
+    return dict(q, q=typographie(q["q"]), o=[typographie(o) for o in q["o"]])
+
+
+def palette_quiz(theme):
+    """Les couleurs du theme, les memes que les Shorts de versets : l'accent du
+    quiz (turquoise sur rouge, or sur bleu) ne suivait pas le fond (31 dec. 2026)."""
+    try:
+        import reel_scene as rs
+        import thematic_meditation as tm
+        pal = tm.THEMES[rs.PALETTE_DOUCE[CAT_MAP[theme]]]["palette"]
+        return pal[0], pal[2], pal[3], pal[4], pal[5]
+    except Exception as e:
+        print(f"::warning::Quiz : palette du thème en panne ({type(e).__name__} : {e})")
+        return REEL_PALETTE_BY_CAT[CAT_MAP[theme]]
+
+
+_CIELS = {}
+
+
+def ciel_quiz(theme, q):
+    """Fond etoile (BC, 31 dec. 2026 : « Sim »), celui des Shorts de versets.
+    Renvoie (image, etoiles qui scintillent), ou None : ancien degrade."""
+    cle = (theme, q.get("r", ""))
+    if cle not in _CIELS:
+        try:
+            import hashlib
+            import numpy as np
+            import reel_scene as rs
+            import thematic_meditation as tm
+            pal = tm.THEMES[rs.PALETTE_DOUCE[CAT_MAP[theme]]]["palette"]
+            seed = int(hashlib.md5(cle[1].encode("utf-8")).hexdigest(), 16) % (2 ** 31)
+            ciel, brill = rs.ciel_etoile(pal[0], pal[1], pal[2], seed, zone=(90, W - 90, 80, H - 40))
+            _CIELS[cle] = (Image.fromarray(ciel.astype(np.uint8)), brill)
+        except Exception as e:
+            print(f"::warning::Quiz : fond étoilé en panne ({type(e).__name__} : {e}), ancien fond")
+            _CIELS[cle] = None
+    return _CIELS[cle]
+
+
 def wrap(draw, text, font, max_w):
-    words, lines, cur = text.split(), [], ""
+    # split(" ") et non split() : les espaces insecables ne coupent pas la ligne
+    words, lines, cur = [w for w in text.split(" ") if w], [], ""
     for w in words:
         test = (cur + " " + w).strip()
         if draw.textlength(test, font=font) <= max_w or not cur:
@@ -445,10 +501,10 @@ def draw_frame(theme, q, phase, count_left=None, n_opts=None, bar=None):
     """phase : 'question' | 'count' | 'reveal'
     n_opts : n'afficher que les n premieres options (apparition progressive)
     bar    : fraction de temps restant (0..1) -> barre de progression"""
-    cat = CAT_MAP[theme]
-    BG, GOLD, REF, TXT, SIL = REEL_PALETTE_BY_CAT[cat]
+    BG, GOLD, REF, TXT, SIL = palette_quiz(theme)
     dark = tuple(max(0, c - 6) for c in BG)
-    img = gradient(BG, dark)
+    ciel = ciel_quiz(theme, q)
+    img = ciel[0].copy() if ciel else gradient(BG, dark)
     d = ImageDraw.Draw(img)
 
     M = 60
@@ -668,9 +724,19 @@ def build_video(theme, q, out_path, music=None):
             f.write(f"file '{p}'\nduration {s}\n")
         f.write(f"file '{frames[-1][0]}'\n")
 
+    ciel, scintille = ciel_quiz(theme, q), None
+    if ciel:
+        try:
+            import reel_scene as rs
+            scintille = rs.boucle_etoiles(None, ciel[1], os.path.join(tmp, "etoiles.mp4"))
+        except Exception as e:
+            print(f"::warning::Quiz : étoiles fixes ({type(e).__name__} : {e})")
+
     cmd = ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", listfile]
     if music:
         cmd += ["-i", music]
+    if scintille:
+        cmd += ["-stream_loop", "-1", "-i", scintille]
     # Leger zoom continu (~4% sur toute la duree) : le flux ne parait jamais
     # fige, ce qui aide la distribution sur les plateformes video.
     frames_total = FPS * TOTAL_SEC
@@ -678,14 +744,23 @@ def build_video(theme, q, out_path, music=None):
             f"zoompan=z='min(1+0.04*on/{frames_total},1.04)'"
             f":x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
             f":d=1:s={W}x{H}:fps={FPS}")
-    cmd += ["-vf", f"{zoom},format=yuv420p", "-c:v", "libx264",
+    if scintille:                                # etoiles posees sur la carte, apres le zoom
+        k = 2 if music else 1
+        cmd += ["-filter_complex",
+                f"[0:v]{zoom},format=gbrp[x];[{k}:v]fps={FPS},format=gbrp[y];"
+                f"[x][y]blend=all_mode=screen:shortest=1,format=yuv420p[v]"]
+    else:
+        cmd += ["-vf", f"{zoom},format=yuv420p"]
+    if scintille and not music:
+        cmd += ["-map", "[v]"]
+    cmd += ["-c:v", "libx264",
             "-preset", "medium", "-crf", "22", "-movflags", "+faststart"]
     if music:
         fade_out = max(0, TOTAL_SEC - 2)
         cmd += ["-c:a", "aac", "-b:a", "128k",
                 "-af", (f"volume=0.32,afade=t=in:st=0:d=1.2,"
                         f"afade=t=out:st={fade_out}:d=2"),
-                "-map", "0:v:0", "-map", "1:a:0", "-shortest"]
+                "-map", "[v]" if scintille else "0:v:0", "-map", "1:a:0", "-shortest"]
     cmd += [out_path]
     subprocess.run(cmd, check=True, capture_output=True)
     return out_path
@@ -998,6 +1073,7 @@ if __name__ == "__main__":
         sys.exit(1)
 
     theme, q, pos, total, prog = next_question(bank, forced)
+    q = question_affichee(q)
     print(f"🎯 {bank[theme]['label']} — question {pos}/{total}")
     print(f"   {q['q'][:70]}…")
     print(f"   réponse : {q['o'][q['a']][:60]}  ({q['r']})")

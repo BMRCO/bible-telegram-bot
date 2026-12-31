@@ -159,6 +159,16 @@ def calque(m, ref, texte, debut=True, fin=True):
     return im
 
 
+def fond_etoile(rang, dossier):
+    """Priere du soir sous le ciel etoile des Shorts de versets, dans le bleu des
+    Psaumes (BC, 31 dec. 2026 : « Sim »). Un ciel different chaque soir."""
+    import reel_scene as rs
+    import thematic_meditation as tm
+    pal = tm.THEMES[rs.PALETTE_DOUCE["psaume"]]["palette"]
+    ciel, brill = rs.ciel_etoile(pal[0], pal[1], pal[2], 1000 + rang, zone=(130, W - 130, 270, 1560))
+    return rs.boucle_etoiles(ciel, brill, os.path.join(dossier, "fond_etoile.mp4"))
+
+
 def telecharger(url, chemin):
     import requests
     r = requests.get(url, timeout=180, headers={"User-Agent": "Mozilla/5.0"})
@@ -258,7 +268,17 @@ def produire(moment, rang, ref, m=None, tiktok=False):
     sons_fond = m["ambiance"]
     if isinstance(cle, tuple):                   # (fond, sons de ce fond)
         cle, sons_fond = cle
-    fond = telecharger(ca.NATURE_VIDEOS[cle], os.path.join(dossier, "fond.mp4"))
+    fond = None
+    if m is MOMENTS["soir"]:                     # le matin et les themes gardent la nature
+        import reel_scene
+        if reel_scene.etoiles_du_jour():
+            try:
+                fond = fond_etoile(rang, dossier)
+                cle, sons_fond, m = "ciel étoilé", ["grillons", "riviere"], dict(m, voile=0)
+            except Exception as e:
+                print(f"::warning::Prière du soir : ciel étoilé en panne ({type(e).__name__} : {e}), fond nature")
+    if fond is None:
+        fond = telecharger(ca.NATURE_VIDEOS[cle], os.path.join(dossier, "fond.mp4"))
     pngs = []
     for k, page in enumerate(morceaux):
         png = os.path.join(dossier, f"calque_{k}.png")
