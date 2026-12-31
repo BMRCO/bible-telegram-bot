@@ -1,1 +1,1 @@
-[{"workflow": "compilation_audio.yml", "inputs": {"compilation": "psaumes-protection-nuit", "essai": "true", "limite": "3"}}]
+[{"workflow":"annonce.yml","inputs":{"annonce":"voeux_2027","format":"statique"}}]
