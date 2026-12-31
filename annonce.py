@@ -31,7 +31,27 @@ YT_REFRESH = os.environ.get("YOUTUBE_REFRESH_TOKEN", "")
 
 CHAINE = "https://www.youtube.com/@LaBible-app"
 
+_VOEUX = (
+    "Meilleurs vœux pour l'année 2027.\n\n"
+    "« Tu couronnes l'année de tes biens, Et tes pas versent l'abondance. »\n"
+    "Psaumes 65:11\n\n"
+    "Que la Parole de Dieu vous accompagne chaque jour de cette année.\n\n"
+    "LaBible.app, la Bible Louis Segond 1910, gratuite."
+).replace("'", "\u2019")
+
 ANNONCES = {
+    # BC, 31 dec. 2026 (« ok ») : 1er janvier a 12:00, toutes les plateformes sauf Telegram.
+    # « date » : ne part que ce jour-la (heure de Paris). Pas de cle « telegram » : pas de Telegram.
+    "voeux_2027": {
+        "date": "2027-01-01",
+        "statique": "assets/annonces/voeux_2027.jpg",
+        "facebook": _VOEUX + "\n\n#Bible #ParoleDeDieu #LouisSegond #Psaumes #LaBibleApp",
+        "instagram": _VOEUX + "\n\n#Bible #ParoleDeDieu #LouisSegond #Psaumes #LaBibleApp",
+        "threads": _VOEUX,
+        "pinterest_titre": "Meilleurs vœux 2027 | Psaumes 65:11 | Bible LSG 1910",
+        "pinterest": _VOEUX,
+        "lien": "https://labible.app",
+    },
     "bible_audio": {
         "anime": "assets/annonces/bible_audio_anime.mp4",
         "statique": "assets/annonces/bible_audio_statique.jpg",
@@ -170,7 +190,7 @@ def pinterest(media, a):
     r = requests.post("https://api.pinterest.com/v5/pins",
                       headers={"Authorization": f"Bearer {PINTEREST_ACCESS_TOKEN}", "Content-Type": "application/json"},
                       json={"board_id": PINTEREST_BOARD_ID, "title": a["pinterest_titre"][:100],
-                            "description": a["pinterest"][:800], "link": CHAINE,
+                            "description": a["pinterest"][:800], "link": a.get("lien", CHAINE),
                             "media_source": {"source_type": "image_url", "url": url}}, timeout=60)
     if r.status_code not in (200, 201):
         raise RuntimeError(f"HTTP {r.status_code} — {r.text[:200]}")
@@ -205,8 +225,16 @@ def main():
     a = ANNONCES[sys.argv[1]]
     video = sys.argv[2] == "anime"
     media = a[sys.argv[2]]
+    if a.get("date"):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        jour = datetime.now(ZoneInfo("Europe/Paris")).strftime("%Y-%m-%d")
+        if jour != a["date"]:
+            print(f"ℹ️  {sys.argv[1]} : prévue le {a['date']}, rien publié aujourd'hui ({jour})")
+            return
     print(f"📣 Annonce {sys.argv[1]} ({sys.argv[2]})")
-    publier("Telegram annonce", telegram, media, a["telegram"], video)
+    if a.get("telegram"):
+        publier("Telegram annonce", telegram, media, a["telegram"], video)
     publier("Facebook annonce", facebook, media, a["facebook"], video)
     publier("Instagram annonce", instagram, media, a["instagram"], video)
     publier("Threads annonce", threads, media, a["threads"], video)
