@@ -21,6 +21,7 @@ Temps (regle du cahier, §5.10) : le verset s'efface a 10,2 s, le carton entre a
 """
 import hashlib
 import math
+import re
 import subprocess
 
 import numpy as np
@@ -297,10 +298,52 @@ PALETTE_DOUCE = {"protection": "protection", "jesus": "jesus", "psaume": "psaume
                  "promise": "promesses", "proverbe": "sagesse", "prophetie": "propheties"}
 
 
+def ciel_etoile(top, bas, acc, seed):
+    """Ciel de nuit dans la couleur du theme : voie lactee tres pale, etoiles fixes.
+    Renvoie (image float32, etoiles brillantes pour le scintillement)."""
+    rng = np.random.default_rng(seed)
+    y = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
+    top, bas, acc = (np.array(c, np.float32) for c in (top, bas, acc))
+    ciel = np.repeat(top * 0.75 * (1 - y) + (bas * 0.4 + top * 0.9) * y, W, axis=1)
+    # voie lactee : bande oblique de bruit doux
+    b = np.zeros((H // 8, W // 8), np.float32)
+    for ech, poids in ((34, 0.36), (17, 0.26), (8, 0.20), (4, 0.12), (2, 0.06)):
+        g = rng.random((H // 8 // ech + 3, W // 8 // ech + 3)).astype(np.float32)
+        b += poids * np.asarray(Image.fromarray(g).resize((W // 8, H // 8), Image.BICUBIC))
+    nuage = np.asarray(Image.fromarray(b).resize((W, H), Image.BICUBIC))
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    dist = (xx - W * 0.5) * 0.78 + (yy - H * 0.42) * 0.62
+    bande = np.exp(-(dist / 250) ** 2)
+    voile = bande * np.clip((nuage - 0.36) * 1.9, 0, 1) ** 1.3 * 0.58
+    ciel += voile[..., None] * (acc * 0.55 + 40)
+    # petites etoiles, plus serrees dans la voie lactee
+    n = 9000
+    ex, ey = rng.integers(0, W, n), rng.integers(0, H, n)
+    garde = rng.random(n) < 0.22 + 0.78 * bande[ey, ex]
+    ex, ey = ex[garde], ey[garde]
+    ecl = rng.random(len(ex)) ** 4 * 190 + 22
+    blanc = np.array([255, 250, 240], np.float32) / 255 * 0.7 + acc / 255 * 0.3
+    ciel[ey, ex] += ecl[:, None] * blanc
+    # etoiles brillantes, avec un halo, qui scintillent
+    brill = []
+    for _ in range(150):
+        x, yb, t = int(rng.integers(12, W - 12)), int(rng.integers(12, H - 12)), rng.uniform(0.9, 1.5 + rng.random() ** 3 * 1.3)
+        if 170 < x < W - 170 and 400 < yb < H - 120:      # rien de brillant derriere le texte
+            continue
+        k = np.arange(-9, 10, dtype=np.float32)
+        gr = np.exp(-(k[:, None] ** 2 + k[None] ** 2) / (2 * t * t)) + 0.10 * np.exp(-(k[:, None] ** 2 + k[None] ** 2) / 26)
+        brill.append((x, yb, (gr[..., None] * blanc * rng.uniform(130, 255)).astype(np.float32),
+                      rng.uniform(0, 2 * math.pi), rng.uniform(0.8, 2.2)))
+    return np.clip(ciel, 0, 255), brill
+
+
 def faire_reel_doux(texte, ref, cat_name, sortie, musique=None, ligne_fin="Lisez le chapitre entier sur",
-                    soir=None):
+                    soir=None, etoiles=False):
     import thematic_meditation as tm
     from bot import FONT_SERIF, FONT_SERIF_BOLD, FONT_SANS
+    # jamais « : » ou « ; » seul en debut de ligne (31 dec. 2026)
+    # (signe provisoire : split() coupe aussi sur les espaces insecables)
+    texte = re.sub(r"\s(?=[:;?!»])", "\ue000", texte)
     pal = tm.THEMES[PALETTE_DOUCE.get(cat_name, "paix")]["palette"]
     TOP, BOT, ACC, ACC2, BLANC, SIL = pal
     if soir is None:
@@ -309,7 +352,12 @@ def faire_reel_doux(texte, ref, cat_name, sortie, musique=None, ligne_fin="Lisez
     rng = np.random.default_rng(seed)
     BORD = 80
 
-    fond = tm.gradient_bg(W, H, TOP, BOT)
+    brillantes = []
+    if etoiles:
+        ciel, brillantes = ciel_etoile(TOP, BOT, ACC, seed)
+        fond = Image.fromarray(ciel.astype(np.uint8))
+    else:
+        fond = tm.gradient_bg(W, H, TOP, BOT)
     d = ImageDraw.Draw(fond)
     d.rounded_rectangle([BORD, BORD, W - BORD, H - BORD], radius=26,
                         outline=tuple(int(c * 0.7) for c in ACC), width=2)
@@ -322,6 +370,7 @@ def faire_reel_doux(texte, ref, cat_name, sortie, musique=None, ligne_fin="Lisez
     y = BORD + (H - 2 * BORD) // 2 - lh * len(lignes) // 2 - 40
     bandes = []
     for l in lignes:
+        l = l.replace("\ue000", "\u00a0")
         img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(img)
         x = (W - d.textlength(l, font=fv)) // 2
@@ -364,7 +413,7 @@ def faire_reel_doux(texte, ref, cat_name, sortie, musique=None, ligne_fin="Lisez
     fin = _np(fin)
 
     # particules : poussiere lumineuse qui monte lentement et scintille
-    n = 90 if soir else 28
+    n = 0 if etoiles else 90 if soir else 28
     px = rng.uniform(BORD + 10, W - BORD - 10, n)
     py = rng.uniform(BORD + 10, H - BORD - 10, n)
     vit = rng.uniform(4, 14, n)                     # px par seconde, vers le haut
@@ -395,6 +444,8 @@ def faire_reel_doux(texte, ref, cat_name, sortie, musique=None, ligne_fin="Lisez
             x0, y0, s = int(px[k]), int(yy[k]), int(tai[k])
             zone = cadre[y0:y0 + s + 1, x0:x0 + s + 1]
             zone += (coul - zone) * (ecl[k] * 0.85)
+        for x, yb, halo, phase, vitesse in brillantes:
+            cadre[yb - 9:yb + 10, x - 9:x + 10] += halo * (0.62 + 0.38 * math.sin(phase + vitesse * t))
         sortie_v = 1.0 if t < t_verset - 0.4 else ease((t_verset - t) / 0.4)
         for bd in bandes:
             _composer_bande(cadre, bd, sortie_v)
