@@ -1,0 +1,39 @@
+name: Information de la semaine (Telegram)
+
+# Lance par le Worker labible-horloge (horloge/plan.json), le mercredi a 11:00.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: info-telegram
+  cancel-in-progress: false
+
+jobs:
+  info:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests
+      - name: Envoyer
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+        run: python info_telegram.py
+      - name: Commit progress
+        if: ${{ !cancelled() }}
+        run: |
+          [ -f progress_infos_telegram.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add progress_infos_telegram.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Information Telegram : progression"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

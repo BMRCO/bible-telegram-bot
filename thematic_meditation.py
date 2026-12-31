@@ -778,7 +778,7 @@ def main():
     # publier() isole chaque plateforme : une panne sur l'une ne peut plus
     # empecher les autres ni la sauvegarde de la progression.
     publier("YouTube th\u00e9matique", upload_to_youtube, video_path, theme_key, verses)
-    publier("Telegram th\u00e9matique", post_to_telegram, video_path, theme_key, verses)
+    # Plus de Telegram ici (BC, 31 dec. 2026 : le canal ne garde que le verset du matin et une information par semaine).
     publier("Facebook th\u00e9matique", post_to_facebook, video_path, theme_key, verses)
     theme_url = _theme_url(theme_key, verses)
     # Instagram (Reel) - agora que e vertical 9:16, encaixa perfeitamente

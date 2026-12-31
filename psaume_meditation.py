@@ -1448,8 +1448,8 @@ def main():
         videos[f"{num}:{part_label}" if part_label else str(num)] = video_id
         save_json(vf, videos)
 
-    # ─── Telegram + Facebook (lien vers la vidéo YouTube) ───
-    publier("Telegram méditation", post_to_telegram, video_path, num, part_label)
+    # ─── Facebook (lien vers la vidéo YouTube) ───
+    # Plus de Telegram ici (BC, 31 dec. 2026 : le canal ne garde que le verset du matin et une information par semaine).
     publier("Facebook méditation", post_to_facebook, video_id, num, part_label)
 
     # ─── Progression (uniquement apres publication reussie) ───

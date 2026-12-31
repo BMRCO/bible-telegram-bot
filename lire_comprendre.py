@@ -654,7 +654,7 @@ def envoyer_autres(ep, video, vid):
     from bot import publier
     ref = ep["reference_finale"]
     yt_url = f"https://youtu.be/{vid}" if vid else None
-    if not ep.get("telegram", True):
+    if not ep.get("telegram", False):      # BC, 31 dec. 2026 : le canal ne garde que le verset du matin et une information par semaine
         # Telegram allege (4 envois par jour) : BC l'a rappele le 25 dec. 2026,
         # « toutes les plateformes » ne vaut pas pour Telegram.
         print("ℹ️  Telegram : pas pour cette serie")

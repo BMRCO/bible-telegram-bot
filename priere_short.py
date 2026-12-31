@@ -359,7 +359,7 @@ def episode(moment, rang, ref, texte, m=None):
         # 4 dec. 2026 : 4 messages par jour ; les autres reseaux gardent tout)
         # BC, 11 dec. 2026 : la priere de protection aussi, pour la reprendre a la
         # main sur TikTok
-        "telegram": moment in ("matin", "soir", "theme-protection"),
+        "telegram": False,      # BC, 31 dec. 2026 : le canal ne garde que le verset du matin et une information par semaine (reprise_reseau reste possible)
         "tiktok": moment not in ("matin", "soir", "theme-protection"),   # version TikTok propre
         "publication": {
             "titre_youtube": f"{m['nom']} {m['emoji']} | {ref} | Bible LSG 1910",
