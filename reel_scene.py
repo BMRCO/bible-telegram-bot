@@ -337,8 +337,19 @@ def ciel_etoile(top, bas, acc, seed):
     return np.clip(ciel, 0, 255), brill
 
 
+# Fond etoile : BC, 31 dec. 2026 (« boa »). A partir du 4 janvier, apres la lecture
+# du 3 janvier qui compare le nouveau schema a l'ancien.
+ETOILES_DES = "2027-01-04"
+
+
+def etoiles_du_jour():
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    return datetime.now(ZoneInfo("Europe/Paris")).strftime("%Y-%m-%d") >= ETOILES_DES
+
+
 def faire_reel_doux(texte, ref, cat_name, sortie, musique=None, ligne_fin="Lisez le chapitre entier sur",
-                    soir=None, etoiles=False):
+                    soir=None, etoiles=None):
     import thematic_meditation as tm
     from bot import FONT_SERIF, FONT_SERIF_BOLD, FONT_SANS
     # jamais « : » ou « ; » seul en debut de ligne (31 dec. 2026)
@@ -352,6 +363,8 @@ def faire_reel_doux(texte, ref, cat_name, sortie, musique=None, ligne_fin="Lisez
     rng = np.random.default_rng(seed)
     BORD = 80
 
+    if etoiles is None:
+        etoiles = etoiles_du_jour()
     brillantes = []
     if etoiles:
         ciel, brillantes = ciel_etoile(TOP, BOT, ACC, seed)
