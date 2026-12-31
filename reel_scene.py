@@ -337,9 +337,8 @@ def ciel_etoile(top, bas, acc, seed):
     return np.clip(ciel, 0, 255), brill
 
 
-# Fond etoile : BC, 31 dec. 2026 (« boa »). A partir du 4 janvier, apres la lecture
-# du 3 janvier qui compare le nouveau schema a l'ancien.
-ETOILES_DES = "2027-01-04"
+# Fond etoile : BC, 31 dec. 2026 (« Podemos ligar a partir do 1 janeiro »).
+ETOILES_DES = "2027-01-01"
 
 
 def etoiles_du_jour():
