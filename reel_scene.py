@@ -298,7 +298,7 @@ PALETTE_DOUCE = {"protection": "protection", "jesus": "jesus", "psaume": "psaume
                  "promise": "promesses", "proverbe": "sagesse", "prophetie": "propheties"}
 
 
-def ciel_etoile(top, bas, acc, seed):
+def ciel_etoile(top, bas, acc, seed, zone=(170, W - 170, 400, H - 120)):
     """Ciel de nuit dans la couleur du theme : voie lactee tres pale, etoiles fixes.
     Renvoie (image float32, etoiles brillantes pour le scintillement)."""
     rng = np.random.default_rng(seed)
@@ -328,13 +328,33 @@ def ciel_etoile(top, bas, acc, seed):
     brill = []
     for _ in range(150):
         x, yb, t = int(rng.integers(12, W - 12)), int(rng.integers(12, H - 12)), rng.uniform(0.9, 1.5 + rng.random() ** 3 * 1.3)
-        if 170 < x < W - 170 and 400 < yb < H - 120:      # rien de brillant derriere le texte
+        if zone[0] < x < zone[1] and zone[2] < yb < zone[3]:      # rien de brillant derriere le texte
             continue
         k = np.arange(-9, 10, dtype=np.float32)
         gr = np.exp(-(k[:, None] ** 2 + k[None] ** 2) / (2 * t * t)) + 0.10 * np.exp(-(k[:, None] ** 2 + k[None] ** 2) / 26)
         brill.append((x, yb, (gr[..., None] * blanc * rng.uniform(130, 255)).astype(np.float32),
                       rng.uniform(0, 2 * math.pi), rng.uniform(0.8, 2.2)))
     return np.clip(ciel, 0, 255), brill
+
+
+def boucle_etoiles(ciel, brillantes, sortie, duree=12):
+    """Video en boucle parfaite du ciel : chaque etoile fait un nombre entier de
+    cycles. ciel=None : etoiles seules sur noir (a poser en « screen »)."""
+    fond = np.zeros((H, W, 3), np.float32) if ciel is None else ciel
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                          "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
+                          "-crf", "17", "-pix_fmt", "yuv420p", sortie], stdin=subprocess.PIPE)
+    for i in range(duree * FPS):
+        cadre = fond.copy()
+        for x, yb, halo, phase, vitesse in brillantes:
+            tours = max(1, round(vitesse * duree / (2 * math.pi)))
+            cadre[yb - 9:yb + 10, x - 9:x + 10] += halo * (
+                0.62 + 0.38 * math.sin(phase + 2 * math.pi * tours * i / (duree * FPS)))
+        p.stdin.write(np.clip(cadre, 0, 255).astype(np.uint8).tobytes())
+    p.stdin.close()
+    if p.wait() != 0:
+        raise RuntimeError("ffmpeg a échoué")
+    return sortie
 
 
 # Fond etoile : BC, 31 dec. 2026 (« Podemos ligar a partir do 1 janeiro »).
