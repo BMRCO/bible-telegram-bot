@@ -1,0 +1,43 @@
+name: Playlist Bible audio dans l'ordre de la Bible
+
+# Range la playlist « 🎧 Bible audio » de Genese a l'Apocalypse en deplacant le
+# moins de videos possible (8 dec. 2026 : la conversion en serie l'avait rangee
+# par date). 50 unites de quota par deplacement : limiter par passage.
+on:
+  workflow_dispatch:
+    inputs:
+      appliquer:
+        description: 'Deplacer pour de bon (sinon : essai)'
+        required: false
+        type: boolean
+        default: false
+      max:
+        description: 'Deplacements maximum dans ce passage'
+        required: false
+        default: '70'
+
+permissions:
+  contents: read
+
+jobs:
+  ordre:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pillow requests numpy google-api-python-client google-auth-httplib2 google-auth-oauthlib
+      - name: Ordre
+        env:
+          # bot.py exige ces variables a l'import ; rien n'est envoye sur Telegram.
+          TELEGRAM_BOT_TOKEN: "-"
+          TELEGRAM_CHANNEL: "-"
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          TELEGRAM_SAUVEGARDE: ${{ secrets.TELEGRAM_SAUVEGARDE }}
+          APPLIQUER: ${{ inputs.appliquer && '1' || '0' }}
+          MAX_DEPLACEMENTS: ${{ inputs.max }}
+        run: python scripts/ordre_bible_audio.py

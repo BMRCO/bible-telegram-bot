@@ -1,0 +1,144 @@
+name: Derniers temps (Shorts YouTube)
+
+# Serie speciale « Les derniers temps » (14 novembre 2026, decision de BC) :
+# un Short YouTube par passage, versets du theme labible.app/versets/derniers-temps.
+# Toutes les plateformes depuis le 14 nov. 2026. Voir derniers_temps.py. 12h00 UTC (13h en hiver),
+# lance par le Worker labible-horloge (decision de BC, 14 nov. 2026). Depuis le 21 nov. 2026, un
+# second verset par jour (decision de BC) : lance a la fin de thematic_meditation.yml (17h UTC),
+# entree second=true, sans toucher au Worker.
+on:
+  workflow_dispatch:
+    inputs:
+      reference:
+        description: 'Verset precis (vide = suivant), ex. Matthieu 24:35'
+        required: false
+        type: string
+        default: ''
+      sans_youtube:
+        description: 'Rattrapage : publier ce verset partout sauf sur YouTube (deja publie)'
+        required: false
+        type: boolean
+        default: false
+      plateformes:
+        description: 'Plateformes (all, ou liste : telegram,instagram,threads,pinterest)'
+        required: false
+        type: string
+        default: 'all'
+      second:
+        description: 'Second verset du jour (lance par thematic_meditation.yml) : ne relance pas le tutoriel'
+        required: false
+        type: boolean
+        default: false
+      essai:
+        description: 'Essai : genere la video sans rien publier'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write   # se desactive quand la serie est terminee
+
+concurrency:
+  group: derniers-temps
+  cancel-in-progress: false
+
+jobs:
+  derniers_temps:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install pillow requests numpy google-api-python-client google-auth-httplib2 google-auth-oauthlib
+
+      - name: Install ffmpeg
+        # 11 novembre 2026 : apt-get est reste bloque 1 h 19 (miroirs Ubuntu muets) et
+        # le job a ete tue sans rien publier. apt-get est donc borne (un essai), et
+        # s'il echoue on prend le ffmpeg statique du paquet PyPI imageio-ffmpeg
+        # (libx264 + aac, tout ce que les scripts utilisent ; pas de ffprobe, inutilise).
+        timeout-minutes: 12
+        run: |
+          APT="sudo timeout 150 apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=1"
+          if command -v ffmpeg >/dev/null || { $APT update -qq && $APT install -y -qq ffmpeg; }; then
+            ffmpeg -version | head -1; exit 0
+          fi
+          echo "::warning::apt-get indisponible : ffmpeg statique (imageio-ffmpeg) utilise a la place"
+          python3 -m pip install -q imageio-ffmpeg
+          sudo ln -sf "$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          ffmpeg -version | head -1
+
+      - name: Short
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
+          IMGBB_API_KEY: ${{ secrets.IMGBB_API_KEY }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
+          PINTEREST_BOARD_ID: ${{ secrets.PINTEREST_BOARD_ID }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          TELEGRAM_SAUVEGARDE: ${{ secrets.TELEGRAM_SAUVEGARDE }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          IN_REF: ${{ inputs.reference }}
+          GH_TOKEN: ${{ github.token }}
+          ESSAI: ${{ inputs.essai && '1' || '' }}
+          SANS_YOUTUBE: ${{ inputs.sans_youtube && '1' || '' }}
+          ONLY_PLATFORM: ${{ inputs.plateformes || 'all' }}
+        run: |
+          if [ -n "$IN_REF" ]; then python derniers_temps.py "$IN_REF"; else python derniers_temps.py; fi
+
+      - name: Echantillon
+        if: ${{ inputs.essai }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: derniers-temps-essai
+          path: echantillons/
+
+      - name: Commit progress
+        if: ${{ !cancelled() && !inputs.essai }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in progress_derniers_temps.json videos_derniers_temps.json playlists_themes.json versets_publies.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if git diff --staged --quiet; then echo "Rien a enregistrer"; exit 0; fi
+          git commit -m "Derniers temps : progression [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          echo "::error::Progression NON enregistree."
+          exit 1
+
+      # Serie « Decouvrir LaBible.app » (18 nov. 2026) : l'episode du jour part
+      # juste apres le verset des derniers temps. Sans effet une fois tutoriels.yml
+      # desactive (fin de la serie).
+      - name: Lancer le tutoriel du jour
+        if: ${{ !cancelled() && !inputs.essai && !inputs.reference && !inputs.sans_youtube && !inputs.second }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Worker v2 actif (temoin horloge_v2.yml dans les 26 h) : c'est l'horloge qui lance.
+          v2=$(gh api "repos/${{ github.repository }}/actions/workflows/horloge_v2.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at // ""' 2>/dev/null || true)
+          if [ -n "$v2" ] && [ $(( $(date -u +%s) - $(date -u -d "$v2" +%s) )) -lt 93600 ]; then
+            echo "Horloge v2 active : lancement par le Worker labible-horloge"; exit 0
+          fi
+          etat=$(gh api "repos/${{ github.repository }}/actions/workflows/tutoriels.yml" --jq .state 2>/dev/null || echo absent)
+          if [ "$etat" = "active" ]; then gh workflow run tutoriels.yml -R "${{ github.repository }}" && echo "Tutoriel lance"; else echo "tutoriels.yml : $etat"; fi
