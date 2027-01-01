@@ -128,11 +128,6 @@ const PLAN_SECOURS = {
       "workflow": "horloge_v2.yml"
     }
   ],
-  "17:15": [
-    {
-      "workflow": "thematic_meditation.yml"
-    }
-  ],
   "18:15": [
     {
       "workflow": "bible_audio.yml",
