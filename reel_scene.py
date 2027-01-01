@@ -298,9 +298,10 @@ PALETTE_DOUCE = {"protection": "protection", "jesus": "jesus", "psaume": "psaume
                  "promise": "promesses", "proverbe": "sagesse", "prophetie": "propheties"}
 
 
-def ciel_etoile(top, bas, acc, seed, zone=(170, W - 170, 400, H - 120)):
+def ciel_etoile(top, bas, acc, seed, zone=(170, W - 170, 400, H - 120), taille=None):
     """Ciel de nuit dans la couleur du theme : voie lactee tres pale, etoiles fixes.
     Renvoie (image float32, etoiles brillantes pour le scintillement)."""
+    W, H = taille or (1080, 1920)
     rng = np.random.default_rng(seed)
     y = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
     top, bas, acc = (np.array(c, np.float32) for c in (top, bas, acc))
@@ -335,6 +336,46 @@ def ciel_etoile(top, bas, acc, seed, zone=(170, W - 170, 400, H - 120)):
         brill.append((x, yb, (gr[..., None] * blanc * rng.uniform(130, 255)).astype(np.float32),
                       rng.uniform(0, 2 * math.pi), rng.uniform(0.8, 2.2)))
     return np.clip(ciel, 0, 255), brill
+
+
+class CielFixe:
+    """Ciel etoile pour les videos dessinees image par image (Bible audio, Psaume du
+    jour). `image` : le fond. poser(fond) une fois le cadre dessine, puis
+    scintiller(img, s) a chaque image : quelques petits collages, presque gratuits."""
+    NIVEAUX = 12
+
+    def __init__(self, top, bas, acc, cle, taille, zone):
+        import hashlib
+        seed = int(hashlib.md5(str(cle).encode("utf-8")).hexdigest(), 16) % (2 ** 31)
+        # nuit plus profonde : ces palettes venaient d'un degrade clair
+        top, bas = (tuple(0.5 * c for c in t) for t in (top, bas))
+        ciel, brill = ciel_etoile(top, bas, acc, seed, zone=zone, taille=taille)
+        # rien pres du numero du verset, en haut a gauche
+        self.brill = [e for e in brill if not (e[0] < 290 and 90 < e[1] < 230)]
+        self.image = Image.fromarray(ciel.astype(np.uint8))
+        self.pieces = []
+
+    def poser(self, fond):
+        f = np.asarray(fond, dtype=np.float32)
+        for x, y, halo, phase, vitesse in self.brill:
+            z = f[y - 9:y + 10, x - 9:x + 10]
+            self.pieces.append((x - 9, y - 9, phase, vitesse, [
+                Image.fromarray(np.clip(z + halo * (0.24 + 0.76 * k / (self.NIVEAUX - 1)), 0, 255).astype(np.uint8))
+                for k in range(self.NIVEAUX)]))
+
+    def scintiller(self, img, s):
+        for x, y, phase, vitesse, niveaux in self.pieces:
+            k = (0.5 + 0.5 * math.sin(phase + vitesse * s)) * (self.NIVEAUX - 1)
+            img.paste(niveaux[int(round(k))], (x, y))
+
+
+def ciel_fixe(top, bas, acc, cle, taille, zone):
+    """CielFixe, ou None (et un avertissement) : la video garde alors son ancien fond."""
+    try:
+        return CielFixe(top, bas, acc, cle, taille, zone)
+    except Exception as e:
+        print(f"::warning::Fond étoilé en panne ({type(e).__name__} : {e}), ancien fond")
+        return None
 
 
 def boucle_etoiles(ciel, brillantes, sortie, duree=12):

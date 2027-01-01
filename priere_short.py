@@ -90,7 +90,7 @@ THEME_CORRIGE = {16: "intercession"}
 def moment_theme(theme):
     titre, nom, emoji, tag = THEMES[theme]
     return {
-        "titre": titre, "nom": nom, "emoji": emoji,
+        "titre": titre, "nom": nom, "emoji": emoji, "theme": theme,
         "fonds": [("ruisseau-vert", ["riviere", "oiseaux"]), ("pluie-feuille", ["pluie"]),
                   ("ruisseau-calme", ["riviere"]), ("etang-automne", ["foret"]),
                   ("cascade-douce", ["riviere"]), ("pluie-branches", ["pluie"]),
@@ -159,14 +159,24 @@ def calque(m, ref, texte, debut=True, fin=True):
     return im
 
 
-def fond_etoile(rang, dossier):
-    """Priere du soir sous le ciel etoile des Shorts de versets, dans le bleu des
-    Psaumes (BC, 31 dec. 2026 : « Sim »). Un ciel different chaque soir."""
+# Couleur du ciel etoile (les palettes des Shorts de versets) : moment ou theme.
+CIEL = {
+    "matin": "proverbe", "soir": "psaume", "dormir": "psaume",
+    "comment-prier": "jesus", "royaume": "prophetie",
+    "protection": "protection", "delivrance": "prophetie", "paix": "jesus", "louange": "proverbe",
+    "confiance": "promise", "intercession": "jesus", "benediction": "promise",
+}
+
+
+def fond_etoile(rang, dossier, ciel="soir"):
+    """Visuel 2027 (BC, 31 dec. 2026 et 1er janv. 2027 : « aplica para todos os outros ») :
+    toutes les prieres sous le ciel etoile. Un ciel different a chaque priere."""
     import reel_scene as rs
     import thematic_meditation as tm
-    pal = tm.THEMES[rs.PALETTE_DOUCE["psaume"]]["palette"]
-    ciel, brill = rs.ciel_etoile(pal[0], pal[1], pal[2], 1000 + rang, zone=(130, W - 130, 270, 1560))
-    return rs.boucle_etoiles(ciel, brill, os.path.join(dossier, "fond_etoile.mp4"))
+    pal = tm.THEMES[rs.PALETTE_DOUCE[CIEL.get(ciel, "psaume")]]["palette"]
+    seed = 1000 + rang + 100000 * sorted(CIEL).index(ciel if ciel in CIEL else "soir")
+    image, brill = rs.ciel_etoile(pal[0], pal[1], pal[2], seed, zone=(130, W - 130, 270, 1560))
+    return rs.boucle_etoiles(image, brill, os.path.join(dossier, "fond_etoile.mp4"))
 
 
 def telecharger(url, chemin):
@@ -269,14 +279,14 @@ def produire(moment, rang, ref, m=None, tiktok=False):
     if isinstance(cle, tuple):                   # (fond, sons de ce fond)
         cle, sons_fond = cle
     fond = None
-    if m is MOMENTS["soir"]:                     # le matin et les themes gardent la nature
-        import reel_scene
-        if reel_scene.etoiles_du_jour():
-            try:
-                fond = fond_etoile(rang, dossier)
-                cle, sons_fond, m = "ciel étoilé", ["grillons", "riviere"], dict(m, voile=0)
-            except Exception as e:
-                print(f"::warning::Prière du soir : ciel étoilé en panne ({type(e).__name__} : {e}), fond nature")
+    try:
+        fond = fond_etoile(rang, dossier, moment if moment in CIEL else m.get("theme", "soir"))
+        # les sons de la nature restent ; pas de pluie sous un ciel degage (sauf « pour dormir »)
+        cle, m = "ciel étoilé", dict(m, voile=0)
+        sons_fond = ["grillons", "riviere"] if moment == "soir" else (
+            [x for x in sons_fond if x != "pluie"] or ([] if m.get("pluie") else ["riviere"]))
+    except Exception as e:
+        print(f"::warning::{m.get('nom', moment)} : ciel étoilé en panne ({type(e).__name__} : {e}), fond nature")
     if fond is None:
         fond = telecharger(ca.NATURE_VIDEOS[cle], os.path.join(dossier, "fond.mp4"))
     pngs = []

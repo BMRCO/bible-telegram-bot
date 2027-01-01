@@ -335,6 +335,18 @@ def fond_et_etoiles(seed):
     y = np.linspace(0, 1, H)[:, None]
     base = NUIT_HAUT * (1 - y[..., None]) + NUIT_BAS * y[..., None]
     base = np.repeat(base, W, axis=1)
+    brill = []
+    try:                                         # visuel 2027 (BC, 1er janv. 2027) : la voie lactee
+        import reel_scene
+        ciel, brill = reel_scene.ciel_etoile(NUIT_HAUT * 1.2, NUIT_BAS * 1.6, (96, 112, 176), seed,
+                                            zone=(110, W - 110, 180, H - 330))
+        # pas d'etoiles sous l'horizon : la terre reste sombre
+        sol = int(H * 0.90)
+        ciel[sol:] = (NUIT_HAUT + NUIT_BAS) / 2
+        brill = [e for e in brill if e[1] < sol - 30]
+        base = ciel
+    except Exception as e:
+        print(f"::warning::Fond étoilé en panne ({type(e).__name__} : {e}), ancien fond")
     # Lueur d'aube : ellipse large posee sur l'horizon (y = 0.90 H)
     yy, xx = np.mgrid[0:H, 0:W]
     dx = (xx - W / 2) / (W * 0.9)
@@ -348,7 +360,7 @@ def fond_et_etoiles(seed):
     sb = rng.uniform(0.35, 1.0, n)
     sp = rng.uniform(0, 2 * math.pi, n)
     sv = rng.uniform(0.6, 1.6, n)
-    return base, lueur[..., None], ligne[..., None], (sx, sy, sb, sp, sv)
+    return base, lueur[..., None], ligne[..., None], (sx, sy, sb, sp, sv), brill
 
 
 def _alpha(t, debut, fin, fondu=0.7):
@@ -368,7 +380,7 @@ def _composer(cadre, calque_np, a):
 
 def faire_video(livre, ch, v, texte, ref, sortie):
     seed = sum(map(ord, ref))
-    base, lueur, ligne, (sx, sy, sb, sp, sv) = fond_et_etoiles(seed)
+    base, lueur, ligne, (sx, sy, sb, sp, sv), brill = fond_et_etoiles(seed)
 
     def np_calque(img):
         a = np.asarray(img, dtype=np.float32)
@@ -422,6 +434,9 @@ def faire_video(livre, ch, v, texte, ref, sortie):
         eclat = sb * (0.65 + 0.35 * np.sin(sp + t * sv * 2.2)) * (1 - 0.6 * (t / DUREE))
         cadre[sy, sx] = np.maximum(cadre[sy, sx], (eclat[:, None] * 255))
         cadre = cadre.astype(np.float32)
+        for bx, by, halo, phase, vitesse in brill:
+            cadre[by - 9:by + 10, bx - 9:bx + 10] += halo * (
+                (0.62 + 0.38 * math.sin(phase + vitesse * t)) * (1 - 0.6 * (t / DUREE)))
         _composer(cadre, tete, _alpha(t, 0.2, DUREE - 0.4, 1.0))
         for bd, t0 in zip(bandes, debuts):
             bande(cadre, bd, _alpha(t, t0, 19.6, 0.5))
