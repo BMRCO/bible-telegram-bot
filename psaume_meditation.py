@@ -679,22 +679,17 @@ def make_meditation_video(num, verses_with_idx, part_label=None):
         phrase = None
     phrase_lines = wrap(d_tmp, f"« {phrase} »", f_phrase, W - BORDER * 2 - 260) if phrase else []
 
-    import reel_scene                            # visuel 2027 (BC, 1er janv. 2027)
-    etoiles = reel_scene.ciel_fixe(BG_TOP, BG_BOTTOM, GOLD, f"Psaume {num} {part_label}", (W, H), (100, W - 100, 255, H - 60))
-    fond = etoiles.image if etoiles else gradient_bg(W, H, BG_TOP, BG_BOTTOM)
-    # Border discreto
-    ImageDraw.Draw(fond).rounded_rectangle(
-        [BORDER, BORDER, W - BORDER, H - BORDER],
-        radius=24, outline=tuple(int(c * 0.7) for c in GOLD), width=2,
-    )
-    if etoiles:
-        etoiles.poser(fond)
+    fond = gradient_bg(W, H, BG_TOP, BG_BOTTOM)
     for f in range(TOTAL):
         s = f / FPS
         img = fond.copy()
-        if etoiles:
-            etoiles.scintiller(img, s)
         draw = ImageDraw.Draw(img)
+
+        # Border discreto
+        draw.rounded_rectangle(
+            [BORDER, BORDER, W - BORDER, H - BORDER],
+            radius=24, outline=tuple(int(c * 0.7) for c in GOLD), width=2,
+        )
 
         # ---------- INTRO ----------
         if s < intro_secs:

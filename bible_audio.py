@@ -432,14 +432,10 @@ def faire_video(livre, ch, versets, rang):
     BORDER, CARD_PAD = 80, 120
     MAX_TW = W - BORDER * 2 - CARD_PAD * 2
     max_text_h = int((H - BORDER * 2) * 0.55)
-    import reel_scene                            # visuel 2027 (BC, 1er janv. 2027)
-    etoiles = reel_scene.ciel_fixe(BG_TOP, BG_BOTTOM, GOLD, f"{livre} {ch}", (W, H), (100, W - 100, 255, H - 60))
-    fond = etoiles.image if etoiles else gradient_bg(W, H, BG_TOP, BG_BOTTOM)
+    fond = gradient_bg(W, H, BG_TOP, BG_BOTTOM)
     ImageDraw.Draw(fond).rounded_rectangle(
         [BORDER, BORDER, W - BORDER, H - BORDER], radius=24,
         outline=tuple(int(c * 0.7) for c in GOLD), width=2)
-    if etoiles:
-        etoiles.poser(fond)
 
     d_tmp = ImageDraw.Draw(Image.new("RGB", (10, 10)))
     layouts = []
@@ -537,8 +533,6 @@ def faire_video(livre, ch, versets, rang):
             cache[cle] = img
         # Spectre de la voix : redessine a chaque image (il suit la voix).
         im = cache[cle].copy()
-        if etoiles:
-            etoiles.scintiller(im, s)
         if s < fin_versets + 0.8:
             force = 1.0 if s < fin_versets else max(0.0, 1 - (s - fin_versets) / 0.8)
             dessiner_spectre(im, env_voix, s, H - BORDER - 138, GOLD, force=force)
