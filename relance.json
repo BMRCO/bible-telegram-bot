@@ -1,1 +1,1 @@
-[{"workflow":"annonce.yml","inputs":{"annonce":"voeux_2027","format":"statique"}}]
+[{"workflow":"dernieres_publications.yml","inputs":{"n":"5"}}]
