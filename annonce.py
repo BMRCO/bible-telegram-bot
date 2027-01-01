@@ -52,6 +52,21 @@ ANNONCES = {
         "pinterest": _VOEUX,
         "lien": "https://labible.app",
     },
+    # BC, 1er janv. 2027 (« Sim vai ») : la video pour YouTube et Dailymotion,
+    # et l'image sur Telegram, une seule fois.
+    "voeux_2027_video": {
+        "date": "2027-01-01",
+        "anime": "assets/annonces/voeux_2027.mp4",
+        "youtube_titre": "Meilleurs vœux 2027 | Psaumes 65:11 | Bible LSG 1910",
+        "youtube": _VOEUX + "\n\n📖 https://labible.app\n\n#Bible #ParoleDeDieu #LouisSegond #Psaumes #LaBibleApp",
+        "tags": ["Bible", "Psaumes", "Psaume 65", "Louis Segond 1910", "LaBible.app"],
+        "dailymotion": True,
+    },
+    "voeux_2027_telegram": {
+        "date": "2027-01-01",
+        "statique": "assets/annonces/voeux_2027.jpg",
+        "telegram": _VOEUX,
+    },
     "bible_audio": {
         "anime": "assets/annonces/bible_audio_anime.mp4",
         "statique": "assets/annonces/bible_audio_statique.jpg",
@@ -212,11 +227,16 @@ def youtube(media, a):
     verifier_chaine(yt)
     resp = yt.videos().insert(part="snippet,status", body={
         "snippet": {"title": a["youtube_titre"], "description": a["youtube"], "categoryId": "22",
-                    "tags": ["Bible audio", "Bible audio français", "Louis Segond 1910", "LaBible.app"],
+                    "tags": a.get("tags") or ["Bible audio", "Bible audio français", "Louis Segond 1910", "LaBible.app"],
                     "defaultLanguage": "fr", "defaultAudioLanguage": "fr"},
         "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False},
     }, media_body=MediaFileUpload(media, mimetype="video/mp4")).execute()
     print(f"✅ YouTube Short — {resp['id']}")
+
+
+def dailymotion_annonce(media, a):
+    import dailymotion
+    dailymotion.envoyer(media, a["youtube_titre"], a["youtube"], tags=a.get("tags"))
 
 
 def main():
@@ -235,12 +255,16 @@ def main():
     print(f"📣 Annonce {sys.argv[1]} ({sys.argv[2]})")
     if a.get("telegram"):
         publier("Telegram annonce", telegram, media, a["telegram"], video)
-    publier("Facebook annonce", facebook, media, a["facebook"], video)
-    publier("Instagram annonce", instagram, media, a["instagram"], video)
-    publier("Threads annonce", threads, media, a["threads"], video)
+    # Une plateforme sans texte dans l'annonce est sautee.
+    for nom, fonction in (("facebook", facebook), ("instagram", instagram), ("threads", threads)):
+        if a.get(nom):
+            publier(f"{nom.capitalize()} annonce", fonction, media, a[nom], video)
     if video:
-        publier("YouTube annonce", youtube, media, a)
-    else:
+        if a.get("youtube"):
+            publier("YouTube annonce", youtube, media, a)
+        if a.get("dailymotion"):
+            publier("Dailymotion annonce", dailymotion_annonce, media, a)
+    elif a.get("pinterest"):
         publier("Pinterest annonce", pinterest, media, a)
     finaliser("annonce")
 
