@@ -1,0 +1,143 @@
+name: Meditation thematique
+on:
+  # Plus de « schedule » GitHub depuis le 9 novembre 2026 : il arrivait 4 a 8 h
+  # en retard. Le Worker Cloudflare labible-horloge (horloge/worker.js) lance
+  # ce workflow a l'heure exacte par workflow_dispatch. Horaires : voir PLAN.
+  workflow_dispatch:
+    inputs:
+      theme:
+        description: 'Theme: protection, paix, peur, esperance, confiance, amour, pardon, guerison, deuil, solitude, priere, gratitude, force, combat, promesses, famille, sagesse, jesus, psaumes, propheties. Vide = rotation auto.'
+        required: false
+        type: string
+        default: ''
+permissions:
+  contents: write
+  actions: write   # lance le second verset des derniers temps
+# Grupo proprio e unico por run - nunca cancela nem e cancelado por outra run.
+concurrency:
+  group: thematic-post-${{ github.event.schedule || github.run_id }}
+  cancel-in-progress: false
+jobs:
+  thematic:
+    if: github.event_name != 'schedule'
+    # Epingle le 9 octobre 2026. ubuntu-latest passe a Ubuntu 26 entre le
+    # 19 octobre et le 19 novembre 2026, progressivement : la bascule peut
+    # arriver SANS AUCUN COMMIT et casser ffmpeg, Pillow ou les polices.
+    # Ne pas remettre ubuntu-latest sans avoir teste l'image 26.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Current UTC time
+        run: date -u
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pillow requests numpy google-api-python-client google-auth-httplib2 google-auth-oauthlib
+      - name: Install ffmpeg
+        # 11 novembre 2026 : apt-get est reste bloque 1 h 19 (miroirs Ubuntu muets) et
+        # le job a ete tue sans rien publier. apt-get est donc borne (un essai), et
+        # s'il echoue on prend le ffmpeg statique du paquet PyPI imageio-ffmpeg
+        # (libx264 + aac, tout ce que les scripts utilisent ; pas de ffprobe, inutilise).
+        timeout-minutes: 12
+        run: |
+          APT="sudo timeout 150 apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=1"
+          if command -v ffmpeg >/dev/null || { $APT update -qq && $APT install -y -qq ffmpeg; }; then
+            ffmpeg -version | head -1; exit 0
+          fi
+          echo "::warning::apt-get indisponible : ffmpeg statique (imageio-ffmpeg) utilise a la place"
+          python3 -m pip install -q imageio-ffmpeg
+          sudo ln -sf "$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          ffmpeg -version | head -1
+      - name: Run thematic meditation
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+          # Conversation privee pour les alertes de panne. Vide = pas d'alerte
+          # privee, mais la run sort quand meme en erreur (e-mail GitHub).
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          # Ajoute le 10 octobre 2026. IL MANQUAIT DEPUIS TOUJOURS : ce
+          # workflow appelle post_reel_to_instagram() depuis le 23 juin 2026
+          # et n'a jamais passe IG_ACCOUNT_ID. Sans lui, l'URL devient
+          # .../v25.0//media et Meta repond « Object with ID 'media' does not
+          # exist ». Instagram a donc echoue en silence pendant presque quatre
+          # mois : rien ne le disait avant que signaler_echec() existe.
+          IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
+          # Par l'environnement : une entree libre ne doit jamais etre interpolee dans un script.
+          IN_THEME: ${{ inputs.theme }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          TELEGRAM_SAUVEGARDE: ${{ secrets.TELEGRAM_SAUVEGARDE }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: |
+          THEME="${IN_THEME}"
+          if [ -n "$THEME" ]; then
+            python thematic_meditation.py "$THEME"
+          else
+            python thematic_meditation.py
+          fi
+      - name: Commit progress
+        # Ajoute le 10 octobre 2026. SANS CE `if:`, GitHub saute ce pas des
+        # que le pas precedent echoue. Depuis que finaliser() sort en code 1
+        # sur une panne partielle, la progression n'etait plus commitee et le
+        # contenu ressortait le lendemain sur les plateformes qui l'avaient
+        # deja recu. Republier est pire que rater. !cancelled() = on commite
+        # en succes ET en echec, mais pas si le job a ete tue (timeout) :
+        # dans ce cas on ne sait pas ou le script s'est arrete.
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add progress_thematic.json versets_publies.json
+          if git diff --staged --quiet; then
+            echo "Aucun changement de progression."
+            exit 0
+          fi
+          git commit -m "Update thematic progress [skip ci]"
+          # Un commit peut arriver pendant l'execution du workflow : sans rebase
+          # prealable le push est rejete (« fetch first »). On reessaie 3 fois.
+          for i in 1 2 3; do
+            if git push; then
+              echo "Progression enregistree."
+              exit 0
+            fi
+            echo "Push refuse (tentative $i) — rebase puis nouvel essai."
+            git pull --rebase origin main || true
+            sleep 5
+          done
+          # Echec silencieux interdit : sans progression enregistree, le meme
+          # theme serait republie. Sortie en erreur -> e-mail GitHub Actions.
+          echo "::error::Progression NON enregistree apres 3 tentatives."
+          exit 1
+
+      # Second verset du jour des derniers temps (decision de BC, 21 nov. 2026),
+      # lance ici pour ne pas toucher au Worker labible-horloge. Seulement en
+      # rotation automatique (pas pour un theme choisi a la main), et seulement
+      # si derniers_temps.yml est actif (il se desactive en fin de serie).
+      - name: Lancer le second verset des derniers temps
+        if: ${{ !cancelled() && inputs.theme == '' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Worker v2 actif (temoin horloge_v2.yml dans les 26 h) : c'est l'horloge qui lance.
+          v2=$(gh api "repos/${{ github.repository }}/actions/workflows/horloge_v2.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at // ""' 2>/dev/null || true)
+          if [ -n "$v2" ] && [ $(( $(date -u +%s) - $(date -u -d "$v2" +%s) )) -lt 93600 ]; then
+            echo "Horloge v2 active : lancement par le Worker labible-horloge"; exit 0
+          fi
+          etat=$(gh api "repos/${{ github.repository }}/actions/workflows/derniers_temps.yml" --jq .state 2>/dev/null || echo absent)
+          if [ "$etat" = "active" ]; then
+            gh workflow run derniers_temps.yml -R "${{ github.repository }}" -f second=true && echo "Derniers temps (2e) lance"
+          else
+            echo "derniers_temps.yml : $etat"
+          fi

@@ -1,0 +1,44 @@
+name: Importer des images generees
+
+# Telecharge les images de images_a_importer.json dans le depot (assets/...)
+# et retire la liste de liens signes. Sans danger a relancer.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  importer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests pillow
+      - run: if [ -f images_a_importer.json ]; then python scripts/importer_images.py; fi
+      - name: Captures de la LaBible.app (captures_a_faire.json)
+        run: |
+          [ -f captures_a_faire.json ] || exit 0
+          pip install playwright && python -m playwright install --with-deps chromium
+          # le site public est protege par Cloudflare contre les robots : on sert
+          # la PWA localement depuis son depot public (memes pages, memes styles)
+          git clone -q --depth 1 https://github.com/BMRCO/labible.app.git /tmp/pwa
+          (cd /tmp/pwa && python -m http.server 8080 >/dev/null 2>&1 &)
+          sleep 2
+          python scripts/capture_app.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A -- assets
+          # listes consommees : enregistrer leur suppression si elles etaient suivies
+          for f in images_a_importer.json captures_a_faire.json; do
+            git ls-files --error-unmatch "$f" >/dev/null 2>&1 && git add -A -- "$f"
+          done
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Images importees"
+          for n in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1

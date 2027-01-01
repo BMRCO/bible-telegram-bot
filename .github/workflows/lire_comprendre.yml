@@ -1,0 +1,167 @@
+name: Lire et comprendre la Bible (episodes)
+
+# Serie proposee par BC le 27 nov. 2026. Pour l'instant : essais seulement.
+# La video et sa planche vont sur la branche jetable echantillons-lire
+# (les artefacts d'Actions ne sont pas lisibles depuis la session de Claude).
+
+on:
+  # Essai lance par Claude sans navigateur (12 dec. 2026) : un push sur la
+  # branche essai-lire, qui porte essai_episode.txt (l'identifiant). Rien n'est
+  # publie : la video va sur echantillons-lire, comme un essai manuel.
+  push:
+    branches: [essai-lire]
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: 'Identifiant de l episode (lire_comprendre.json)'
+        required: false
+        type: string
+        default: ''
+      serie:
+        description: 'lire (Lire et comprendre) ou parabole (paraboles narrees)'
+        required: false
+        type: choice
+        options: [lire, parabole]
+        default: lire
+      sans_heygen:
+        description: 'Essai avec la voix habituelle, sans depenser de credits HeyGen'
+        required: false
+        type: boolean
+        default: false
+      publier:
+        description: 'Publier la video deja approuvee (branche echantillons-lire), sans la refaire'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lire-comprendre
+  cancel-in-progress: false
+
+jobs:
+  episode:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Lancement manuel : les champs du formulaire. Push sur essai-lire (Claude,
+      # sans navigateur) : essai_episode.txt donne l'episode ; publier_episode.txt
+      # present = publier la video deja approuvee par BC (12 dec. 2026).
+      - name: Mode
+        id: mode
+        run: |
+          P="${{ inputs.publier }}"; E="${{ inputs.episode }}"
+          if [ "${{ github.event_name }}" = "push" ]; then
+            E=$(head -1 essai_episode.txt | tr -d '[:space:]')
+            if [ -f publier_episode.txt ]; then P=true; else P=false; fi
+          fi
+          echo "publier=${P:-false}" >> "$GITHUB_OUTPUT"
+          echo "ep=$E" >> "$GITHUB_OUTPUT"
+          echo "Episode : $E  publier : ${P:-false}"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pillow requests numpy edge-tts==7.3.1
+          if [ "${{ steps.mode.outputs.publier }}" = "true" ]; then pip install -r requirements.txt; fi
+
+      - name: Install ffmpeg
+        timeout-minutes: 12
+        run: |
+          APT="sudo timeout 150 apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=1"
+          if command -v ffmpeg >/dev/null || { $APT update -qq && $APT install -y -qq ffmpeg; }; then
+            ffmpeg -version | head -1; exit 0
+          fi
+          echo "::warning::apt-get indisponible : ffmpeg statique (imageio-ffmpeg) utilise a la place"
+          python3 -m pip install -q imageio-ffmpeg
+          mkdir -p "$HOME/bin" && ln -sf "$(python3 -c 'import imageio_ffmpeg as i; print(i.get_ffmpeg_exe())')" "$HOME/bin/ffmpeg"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Publier la video approuvee
+        if: ${{ steps.mode.outputs.publier == 'true' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
+          IMGBB_API_KEY: ${{ secrets.IMGBB_API_KEY }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          TELEGRAM_SAUVEGARDE: ${{ secrets.TELEGRAM_SAUVEGARDE }}
+          EP: ${{ steps.mode.outputs.ep }}
+          SERIE: ${{ inputs.serie }}
+        run: |
+          B=echantillons-lire; [ "$SERIE" = "parabole" ] && B=echantillons-paraboles
+          git fetch -q origin "$B"
+          # le nom du fichier porte le prefixe de la serie (lire_, apprendre_, parabole_...)
+          F=$(git ls-tree --name-only "origin/$B" | grep -E "^[a-z]+_${EP}\.mp4$" | head -1)
+          [ -n "$F" ] || { echo "::error::Video approuvee introuvable pour $EP"; exit 1; }
+          git show "origin/$B:$F" > approuvee.mp4
+          if [ "$SERIE" = "parabole" ]; then
+            python parabole_narree.py --publier "$EP" approuvee.mp4
+          else
+            python lire_comprendre.py --publier "$EP" approuvee.mp4
+          fi
+
+      - name: Commit progress
+        if: ${{ steps.mode.outputs.publier == 'true' && !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Les registres seuls repartent sur main (jamais les fichiers d'essai
+          # d'une branche essai-lire)
+          mkdir -p /tmp/reg
+          for f in *_publies.json paraboles_publiees.json progress_paraboles_narrees.json; do
+            [ -f "$f" ] && cp -- "$f" /tmp/reg/
+          done
+          git fetch -q origin main && git checkout -q -f -B maj origin/main
+          cp /tmp/reg/* . 2>/dev/null || true
+          for f in /tmp/reg/*; do [ -e "$f" ] && git add -- "$(basename "$f")"; done
+          git diff --cached --quiet || { git commit -q -m "Lire et comprendre : episode publie"; git push -q origin HEAD:main; }
+
+      - name: Episode
+        if: ${{ steps.mode.outputs.publier != 'true' }}
+        env:
+          TELEGRAM_BOT_TOKEN: unused
+          TELEGRAM_CHANNEL: unused
+          HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
+          SERIE: ${{ inputs.serie }}
+          EP: ${{ steps.mode.outputs.ep }}
+          SANS_HEYGEN: ${{ inputs.sans_heygen && '1' || '0' }}
+        run: |
+          if [ -z "$EP" ] && [ -f essai_episode.txt ]; then EP=$(head -1 essai_episode.txt | tr -d '[:space:]'); fi
+          if [ "$SERIE" = "parabole" ]; then python parabole_narree.py "$EP"; else python lire_comprendre.py "$EP"; fi
+
+      - name: Echantillons (branche echantillons-lire ou echantillons-paraboles)
+        if: ${{ steps.mode.outputs.publier != 'true' }}
+        env:
+          BRANCHE: ${{ inputs.serie == 'parabole' && 'echantillons-paraboles' || 'echantillons-lire' }}
+        run: |
+          mkdir -p /tmp/ech && cp echantillons/* /tmp/ech/
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan "$BRANCHE"
+          git rm -rq --cached . || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp /tmp/ech/* .
+          git add .
+          git commit -q -m "Essai $BRANCHE"
+          git push -f origin "$BRANCHE"
