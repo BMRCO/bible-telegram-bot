@@ -1,1 +1,1 @@
-[{"workflow":"stats_youtube.yml","inputs":{}},{"workflow":"stats_instagram.yml","inputs":{"maxi":"300"}}]
+[{"workflow":"quiz_du_jour.yml","inputs":{"essai":"true"}}]
