@@ -71,11 +71,6 @@ const PLAN_SECOURS = {
       }
     }
   ],
-  "10:45": [
-    {
-      "workflow": "quiz_du_jour.yml"
-    }
-  ],
   "11:45": [
     {
       "workflow": "horloge_v2.yml"
