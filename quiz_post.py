@@ -93,7 +93,7 @@ CAT_MAP = {
 ROTATION = ["psaumes", "promesses", "jesus", "propheties", "protection"]
 TYPES = ("livre", "psaume")
 # Le meme verset, ou presque, se lit aussi dans un autre livre propose : deux
-# reponses seraient justes (les 30 cas trouves en comparant les 777 questions).
+# reponses seraient justes (les 30 cas trouves en comparant les 618 questions).
 AMBIGUES = {
     "Matthieu 4:4", "Matthieu 6:33", "Matthieu 7:7", "Matthieu 16:24", "Matthieu 16:26",
     "Matthieu 22:37", "Matthieu 24:35", "Matthieu 24:36", "Matthieu 24:44", "Matthieu 26:64",
