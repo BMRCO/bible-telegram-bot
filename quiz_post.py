@@ -867,6 +867,10 @@ def generate_quiz_hook_ai(q):
         if not txt or not txt.endswith("?") or len(txt) > 70 or len(txt.split()) > 11:
             print(f"⚠️  Accroche quiz rejetee (forme) : {txt[:60]!r}")
             return None
+        # Ordre ou ponctuation double : « complétez ce verset.? » (26 dec. 2026)
+        if re.search(r"[.!;,:…]\s*\?$", txt) or re.match(r"(complétez|trouvez|retrouvez|devinez|citez|dites)\b", txt, re.I):
+            print(f"⚠️  Accroche quiz rejetee (pas une question) : {txt[:60]!r}")
+            return None
         if any(c.isdigit() for c in txt):
             print(f"⚠️  Accroche quiz rejetee (chiffre) : {txt[:60]!r}")
             return None
