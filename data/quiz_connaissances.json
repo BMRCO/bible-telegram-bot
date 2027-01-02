@@ -1,0 +1,722 @@
+[
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Combien de pierres David a-t-il choisies pour affronter Goliath ?",
+  "o": [
+   "Trois",
+   "Cinq",
+   "Sept"
+  ],
+  "a": 1,
+  "r": "1 Samuel 17:40"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "Quel prophète a été nourri par des corbeaux ?",
+  "o": [
+   "Élie",
+   "Élisée",
+   "Ésaïe"
+  ],
+  "a": 0,
+  "r": "1 Rois 17:6"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "Vers quelle ville Jonas a-t-il voulu s'enfuir ?",
+  "o": [
+   "Tarsis",
+   "Ninive",
+   "Damas"
+  ],
+  "a": 0,
+  "r": "Jonas 1:3"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "Quelle prophétesse était juge en Israël ?",
+  "o": [
+   "Hulda",
+   "Débora",
+   "Anne"
+  ],
+  "a": 1,
+  "r": "Juges 4:4"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "Combien de fois Naaman s'est-il plongé dans le Jourdain ?",
+  "o": [
+   "Trois",
+   "Sept",
+   "Dix"
+  ],
+  "a": 1,
+  "r": "2 Rois 5:14"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Qu'est-ce que Salomon a demandé à Dieu ?",
+  "o": [
+   "La richesse",
+   "Un cœur intelligent",
+   "Une longue vie"
+  ],
+  "a": 1,
+  "r": "1 Rois 3:9"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Où Jésus a-t-il fait son premier miracle ?",
+  "o": [
+   "À Nazareth",
+   "À Capernaüm",
+   "À Cana"
+  ],
+  "a": 2,
+  "r": "Jean 2:11"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "Qui a été forcé de porter la croix de Jésus ?",
+  "o": [
+   "Nicodème",
+   "Joseph d'Arimathée",
+   "Simon de Cyrène"
+  ],
+  "a": 2,
+  "r": "Marc 15:21"
+ },
+ {
+  "n": 3,
+  "t": "connaissance",
+  "p": "Qui a été associé aux onze apôtres après Judas ?",
+  "o": [
+   "Matthias",
+   "Silas",
+   "Barnabas"
+  ],
+  "a": 0,
+  "r": "Actes 1:26"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "Sur quelle île se trouvait Jean quand il a reçu l'Apocalypse ?",
+  "o": [
+   "Malte",
+   "Patmos",
+   "Chypre"
+  ],
+  "a": 1,
+  "r": "Apocalypse 1:9"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Combien de jours et de nuits la pluie est-elle tombée au temps de Noé ?",
+  "o": [
+   "Sept",
+   "Quarante",
+   "Cent cinquante"
+  ],
+  "a": 1,
+  "r": "Genèse 7:12"
+ },
+ {
+  "n": 3,
+  "t": "connaissance",
+  "p": "Combien d'années Metuschélah a-t-il vécu ?",
+  "o": [
+   "Sept cent soixante-dix-sept",
+   "Neuf cent trente",
+   "Neuf cent soixante-neuf"
+  ],
+  "a": 2,
+  "r": "Genèse 5:27"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Dans quelle ville Jésus est-il né ?",
+  "o": [
+   "Jérusalem",
+   "Bethléhem",
+   "Nazareth"
+  ],
+  "a": 1,
+  "r": "Matthieu 2:1"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Combien de fils Jacob avait-il ?",
+  "o": [
+   "Sept",
+   "Dix",
+   "Douze"
+  ],
+  "a": 2,
+  "r": "Genèse 42:13"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Par qui Jésus a-t-il été baptisé ?",
+  "o": [
+   "Par André",
+   "Par Pierre",
+   "Par Jean"
+  ],
+  "a": 2,
+  "r": "Matthieu 3:13"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Qui a expliqué les songes de Pharaon ?",
+  "o": [
+   "Joseph",
+   "Daniel",
+   "Moïse"
+  ],
+  "a": 0,
+  "r": "Genèse 41:25"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Combien de jours Jésus a-t-il jeûné dans le désert ?",
+  "o": [
+   "Sept",
+   "Douze",
+   "Quarante"
+  ],
+  "a": 2,
+  "r": "Matthieu 4:2"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Sur quelle montagne l'Éternel est-il descendu devant Israël ?",
+  "o": [
+   "Le Carmel",
+   "Le Sinaï",
+   "Le Nebo"
+  ],
+  "a": 1,
+  "r": "Exode 19:20"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "Quel était le métier de Matthieu ?",
+  "o": [
+   "Pêcheur",
+   "Publicain",
+   "Médecin"
+  ],
+  "a": 1,
+  "r": "Matthieu 10:3"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "Qui a donné son nom à Moïse ?",
+  "o": [
+   "La fille de Pharaon",
+   "Sa mère",
+   "Sa sœur"
+  ],
+  "a": 0,
+  "r": "Exode 2:10"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "Quel était le métier de Luc ?",
+  "o": [
+   "Pêcheur",
+   "Publicain",
+   "Médecin"
+  ],
+  "a": 2,
+  "r": "Colossiens 4:14"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Qui a conduit Israël après la mort de Moïse ?",
+  "o": [
+   "Caleb",
+   "Aaron",
+   "Josué"
+  ],
+  "a": 2,
+  "r": "Deutéronome 34:9"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Quel disciple a marché sur les eaux vers Jésus ?",
+  "o": [
+   "Pierre",
+   "Thomas",
+   "Jean"
+  ],
+  "a": 0,
+  "r": "Matthieu 14:29"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "Combien de fois Israël a-t-il fait le tour de Jéricho le septième jour ?",
+  "o": [
+   "Une fois",
+   "Trois fois",
+   "Sept fois"
+  ],
+  "a": 2,
+  "r": "Josué 6:15"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "Combien de paniers pleins a-t-on emportés après la multiplication des cinq pains ?",
+  "o": [
+   "Cinq",
+   "Sept",
+   "Douze"
+  ],
+  "a": 2,
+  "r": "Matthieu 14:20"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Qui était le frère de Moïse ?",
+  "o": [
+   "Caleb",
+   "Josué",
+   "Aaron"
+  ],
+  "a": 2,
+  "r": "Exode 4:14"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Combien de pièces d'argent Judas a-t-il reçues pour livrer Jésus ?",
+  "o": [
+   "Vingt",
+   "Trente",
+   "Cinquante"
+  ],
+  "a": 1,
+  "r": "Matthieu 26:15"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "Avec combien d'hommes Gédéon a-t-il vaincu Madian ?",
+  "o": [
+   "Trois cents",
+   "Mille",
+   "Dix mille"
+  ],
+  "a": 0,
+  "r": "Juges 7:7"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Sur quel arbre Zachée est-il monté pour voir Jésus ?",
+  "o": [
+   "Un sycomore",
+   "Un olivier",
+   "Un figuier"
+  ],
+  "a": 0,
+  "r": "Luc 19:4"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Qui était la belle-mère de Ruth ?",
+  "o": [
+   "Rachel",
+   "Orpa",
+   "Naomi"
+  ],
+  "a": 2,
+  "r": "Ruth 1:22"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "Depuis combien de jours Lazare était-il dans le sépulcre ?",
+  "o": [
+   "Trois jours",
+   "Quatre jours",
+   "Sept jours"
+  ],
+  "a": 1,
+  "r": "Jean 11:17"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "Qui était la mère de Samuel ?",
+  "o": [
+   "Peninna",
+   "Rachel",
+   "Anne"
+  ],
+  "a": 2,
+  "r": "1 Samuel 1:20"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Qui étaient les sœurs de Lazare ?",
+  "o": [
+   "Marie et Marthe",
+   "Anne et Élisabeth",
+   "Lydie et Priscille"
+  ],
+  "a": 0,
+  "r": "Jean 11:1"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Qui a été le premier roi d'Israël ?",
+  "o": [
+   "Saül",
+   "Samuel",
+   "David"
+  ],
+  "a": 0,
+  "r": "1 Samuel 11:15"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "Qui était allé de nuit vers Jésus ?",
+  "o": [
+   "Zachée",
+   "Joseph d'Arimathée",
+   "Nicodème"
+  ],
+  "a": 2,
+  "r": "Jean 19:39"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Quel prophète a oint David ?",
+  "o": [
+   "Samuel",
+   "Nathan",
+   "Élie"
+  ],
+  "a": 0,
+  "r": "1 Samuel 16:13"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "À qui Jésus ressuscité est-il apparu d'abord ?",
+  "o": [
+   "À Marthe",
+   "À Marie de Magdala",
+   "À Pierre"
+  ],
+  "a": 1,
+  "r": "Marc 16:9"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Quel ami a fait alliance avec David ?",
+  "o": [
+   "Jonathan",
+   "Abner",
+   "Joab"
+  ],
+  "a": 0,
+  "r": "1 Samuel 18:3"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "Qui a demandé à Pilate le corps de Jésus ?",
+  "o": [
+   "Joseph d'Arimathée",
+   "Nicodème",
+   "Pierre"
+  ],
+  "a": 0,
+  "r": "Marc 15:43"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "De quel instrument David jouait-il pour Saül ?",
+  "o": [
+   "De la flûte",
+   "De la harpe",
+   "De la trompette"
+  ],
+  "a": 1,
+  "r": "1 Samuel 16:23"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Combien de fois Pierre a-t-il renié Jésus ?",
+  "o": [
+   "Deux fois",
+   "Trois fois",
+   "Sept fois"
+  ],
+  "a": 1,
+  "r": "Luc 22:61"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Quel roi a bâti la maison de l'Éternel à Jérusalem ?",
+  "o": [
+   "David",
+   "Ézéchias",
+   "Salomon"
+  ],
+  "a": 2,
+  "r": "1 Rois 6:1"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Quel disciple a voulu toucher les mains et le côté de Jésus ?",
+  "o": [
+   "Philippe",
+   "Thomas",
+   "Jean"
+  ],
+  "a": 1,
+  "r": "Jean 20:27"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Quelle reine a éprouvé Salomon par des énigmes ?",
+  "o": [
+   "La reine de Séba",
+   "La reine Vasthi",
+   "La reine Esther"
+  ],
+  "a": 0,
+  "r": "1 Rois 10:1"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Près de quelle ville la lumière du ciel a-t-elle resplendi autour de Saul ?",
+  "o": [
+   "Césarée",
+   "Antioche",
+   "Damas"
+  ],
+  "a": 2,
+  "r": "Actes 9:3"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "Comment Élie est-il monté au ciel ?",
+  "o": [
+   "Par une échelle",
+   "Dans un tourbillon",
+   "Sur une nuée"
+  ],
+  "a": 1,
+  "r": "2 Rois 2:11"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "De quelle ville Paul était-il originaire ?",
+  "o": [
+   "Antioche",
+   "Éphèse",
+   "Tarse"
+  ],
+  "a": 2,
+  "r": "Actes 21:39"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "Qui a adopté Esther ?",
+  "o": [
+   "Assuérus",
+   "Mardochée",
+   "Haman"
+  ],
+  "a": 1,
+  "r": "Esther 2:7"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "Quel était le métier de Paul ?",
+  "o": [
+   "Faiseur de tentes",
+   "Pêcheur",
+   "Médecin"
+  ],
+  "a": 0,
+  "r": "Actes 18:3"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "Qui a appelé le peuple à rebâtir la muraille de Jérusalem ?",
+  "o": [
+   "Néhémie",
+   "Ézéchiel",
+   "Jérémie"
+  ],
+  "a": 0,
+  "r": "Néhémie 2:17"
+ },
+ {
+  "n": 3,
+  "t": "connaissance",
+  "p": "Que vendait Lydie ?",
+  "o": [
+   "De la pourpre",
+   "Du blé",
+   "Des parfums"
+  ],
+  "a": 0,
+  "r": "Actes 16:14"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Qui a été jeté dans la fosse aux lions ?",
+  "o": [
+   "Jérémie",
+   "Daniel",
+   "Joseph"
+  ],
+  "a": 1,
+  "r": "Daniel 6:16"
+ },
+ {
+  "n": 3,
+  "t": "connaissance",
+  "p": "Sur quelle île Paul s'est-il retrouvé après le naufrage ?",
+  "o": [
+   "Crète",
+   "Chypre",
+   "Malte"
+  ],
+  "a": 2,
+  "r": "Actes 28:1"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "Combien de temps Jonas est-il resté dans le ventre du poisson ?",
+  "o": [
+   "Un jour",
+   "Trois jours",
+   "Sept jours"
+  ],
+  "a": 1,
+  "r": "Jonas 1:17"
+ },
+ {
+  "n": 3,
+  "t": "connaissance",
+  "p": "Où les disciples ont-ils été appelés chrétiens pour la première fois ?",
+  "o": [
+   "À Antioche",
+   "À Jérusalem",
+   "À Rome"
+  ],
+  "a": 0,
+  "r": "Actes 11:26"
+ },
+ {
+  "n": 3,
+  "t": "connaissance",
+  "p": "Dans quel pays vivait Job ?",
+  "o": [
+   "Madian",
+   "Uts",
+   "Édom"
+  ],
+  "a": 1,
+  "r": "Job 1:1"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "À quel grain Jésus a-t-il comparé le royaume des cieux ?",
+  "o": [
+   "Un grain d'orge",
+   "Un grain de blé",
+   "Un grain de sénevé"
+  ],
+  "a": 2,
+  "r": "Matthieu 13:31"
+ },
+ {
+  "n": 1,
+  "t": "connaissance",
+  "p": "De quoi l'Éternel a-t-il formé l'homme ?",
+  "o": [
+   "De l'eau",
+   "Du bois",
+   "De la poussière"
+  ],
+  "a": 2,
+  "r": "Genèse 2:7"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "À combien d'Églises d'Asie Jean a-t-il écrit ?",
+  "o": [
+   "Trois",
+   "Sept",
+   "Douze"
+  ],
+  "a": 1,
+  "r": "Apocalypse 1:4"
+ },
+ {
+  "n": 2,
+  "t": "connaissance",
+  "p": "Quel âge avait Abraham à la naissance d'Isaac ?",
+  "o": [
+   "Soixante-quinze ans",
+   "Quatre-vingts ans",
+   "Cent ans"
+  ],
+  "a": 2,
+  "r": "Genèse 21:5"
+ }
+]
