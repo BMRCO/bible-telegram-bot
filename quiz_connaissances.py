@@ -2,8 +2,8 @@
 « o quiz tinha que ser mais conhecimento biblico »).
 
 Une question sur un fait, une personne ou un lieu de la Bible, trois reponses,
-puis la bonne reponse et le verset LSG 1910 qui la prouve. Les questions sont au
-passe (BC). Liste : data/quiz_connaissances.json (n : niveau 1 a 3, p : question,
+puis la bonne reponse et le verset LSG 1910 qui la prouve. Les questions reprennent
+les mots et les temps de la LSG (BC). Liste : data/quiz_connaissances.json (n : niveau 1 a 3, p : question,
 o : reponses, a : indice de la bonne, r : reference). Le verset est lu dans
 bible/lsg1910.json au moment du rendu. Le dessin commun vient de quiz_post.py.
 """
