@@ -1,1 +1,1 @@
-[{"workflow":"annonce.yml","inputs":{"annonce":"voeux_2027_video","format":"anime"}},{"workflow":"annonce.yml","inputs":{"annonce":"voeux_2027_telegram","format":"statique"}}]
+[{"workflow":"stats_youtube.yml","inputs":{}},{"workflow":"stats_instagram.yml","inputs":{"maxi":"300"}}]
