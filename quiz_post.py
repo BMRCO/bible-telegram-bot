@@ -269,7 +269,7 @@ def yt_upload(video_path, theme, q, seed):
             "livre":  f"Quiz biblique : dans quel livre se trouve ce verset ? | {label} LSG 1910",
             "psaume": f"Quiz biblique : de quel Psaume vient ce verset ? | Bible LSG 1910",
         }
-        title = titles.get(q.get("t"), titles["suite"])[:100]
+        title = (q.get("titre_yt") or titles.get(q.get("t"), titles["suite"]))[:100]
 
         # La reference n'apparait qu'en fin de description : elle ne doit pas
         # devoiler la reponse dans l'apercu.
@@ -285,6 +285,7 @@ def yt_upload(video_path, theme, q, seed):
             f"({q['r']} — LSG 1910)\n\n"
             f"#QuizBiblique #Bible #LSG1910 #LaBibleApp #ParoleDeDieu #Shorts")
 
+        description = q.get("desc_yt") or description      # quiz_connaissances.py
         body = {
             "snippet": {
                 "title": title,
@@ -342,13 +343,13 @@ def make_quiz_thumb(theme, q):
     d.line([(TW / 2 - ecart - 70, ly), (TW / 2 - ecart, ly)], fill=GOLD, width=3)
     d.line([(TW / 2 + ecart, ly), (TW / 2 + ecart + 70, ly)], fill=GOLD, width=3)
 
-    prompt = q.get("p", "Quelle est la suite de ce verset ?")
+    prompt = q.get("sous_titre") or q.get("p", "Quelle est la suite de ce verset ?")
     f_p = ImageFont.truetype(FONT_SANS, 40)
     while d.textlength(prompt, font=f_p) > TW - 160 and f_p.size > 24:
         f_p = ImageFont.truetype(FONT_SANS, f_p.size - 2)
     d.text(((TW - d.textlength(prompt, font=f_p)) / 2, 130), prompt, font=f_p, fill=SIL)
 
-    body = q["q"]
+    body = q["p"] if q.get("t") == "connaissance" else q["q"]   # jamais la reponse
     f_v, lines = fit_font(d, body, FONT_SERIF, TW - 180, 300, 62, 30, 12)
     yy = 230
     for ln in lines[:5]:

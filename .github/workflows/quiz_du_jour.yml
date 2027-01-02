@@ -6,12 +6,8 @@ on:
   # ce workflow a l'heure exacte par workflow_dispatch. Horaires : voir PLAN.
   workflow_dispatch:
     inputs:
-      theme:
-        description: "Thème forcé (psaumes, promesses, jesus, proverbes, propheties, protection). Vide = rotation."
-        required: false
-        default: ""
-      annonce:
-        description: "Publier la carte d'annonce au lieu d'une question (true/false)"
+      essai:
+        description: "Construire sans publier (true/false)"
         required: false
         default: "false"
 
@@ -83,16 +79,15 @@ jobs:
           CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
           IMGBB_API_KEY: ${{ secrets.IMGBB_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          THEME_INPUT: ${{ github.event.inputs.theme }}
-          ANNONCE_INPUT: ${{ github.event.inputs.annonce }}
+          ESSAI: ${{ inputs.essai }}
+        # Depuis le 2 janv. 2027 : connaissance biblique (quiz_connaissances.py).
+        # L'ancien quiz de versets reste dans quiz_post.py.
         run: |
-          ARGS=""
-          if [ "$ANNONCE_INPUT" = "true" ]; then
-            ARGS="--annonce"
-          elif [ -n "$THEME_INPUT" ]; then
-            ARGS="$THEME_INPUT"
+          if [ "$ESSAI" = "true" ]; then
+            python quiz_connaissances.py --essai
+          else
+            python quiz_connaissances.py
           fi
-          python quiz_post.py $ARGS
 
       - name: Enregistrer la progression
         # Ajoute le 10 octobre 2026. SANS CE `if:`, GitHub saute ce pas des
@@ -106,7 +101,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add progress_quiz.json
+          git add progress_quiz_connaissances.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Aucun changement de progression."
             exit 0
