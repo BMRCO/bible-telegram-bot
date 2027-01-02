@@ -87,7 +87,25 @@ CAT_MAP = {
     "propheties": "prophetie",
     "protection": "protection",
 }
-ROTATION = ["psaumes", "promesses", "jesus", "proverbes", "propheties", "protection"]
+# BC, 2 janv. 2027 : « Muda o tipo de questão, tira o completar. » Plus de « suite »
+# ni de « debut » : seulement « dans quel livre » et « de quel Psaume ». Le theme
+# proverbes n'a que des versets a completer : il sort de la rotation.
+ROTATION = ["psaumes", "promesses", "jesus", "propheties", "protection"]
+TYPES = ("livre", "psaume")
+# Le meme verset, ou presque, se lit aussi dans un autre livre propose : deux
+# reponses seraient justes (les 30 cas trouves en comparant les 777 questions).
+AMBIGUES = {
+    "Matthieu 4:4", "Matthieu 6:33", "Matthieu 7:7", "Matthieu 16:24", "Matthieu 16:26",
+    "Matthieu 22:37", "Matthieu 24:35", "Matthieu 24:36", "Matthieu 24:44", "Matthieu 26:64",
+    "Marc 1:17", "Marc 8:34", "Marc 8:35", "Marc 8:36", "Marc 10:14", "Marc 10:15",
+    "Marc 10:27", "Marc 10:43", "Marc 10:45", "Marc 13:26",
+    "Luc 6:27-28", "Luc 6:31", "Luc 9:23", "Luc 10:27", "Luc 11:9-10", "Luc 12:40",
+    "Luc 18:16", "Luc 19:10",
+}
+
+
+def convient(q):
+    return q.get("t") in TYPES and q.get("r") not in AMBIGUES
 
 LABEL_EMOJI = {
     "psaumes": "🎵", "promesses": "🌿", "jesus": "✝️",
@@ -383,6 +401,10 @@ def next_question(bank, forced=None):
     if i >= len(qs):
         i = 0
         print(f"🔁 {theme} : toutes les questions ont ete publiees — retour au debut.")
+    for k in range(len(qs)):                     # la prochaine question du bon type
+        if convient(qs[(i + k) % len(qs)]):
+            i = (i + k) % len(qs)
+            break
     q = qs[i]
     used[theme] = i + 1
 
